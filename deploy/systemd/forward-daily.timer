@@ -1,0 +1,10 @@
+[Unit]
+Description=Lancia forward-daily lun-ven alle 18:30
+
+[Timer]
+OnCalendar=Mon..Fri 18:30
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target
