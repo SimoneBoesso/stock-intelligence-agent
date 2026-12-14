@@ -76,3 +76,61 @@ def test_retrieve_returns_empty_if_all_docs_are_in_the_future(
         top_k=5,
     )
     assert hits.empty
+
+
+@pytest.fixture()
+def same_day_index(tmp_path: Path, embedder: SentenceTransformer, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """One valid doc, one SAME-DAY doc (more similar to the query), one stale doc."""
+    texts = [
+        "Apple quarterly earnings beat expectations.",            # valid
+        "Apple quarterly earnings beat expectations, shares jump.",  # same day as forecast
+        "Apple quarterly earnings beat expectations last spring.",   # too old
+    ]
+    vectors = embedder.encode(texts, normalize_embeddings=True)
+    published = pd.to_datetime(
+        ["2026-09-05 12:00", "2026-09-10 15:00", "2026-06-01 12:00"], utc=True
+    )
+    table_df = pd.DataFrame(
+        {
+            "vector": list(np.asarray(vectors)),
+            "text": texts,
+            "ticker": ["AAPL"] * 3,
+            # same format build_news_index writes: "YYYY-MM-DD HH:MM:SS+00:00"
+            "published_at": pd.Series(published).astype(str).to_numpy(),
+            "article_id": [10, 11, 12],
+            "source": ["test"] * 3,
+            "url": [f"http://example.com/{i}" for i in (10, 11, 12)],
+        }
+    )
+    index_dir = tmp_path / "news_lancedb_same_day"
+    db = lancedb.connect(str(index_dir))
+    db.create_table(retrieve_mod.TABLE_NAME, data=table_df, mode="overwrite")
+    monkeypatch.setattr(retrieve_mod, "INDEX_DIR", index_dir)
+    return index_dir
+
+
+def test_same_day_news_excluded_and_does_not_starve_top_k(same_day_index: Path, embedder: SentenceTransformer):
+    hits = retrieve_mod.retrieve_news(
+        model=embedder,
+        ticker="AAPL",
+        query="Apple earnings beat",
+        current_date="2026-09-10",
+        top_k=1,
+    )
+    # the more similar same-day doc must not take the only slot
+    assert len(hits) == 1
+    assert int(hits.iloc[0]["article_id"]) == 10
+
+
+def test_max_age_days_drops_stale_news(same_day_index: Path, embedder: SentenceTransformer):
+    recent = retrieve_mod.retrieve_news(
+        model=embedder, ticker="AAPL", query="Apple earnings beat",
+        current_date="2026-09-10", top_k=5, max_age_days=30,
+    )
+    assert set(recent["article_id"].astype(int)) == {10}
+
+    unbounded = retrieve_mod.retrieve_news(
+        model=embedder, ticker="AAPL", query="Apple earnings beat",
+        current_date="2026-09-10", top_k=5, max_age_days=None,
+    )
+    assert set(unbounded["article_id"].astype(int)) == {10, 12}
