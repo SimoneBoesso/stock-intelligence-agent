@@ -66,6 +66,12 @@ def main() -> None:
         action="store_true",
         help="Re-run even if (ticker, date) already logged",
     )
+    parser.add_argument(
+        "--mode",
+        choices=["forward", "backfill"],
+        default="forward",
+        help="forward = logged live before the outcome; backfill = past date recovered later",
+    )
     args = parser.parse_args()
 
     forecast_date = args.date or date.today().isoformat()
@@ -78,7 +84,7 @@ def main() -> None:
     embedder = SentenceTransformer(EMBED_MODEL)
     new_rows: list[dict] = []
 
-    print(f"run_id={run_id} forecast_date={forecast_date} tickers={len(tickers)}")
+    print(f"run_id={run_id} forecast_date={forecast_date} tickers={len(tickers)} mode={args.mode}")
 
     for i, ticker in enumerate(tickers):
         if not args.force and already_logged(existing, ticker, forecast_date):
@@ -109,6 +115,7 @@ def main() -> None:
                 "embed_model": EMBED_MODEL,
                 "llm_model": LLM_MODEL,
                 "k": args.k,
+                "mode": args.mode,
                 "label": pd.NA,
                 "correct": pd.NA,
                 "resolved_at_utc": pd.NA,

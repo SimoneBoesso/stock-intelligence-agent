@@ -25,6 +25,15 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+def with_mode(forecasts: pd.DataFrame) -> pd.DataFrame:
+    """Rows logged before the `mode` column existed are live forward forecasts."""
+    out = forecasts.copy()
+    if "mode" not in out.columns:
+        out["mode"] = "forward"
+    out["mode"] = out["mode"].fillna("forward")
+    return out
+
+
 def summarize(forecasts: pd.DataFrame) -> dict[str, float | int]:
     n_total = len(forecasts)
     done = forecasts[forecasts["label"].notna()]
@@ -37,7 +46,17 @@ def summarize(forecasts: pd.DataFrame) -> dict[str, float | int]:
     }
     if n_resolved:
         out["hit_rate"] = float(done["correct"].astype(bool).mean())
+        # naive baseline on the same rows: always predict "up"
+        out["hit_always_up"] = float((done["label"] == "up").mean())
     return out
+
+
+def print_block(name: str, metrics: dict[str, float | int]) -> None:
+    print(f"[{name}] n_total={metrics['n_total']} n_resolved={metrics['n_resolved']} n_open={metrics['n_open']}")
+    if metrics["n_resolved"]:
+        print(f"  hit_rate={metrics['hit_rate']:.3f}  always_up={metrics['hit_always_up']:.3f}")
+    else:
+        print("  hit_rate=n/a (no resolved rows yet)")
 
 
 def main() -> None:
@@ -53,16 +72,15 @@ def main() -> None:
         print(f"No registry yet ({FORECASTS_FILE}). Run scripts/forward_log.py first.")
         return
 
-    forecasts = pd.read_parquet(FORECASTS_FILE)
-    metrics = summarize(forecasts)
-    logger.info("forward_report %s", metrics)
-
+    forecasts = with_mode(pd.read_parquet(FORECASTS_FILE))
     print(f"Forward track record → {FORECASTS_FILE}")
-    print(f"  n_total={metrics['n_total']} n_resolved={metrics['n_resolved']} n_open={metrics['n_open']}")
-    if metrics["n_resolved"]:
-        print(f"  hit_rate={metrics['hit_rate']:.3f}")
-    else:
-        print("  hit_rate=n/a (no resolved rows yet)")
+    for mode in ["forward", "backfill"]:
+        subset = forecasts[forecasts["mode"] == mode]
+        if subset.empty:
+            continue
+        metrics = summarize(subset)
+        logger.info("forward_report mode=%s %s", mode, metrics)
+        print_block(mode, metrics)
 
     if args.by_ticker and metrics["n_resolved"]:
         done = forecasts[forecasts["label"].notna()].copy()

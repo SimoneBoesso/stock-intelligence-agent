@@ -13,9 +13,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from stock_intelligence.trading_days import next_trading_day
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 FORECASTS_FILE = BASE_DIR / "data" / "processed" / "forward_forecasts.parquet"
 LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
+PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
 LOG_DIR = BASE_DIR / "logs"
 LOG_FILE = LOG_DIR / "forward_resolve.log"
 
@@ -46,6 +49,8 @@ def main() -> None:
     labels = pd.read_parquet(LABELS_FILE).copy()
     labels["date"] = pd.to_datetime(labels["date"]).dt.strftime("%Y-%m-%d")
     lab_map = labels.set_index(["ticker", "date"])["label"]
+    # trading calendar = dates that have prices (forecast on Sat → scored from Mon close)
+    trading_days = pd.DatetimeIndex(pd.to_datetime(pd.read_parquet(PRICES_FILE, columns=["date"])["date"]))
 
     now = datetime.now(timezone.utc).isoformat()
     resolved = 0
@@ -62,8 +67,9 @@ def main() -> None:
             resolved_out.append(row.get("resolved_at_utc"))
             continue
 
-        key = (row["ticker"], row["forecast_date"])
-        if key in lab_map.index:
+        label_date = next_trading_day(row["forecast_date"], trading_days)
+        key = (row["ticker"], label_date)
+        if label_date is not None and key in lab_map.index:
             true_label = lab_map.loc[key]
             if isinstance(true_label, pd.Series):
                 true_label = true_label.iloc[0]
