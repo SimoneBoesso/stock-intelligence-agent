@@ -69,13 +69,29 @@ Full walk-through: [`docs/prediction_pipeline.md`](docs/prediction_pipeline.md).
 
 Python 3.11+ · pandas / Parquet · sentence-transformers (`bge-small-en-v1.5`) · LanceDB · Groq / Ollama via the OpenAI-compatible client · Pydantic · scikit-learn · pytest + ruff (GitHub Actions) · systemd timer.
 
-## Run it
+## Try it in two minutes (no API keys)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
+python scripts/demo.py                                  # AAPL on 2026-12-10
+python scripts/demo.py --ticker MSFT --date 2026-12-08
+pytest -q
+```
+
+The demo runs on the committed sample in [`data/sample/`](data/sample/README.md). For one ticker and date it prints:
+- the track record versus "always up";
+- the price metrics the agent may see;
+- the news the retriever returns, with each item's age;
+- the exact prompt;
+- the forecast stored for that day.
+
+Add `--llm` to also call a model, with a Groq key or `LLM_PROVIDER=ollama`.
+
+## Run the full pipeline
+
+```bash
 cp .env.example .env          # GROQ_API_KEY, FINNHUB_API_KEY, SEC_USER_AGENT
-pytest -q                     # unit tests run without data or API keys
 ```
 
 Data pipeline and forecasts (need API keys; data is stored locally under `data/`, not committed):
@@ -104,6 +120,7 @@ scripts/                  download → transform → index → forecast → reso
 tests/                    point-in-time, features, trading days, data-quality checks
 deploy/systemd/           daily forward-test timer
 docs/                     prediction pipeline, figures
+data/sample/              small committed sample used by the demo
 ```
 
 ## Limitations
