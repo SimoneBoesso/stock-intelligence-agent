@@ -10,25 +10,23 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
 
 from stock_intelligence.agent.forecast import run_forecast
+from stock_intelligence.baseline import compare_paired, fit_logreg, predict_logreg
 from stock_intelligence.experiments.log import log_experiment, new_run_id
+from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.rag.retrieve_news import retrieve_news
 from stock_intelligence.llm import call as llm_call
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SAMPLE_FILE = BASE_DIR / "data" / "processed" / "eval_sample.parquet"
-FEATURES_FILE = BASE_DIR / "data" / "processed" / "features.parquet"
+PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
 LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
 PREDS_DIR = BASE_DIR / "data" / "processed" / "experiments"
 LOG_DIR = BASE_DIR / "logs"
 LOG_FILE = LOG_DIR / "eval_smoke.log"
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-FEATURE_COLS = ["ret_1d", "ret_5d", "ret_21d", "vol_21d"]
-SPLIT_DATE = "2023-01-01"
+LLM_ARMS = ["llm_rag", "llm_rag_metrics"]
 # Best-effort: read model name from call.py constant if present later
 LLM_MODEL = getattr(llm_call, "MODEL_NAME", "openai/gpt-oss-20b")
 
@@ -56,62 +54,47 @@ def naive_hits(sample: pd.DataFrame) -> dict[str, float]:
     }
 
 
-def metrics_logreg_hits(sample: pd.DataFrame) -> float | None:
-    labels = pd.read_parquet(LABELS_FILE)
-    features = pd.read_parquet(FEATURES_FILE)
-    labels["date"] = pd.to_datetime(labels["date"])
-    features["date"] = pd.to_datetime(features["date"])
-    sample = sample.copy()
-    sample["date"] = pd.to_datetime(sample["date"])
-
-    train = labels.merge(features, on=["ticker", "date"], how="inner")
-    train = train[train["date"] < pd.Timestamp(SPLIT_DATE)]
-    if train.empty:
-        return None
-
-    pipe = Pipeline(
-        [
-            ("scaler", StandardScaler()),
-            ("clf", LogisticRegression(max_iter=1000)),
-        ]
-    )
-    pipe.fit(train[FEATURE_COLS], train["label"])
-
-    scored = sample.merge(features, on=["ticker", "date"], how="inner")
-    if scored.empty or scored[FEATURE_COLS].isna().any().any():
-        return None
-    pred = pipe.predict(scored[FEATURE_COLS])
-    return hit_rate(scored["label"], pred)
+def add_baseline(sample: pd.DataFrame, features: pd.DataFrame) -> pd.DataFrame:
+    """Attach the point-in-time metrics and the logistic prediction to each row."""
+    logreg = fit_logreg(features, pd.read_parquet(LABELS_FILE))
+    rows = []
+    for _, row in sample.iterrows():
+        metrics = metrics_asof(features, row["ticker"], row["date"])
+        pred, p_up = predict_logreg(logreg, metrics)
+        rows.append({**row, **metrics, "pred_logreg": pred, "logreg_p_up": p_up})
+    return pd.DataFrame(rows)
 
 
-def run_llm_rag(sample: pd.DataFrame, *, k: int, sleep_s: float) -> pd.DataFrame:
+def run_llm(sample: pd.DataFrame, *, k: int, sleep_s: float) -> pd.DataFrame:
+    """Forecast each row twice on the same news: without and with the metrics."""
     embedder = SentenceTransformer(EMBED_MODEL)
     rows = []
     for _, row in sample.iterrows():
         ticker = row["ticker"]
         date = pd.Timestamp(row["date"]).strftime("%Y-%m-%d")
-        query = f"{ticker} company news earnings"
         news_df = retrieve_news(
             model=embedder,
             ticker=ticker,
-            query=query,
+            query=f"{ticker} company news earnings",
             current_date=date,
             top_k=k,
         )
-        forecast = run_forecast(ticker, date, news_df)
-        rows.append(
-            {
-                "ticker": ticker,
-                "date": row["date"],
-                "label": row["label"],
-                "pred": forecast.direction.value,
-                "confidence": forecast.confidence,
-                "n_news": len(news_df),
-                "rationale": forecast.rationale,
-            }
-        )
-        logger.info("LLM+RAG %s %s pred=%s label=%s", ticker, date, forecast.direction, row["label"])
-        time.sleep(sleep_s)
+        out = {**row, "n_news": len(news_df)}
+        for arm, metrics in zip(LLM_ARMS, [None, format_metrics(row)]):
+            try:
+                forecast = run_forecast(ticker, date, news_df, metrics)
+            except Exception as e:  # one bad reply must not discard the whole run
+                logger.exception("FAIL %s %s %s", arm, ticker, date)
+                print(f"FAIL {arm} {ticker} {date}: {e}")
+                out[f"pred_{arm}"] = None
+                continue
+            finally:
+                time.sleep(sleep_s)
+            out[f"pred_{arm}"] = forecast.direction.value
+            out[f"confidence_{arm}"] = forecast.confidence
+            out[f"rationale_{arm}"] = forecast.rationale
+            logger.info("%s %s %s pred=%s label=%s", arm, ticker, date, forecast.direction, row["label"])
+        rows.append(out)
     return pd.DataFrame(rows)
 
 
@@ -136,18 +119,26 @@ def main() -> None:
     print(sample[["ticker", "date", "label"]].to_string(index=False))
     print()
 
-    hits = naive_hits(sample)
-    ml_hit = metrics_logreg_hits(sample)
-    if ml_hit is not None:
-        hits["metrics_logreg"] = ml_hit
+    sample = add_baseline(sample, build_features(pd.read_parquet(PRICES_FILE)))
 
     if not args.skip_llm:
-        llm_df = run_llm_rag(sample, k=args.k, sleep_s=args.sleep)
+        preds = run_llm(sample, k=args.k, sleep_s=args.sleep)
         preds_path = PREDS_DIR / f"{run_id}_preds.parquet"
-        llm_df.to_parquet(preds_path, index=False)
-        hits["llm_rag"] = hit_rate(llm_df["label"], llm_df["pred"])
-        print("LLM+RAG predictions:")
-        print(llm_df[["ticker", "date", "label", "pred", "confidence", "n_news"]].to_string(index=False))
+        preds.to_parquet(preds_path, index=False)
+        # Score every arm on the same rows: those where both LLM calls succeeded.
+        sample = preds.dropna(subset=[f"pred_{a}" for a in LLM_ARMS]).reset_index(drop=True)
+        print(f"Scored rows: {len(sample)} of {len(preds)}")
+        if sample.empty:
+            raise SystemExit("No row has both LLM forecasts; nothing to score.")
+        print(sample[["ticker", "date", "label", "pred_logreg", *(f"pred_{a}" for a in LLM_ARMS)]].to_string(index=False))
+        print()
+
+    hits = naive_hits(sample)
+    hits["metrics_logreg"] = hit_rate(sample["label"], sample["pred_logreg"])
+    if not args.skip_llm:
+        for arm in LLM_ARMS:
+            hits[arm] = hit_rate(sample["label"], sample[f"pred_{arm}"])
+            print(f"{arm} vs logreg:", compare_paired(sample["label"], sample[f"pred_{arm}"], sample["pred_logreg"]))
         print()
 
     print("Hit rates:")

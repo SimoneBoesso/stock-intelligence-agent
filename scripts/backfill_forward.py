@@ -21,6 +21,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS = BASE_DIR / "scripts"
 SPY_FILE = BASE_DIR / "data" / "raw" / "prices" / "SPY.parquet"
+QUOTA_EXIT_CODE = 75  # same code forward_log.py uses when the LLM quota is gone
 
 
 def trading_days(start: str, end: str) -> list[str]:
@@ -54,7 +55,12 @@ def main() -> None:
                 "--k", str(args.k), "--sleep", str(args.sleep),
             ]
             print("+", day, ticker, flush=True)
-            if subprocess.run(cmd, cwd=BASE_DIR).returncode != 0:
+            rc = subprocess.run(cmd, cwd=BASE_DIR).returncode
+            if rc == QUOTA_EXIT_CODE:
+                # provider daily quota is gone: stop, rerun later (done rows are skipped)
+                print(f"LLM quota exhausted at {day} {ticker}: stopping. Rerun later.", flush=True)
+                raise SystemExit(QUOTA_EXIT_CODE)
+            if rc != 0:
                 failed += 1
 
     print(f"backfill done. failed_runs={failed}", flush=True)

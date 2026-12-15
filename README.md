@@ -22,15 +22,15 @@ Working local pipeline on **20 US large caps** (`config/universe.yaml`, benchmar
 | Area | State |
 |---|---|
 | **Data** | Prices (yfinance), EDGAR metadata/filings, Finnhub + GDELT news → Parquet |
-| **Baselines** | Features + logistic regression metrics-only; naive eval scripts |
+| **Baselines** | Logistic regression on the same returns/volatility the agent sees; naive baselines |
 | **RAG** | LanceDB + `BAAI/bge-small-en-v1.5`; retrieval filters `published_at < forecast_date` |
-| **Agent** | Plain Python: prompt → Groq LLM → Pydantic `Forecast` (direction, confidence, rationale, sources) |
+| **Agent** | Plain Python: news + price metrics (1/5/21d returns, 21d volatility) → Groq LLM → Pydantic `Forecast` (direction, confidence, rationale, sources) |
 | **Eval** | Smoke eval (`eval_smoke.py`) vs baselines; PIT unit tests |
 | **Forward test** | Daily job: refresh news/index + prices/labels → resolve → log forecasts → hit-rate report |
 
 **Not built yet:** queue/worker, Neo4j/GraphRAG, Streamlit, Docker Compose, FRED, LangGraph multi-step.
 
-**Golden rule:** every retrieval query filters `document_date < forecast_date`.
+**Golden rule:** every retrieval query filters `document_date < forecast_date`. Price metrics follow the same rule: only closes before `forecast_date`.
 
 ## Architecture (target)
 
@@ -103,6 +103,8 @@ Forward-test daily job (Finnhub + GDELT → news index → prices/labels → res
 Cron setup: [`docs/forward_cron.md`](./docs/forward_cron.md).
 
 Registry: `data/processed/forward_forecasts.parquet` (labels filled after ~30 trading days via `forward_resolve`).
+
+Each (ticker, date) is forecast twice on the same news: `variant=news` (news only) and `variant=news_metrics` (news + metrics), so 2 LLM calls per ticker. Every row also stores the metrics and the logistic baseline's prediction; `forward_report.py` compares LLM and baseline on identical rows and counts who is right when they disagree.
 
 ## Roadmap
 

@@ -21,8 +21,10 @@ def build_forecast_prompt(
 
     if metrics:
         metrics_block = "\n".join(f"- {k}: {v}" for k, v in metrics.items())
+        sources_rule = 'sources must be URLs (or ids) taken from the NEWS section, or "METRICS" if you relied on the metrics.'
     else:
         metrics_block = "No metrics provided."
+        sources_rule = "sources must be URLs (or ids) taken from the NEWS section."
 
     prompt = f"""You are a financial research assistant for a demo system (not financial advice).
 
@@ -37,7 +39,7 @@ def build_forecast_prompt(
 
     Rules:
     - Use only the news/metrics above. Do not invent facts or sources.
-    - sources must be URLs (or ids) taken from the NEWS section.
+    - {sources_rule}
     - Respond with ONLY a JSON object with these fields:
     ticker, forecast_date, direction, confidence, rationale, sources
     - direction must be "up" or "down"

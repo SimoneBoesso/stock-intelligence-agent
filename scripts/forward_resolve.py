@@ -99,11 +99,10 @@ def _print_summary(forecasts: pd.DataFrame) -> None:
     print(f"Track record: resolved={len(done)} open={open_n}")
     if done.empty:
         return
-    hit = float(done["correct"].astype(bool).mean())
-    print(f"Hit rate (resolved): {hit:.3f}")
+    variant = done["variant"].fillna("news") if "variant" in done.columns else "news"
     print(
-        done.assign(correct=done["correct"].astype(bool))
-        .groupby("ticker")["correct"]
+        done.assign(correct=done["correct"].astype(bool), variant=variant)
+        .groupby(["variant", "ticker"])["correct"]
         .agg(["count", "mean"])
         .to_string()
     )

@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from stock_intelligence.baseline import compare_paired
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 FORECASTS_FILE = BASE_DIR / "data" / "processed" / "forward_forecasts.parquet"
 LOG_DIR = BASE_DIR / "logs"
@@ -25,12 +27,17 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def with_mode(forecasts: pd.DataFrame) -> pd.DataFrame:
-    """Rows logged before the `mode` column existed are live forward forecasts."""
+def with_defaults(forecasts: pd.DataFrame) -> pd.DataFrame:
+    """Rows older than the `mode` / `variant` columns are live, news-only forecasts."""
     out = forecasts.copy()
     if "mode" not in out.columns:
         out["mode"] = "forward"
     out["mode"] = out["mode"].fillna("forward")
+    if "variant" not in out.columns:
+        out["variant"] = "news"
+    out["variant"] = out["variant"].fillna("news")
+    if "logreg_pred" not in out.columns:
+        out["logreg_pred"] = pd.NA
     return out
 
 
@@ -48,6 +55,12 @@ def summarize(forecasts: pd.DataFrame) -> dict[str, float | int]:
         out["hit_rate"] = float(done["correct"].astype(bool).mean())
         # naive baseline on the same rows: always predict "up"
         out["hit_always_up"] = float((done["label"] == "up").mean())
+        # logistic baseline, only on rows that stored its prediction
+        both = done[done["logreg_pred"].notna()]
+        if len(both):
+            out["logreg_hit"] = float((both["logreg_pred"] == both["label"]).mean())
+            paired = compare_paired(both["label"], both["pred"], both["logreg_pred"])
+            out.update({f"vs_logreg_{k}": v for k, v in paired.items()})
     return out
 
 
@@ -55,6 +68,13 @@ def print_block(name: str, metrics: dict[str, float | int]) -> None:
     print(f"[{name}] n_total={metrics['n_total']} n_resolved={metrics['n_resolved']} n_open={metrics['n_open']}")
     if metrics["n_resolved"]:
         print(f"  hit_rate={metrics['hit_rate']:.3f}  always_up={metrics['hit_always_up']:.3f}")
+        if "logreg_hit" in metrics:
+            print(
+                f"  vs logreg on n={metrics['vs_logreg_n']}: logreg_hit={metrics['logreg_hit']:.3f} "
+                f"agree={metrics['vs_logreg_agree']} "
+                f"only_llm_right={metrics['vs_logreg_only_llm_right']} "
+                f"only_logreg_right={metrics['vs_logreg_only_baseline_right']}"
+            )
     else:
         print("  hit_rate=n/a (no resolved rows yet)")
 
@@ -72,22 +92,20 @@ def main() -> None:
         print(f"No registry yet ({FORECASTS_FILE}). Run scripts/forward_log.py first.")
         return
 
-    forecasts = with_mode(pd.read_parquet(FORECASTS_FILE))
+    forecasts = with_defaults(pd.read_parquet(FORECASTS_FILE))
     print(f"Forward track record → {FORECASTS_FILE}")
     for mode in ["forward", "backfill"]:
-        subset = forecasts[forecasts["mode"] == mode]
-        if subset.empty:
-            continue
-        metrics = summarize(subset)
-        logger.info("forward_report mode=%s %s", mode, metrics)
-        print_block(mode, metrics)
+        for variant, subset in forecasts[forecasts["mode"] == mode].groupby("variant"):
+            metrics = summarize(subset)
+            logger.info("forward_report mode=%s variant=%s %s", mode, variant, metrics)
+            print_block(f"{mode} / {variant}", metrics)
 
-    if args.by_ticker and metrics["n_resolved"]:
+    if args.by_ticker and forecasts["label"].notna().any():
         done = forecasts[forecasts["label"].notna()].copy()
         done["correct"] = done["correct"].astype(bool)
         print()
         print(
-            done.groupby("ticker")["correct"]
+            done.groupby(["variant", "ticker"])["correct"]
             .agg(["count", "mean"])
             .rename(columns={"count": "n", "mean": "hit_rate"})
             .to_string()

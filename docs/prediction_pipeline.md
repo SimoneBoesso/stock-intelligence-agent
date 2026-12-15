@@ -1,0 +1,193 @@
+# Come nasce una previsione
+
+Questo documento spiega cosa entra in una previsione, come viene usato e come
+viene valutata. Descrive il codice così com'è oggi (`forward_log.py`,
+`features.py`, `retrieve_news.py`, `prompt.py`, `forecast.py`, `baseline.py`).
+
+> Progetto dimostrativo, non è consulenza finanziaria.
+
+---
+
+## 1. La domanda
+
+Per un **ticker** e una **data di previsione D**:
+
+> Nei prossimi **30 giorni di borsa** il titolo farà **meglio (`up`) o peggio
+> (`down`) di SPY**?
+
+SPY è l'ETF che replica l'S&P 500: è il "mercato". Confrontarsi con SPY
+toglie l'effetto del mercato nel suo insieme.
+
+---
+
+## 2. La regola d'oro: niente futuro
+
+Tutto quello che entra nella previsione viene da **prima di D**.
+
+```
+         news usate                metriche           base label       esito label
+  [D-30gg ............ D 00:00 UTC)   ≤ chiusura D-1     chiusura D     chiusura D+30 (giorni di borsa)
+  ─────────────────────────────┼─────────────────────────┼──────────────────────────┼──
+                               D                    (il job gira alle 18:30 CET,
+                                                     mercato USA ancora aperto)
+```
+
+- **News:** pubblicate nella finestra `[D − 30 giorni, D)`, con D a mezzanotte UTC.
+- **Metriche:** calcolate con le chiusure **fino al giorno di borsa prima di D**.
+  La barra di D è esclusa, perché alle 18:30 italiane la borsa USA è ancora aperta.
+- **Label:** si calcola solo dopo, dalla chiusura di D a quella di 30 giorni di
+  borsa dopo.
+
+Queste regole sono coperte da test:
+- `tests/test_point_in_time_retrieve.py` controlla le news;
+- `tests/test_features.py` controlla le metriche.
+
+---
+
+## 3. Gli input
+
+### 3.1 News (RAG)
+
+| Passo | Cosa succede | Dove |
+|---|---|---|
+| Archivio | News Finnhub (con titolo e sommario) + GDELT (solo titolo) → `news.parquet` | `download_news.py`, `download_gdelt.py`, `transform_*.py` |
+| Indice | Testo = titolo + sommario → vettore con `BAAI/bge-small-en-v1.5` → LanceDB, con ticker e `published_at` | `build_news_index.py` |
+| Query | Frase fissa: `"{TICKER} company news earnings"`, trasformata in vettore con lo stesso modello | `forward_log.py` |
+| Filtro | `ticker = TICKER` **e** `D − 30gg ≤ published_at < D`, applicato **prima** della ricerca (`prefilter`) | `retrieve_news.py` |
+| Top-k | Le **5** news più vicine alla query (similarità coseno) | `--k`, default 5 |
+| Doppio controllo | Le date vengono ricontrollate in pandas come timestamp veri | `retrieve_news.py` |
+
+**In pratica:** l'agente riceve le 5 news più "somiglianti" a
+*company news earnings* tra quelle uscite nell'ultimo mese.
+
+### 3.2 Metriche di prezzo (features)
+
+Calcolate per ticker dai prezzi giornalieri yfinance (chiusure aggiustate) in
+`prices.parquet`:
+
+| Feature | Formula | Significato |
+|---|---|---|
+| `ret_1d` | close_t / close_t−1 − 1 | rendimento dell'ultimo giorno |
+| `ret_5d` | close_t / close_t−5 − 1 | rendimento dell'ultima settimana di borsa |
+| `ret_21d` | close_t / close_t−21 − 1 | rendimento dell'ultimo mese di borsa |
+| `vol_21d` | deviazione standard dei `ret_1d` sugli ultimi 21 giorni | quanto si è mosso il titolo (rischio) |
+
+- **Quale giorno si usa:** `metrics_asof(ticker, D)` prende l'**ultima riga con
+  data < D**. Di sabato o domenica è quindi la chiusura del venerdì.
+- **Se mancano i dati:** con meno di 22 chiusure le metriche non esistono, e se
+  l'ultima chiusura è più vecchia di 7 giorni si considerano scadute. In
+  entrambi i casi `metrics_asof` dà errore invece di usare numeri sbagliati.
+- **Nel prompt** arrivano formattate come percentuali leggibili, per esempio
+  `21-trading-day return: -3.84%` (`format_metrics`).
+
+Le metriche sono **assolute**: non sono confrontate con SPY (vedi §8).
+
+---
+
+## 4. Le due varianti
+
+Per ogni (ticker, D) `forward_log.py` fa **due previsioni sulle stesse news**:
+
+| Variante | Cosa vede l'LLM |
+|---|---|
+| `news` | solo le 5 news |
+| `news_metrics` | le stesse 5 news + le 4 metriche |
+
+Confrontandole si capisce se le metriche aiutano. Se le metriche non ci sono,
+`news` si fa comunque e `news_metrics` fallisce senza essere salvata.
+
+---
+
+## 5. Dal prompt alla previsione
+
+1. **Prompt** (`prompt.py`): contiene il compito (direzione a 30 giorni contro
+   SPY), il blocco METRICS (o "No metrics provided") e il blocco NEWS. Per ogni
+   news ci sono la data, i primi 500 caratteri, la fonte e l'URL. Le regole sono:
+   - usare solo questi dati;
+   - citare le fonti, cioè gli URL delle news oppure `"METRICS"`;
+   - rispondere **solo** con un JSON.
+2. **LLM** (`llm/call.py`):
+   - **ufficiale:** Groq `openai/gpt-oss-20b`, temperatura 0.2;
+   - **sviluppo:** `LLM_PROVIDER=ollama` con `qwen2.5:7b-instruct` in locale.
+   - Ogni riga salva il nome del modello usato.
+   - Sui limiti di Groq: se il rate limit è breve aspetta e riprova; se è finita
+     la quota giornaliera si ferma.
+3. **Parsing e validazione** (`forecast.py` + `schemas/forecast.py`): estrae il
+   JSON e lo valida con Pydantic.
+
+   | Campo | Vincolo |
+   |---|---|
+   | `ticker`, `forecast_date` | stringhe |
+   | `direction` | `up` o `down` |
+   | `confidence` | numero tra 0 e 1 |
+   | `rationale` | testo non vuoto |
+   | `sources` | almeno una fonte |
+
+   Se la validazione fallisce, il modello viene richiamato **una volta** con
+   l'errore nel prompt.
+
+---
+
+## 6. La baseline: regressione logistica
+
+Serve solo come **termine di paragone**: l'LLM non la vede mai.
+
+- **Input:** le **stesse 4 metriche**, con lo stesso sfasamento di un giorno
+  (`lag_features`).
+- **Modello:** `StandardScaler` + `LogisticRegression`, allenato sulle label
+  **prima del 2023-01-01** (`baseline.py`).
+- **Output salvato nella riga:**
+  - `logreg_pred`, la direzione;
+  - `logreg_p_up`, la probabilità di `up`.
+- **Confronto:** `compare_paired` conta solo i casi in cui LLM e logistica
+  **non sono d'accordo**. Sono gli unici che dicono chi è migliore.
+
+---
+
+## 7. Cosa viene salvato e come si valuta
+
+Ogni previsione è una riga di `data/processed/forward_forecasts.parquet`.
+
+| Gruppo | Colonne |
+|---|---|
+| Chiave | `ticker`, `forecast_date`, `variant` |
+| Modalità | `mode`: `forward` (fatta in tempo reale) o `backfill` (ricostruita dopo) |
+| Previsione | `pred`, `confidence`, `rationale`, `sources`, `n_news` |
+| Contesto | `embed_model`, `llm_model`, `k`, metriche, `logreg_pred`, `logreg_p_up` |
+| Esito | `label`, `correct`, `resolved_at_utc` |
+
+**La label** (`build_labels.py`):
+
+```
+fwd_ret     = close[t+30] / close[t] − 1        (30 giorni di borsa)
+excess_ret  = fwd_ret(titolo) − fwd_ret(SPY)
+label       = up se excess_ret > 0, altrimenti down
+```
+
+**Il resolve** (`forward_resolve.py`):
+- D viene agganciata al **primo giorno di borsa ≥ D**. Di sabato quindi vale il
+  lunedì, mai il venerdì prima.
+- Quando la label esiste, si salvano `label` e `correct = (pred == label)`.
+
+**Il report** (`forward_report.py`) separa i risultati per `mode` e `variant` e
+mostra:
+- l'hit rate;
+- "sempre up" sulle stesse righe;
+- il confronto con la logistica.
+
+---
+
+## 8. Limiti noti
+
+- **Metriche assolute, target relativo:** l'LLM vede quanto è salito o sceso il
+  titolo, non quanto ha fatto rispetto a SPY. Tende a inseguire il trend.
+- **La logistica è quasi "sempre up":** la sua probabilità di up sta tra 0,52 e
+  0,56, quindi riproduce solo la frequenza delle label `up`.
+- **Previsioni non indipendenti:** finestre di 30 giorni che partono a un giorno
+  di distanza si sovrappongono quasi del tutto. Molte previsioni consecutive
+  valgono circa come una scommessa sola per ticker.
+- **Query fissa e news ripetitive:** giorni vicini vedono quasi le stesse news,
+  quasi tutte commenti di Yahoo Finance.
+- **Confidenza non calibrata:** le previsioni più "sicure" non sono più precise.
+- **Fonti non verificate:** Pydantic controlla che ci sia una fonte, non che sia
+  tra le news recuperate.
