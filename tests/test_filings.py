@@ -1,11 +1,16 @@
 from datetime import date
 
 import pandas as pd
+import pytest
 import yaml
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FILINGS_FILE = BASE_DIR / "data" / "processed" / "filings.parquet"
+
+# Data-quality checks on the local pipeline output: skipped where the data is
+# not present (e.g. CI), since data/processed/ is not committed.
+pytestmark = pytest.mark.skipif(not FILINGS_FILE.exists(), reason="needs local filings.parquet")
 UNIVERSE_FILE = BASE_DIR / "config" / "universe.yaml"
 
 EXPECTED_COLUMNS = {

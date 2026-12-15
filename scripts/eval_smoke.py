@@ -130,7 +130,8 @@ def main() -> None:
         print(f"Scored rows: {len(sample)} of {len(preds)}")
         if sample.empty:
             raise SystemExit("No row has both LLM forecasts; nothing to score.")
-        print(sample[["ticker", "date", "label", "pred_logreg", *(f"pred_{a}" for a in LLM_ARMS)]].to_string(index=False))
+        cols = ["ticker", "date", "label", "pred_logreg", *(f"pred_{a}" for a in LLM_ARMS)]
+        print(sample[cols].to_string(index=False))
         print()
 
     hits = naive_hits(sample)

@@ -12,7 +12,7 @@ def build_forecast_prompt(
 ) -> str:
 
     news_lines = []
-    for i, row in news_df.iterrows():
+    for _, row in news_df.iterrows():
         news_lines.append(
             f"- [{row.get('published_at')}] {row.get('text', '')[:500]}\n"
             f"  source: {row.get('source', '')} | url: {row.get('url', '')}"
@@ -21,7 +21,9 @@ def build_forecast_prompt(
 
     if metrics:
         metrics_block = "\n".join(f"- {k}: {v}" for k, v in metrics.items())
-        sources_rule = 'sources must be URLs (or ids) taken from the NEWS section, or "METRICS" if you relied on the metrics.'
+        sources_rule = (
+            'sources must be URLs (or ids) taken from the NEWS section, or "METRICS" if you relied on the metrics.'
+        )
     else:
         metrics_block = "No metrics provided."
         sources_rule = "sources must be URLs (or ids) taken from the NEWS section."

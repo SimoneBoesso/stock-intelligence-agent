@@ -1,10 +1,15 @@
 from datetime import date
 
 import pandas as pd
+import pytest
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TRANSFORMED_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
+
+# Data-quality checks on the local pipeline output: skipped where the data is
+# not present (e.g. CI), since data/processed/ is not committed.
+pytestmark = pytest.mark.skipif(not TRANSFORMED_FILE.exists(), reason="needs local prices.parquet")
 
 EXPECTED_COLUMNS = {
     "ticker",

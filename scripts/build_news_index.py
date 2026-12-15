@@ -1,7 +1,9 @@
-from pathlib import Path
 import logging
+from pathlib import Path
 
+import lancedb
 import pandas as pd
+from sentence_transformers import SentenceTransformer
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_FILE = BASE_DIR / "data" / "processed" / "news.parquet"
@@ -27,10 +29,6 @@ def load_documents() -> pd.DataFrame:
     logger.info("Loaded %s news documents from %s", len(df), NEWS_FILE)
     return df
 
-
-
-from sentence_transformers import SentenceTransformer
-import lancedb
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 TABLE_NAME = "news"

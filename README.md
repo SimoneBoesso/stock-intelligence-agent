@@ -1,122 +1,125 @@
 # Stock Intelligence Agent
 
-A system to synthesize and evaluate financial information with LLMs, RAG, and relationship graphs, backed by a rigorous evaluation framework (point-in-time, baselines, forward test).
+[![CI](https://github.com/SimoneBoesso/stock-intelligence-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/SimoneBoesso/stock-intelligence-agent/actions/workflows/ci.yml)
 
-> **Disclaimer:** this is a demonstration project, not financial advice.
+**An evaluation framework for LLM + RAG systems on financial data.** An LLM reads point-in-time news and price metrics and forecasts whether a stock will beat the market over the next 30 trading days; the project's focus is measuring that forecast honestly — no look-ahead, real baselines, a live forward test, and negative results reported as such.
 
-## Goal
+> **Disclaimer:** demonstration project, not financial advice.
 
-- Collect news and structured data for US companies.
-- Combine **metrics** (prices, fundamentals) with **RAG context** (news, filings).
-- An **analyst agent** produces a structured forecast (direction, confidence, rationale, sources).
-- Evaluate forecast quality honestly against baselines.
+---
 
-**Forecast target (locked):** 30-day excess return direction vs SPY — labels: `up` / `down`.
+## Results so far
 
-**Framing:** a system to synthesize and evaluate financial information with LLMs — not a stock predictor.
+![Hit rate vs baselines](docs/figures/results.png)
 
-## Status (current)
+| Set | Resolved | LLM hit rate | Always "up" |
+|---|---|---|---|
+| Forward test (logged live, before the outcome) | 6 | 67% | 100% |
+| Backfill (past dates, recovered later) | 51 | 39% | 71% |
 
-Working local pipeline on **20 US large caps** (`config/universe.yaml`, benchmark SPY):
+*AAPL, MSFT, PG · news-only variant · regenerate with `scripts/make_figures.py`.*
 
-| Area | State |
-|---|---|
-| **Data** | Prices (yfinance), EDGAR metadata/filings, Finnhub + GDELT news → Parquet |
-| **Baselines** | Logistic regression on the same returns/volatility the agent sees; naive baselines |
-| **RAG** | LanceDB + `BAAI/bge-small-en-v1.5`; retrieval filters `published_at < forecast_date` |
-| **Agent** | Plain Python: news + price metrics (1/5/21d returns, 21d volatility) → Groq LLM → Pydantic `Forecast` (direction, confidence, rationale, sources) |
-| **Eval** | Smoke eval (`eval_smoke.py`) vs baselines; PIT unit tests |
-| **Forward test** | Daily job: refresh news/index + prices/labels → resolve → log forecasts → hit-rate report |
+**Reading it honestly**
 
-**Not built yet:** queue/worker, Neo4j/GraphRAG, Streamlit, Docker Compose, FRED, LangGraph multi-step.
+- On the resolved period the LLM does **worse than the simplest baseline** ("always up"). In the backfill it is right on AAPL and wrong on most MSFT and PG forecasts: it follows the tone of the news (enthusiastic on MSFT, cautious on PG), while the outcomes went the other way.
+- These are **not 57 independent tests.** Forecasts made on consecutive days share almost the same 30-day outcome window, so the resolved backfill is close to one bet per ticker. The evidence is "no sign it works yet", not "it is proven worse".
+- Confidence is **not calibrated**: higher-confidence forecasts were not more accurate.
 
-**Golden rule:** every retrieval query filters `document_date < forecast_date`. Price metrics follow the same rule: only closes before `forecast_date`.
+Next evaluation step (see [roadmap](roadmap_stock_intelligence.md), phase B): metrics relative to SPY, all 20 tickers, dates spaced ≥ 30 trading days apart.
 
-## Architecture (target)
+---
+
+## How a forecast is made
 
 ```
-Sources (yfinance, EDGAR, GDELT, Finnhub, FRED)
-        │
-        ▼
- Ingestion service ──► Queue (RabbitMQ/Kafka)
-                                  │
+             Finnhub · GDELT              yfinance (+ SPY)
+                    │                           │
+          incremental news archive        daily prices
+                    │                           │
+     bge-small embeddings → LanceDB     1/5/21-day returns, 21-day volatility
+                    │                           │
+   top-5 news with ticker = T and          closes < D only
+   D − 30 days ≤ published_at < D               │
+                    └─────────────┬─────────────┘
                                   ▼
-                         Worker: dedup (Redis) → embedding → indexing
-                                  │
-              ┌───────────────────┼────────────────────┐
-              ▼                   ▼                    ▼
-       DuckDB/Parquet        Vector store           Neo4j (graph)
-        (metrics)          (news + filings)      (company relations)
-              └───────────────────┼────────────────────┘
+                 prompt → LLM (Groq gpt-oss-20b; Ollama for dev)
                                   ▼
-                     Analyst agent (LangGraph)
-              retrieve → analyze → critique → decide
-                                  │
+            Pydantic Forecast: direction · confidence · rationale · sources
                                   ▼
-                  Structured forecast + cited sources
-                                  │
-                                  ▼
-            Evaluation / forward test / Streamlit dashboard
+     registry ──► resolve after 30 trading days vs SPY ──► report vs baselines
 ```
 
-Today the same ideas run as **scheduled scripts** (Parquet + LanceDB + Groq), without queue/graph/UI.
+- **Target:** `up` if the stock's 30-trading-day return beats SPY's, else `down`.
+- **Two variants per (ticker, date)**, on the same retrieved news: `news` and `news_metrics`.
+- **Baseline:** a logistic regression on the *same* metrics, with the same one-day lag. Its prediction is stored on every row and compared on identical rows. Disagreements are counted, since only they tell the two apart.
+- **Forward test:** a systemd timer runs the job every weekday at 18:30 and catches up missed runs after the PC was off. Forecasts are resolved automatically once their label exists.
 
-## Stack in use
+Full walk-through: [`docs/prediction_pipeline.md`](docs/prediction_pipeline.md).
 
-| Layer | Choice |
-|---|---|
-| Language / data | Python ≥3.11, Parquet + DuckDB |
-| Embeddings / vector | sentence-transformers (`bge-small`), LanceDB |
-| LLM | Groq (`openai/gpt-oss-20b` via OpenAI-compatible client) |
-| Agent output | Pydantic |
-| Eval / baselines | pandas, scikit-learn |
-| Orchestration | scripts + optional cron (`docs/forward_cron.md`) |
+## No look-ahead, by construction and by test
 
-Planned later: Neo4j, Redis, RabbitMQ, LangGraph, Streamlit, Docker Compose — see roadmap.
-
-## Data sources (US market, free tier)
-
-| Type | Source | In repo |
+| Input | Rule | Test |
 |---|---|---|
-| Prices | yfinance | yes |
-| Fundamentals / filings | SEC EDGAR | yes (meta + transform) |
-| News | GDELT + Finnhub | yes |
-| Macro | FRED / ALFRED | not yet |
+| News | `D − 30d ≤ published_at < D`, filtered before top-k | `tests/test_point_in_time_retrieve.py` (incl. a same-day article that must not leak) |
+| Price metrics | last close strictly before `D`; stale data raises | `tests/test_features.py` (changing prices on/after `D` must not change the metrics) |
+| Weekend forecasts | scored from the next session's close, never the previous one | `tests/test_trading_days.py` |
+| Live vs recovered | `mode = forward` vs `backfill`, reported separately | `forward_report.py` |
 
-Everything is archived locally from day one (see `.gitignore` for excluded paths).
+## Stack
 
-## Setup
+Python 3.11+ · pandas / Parquet · sentence-transformers (`bge-small-en-v1.5`) · LanceDB · Groq / Ollama via the OpenAI-compatible client · Pydantic · scikit-learn · pytest + ruff (GitHub Actions) · systemd timer.
+
+## Run it
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env   # set GROQ_API_KEY, FINNHUB_API_KEY, SEC_USER_AGENT
+cp .env.example .env          # GROQ_API_KEY, FINNHUB_API_KEY, SEC_USER_AGENT
+pytest -q                     # unit tests run without data or API keys
 ```
 
-Forward-test daily job (Finnhub + GDELT → news index → prices/labels → resolve → log → report):
+Data pipeline and forecasts (need API keys; data is stored locally under `data/`, not committed):
 
 ```bash
-.venv/bin/python scripts/forward_daily.py --tickers AAPL,MSFT,PG
+python scripts/forward_daily.py --tickers AAPL,MSFT,PG        # news → index → prices/labels → resolve → forecasts → report
+python scripts/backfill_forward.py --start 2026-10-07 --end 2026-12-11 --tickers AAPL,MSFT,PG
+python scripts/forward_report.py --by-ticker
+python scripts/make_figures.py
 ```
 
-Cron setup: [`docs/forward_cron.md`](./docs/forward_cron.md).
+Development without API quotas (local model via [Ollama](https://ollama.com)):
 
-Registry: `data/processed/forward_forecasts.parquet` (labels filled after ~30 trading days via `forward_resolve`).
+```bash
+ollama pull qwen2.5:7b-instruct
+LLM_PROVIDER=ollama python scripts/run_forecast.py --ticker AAPL --date 2026-12-10
+```
 
-Each (ticker, date) is forecast twice on the same news: `variant=news` (news only) and `variant=news_metrics` (news + metrics), so 2 LLM calls per ticker. Every row also stores the metrics and the logistic baseline's prediction; `forward_report.py` compares LLM and baseline on identical rows and counts who is right when they disagree.
+Daily schedule: [`deploy/systemd/README.md`](deploy/systemd/README.md).
+
+## Repository layout
+
+```
+src/stock_intelligence/   features, baseline, RAG retrieval, prompt, LLM client, schemas
+scripts/                  download → transform → index → forecast → resolve → report
+tests/                    point-in-time, features, trading days, data-quality checks
+deploy/systemd/           daily forward-test timer
+docs/                     prediction pipeline, figures
+```
+
+## Limitations
+
+- **Small and correlated sample:** 3 tickers, overlapping 30-day windows.
+- **Absolute metrics, relative target:** the LLM sees raw returns, not returns vs SPY, and tends to extrapolate the recent trend.
+- **The logistic baseline is close to "always up":** its probability of `up` stays around 0.52–0.56.
+- **Fixed retrieval query** (`"{TICKER} company news earnings"`): many near-duplicate commentary articles.
+- **Cited sources are not yet checked** against the retrieved news. This is planned as a code guardrail in the LangGraph agent.
+- **Free-tier limits:** Groq allows 100 requests per day per model; GDELT is heavily rate-limited; Finnhub returns no news for BRK-B.
+- **Backfill is not a live test:** the news archive was assembled after the fact. Only the forward test is fully clean.
 
 ## Roadmap
 
-Full plan (phases, priorities, risks, portfolio checklist): [`roadmap_stock_intelligence.md`](./roadmap_stock_intelligence.md).
-
-**Priorities:**
-
-1. **Core:** point-in-time data, baselines, RAG, agent, evaluation, tests, Docker
-2. **Production:** queue + worker, experiments, observability, CI
-3. **Differentiator:** Neo4j and GraphRAG
-4. **Bonus:** sentiment fine-tuning, optionally GNN
+Showcase → a result that holds up → LangGraph agent (code guardrails + LLM critique, measured against the single call) → Streamlit demo. Infrastructure that adds no evidence (Kafka, Redis, Neo4j, …) is deliberately out of scope. Details: [`roadmap_stock_intelligence.md`](roadmap_stock_intelligence.md).
 
 ## License
 
-[GPL-3.0](./LICENSE)
+[GPL-3.0](LICENSE)

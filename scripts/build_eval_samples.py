@@ -67,7 +67,7 @@ def rows_with_prior_news(
 
 def sample_rows(pool: pd.DataFrame, *, n_per_ticker: int, seed: int) -> pd.DataFrame:
     parts = []
-    for ticker, grp in pool.groupby("ticker", sort=True):
+    for _ticker, grp in pool.groupby("ticker", sort=True):
         take = min(n_per_ticker, len(grp))
         parts.append(grp.sample(n=take, random_state=seed))
     out = pd.concat(parts, ignore_index=True)
