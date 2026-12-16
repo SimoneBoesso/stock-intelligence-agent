@@ -27,14 +27,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
-import yaml
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-UNIVERSE_FILE = BASE_DIR / "config" / "universe.yaml"
-NEWS_DIR = BASE_DIR / "data" / "raw" / "news"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "download_news.log"
+from stock_intelligence.config import BASE_DIR, NEWS_RAW_DIR, load_universe, setup_logging
+
 URL = "https://finnhub.io/api/v1/company-news"
 
 DEFAULT_DAYS = 7
@@ -44,14 +40,8 @@ MAX_RETRIES = 5
 GAP_WEEKDAYS = 3  # consecutive weekdays without news that count as a hole
 GAP_LOOKBACK_DAYS = 60
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-NEWS_DIR.mkdir(parents=True, exist_ok=True)
+NEWS_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 load_dotenv(BASE_DIR / ".env")
@@ -138,6 +128,7 @@ def find_gaps(archive: dict[int, dict], start: date, end: date) -> list[tuple[da
 
 
 def main() -> None:
+    setup_logging("download_news")
     parser = argparse.ArgumentParser(description="Download + archive Finnhub company news")
     parser.add_argument("--tickers", help="Comma-separated (default: full universe)")
     parser.add_argument("--days", type=int, default=DEFAULT_DAYS, help="Lookback days (default 7)")
@@ -151,8 +142,7 @@ def main() -> None:
     if args.tickers:
         tickers = [t.strip() for t in args.tickers.split(",") if t.strip()]
     else:
-        with open(UNIVERSE_FILE) as f:
-            tickers = yaml.safe_load(f)["tickers"]  # equity only; skip SPY benchmark
+        tickers = load_universe()["tickers"]  # equity only; skip SPY benchmark
 
     end = date.fromisoformat(args.end) if args.end else date.today()
     start = date.fromisoformat(args.start) if args.start else end - timedelta(days=args.days)
@@ -161,7 +151,7 @@ def main() -> None:
     fail = 0
     gap_lines: list[str] = []
     for ticker in tickers:
-        out_path = NEWS_DIR / f"{ticker}.json"
+        out_path = NEWS_RAW_DIR / f"{ticker}.json"
         archive = load_existing(out_path)
         before = len(archive)
         ticker_start = start if args.start else resume_start(archive, start)
@@ -188,7 +178,7 @@ def main() -> None:
             print(f"FAIL {ticker}: {e}")
             fail += 1
 
-    print(f"Done. ok={ok} fail={fail} → {NEWS_DIR}")
+    print(f"Done. ok={ok} fail={fail} → {NEWS_RAW_DIR}")
     if gap_lines:
         print(f"WARNING: no news for {GAP_WEEKDAYS}+ weekdays in a row (refill with --tickers/--start/--end):")
         print("\n".join(gap_lines))
