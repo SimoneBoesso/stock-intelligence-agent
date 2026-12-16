@@ -1,40 +1,21 @@
-import pandas as pd
-from pathlib import Path
-import logging
+"""Stack the raw price files into data/processed/prices.parquet."""
+
 from datetime import datetime, timezone
 
-from stock_intelligence.config import PRICES_FILE, PRICES_RAW_DIR, PROCESSED_DIR, setup_logging
+import pandas as pd
 
-PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+from stock_intelligence.config import PRICES_FILE, PRICES_RAW_DIR, setup_logging
+from stock_intelligence.data.prices import price_rows
 
-logger = logging.getLogger(__name__)
 
-
-def transform_prices():
-    future_df = []
-
-    for file in PRICES_RAW_DIR.glob("*.parquet"):
-        df = merge_prices(file)
-        future_df.append(df)
-    
-    future_df = pd.concat(future_df)
-    future_df["ingested_at"] = datetime.now(timezone.utc)
-
-    future_df.to_parquet(PRICES_FILE)
-        
-
-def merge_prices(file: Path) -> pd.DataFrame:
-    df = pd.read_parquet(file)
-    df["date"] = df.index.date
-    df = df.reset_index(drop=True)
-    df["ticker"] = file.stem
-    
-    df.columns = df.columns.str.lower()
-
-    df = df.dropna(subset = ["close"])
-    return df
+def main() -> None:
+    setup_logging("transform")
+    files = sorted(PRICES_RAW_DIR.glob("*.parquet"))
+    prices = pd.concat([price_rows(pd.read_parquet(path), path.stem) for path in files])
+    prices["ingested_at"] = datetime.now(timezone.utc)
+    PRICES_FILE.parent.mkdir(parents=True, exist_ok=True)
+    prices.to_parquet(PRICES_FILE)
 
 
 if __name__ == "__main__":
-    setup_logging("transform")
-    transform_prices()
+    main()

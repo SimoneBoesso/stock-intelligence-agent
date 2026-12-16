@@ -9,200 +9,21 @@ Existing per-ticker JSON is merged by URL (idempotent re-runs).
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 import argparse
 import json
 import logging
 import time
+from datetime import date
 
 import requests
 
 from stock_intelligence.config import GDELT_RAW_DIR, load_universe, setup_logging
+from stock_intelligence.data.archive import by_key, load_archive
+from stock_intelligence.data.gdelt import SLEEP_SECONDS, backoff, fetch_news
 
-URL = "https://api.gdeltproject.org/api/v2/doc/doc"
 LOOKBACK_DAYS = 90
-MAX_RECORDS = 250
-# GDELT asks ~1 req / 5s; after 429 they stay hot for longer.
-SLEEP_SECONDS = 15.0
-MAX_RETRIES = 8
-
-GDELT_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 logger = logging.getLogger(__name__)
-
-universe = load_universe()
-TICKERS: list[str] = universe["tickers"]
-NAMES: dict[str, str] = universe["names"]
-
-
-def _fmt(dt: datetime) -> str:
-    return dt.strftime("%Y%m%d%H%M%S")
-
-
-def _backoff(attempt: int) -> float:
-    # 15, 30, 60, 120, ... capped at 180s
-    return min(SLEEP_SECONDS * (2 ** (attempt - 1)), 180.0)
-
-
-def _parse_ymd(value: str) -> date:
-    return datetime.strptime(value, "%Y-%m-%d").date()
-
-
-def fetch_artlist(query: str, extra_params: dict) -> list[dict]:
-    params = {
-        "query": query,
-        "mode": "ArtList",
-        "format": "json",
-        "maxrecords": MAX_RECORDS,
-        "sort": "DateDesc",
-        **extra_params,
-    }
-    headers = {"User-Agent": "stock-intelligence-agent/0.1 (research)"}
-    last_error: Exception | None = None
-
-    for attempt in range(1, MAX_RETRIES + 1):
-        try:
-            response = requests.get(URL, params=params, headers=headers, timeout=60)
-            text = response.text.strip()
-            limited = response.status_code == 429 or text.startswith("Please limit requests")
-            if limited:
-                last_error = RuntimeError(f"GDELT rate limit (HTTP {response.status_code})")
-                wait = _backoff(attempt)
-                logger.warning("rate limit; sleep %.0fs (attempt %d/%d)", wait, attempt, MAX_RETRIES)
-                print(f"  rate limit → sleep {wait:.0f}s (attempt {attempt}/{MAX_RETRIES})")
-                time.sleep(wait)
-                continue
-
-            response.raise_for_status()
-            if not text:
-                return []
-            payload = response.json()
-            articles = payload.get("articles", []) if isinstance(payload, dict) else []
-            if not isinstance(articles, list):
-                raise ValueError(f"Unexpected GDELT payload: {payload!r}")
-            return articles
-        except (requests.RequestException, ValueError) as e:
-            last_error = e
-            wait = _backoff(attempt)
-            logger.warning("request error %s; sleep %.0fs", e, wait)
-            time.sleep(wait)
-
-    raise RuntimeError(f"GDELT fetch failed after {MAX_RETRIES} retries: {last_error}")
-
-
-def _collect_range(
-    query: str,
-    start: date,
-    end: date,
-    chunk_days: int | None,
-    ticker: str,
-) -> dict[str, dict]:
-    by_url: dict[str, dict] = {}
-    if chunk_days is None:
-        chunk_start = datetime.combine(start, datetime.min.time(), tzinfo=timezone.utc)
-        chunk_end = datetime.combine(end, datetime.max.time(), tzinfo=timezone.utc)
-        articles = fetch_artlist(
-            query,
-            {
-                "startdatetime": _fmt(chunk_start),
-                "enddatetime": _fmt(chunk_end),
-            },
-        )
-        for article in articles:
-            url = article.get("url")
-            if url:
-                by_url[url] = article
-        logger.info("%s range %s→%s: %d hits", ticker, start, end, len(by_url))
-        return by_url
-
-    chunk_start = datetime.combine(start, datetime.min.time(), tzinfo=timezone.utc)
-    end_dt = datetime.combine(end, datetime.max.time(), tzinfo=timezone.utc)
-    while chunk_start < end_dt:
-        chunk_end = min(chunk_start + timedelta(days=chunk_days), end_dt)
-        articles = fetch_artlist(
-            query,
-            {
-                "startdatetime": _fmt(chunk_start),
-                "enddatetime": _fmt(chunk_end),
-            },
-        )
-        for article in articles:
-            url = article.get("url")
-            if url:
-                by_url[url] = article
-        logger.info(
-            "%s chunk %s→%s: %d hits (unique %d)",
-            ticker,
-            chunk_start.date(),
-            chunk_end.date(),
-            len(articles),
-            len(by_url),
-        )
-        time.sleep(SLEEP_SECONDS)
-        chunk_start = chunk_end
-    return by_url
-
-
-def download_ticker(
-    ticker: str,
-    name: str,
-    *,
-    days: int,
-    chunk_days: int | None,
-    start: date | None,
-    end: date | None,
-) -> list[dict]:
-    query = f'"{name}" sourcelang:english'
-
-    if start is not None and end is not None:
-        by_url = _collect_range(query, start, end, chunk_days, ticker)
-        return list(by_url.values())
-
-    if chunk_days is None:
-        by_url: dict[str, dict] = {}
-        articles = fetch_artlist(query, {"timespan": f"{days}d"})
-        for article in articles:
-            url = article.get("url")
-            if url:
-                by_url[url] = article
-        logger.info("%s timespan=%sd: %d hits", ticker, days, len(by_url))
-        return list(by_url.values())
-
-    end_d = date.today()
-    start_d = end_d - timedelta(days=days)
-    return list(_collect_range(query, start_d, end_d, chunk_days, ticker).values())
-
-
-def load_existing(path: Path) -> dict[str, dict]:
-    if not path.exists():
-        return {}
-    try:
-        payload = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError) as e:
-        logger.warning("Could not read %s (%s); starting fresh", path, e)
-        return {}
-    if not isinstance(payload, list):
-        return {}
-    by_url: dict[str, dict] = {}
-    for article in payload:
-        if isinstance(article, dict):
-            url = article.get("url")
-            if url:
-                by_url[url] = article
-    return by_url
-
-
-def merge_and_save(path: Path, new_articles: list[dict]) -> tuple[int, int]:
-    """Merge by URL into existing JSON. Returns (total, newly_added)."""
-    by_url = load_existing(path)
-    before = len(by_url)
-    for article in new_articles:
-        url = article.get("url")
-        if url:
-            by_url[url] = article
-    path.write_text(json.dumps(list(by_url.values()), indent=2))
-    return len(by_url), len(by_url) - before
 
 
 def main() -> None:
@@ -225,32 +46,31 @@ def main() -> None:
     if args.start or args.end:
         if not (args.start and args.end):
             raise SystemExit("Provide both --start and --end (YYYY-MM-DD)")
-        start = _parse_ymd(args.start)
-        end = _parse_ymd(args.end)
+        start = date.fromisoformat(args.start)
+        end = date.fromisoformat(args.end)
         if end < start:
             raise SystemExit("--end must be >= --start")
 
-    tickers = [args.ticker] if args.ticker else TICKERS
-    missing = [t for t in tickers if t not in NAMES]
+    universe = load_universe()
+    names = universe["names"]
+    tickers = [args.ticker] if args.ticker else universe["tickers"]
+    missing = [t for t in tickers if t not in names]
     if missing:
         raise SystemExit(f"Missing names in universe.yaml for: {missing}")
 
-    ok = 0
-    fail = 0
+    GDELT_RAW_DIR.mkdir(parents=True, exist_ok=True)
+    ok = fail = 0
     for i, ticker in enumerate(tickers):
         out_path = GDELT_RAW_DIR / f"{ticker}.json"
         try:
             if i:
                 time.sleep(SLEEP_SECONDS)
-            articles = download_ticker(
-                ticker,
-                NAMES[ticker],
-                days=args.days,
-                chunk_days=args.chunk_days,
-                start=start,
-                end=end,
-            )
-            total, added = merge_and_save(out_path, articles)
+            articles = fetch_news(names[ticker], days=args.days, start=start, end=end, chunk_days=args.chunk_days)
+            archive = load_archive(out_path, "url")
+            before = len(archive)
+            archive.update(by_key(articles, "url"))
+            out_path.write_text(json.dumps(list(archive.values()), indent=2))
+            total, added = len(archive), len(archive) - before
             logger.info("OK %s (fetched %d, +%d new, total %d)", ticker, len(articles), added, total)
             print(f"OK {ticker}: fetched {len(articles)}, +{added} new, total {total}")
             ok += 1
@@ -258,7 +78,7 @@ def main() -> None:
             logger.exception("FAIL %s: %s", ticker, e)
             print(f"FAIL {ticker}: {e}")
             fail += 1
-            time.sleep(_backoff(3))
+            time.sleep(backoff(3))
 
     print(f"Done. ok={ok} fail={fail} → {GDELT_RAW_DIR}")
     if fail:

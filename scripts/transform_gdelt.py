@@ -4,99 +4,35 @@ Keeps existing Finnhub rows. Dedupes on (ticker, url) then (ticker, article_id).
 Re-run this after ``transform_news.py`` if Finnhub was rebuilt (that script overwrites).
 """
 
-from __future__ import annotations
-
-from datetime import datetime, timezone
-import hashlib
-import json
 import logging
+from datetime import datetime, timezone
 
 import pandas as pd
 
 from stock_intelligence.config import GDELT_RAW_DIR, NEWS_FILE, setup_logging
-
-NEWS_FILE.parent.mkdir(parents=True, exist_ok=True)
+from stock_intelligence.data import gdelt
+from stock_intelligence.data.news import add_gdelt, build_rows
 
 logger = logging.getLogger(__name__)
-
-
-def article_id_from_url(url: str) -> int:
-    """Stable positive int64 from URL (GDELT has no numeric id)."""
-    digest = hashlib.md5(url.encode("utf-8")).hexdigest()
-    return int(digest[:15], 16)
-
-
-def parse_seendate(value: str | None) -> datetime | None:
-    if not value:
-        return None
-    # JSON ArtList: 20261002T104500Z
-    try:
-        return datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-    except ValueError:
-        pass
-    # Fallback ISO-ish
-    try:
-        return pd.to_datetime(value, utc=True).to_pydatetime()
-    except (ValueError, TypeError):
-        return None
-
-
-def load_gdelt_rows() -> pd.DataFrame:
-    rows: list[dict] = []
-    for path in sorted(GDELT_RAW_DIR.glob("*.json")):
-        ticker = path.stem
-        articles = json.loads(path.read_text())
-        if not isinstance(articles, list):
-            logger.warning("Skip %s: expected list, got %s", path.name, type(articles))
-            continue
-        for article in articles:
-            url = article.get("url")
-            title = article.get("title")
-            published_at = parse_seendate(article.get("seendate"))
-            if not url or not title or published_at is None:
-                continue
-            rows.append(
-                {
-                    "ticker": ticker,
-                    "article_id": article_id_from_url(url),
-                    "published_at": published_at,
-                    "headline": title,
-                    "summary": None,
-                    "source": article.get("domain") or "gdelt",
-                    "url": url,
-                }
-            )
-    return pd.DataFrame(rows)
 
 
 def main() -> None:
     setup_logging("transform_gdelt")
     if not GDELT_RAW_DIR.exists():
         raise SystemExit(f"No GDELT raw dir: {GDELT_RAW_DIR} (run download_gdelt.py first)")
-
-    gdelt = load_gdelt_rows()
-    if gdelt.empty:
+    rows = build_rows(GDELT_RAW_DIR, gdelt.news_row, datetime.now(timezone.utc))
+    if rows.empty:
         raise SystemExit(f"No GDELT rows built from {GDELT_RAW_DIR}")
 
-    gdelt["ingested_at"] = datetime.now(timezone.utc)
+    existing = pd.read_parquet(NEWS_FILE) if NEWS_FILE.exists() else None
+    news = add_gdelt(existing, rows)
+    NEWS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    news.to_parquet(NEWS_FILE, index=False)
 
-    if NEWS_FILE.exists():
-        existing = pd.read_parquet(NEWS_FILE)
-        before = len(existing)
-        combined = pd.concat([existing, gdelt], ignore_index=True)
-    else:
-        before = 0
-        combined = gdelt
-
-    combined = combined.drop_duplicates(subset=["ticker", "url"], keep="first")
-    combined = combined.drop_duplicates(subset=["ticker", "article_id"], keep="first")
-    combined = combined.sort_values(["ticker", "published_at"]).reset_index(drop=True)
-    combined.to_parquet(NEWS_FILE, index=False)
-
-    added = len(combined) - before
-    logger.info("Saved %s articles (+%s GDELT) → %s", len(combined), added, NEWS_FILE)
-    print(f"Saved {len(combined)} articles to {NEWS_FILE} (added ~{max(added, 0)} new)")
-    print(gdelt.groupby("ticker").size().to_string())
+    added = len(news) - (0 if existing is None else len(existing))
+    logger.info("Saved %s articles (+%s GDELT) → %s", len(news), added, NEWS_FILE)
+    print(f"Saved {len(news)} articles to {NEWS_FILE} (added ~{max(added, 0)} new)")
+    print(rows.groupby("ticker").size().to_string())
 
 
 if __name__ == "__main__":

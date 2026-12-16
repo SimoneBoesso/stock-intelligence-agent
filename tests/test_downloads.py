@@ -2,8 +2,8 @@ from datetime import date, datetime, timezone
 
 import pandas as pd
 
-from scripts.download_news import find_gaps, resume_start
-from scripts.download_prices import drop_open_session
+from stock_intelligence.data.finnhub import find_gaps, resume_start
+from stock_intelligence.data.prices import drop_open_session
 
 
 def bars() -> pd.DataFrame:

@@ -1,38 +1,32 @@
-from dotenv import load_dotenv
-import os 
-import requests
-import yaml
+"""Download the filing history of every company in config/ticker_cik.yaml into data/raw/edgar/."""
+
 import logging
+import os
 import time
 
-from stock_intelligence.config import EDGAR_RAW_DIR, TICKER_CIK_FILE, setup_logging
+import requests
+import yaml
+from dotenv import load_dotenv
+
+from stock_intelligence.config import BASE_DIR, EDGAR_RAW_DIR, TICKER_CIK_FILE, setup_logging
+from stock_intelligence.data.edgar import fetch_submissions
 
 logger = logging.getLogger(__name__)
 
-load_dotenv()
 
-EDGAR_RAW_DIR.mkdir(parents=True, exist_ok=True)
-
-
-SEC_USER_AGENT = os.getenv("SEC_USER_AGENT")
-TICKER_CIK_MAP = yaml.safe_load(open(TICKER_CIK_FILE))
-
-def main():
+def main() -> None:
     setup_logging("download_edgar_meta")
-    for ticker, cik in TICKER_CIK_MAP.items():
-        cik10 = f"{int(cik):010d}"
-
-        url = f"https://data.sec.gov/submissions/CIK{cik10}.json"
+    load_dotenv(BASE_DIR / ".env")
+    user_agent = os.getenv("SEC_USER_AGENT")
+    EDGAR_RAW_DIR.mkdir(parents=True, exist_ok=True)
+    for ticker, cik in yaml.safe_load(TICKER_CIK_FILE.read_text()).items():
         try:
-            response = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=30)
-
-            response.raise_for_status()
-            with open(EDGAR_RAW_DIR / f"{ticker}.json", "w") as f:
-                f.write(response.text)
-        except requests.exceptions.RequestException as e:
-            logger.error(f"Error downloading {url}: {e}")
+            (EDGAR_RAW_DIR / f"{ticker}.json").write_text(fetch_submissions(cik, user_agent))
+        except requests.RequestException as e:
+            logger.error("Error downloading %s: %s", ticker, e)
             continue
         time.sleep(0.2)
+
 
 if __name__ == "__main__":
     main()

@@ -22,109 +22,20 @@ import argparse
 import json
 import logging
 import os
-import time
-from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
+from datetime import date, timedelta
 
 import requests
 from dotenv import load_dotenv
 
 from stock_intelligence.config import BASE_DIR, NEWS_RAW_DIR, load_universe, setup_logging
-
-URL = "https://finnhub.io/api/v1/company-news"
+from stock_intelligence.data.archive import by_key, load_archive
+from stock_intelligence.data.finnhub import GAP_WEEKDAYS, fetch_window, find_gaps, resume_start
 
 DEFAULT_DAYS = 7
 DEFAULT_CHUNK_DAYS = 1
-SLEEP_SECONDS = 1.0  # free tier: 60 calls/min
-MAX_RETRIES = 5
-GAP_WEEKDAYS = 3  # consecutive weekdays without news that count as a hole
 GAP_LOOKBACK_DAYS = 60
 
-NEWS_RAW_DIR.mkdir(parents=True, exist_ok=True)
-
 logger = logging.getLogger(__name__)
-
-load_dotenv(BASE_DIR / ".env")
-
-API_KEY = os.getenv("FINNHUB_API_KEY")
-
-
-def fetch(ticker: str, start: date, end: date) -> list:
-    """One Finnhub request, with backoff on 429 rate limits."""
-    for attempt in range(1, MAX_RETRIES + 1):
-        response = requests.get(
-            URL,
-            params={
-                "symbol": ticker,
-                "from": start.isoformat(),
-                "to": end.isoformat(),
-                "token": API_KEY,
-            },
-            timeout=30,
-        )
-        if response.status_code == 429:
-            wait = 10 * attempt
-            logger.warning("rate limit %s; sleep %ss (attempt %d)", ticker, wait, attempt)
-            print(f"  rate limit → sleep {wait}s")
-            time.sleep(wait)
-            continue
-        response.raise_for_status()
-        payload = response.json()
-        if not isinstance(payload, list):
-            raise ValueError(f"Unexpected response for {ticker}: {payload!r}")
-        return payload
-    raise RuntimeError(f"Finnhub rate limit for {ticker} after {MAX_RETRIES} retries")
-
-
-def chunks(start: date, end: date, chunk_days: int):
-    cur = start
-    while cur <= end:
-        chunk_end = min(cur + timedelta(days=chunk_days - 1), end)
-        yield cur, chunk_end
-        cur = chunk_end + timedelta(days=1)
-
-
-def load_existing(path: Path) -> dict[int, dict]:
-    if not path.exists():
-        return {}
-    try:
-        articles = json.loads(path.read_text())
-    except json.JSONDecodeError:
-        logger.warning("Corrupt %s, starting empty", path)
-        return {}
-    if not isinstance(articles, list):
-        return {}
-    return {a["id"]: a for a in articles if isinstance(a, dict) and a.get("id") is not None}
-
-
-def article_day(article: dict) -> date:
-    return datetime.fromtimestamp(article["datetime"], tz=timezone.utc).date()
-
-
-def resume_start(archive: dict[int, dict], default_start: date) -> date:
-    """``default_start``, or the day of the last archived article if that is earlier."""
-    days = [article_day(a) for a in archive.values() if a.get("datetime")]
-    return min(default_start, max(days)) if days else default_start
-
-
-def find_gaps(archive: dict[int, dict], start: date, end: date) -> list[tuple[date, date]]:
-    """Runs of at least GAP_WEEKDAYS consecutive weekdays in [start, end] without articles."""
-    covered = {article_day(a) for a in archive.values() if a.get("datetime")}
-    gaps: list[tuple[date, date]] = []
-    empty: list[date] = []
-    for i in range((end - start).days + 1):
-        day = start + timedelta(days=i)
-        if day.weekday() >= 5:
-            continue
-        if day in covered:
-            if len(empty) >= GAP_WEEKDAYS:
-                gaps.append((empty[0], empty[-1]))
-            empty = []
-        else:
-            empty.append(day)
-    if len(empty) >= GAP_WEEKDAYS:
-        gaps.append((empty[0], empty[-1]))
-    return gaps
 
 
 def main() -> None:
@@ -136,7 +47,9 @@ def main() -> None:
     parser.add_argument("--end", help="Window end YYYY-MM-DD (default: today)")
     parser.add_argument("--chunk-days", type=int, default=DEFAULT_CHUNK_DAYS)
     args = parser.parse_args()
-    if not API_KEY:
+    load_dotenv(BASE_DIR / ".env")
+    api_key = os.getenv("FINNHUB_API_KEY")
+    if not api_key:
         raise SystemExit("Set FINNHUB_API_KEY in .env")
 
     if args.tickers:
@@ -147,23 +60,16 @@ def main() -> None:
     end = date.fromisoformat(args.end) if args.end else date.today()
     start = date.fromisoformat(args.start) if args.start else end - timedelta(days=args.days)
 
-    ok = 0
-    fail = 0
+    NEWS_RAW_DIR.mkdir(parents=True, exist_ok=True)
+    ok = fail = 0
     gap_lines: list[str] = []
     for ticker in tickers:
         out_path = NEWS_RAW_DIR / f"{ticker}.json"
-        archive = load_existing(out_path)
+        archive = load_archive(out_path, "id")
         before = len(archive)
         ticker_start = start if args.start else resume_start(archive, start)
         try:
-            for c_start, c_end in chunks(ticker_start, end, args.chunk_days):
-                articles = fetch(ticker, c_start, c_end)
-                if len(articles) >= 250:
-                    logger.warning("%s %s→%s hit 250 cap; consider smaller chunks", ticker, c_start, c_end)
-                for a in articles:
-                    if a.get("id") is not None:
-                        archive[a["id"]] = a
-                time.sleep(SLEEP_SECONDS)
+            archive.update(by_key(fetch_window(ticker, ticker_start, end, api_key, args.chunk_days), "id"))
             merged = sorted(archive.values(), key=lambda a: a.get("datetime", 0))
             out_path.write_text(json.dumps(merged, indent=2))
             added = len(merged) - before
