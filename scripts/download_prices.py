@@ -1,8 +1,9 @@
 import yfinance as yf
 import pandas as pd
-from datetime import datetime
+from datetime import datetime, time
 from dateutil.relativedelta import relativedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import logging 
 import yaml
 
@@ -27,6 +28,24 @@ SYMBOLS = [BENCHMARK] + TICKERS
 logging.basicConfig(filename=LOG_FILE, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+MARKET_TZ = ZoneInfo("America/New_York")
+SESSION_FINAL = time(16, 15)  # 16:00 close plus a margin for the final print
+
+
+def drop_open_session(df: pd.DataFrame, now: datetime | None = None) -> pd.DataFrame:
+    """Remove today's bar while the US session is not over: its "close" is only the last trade.
+
+    The daily job runs while the market is open. A partial bar would become the end
+    price of a 30-day label, and resolved forecasts are never recomputed.
+    ``now`` must be timezone-aware (default: current time).
+    """
+    now = (now or datetime.now(MARKET_TZ)).astimezone(MARKET_TZ)
+    days = pd.DatetimeIndex(df.index).date
+    if now.time() >= SESSION_FINAL:
+        return df[days <= now.date()]
+    return df[days < now.date()]
+
+
 def download_prices(ticker: str, years: int = 10, interval: str = "1d") -> pd.DataFrame:
     end = datetime.now()
     start = end - relativedelta(years=years)
@@ -38,7 +57,7 @@ def download_prices(ticker: str, years: int = 10, interval: str = "1d") -> pd.Da
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
     
-    return df
+    return drop_open_session(df)
 
 def download_prices_for_universe(universe: list[str], years: int = 10, interval: str = "1d") -> pd.DataFrame:
     for ticker in universe:

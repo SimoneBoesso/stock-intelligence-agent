@@ -5,8 +5,12 @@ tickers), so the range is split into small chunks (default: 1 day).
 New articles are MERGED into the existing raw JSON by Finnhub ``id``: the raw
 files are the archive and never lose older news.
 
+By default each ticker restarts from its last archived article if that is older
+than ``--days``, so a job that was off for weeks leaves no hole. Runs of weekdays
+without any article are reported as warnings at the end.
+
 Examples:
-    # daily job (default): last 7 days, all tickers
+    # daily job (default): last 7 days or since the last archived article, all tickers
     python scripts/download_news.py
     # recover a past window for some tickers
     python scripts/download_news.py --tickers AAPL,MSFT,PG --start 2026-10-01 --end 2026-12-14
@@ -19,7 +23,7 @@ import json
 import logging
 import os
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -37,6 +41,8 @@ DEFAULT_DAYS = 7
 DEFAULT_CHUNK_DAYS = 1
 SLEEP_SECONDS = 1.0  # free tier: 60 calls/min
 MAX_RETRIES = 5
+GAP_WEEKDAYS = 3  # consecutive weekdays without news that count as a hole
+GAP_LOOKBACK_DAYS = 60
 
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 NEWS_DIR.mkdir(parents=True, exist_ok=True)
@@ -51,8 +57,6 @@ logger = logging.getLogger(__name__)
 load_dotenv(BASE_DIR / ".env")
 
 API_KEY = os.getenv("FINNHUB_API_KEY")
-if not API_KEY:
-    raise SystemExit("Set FINNHUB_API_KEY in .env")
 
 
 def fetch(ticker: str, start: date, end: date) -> list:
@@ -103,6 +107,36 @@ def load_existing(path: Path) -> dict[int, dict]:
     return {a["id"]: a for a in articles if isinstance(a, dict) and a.get("id") is not None}
 
 
+def article_day(article: dict) -> date:
+    return datetime.fromtimestamp(article["datetime"], tz=timezone.utc).date()
+
+
+def resume_start(archive: dict[int, dict], default_start: date) -> date:
+    """``default_start``, or the day of the last archived article if that is earlier."""
+    days = [article_day(a) for a in archive.values() if a.get("datetime")]
+    return min(default_start, max(days)) if days else default_start
+
+
+def find_gaps(archive: dict[int, dict], start: date, end: date) -> list[tuple[date, date]]:
+    """Runs of at least GAP_WEEKDAYS consecutive weekdays in [start, end] without articles."""
+    covered = {article_day(a) for a in archive.values() if a.get("datetime")}
+    gaps: list[tuple[date, date]] = []
+    empty: list[date] = []
+    for i in range((end - start).days + 1):
+        day = start + timedelta(days=i)
+        if day.weekday() >= 5:
+            continue
+        if day in covered:
+            if len(empty) >= GAP_WEEKDAYS:
+                gaps.append((empty[0], empty[-1]))
+            empty = []
+        else:
+            empty.append(day)
+    if len(empty) >= GAP_WEEKDAYS:
+        gaps.append((empty[0], empty[-1]))
+    return gaps
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download + archive Finnhub company news")
     parser.add_argument("--tickers", help="Comma-separated (default: full universe)")
@@ -111,6 +145,8 @@ def main() -> None:
     parser.add_argument("--end", help="Window end YYYY-MM-DD (default: today)")
     parser.add_argument("--chunk-days", type=int, default=DEFAULT_CHUNK_DAYS)
     args = parser.parse_args()
+    if not API_KEY:
+        raise SystemExit("Set FINNHUB_API_KEY in .env")
 
     if args.tickers:
         tickers = [t.strip() for t in args.tickers.split(",") if t.strip()]
@@ -123,12 +159,14 @@ def main() -> None:
 
     ok = 0
     fail = 0
+    gap_lines: list[str] = []
     for ticker in tickers:
         out_path = NEWS_DIR / f"{ticker}.json"
         archive = load_existing(out_path)
         before = len(archive)
+        ticker_start = start if args.start else resume_start(archive, start)
         try:
-            for c_start, c_end in chunks(start, end, args.chunk_days):
+            for c_start, c_end in chunks(ticker_start, end, args.chunk_days):
                 articles = fetch(ticker, c_start, c_end)
                 if len(articles) >= 250:
                     logger.warning("%s %s→%s hit 250 cap; consider smaller chunks", ticker, c_start, c_end)
@@ -139,15 +177,21 @@ def main() -> None:
             merged = sorted(archive.values(), key=lambda a: a.get("datetime", 0))
             out_path.write_text(json.dumps(merged, indent=2))
             added = len(merged) - before
-            logger.info("OK %s +%d (total %d) %s → %s", ticker, added, len(merged), start, end)
+            logger.info("OK %s +%d (total %d) %s → %s", ticker, added, len(merged), ticker_start, end)
             print(f"OK {ticker}: +{added} new, total {len(merged)}")
             ok += 1
+            for g_start, g_end in find_gaps(archive, end - timedelta(days=GAP_LOOKBACK_DAYS), end):
+                logger.warning("GAP %s no news %s → %s", ticker, g_start, g_end)
+                gap_lines.append(f"  {ticker}: {g_start} → {g_end}")
         except (requests.RequestException, ValueError, RuntimeError, OSError) as e:
             logger.exception("FAIL %s: %s", ticker, e)
             print(f"FAIL {ticker}: {e}")
             fail += 1
 
     print(f"Done. ok={ok} fail={fail} → {NEWS_DIR}")
+    if gap_lines:
+        print(f"WARNING: no news for {GAP_WEEKDAYS}+ weekdays in a row (refill with --tickers/--start/--end):")
+        print("\n".join(gap_lines))
     if fail:
         raise SystemExit(1)
 
