@@ -3,6 +3,9 @@
 Pipeline order matters: ``transform_news`` overwrites news.parquet, then
 ``transform_gdelt`` re-appends GDELT; then LanceDB index is rebuilt.
 
+The GDELT download is best effort: its rate limit often refuses requests, and a
+missed day of GDELT must not cost a day of forecasts. Every other step is required.
+
 Example cron (weekdays 18:30 local, from repo root with venv):
 
     30 18 * * 1-5 cd /path/to/stock-intelligence-agent && \\
@@ -25,6 +28,23 @@ SCRIPTS = BASE_DIR / "scripts"
 def run(cmd: list[str]) -> None:
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, cwd=BASE_DIR, check=True)
+
+
+def download_gdelt(py: str, tickers: list[str] | None, days: int) -> bool:
+    """Refresh raw GDELT news. On failure, warn and return False instead of raising.
+
+    Stops at the first failure: the rate limit is shared by all tickers, and each
+    failing one costs about 15 minutes of retries. Articles already on disk are kept.
+    """
+    cmd = [py, str(SCRIPTS / "download_gdelt.py"), "--days", str(days)]
+    for cmd_ticker in [["--ticker", t] for t in tickers] if tickers else [[]]:
+        try:
+            run([*cmd, *cmd_ticker])
+        except subprocess.CalledProcessError as e:
+            print(f"WARNING: GDELT download failed (exit {e.returncode}); "
+                  "continuing with the GDELT news already on disk.", flush=True)
+            return False
+    return True
 
 
 def main() -> None:
@@ -78,27 +98,7 @@ def main() -> None:
         run([py, str(SCRIPTS / "download_news.py")])
         run([py, str(SCRIPTS / "transform_news.py")])
         # GDELT recent window → merge raw → append parquet
-        if tickers:
-            for ticker in tickers:
-                run(
-                    [
-                        py,
-                        str(SCRIPTS / "download_gdelt.py"),
-                        "--ticker",
-                        ticker,
-                        "--days",
-                        str(args.gdelt_days),
-                    ]
-                )
-        else:
-            run(
-                [
-                    py,
-                    str(SCRIPTS / "download_gdelt.py"),
-                    "--days",
-                    str(args.gdelt_days),
-                ]
-            )
+        download_gdelt(py, tickers, args.gdelt_days)
         run([py, str(SCRIPTS / "transform_gdelt.py")])
         run([py, str(SCRIPTS / "build_news_index.py")])
 

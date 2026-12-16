@@ -90,3 +90,4 @@ Adatta path e ticker se serve. Per l’universo intero ometti `--tickers …`.
 - Cron usa l’ora del sistema (`timedatectl` per verificare timezone).
 - L’ambiente di cron è minimale: usa sempre il path assoluto al repo e `.venv/bin/python`, non `python` generico.
 - Le label delle previsioni si popolano quando esistono in `labels.parquet` (di solito dopo ~30 giorni di trading), tipicamente al run successivo di `forward_resolve` dentro questo job.
+- Se GDELT rifiuta le richieste (HTTP 429) il job **non si ferma**: scrive un `WARNING` in `logs/forward_daily.out`, salta i ticker GDELT rimanenti e continua con le notizie GDELT già scaricate. Gli errori degli altri step fermano invece il job.
