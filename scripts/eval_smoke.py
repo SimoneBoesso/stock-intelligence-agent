@@ -12,7 +12,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.forecast import run_forecast
-from stock_intelligence.baseline import compare_paired, fit_logreg, predict_logreg
+from stock_intelligence.baseline import fit_logreg, predict_logreg
 from stock_intelligence.config import (
     EMBED_MODEL,
     EVAL_SAMPLE_FILE,
@@ -21,6 +21,7 @@ from stock_intelligence.config import (
     PRICES_FILE,
     setup_logging,
 )
+from stock_intelligence.evaluation.stats import compare_paired
 from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.rag.retrieve_news import retrieve_news

@@ -27,14 +27,3 @@ def predict_logreg(pipe: Pipeline, metrics: dict) -> tuple[str, float]:
     x = pd.DataFrame([metrics])[FEATURE_COLS]
     p_up = float(pipe.predict_proba(x)[0, list(pipe.classes_).index("up")])
     return ("up" if p_up > 0.5 else "down"), p_up
-
-
-def compare_paired(label: pd.Series, pred: pd.Series, baseline: pd.Series) -> dict[str, int]:
-    """Count who is right where the two disagree: the only rows that tell them apart."""
-    ok, base_ok = pred == label, baseline == label
-    return {
-        "n": len(label),
-        "agree": int((pred == baseline).sum()),
-        "only_llm_right": int((ok & ~base_ok).sum()),
-        "only_baseline_right": int((~ok & base_ok).sum()),
-    }

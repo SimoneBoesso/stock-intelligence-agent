@@ -29,7 +29,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import math
 import time
 from pathlib import Path
 
@@ -37,7 +36,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.forecast import run_forecast
-from stock_intelligence.baseline import compare_paired, fit_logreg, predict_logreg
+from stock_intelligence.baseline import fit_logreg, predict_logreg
 from stock_intelligence.config import (
     BENCHMARK,
     EMBED_MODEL,
@@ -48,6 +47,7 @@ from stock_intelligence.config import (
     QUOTA_EXIT_CODE,
     load_universe,
 )
+from stock_intelligence.evaluation.scoring import calibration, compare_arms, complete_rows, score_arms
 from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.labels import find_outcomes
@@ -55,6 +55,7 @@ from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.rag.retrieve_news import retrieve_news
 
+BASELINES = ["always_up", "logreg"]
 LLM_ARMS = {"llm_news": False, "llm_news_metrics": True}  # arm -> uses metrics
 GROQ_MAX_CALLS = 80  # of 100 requests/day
 MAX_CALLS_PER_ROW = 2 * len(LLM_ARMS)  # every arm may retry once on invalid JSON
@@ -182,68 +183,38 @@ def save(path: Path, done: pd.DataFrame, new_rows: list[dict]) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- scoring
-def wilson(hits: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    if n == 0:
-        return (float("nan"), float("nan"))
-    p = hits / n
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return (centre - half, centre + half)
-
-
-def mcnemar_p(only_a: int, only_b: int) -> float:
-    """Exact two-sided McNemar (binomial) test on the disagreements."""
-    n = only_a + only_b
-    if n == 0:
-        return 1.0
-    k = min(only_a, only_b)
-    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
-    return min(1.0, 2 * tail)
-
-
 def attach_labels(preds: pd.DataFrame, labels: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
     outcomes = find_outcomes(preds["ticker"], preds["date"], labels, prices["date"])
     return preds.assign(label_date=[day for day, _ in outcomes], label=[label for _, label in outcomes])
 
 
-def score(preds: pd.DataFrame) -> dict:
-    arms = ["always_up", "logreg", *LLM_ARMS]
-    usable = preds.dropna(subset=["label", *(f"pred_{a}" for a in arms)])
-    n = len(usable)
-    print(f"\nScored rows: {n} of {len(preds)} (rows need a label and every arm's prediction)")
-    if n == 0:
+def score(preds: pd.DataFrame) -> dict[str, float]:
+    """Print the scores and return them as one flat row for the experiment registry."""
+    llm_arms = list(LLM_ARMS)
+    arms = [*BASELINES, *llm_arms]
+    usable = complete_rows(preds, arms)
+    print(f"\nScored rows: {len(usable)} of {len(preds)} (rows need a label and every arm's prediction)")
+    if usable.empty:
         return {}
     print(f"Base rate up: {(usable['label'] == 'up').mean():.3f}   "
           f"dates: {usable['date'].nunique()}   tickers: {usable['ticker'].nunique()}\n")
 
-    results: dict = {}
+    results: dict[str, float] = {}
     print(f"{'arm':18s} {'hit':>6s} {'95% CI':>15s} {'bal.acc':>8s} {'%up':>6s}")
-    for arm in arms:
-        pred = usable[f"pred_{arm}"]
-        ok = pred == usable["label"]
-        lo, hi = wilson(int(ok.sum()), n)
-        recall = [(pred[usable["label"] == c] == c).mean() for c in ("up", "down")]
-        bal = float(pd.Series(recall).mean())
-        results[arm] = float(ok.mean())
-        results[f"{arm}_balacc"] = bal
-        print(f"{arm:18s} {ok.mean():6.3f} [{lo:5.3f}, {hi:5.3f}] {bal:8.3f} {(pred == 'up').mean():6.2f}")
+    for s in score_arms(usable, arms):
+        print(f"{s.arm:18s} {s.hit:6.3f} [{s.ci_low:5.3f}, {s.ci_high:5.3f}] {s.balanced_acc:8.3f} {s.share_up:6.2f}")
+        results[s.arm] = s.hit
+        results[f"{s.arm}_balacc"] = s.balanced_acc
 
     print("\nPaired (only rows where the two disagree tell them apart):")
-    for arm in LLM_ARMS:
-        for base in ("always_up", "logreg"):
-            c = compare_paired(usable["label"], usable[f"pred_{arm}"], usable[f"pred_{base}"])
-            p = mcnemar_p(c["only_llm_right"], c["only_baseline_right"])
-            print(f"  {arm:17s} vs {base:9s}: disagree={c['n'] - c['agree']:3d}  "
-                  f"llm_right={c['only_llm_right']:3d}  {base}_right={c['only_baseline_right']:3d}  "
-                  f"McNemar p={p:.3f}")
-            results[f"{arm}_vs_{base}_p"] = p
+    for c in compare_arms(usable, llm_arms, BASELINES):
+        print(f"  {c.arm:17s} vs {c.baseline:9s}: disagree={c.disagree:3d}  llm_right={c.arm_right:3d}  "
+              f"{c.baseline}_right={c.baseline_right:3d}  McNemar p={c.p_value:.3f}")
+        results[f"{c.arm}_vs_{c.baseline}_p"] = c.p_value
 
     print("\nCalibration (hit rate by stated confidence):")
-    for arm in LLM_ARMS:
-        conf = usable[f"conf_{arm}"]
-        ok = usable[f"pred_{arm}"] == usable["label"]
-        table = ok.groupby(pd.cut(conf, CONF_BUCKETS), observed=False).agg(["count", "mean"])
-        print(f"  {arm}:\n" + table.to_string().replace("\n", "\n    "))
+    for arm in llm_arms:
+        print(f"  {arm}:\n" + calibration(usable, arm, CONF_BUCKETS).to_string().replace("\n", "\n    "))
     return results
 
 

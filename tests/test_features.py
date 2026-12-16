@@ -7,7 +7,6 @@ import pandas as pd
 import pytest
 
 from stock_intelligence.agent.prompt import build_forecast_prompt
-from stock_intelligence.baseline import compare_paired
 from stock_intelligence.features import (
     FEATURE_COLS,
     build_features,
@@ -79,15 +78,6 @@ def test_metrics_reach_the_prompt_only_when_given():
     news_only = build_forecast_prompt("AAPL", "2026-09-10", pd.DataFrame())
     assert "No metrics provided." in news_only
     assert '"METRICS"' not in news_only
-
-
-def test_compare_paired_counts_only_disagreements():
-    label = pd.Series(["up", "up", "down", "down"])
-    llm = pd.Series(["up", "down", "down", "up"])
-    logreg = pd.Series(["up", "up", "up", "up"])
-    assert compare_paired(label, llm, logreg) == {
-        "n": 4, "agree": 2, "only_llm_right": 1, "only_baseline_right": 1,
-    }
 
 
 def test_relative_returns_are_stock_minus_spy(prices):

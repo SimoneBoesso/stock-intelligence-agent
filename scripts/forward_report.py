@@ -10,8 +10,8 @@ import logging
 
 import pandas as pd
 
-from stock_intelligence.baseline import compare_paired
 from stock_intelligence.config import FORECASTS_FILE, setup_logging
+from stock_intelligence.evaluation.stats import compare_paired
 
 logger = logging.getLogger(__name__)
 
