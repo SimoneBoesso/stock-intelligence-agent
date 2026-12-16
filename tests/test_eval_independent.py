@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from scripts import eval_independent as ev
+from scripts.evaluation import eval_independent as ev
 
 DAYS = pd.bdate_range("2026-01-05", periods=4)
 

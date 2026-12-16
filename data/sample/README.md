@@ -1,7 +1,7 @@
 # Sample data
 
-A small slice of the local pipeline output, committed so that `scripts/demo.py`, the dashboard
-and the tests run without API keys. Rebuild it with `python scripts/make_sample.py`.
+A small slice of the local pipeline output, committed so that `scripts/tools/demo.py`, the dashboard
+and the tests run without API keys. Rebuild it with `python scripts/tools/make_sample.py`.
 
 | File | Content |
 |---|---|

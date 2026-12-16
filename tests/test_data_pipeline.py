@@ -30,7 +30,7 @@ def pipeline(tmp_path, monkeypatch):
 
     def run(script: str, *args: str) -> None:
         monkeypatch.setattr(sys, "argv", [f"{script}.py", *args])
-        runpy.run_module(f"scripts.{script}", run_name="__main__")
+        runpy.run_module(f"scripts.pipeline.{script}", run_name="__main__")
 
     return SimpleNamespace(run=run, **folders, **files)
 
@@ -64,7 +64,7 @@ def test_prices_are_stacked_with_ticker_and_date(pipeline):
     for ticker, closes in {"AAPL": [1.0, 2.0], "SPY": [3.0, None]}.items():
         pd.DataFrame({"Close": closes, "Volume": [10, 20]}, index=days).to_parquet(
             pipeline.PRICES_RAW_DIR / f"{ticker}.parquet")
-    pipeline.run("transform")
+    pipeline.run("transform_prices")
     out = pd.read_parquet(pipeline.PRICES_FILE).sort_values(["ticker", "date"])
     assert list(out.columns) == ["close", "volume", "date", "ticker", "ingested_at"]
     assert out[["ticker", "close"]].values.tolist() == [["AAPL", 1.0], ["AAPL", 2.0], ["SPY", 3.0]]  # no empty close

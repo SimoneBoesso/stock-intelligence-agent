@@ -9,9 +9,9 @@ Shows, for one ticker and forecast date:
 With --llm it also calls the configured LLM (Groq key, or LLM_PROVIDER=ollama).
 
 Usage:
-    python scripts/demo.py
-    python scripts/demo.py --ticker MSFT --date 2026-12-08
-    LLM_PROVIDER=ollama python scripts/demo.py --llm
+    python scripts/tools/demo.py
+    python scripts/tools/demo.py --ticker MSFT --date 2026-12-08
+    LLM_PROVIDER=ollama python scripts/tools/demo.py --llm
 """
 
 from __future__ import annotations

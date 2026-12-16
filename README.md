@@ -17,7 +17,7 @@
 | Forward test (logged live, before the outcome) | 6 | 67% | 100% |
 | Backfill (past dates, recovered later) | 51 | 39% | 71% |
 
-*AAPL, MSFT, PG · news-only variant · regenerate with `scripts/make_figures.py`.*
+*AAPL, MSFT, PG · news-only variant · regenerate with `scripts/tools/make_figures.py`.*
 
 **What happened after 30 trading days** (the same 57 forecasts, 19 per stock)
 
@@ -84,8 +84,8 @@ Python 3.11+ · pandas / Parquet · sentence-transformers (`bge-small-en-v1.5`) 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-python scripts/demo.py                                  # AAPL on 2026-12-10
-python scripts/demo.py --ticker MSFT --date 2026-12-08
+python scripts/tools/demo.py                            # AAPL on 2026-12-10
+python scripts/tools/demo.py --ticker MSFT --date 2026-12-08
 pytest -q
 ```
 
@@ -119,16 +119,16 @@ Data pipeline and forecasts (need API keys; data is stored locally under `data/`
 
 ```bash
 python scripts/forward_daily.py --tickers AAPL,MSFT,PG        # news → index → prices/labels → resolve → forecasts → report
-python scripts/backfill_forward.py --start 2026-10-07 --end 2026-12-11 --tickers AAPL,MSFT,PG
-python scripts/forward_report.py --by-ticker
-python scripts/make_figures.py
+python scripts/forward/backfill_forward.py --start 2026-10-07 --end 2026-12-11 --tickers AAPL,MSFT,PG
+python scripts/forward/forward_report.py --by-ticker
+python scripts/tools/make_figures.py
 ```
 
 Development without API quotas (local model via [Ollama](https://ollama.com)):
 
 ```bash
 ollama pull qwen2.5:7b-instruct
-LLM_PROVIDER=ollama python scripts/run_forecast.py --ticker AAPL --date 2026-12-10
+LLM_PROVIDER=ollama python scripts/tools/run_forecast.py --ticker AAPL --date 2026-12-10
 ```
 
 Daily schedule: [`deploy/systemd/README.md`](deploy/systemd/README.md).
@@ -137,7 +137,11 @@ Daily schedule: [`deploy/systemd/README.md`](deploy/systemd/README.md).
 
 ```
 src/stock_intelligence/   config (paths, constants, logging), data (download and normalization), features, labels, baseline, forward test, evaluation, RAG retrieval, prompt, LLM client, schemas
-scripts/                  download → transform → index → forecast → resolve → report
+scripts/forward_daily.py  the daily job: launches the steps below in order
+scripts/pipeline/         download → transform → news index, labels
+scripts/forward/          log forecasts, resolve them, report, backfill missed days
+scripts/evaluation/       evaluations on past dates
+scripts/tools/            demo, single forecast, figures, sample data
 tests/                    point-in-time, features, trading days, data-quality checks
 dashboard/                Streamlit demo on the sample data
 deploy/systemd/           daily forward-test timer

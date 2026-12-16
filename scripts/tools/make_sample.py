@@ -1,13 +1,13 @@
 """Build the small, committed sample dataset in data/sample/ from local processed data.
 
-The sample lets anyone run the tests, scripts/demo.py and the dashboard without API keys.
+The sample lets anyone run the tests, scripts/tools/demo.py and the dashboard without API keys.
 It keeps only what is needed and redistributable in small form:
   prices.parquet             daily closes (+ date/ticker) for a few tickers and SPY
   news.parquet               headline, source, link and timestamp (no article bodies/summaries)
   forward_forecasts.parquet  this project's own forecast registry for the same tickers
 
 Usage:
-    python scripts/make_sample.py --tickers AAPL,MSFT,PG --since 2026-01-01 --news-since 2026-11-01
+    python scripts/tools/make_sample.py --tickers AAPL,MSFT,PG --since 2026-01-01 --news-since 2026-11-01
 """
 
 from __future__ import annotations

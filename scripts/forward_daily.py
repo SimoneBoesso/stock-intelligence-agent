@@ -44,7 +44,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-prices",
         action="store_true",
-        help="Skip download_prices / transform / build_labels",
+        help="Skip download_prices / transform_prices / build_labels",
     )
     parser.add_argument(
         "--skip-resolve",
@@ -71,24 +71,24 @@ def main() -> None:
 
     if not args.skip_news:
         # Finnhub raw → parquet (overwrite)
-        run([py, str(SCRIPTS_DIR / "download_news.py")])
-        run([py, str(SCRIPTS_DIR / "transform_news.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "download_news.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "transform_news.py")])
         # GDELT articles already on disk → append parquet (no download)
-        run([py, str(SCRIPTS_DIR / "transform_gdelt.py")])
-        run([py, str(SCRIPTS_DIR / "build_news_index.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "transform_gdelt.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "build_news_index.py")])
 
     if not args.skip_prices:
-        run([py, str(SCRIPTS_DIR / "download_prices.py")])
-        run([py, str(SCRIPTS_DIR / "transform.py")])
-        run([py, str(SCRIPTS_DIR / "build_labels.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "download_prices.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "transform_prices.py")])
+        run([py, str(SCRIPTS_DIR / "pipeline" / "build_labels.py")])
 
     if not args.skip_resolve:
-        run([py, str(SCRIPTS_DIR / "forward_resolve.py")])
+        run([py, str(SCRIPTS_DIR / "forward" / "forward_resolve.py")])
 
     if not args.skip_log:
         log_cmd = [
             py,
-            str(SCRIPTS_DIR / "forward_log.py"),
+            str(SCRIPTS_DIR / "forward" / "forward_log.py"),
             "--k",
             str(args.k),
             "--sleep",
@@ -103,7 +103,7 @@ def main() -> None:
             run(log_cmd)
 
     if not args.skip_report:
-        run([py, str(SCRIPTS_DIR / "forward_report.py")])
+        run([py, str(SCRIPTS_DIR / "forward" / "forward_report.py")])
 
     print("forward_daily done.", flush=True)
 

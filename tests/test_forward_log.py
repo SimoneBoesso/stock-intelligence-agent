@@ -3,7 +3,7 @@ import sys
 import pandas as pd
 import pytest
 
-from scripts import forward_log
+from scripts.forward import forward_log
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.schemas.forecast import Forecast
 

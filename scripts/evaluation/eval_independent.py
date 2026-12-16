@@ -21,9 +21,9 @@ the 100 daily requests), so the daily forward test still has requests left. The 
 is per run: launch it once a day, after the daily job.
 
 Usage:
-    python scripts/eval_independent.py --name phase_b --start 2025-12-15
-    python scripts/eval_independent.py --name phase_b --score-only
-    LLM_PROVIDER=ollama python scripts/eval_independent.py --name phase_b_qwen --start 2025-12-15
+    python scripts/evaluation/eval_independent.py --name phase_b --start 2025-12-15
+    python scripts/evaluation/eval_independent.py --name phase_b --score-only
+    LLM_PROVIDER=ollama python scripts/evaluation/eval_independent.py --name phase_b_qwen --start 2025-12-15
 """
 
 from __future__ import annotations

@@ -43,7 +43,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if not FORECASTS_FILE.exists():
-        print(f"No registry yet ({FORECASTS_FILE}). Run scripts/forward_log.py first.")
+        print(f"No registry yet ({FORECASTS_FILE}). Run scripts/forward/forward_log.py first.")
         return
 
     forecasts = with_defaults(pd.read_parquet(FORECASTS_FILE))

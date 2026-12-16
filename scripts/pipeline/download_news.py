@@ -11,9 +11,9 @@ without any article are reported as warnings at the end.
 
 Examples:
     # daily job (default): last 7 days or since the last archived article, all tickers
-    python scripts/download_news.py
+    python scripts/pipeline/download_news.py
     # recover a past window for some tickers
-    python scripts/download_news.py --tickers AAPL,MSFT,PG --start 2026-10-01 --end 2026-12-14
+    python scripts/pipeline/download_news.py --tickers AAPL,MSFT,PG --start 2026-10-01 --end 2026-12-14
 """
 
 from __future__ import annotations

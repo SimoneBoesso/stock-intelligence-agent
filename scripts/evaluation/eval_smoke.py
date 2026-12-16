@@ -103,7 +103,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if not EVAL_SAMPLE_FILE.exists():
-        raise SystemExit(f"Missing {EVAL_SAMPLE_FILE}. Run scripts/build_eval_samples.py first.")
+        raise SystemExit(f"Missing {EVAL_SAMPLE_FILE}. Run scripts/evaluation/build_eval_samples.py first.")
 
     run_id = new_run_id()
     EXPERIMENTS_DIR.mkdir(parents=True, exist_ok=True)

@@ -31,9 +31,9 @@ def main() -> None:
     args = parser.parse_args()
 
     if not FORECASTS_FILE.exists():
-        raise SystemExit(f"Missing {FORECASTS_FILE}. Run scripts/forward_log.py first.")
+        raise SystemExit(f"Missing {FORECASTS_FILE}. Run scripts/forward/forward_log.py first.")
     if not LABELS_FILE.exists():
-        raise SystemExit(f"Missing {LABELS_FILE}. Run scripts/build_labels.py first.")
+        raise SystemExit(f"Missing {LABELS_FILE}. Run scripts/pipeline/build_labels.py first.")
 
     forecasts, resolved, still_open = resolve_forecasts(
         pd.read_parquet(FORECASTS_FILE),

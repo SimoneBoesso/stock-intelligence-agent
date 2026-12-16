@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from scripts.eval_independent import score
+from scripts.evaluation.eval_independent import score
 from stock_intelligence.evaluation.stats import compare_paired, mcnemar_p, wilson
 
 

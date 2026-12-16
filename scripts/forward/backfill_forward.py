@@ -6,7 +6,7 @@ by forward_log itself. Backfilled rows are reported separately from the
 live forward test, because they were produced after the fact.
 
 Example:
-    .venv/bin/python scripts/backfill_forward.py --start 2026-10-07 --end 2026-12-11 --tickers AAPL,MSFT,PG
+    .venv/bin/python scripts/forward/backfill_forward.py --start 2026-10-07 --end 2026-12-11 --tickers AAPL,MSFT,PG
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def main() -> None:
     for day in days:
         for ticker in tickers:
             cmd = [
-                py, str(SCRIPTS_DIR / "forward_log.py"),
+                py, str(SCRIPTS_DIR / "forward" / "forward_log.py"),
                 "--date", day, "--ticker", ticker,
                 "--mode", "backfill",
                 "--k", str(args.k), "--sleep", str(args.sleep),

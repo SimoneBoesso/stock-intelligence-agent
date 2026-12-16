@@ -3,7 +3,7 @@ import sys
 import pandas as pd
 import pytest
 
-from scripts import forward_resolve
+from scripts.forward import forward_resolve
 
 FRIDAY, SATURDAY, MONDAY, TUESDAY = "2026-10-02", "2026-10-03", "2026-10-05", "2026-10-06"
 

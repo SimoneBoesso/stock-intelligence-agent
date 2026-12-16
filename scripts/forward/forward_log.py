@@ -8,7 +8,7 @@ those same metrics, so LLM and baseline are always compared on identical rows.
 
 Appends to data/processed/forward_forecasts.parquet.
 Idempotent per (ticker, forecast_date, variant): skips rows that already exist.
-Resolve outcomes later with scripts/forward_resolve.py (~30 trading days).
+Resolve outcomes later with scripts/forward/forward_resolve.py (~30 trading days).
 """
 
 from __future__ import annotations
@@ -173,7 +173,7 @@ def main() -> None:
     out = add_forecasts(existing, add, replace=args.force)
     out.to_parquet(FORECASTS_FILE, index=False)
     print(f"Saved {len(add)} new forecasts (total {len(out)}) → {FORECASTS_FILE}")
-    print("Resolve later: python scripts/forward_resolve.py")
+    print("Resolve later: python scripts/forward/forward_resolve.py")
     if quota_hit:
         raise SystemExit(QUOTA_EXIT_CODE)
 
