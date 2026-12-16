@@ -11,46 +11,10 @@ import logging
 import pandas as pd
 
 from stock_intelligence.config import FORECASTS_FILE, setup_logging
-from stock_intelligence.evaluation.stats import compare_paired
+from stock_intelligence.forward.registry import with_defaults
+from stock_intelligence.forward.report import hit_rate_by_ticker, summarize
 
 logger = logging.getLogger(__name__)
-
-
-def with_defaults(forecasts: pd.DataFrame) -> pd.DataFrame:
-    """Rows older than the `mode` / `variant` columns are live, news-only forecasts."""
-    out = forecasts.copy()
-    if "mode" not in out.columns:
-        out["mode"] = "forward"
-    out["mode"] = out["mode"].fillna("forward")
-    if "variant" not in out.columns:
-        out["variant"] = "news"
-    out["variant"] = out["variant"].fillna("news")
-    if "logreg_pred" not in out.columns:
-        out["logreg_pred"] = pd.NA
-    return out
-
-
-def summarize(forecasts: pd.DataFrame) -> dict[str, float | int]:
-    n_total = len(forecasts)
-    done = forecasts[forecasts["label"].notna()]
-    n_resolved = int(len(done))
-    n_open = n_total - n_resolved
-    out: dict[str, float | int] = {
-        "n_total": n_total,
-        "n_resolved": n_resolved,
-        "n_open": n_open,
-    }
-    if n_resolved:
-        out["hit_rate"] = float(done["correct"].astype(bool).mean())
-        # naive baseline on the same rows: always predict "up"
-        out["hit_always_up"] = float((done["label"] == "up").mean())
-        # logistic baseline, only on rows that stored its prediction
-        both = done[done["logreg_pred"].notna()]
-        if len(both):
-            out["logreg_hit"] = float((both["logreg_pred"] == both["label"]).mean())
-            paired = compare_paired(both["label"], both["pred"], both["logreg_pred"])
-            out.update({f"vs_logreg_{k}": v for k, v in paired.items()})
-    return out
 
 
 def print_block(name: str, metrics: dict[str, float | int]) -> None:
@@ -91,15 +55,8 @@ def main() -> None:
             print_block(f"{mode} / {variant}", metrics)
 
     if args.by_ticker and forecasts["label"].notna().any():
-        done = forecasts[forecasts["label"].notna()].copy()
-        done["correct"] = done["correct"].astype(bool)
         print()
-        print(
-            done.groupby(["variant", "ticker"])["correct"]
-            .agg(["count", "mean"])
-            .rename(columns={"count": "n", "mean": "hit_rate"})
-            .to_string()
-        )
+        print(hit_rate_by_ticker(forecasts).rename(columns={"count": "n", "mean": "hit_rate"}).to_string())
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from stock_intelligence.config import BENCHMARK, HORIZON_DAYS, SAMPLE_DIR
+from stock_intelligence.forward.registry import with_defaults
 from stock_intelligence.trading_days import next_trading_day
 
 
@@ -23,10 +24,7 @@ def load_news(sample_dir: Path = SAMPLE_DIR) -> pd.DataFrame:
 
 
 def load_forecasts(sample_dir: Path = SAMPLE_DIR) -> pd.DataFrame:
-    """Forecast registry. Rows older than ``mode``/``variant`` are live, news-only forecasts."""
-    out = pd.read_parquet(sample_dir / "forward_forecasts.parquet")
-    for column, default in {"mode": "forward", "variant": "news"}.items():
-        out[column] = out[column].fillna(default) if column in out else default
+    out = with_defaults(pd.read_parquet(sample_dir / "forward_forecasts.parquet"))
     return out.sort_values(["forecast_date", "ticker"]).reset_index(drop=True)
 
 

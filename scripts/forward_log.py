@@ -35,6 +35,7 @@ from stock_intelligence.config import (
 )
 from stock_intelligence.experiments.log import new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
+from stock_intelligence.forward.registry import add_forecasts, is_logged, load_registry
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.rag.retrieve_news import retrieve_news
@@ -44,27 +45,6 @@ LLM_MODEL = getattr(llm_call, "MODEL_NAME", "openai/gpt-oss-20b")
 
 FORECASTS_FILE.parent.mkdir(parents=True, exist_ok=True)
 logger = logging.getLogger(__name__)
-
-
-def load_existing() -> pd.DataFrame:
-    if not FORECASTS_FILE.exists():
-        return pd.DataFrame()
-    existing = pd.read_parquet(FORECASTS_FILE)
-    # Rows logged before the `variant` column existed are news-only.
-    if "variant" not in existing.columns:
-        existing["variant"] = "news"
-    existing["variant"] = existing["variant"].fillna("news")
-    return existing
-
-
-def already_logged(existing: pd.DataFrame, ticker: str, forecast_date: str, variant: str) -> bool:
-    if existing.empty:
-        return False
-    return (
-        (existing["ticker"] == ticker)
-        & (existing["forecast_date"] == forecast_date)
-        & (existing["variant"] == variant)
-    ).any()
 
 
 def main() -> None:
@@ -100,7 +80,7 @@ def main() -> None:
     tickers = [args.ticker] if args.ticker else list(universe["tickers"])
 
     run_id = new_run_id()
-    existing = load_existing()
+    existing = load_registry(FORECASTS_FILE)
     embedder = SentenceTransformer(EMBED_MODEL)
     features = build_features(pd.read_parquet(PRICES_FILE))
     logreg = fit_logreg(features, pd.read_parquet(LABELS_FILE))
@@ -112,7 +92,7 @@ def main() -> None:
     for ticker in tickers:
         if quota_hit:
             break
-        todo = [v for v in variants if args.force or not already_logged(existing, ticker, forecast_date, v)]
+        todo = [v for v in variants if args.force or not is_logged(existing, ticker, forecast_date, v)]
         if not todo:
             print(f"SKIP {ticker}: already logged for {forecast_date}")
             continue
@@ -190,18 +170,7 @@ def main() -> None:
         return
 
     add = pd.DataFrame(new_rows)
-    if args.force and not existing.empty:
-        # drop prior rows for same (ticker, forecast_date, variant) then append
-        keyset = set(zip(add["ticker"], add["forecast_date"], add["variant"]))
-        keep = existing[
-            ~existing.apply(lambda r: (r["ticker"], r["forecast_date"], r["variant"]) in keyset, axis=1)
-        ]
-        out = pd.concat([keep, add], ignore_index=True)
-    elif existing.empty:
-        out = add
-    else:
-        out = pd.concat([existing, add], ignore_index=True)
-
+    out = add_forecasts(existing, add, replace=args.force)
     out.to_parquet(FORECASTS_FILE, index=False)
     print(f"Saved {len(add)} new forecasts (total {len(out)}) → {FORECASTS_FILE}")
     print("Resolve later: python scripts/forward_resolve.py")

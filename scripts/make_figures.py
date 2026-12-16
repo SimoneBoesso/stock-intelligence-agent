@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from stock_intelligence.config import FIGURES_DIR, FORECASTS_FILE  # noqa: E402
+from stock_intelligence.forward.registry import with_defaults  # noqa: E402
 
 OUT_FILE = FIGURES_DIR / "results.png"
 
@@ -24,9 +25,7 @@ TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    df["mode"] = df.get("mode", pd.Series("forward", index=df.index)).fillna("forward")
-    df["variant"] = df.get("variant", pd.Series("news", index=df.index)).fillna("news")
+    df = with_defaults(df)
     done = df[df["label"].notna()]
     rows = []
     for (mode, variant), g in done.groupby(["mode", "variant"]):
@@ -35,7 +34,7 @@ def summarize(df: pd.DataFrame) -> pd.DataFrame:
             "LLM": (g["pred"] == g["label"]).mean(),
             "Always up": (g["label"] == "up").mean(),
         }
-        if "logreg_pred" in g and g["logreg_pred"].notna().any():
+        if g["logreg_pred"].notna().any():
             both = g[g["logreg_pred"].notna()]
             row["Logistic (metrics)"] = (both["logreg_pred"] == both["label"]).mean()
         rows.append(row)

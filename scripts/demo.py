@@ -27,6 +27,7 @@ from sentence_transformers import SentenceTransformer
 from stock_intelligence.agent.prompt import build_forecast_prompt
 from stock_intelligence.config import EMBED_MODEL, SAMPLE_DIR
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
+from stock_intelligence.forward.registry import with_defaults
 from stock_intelligence.rag import retrieve_news as retrieval
 from stock_intelligence.rag.index import build_index, news_documents
 
@@ -39,9 +40,7 @@ def section(title: str) -> None:
 
 def show_track_record(forecasts: pd.DataFrame) -> None:
     section("1. Track record in the sample registry (resolved forecasts only)")
-    df = forecasts.copy()
-    df["mode"] = df["mode"].fillna("forward") if "mode" in df else "forward"
-    df["variant"] = df["variant"].fillna("news") if "variant" in df else "news"
+    df = with_defaults(forecasts)
     done = df[df["label"].notna()]
     if done.empty:
         print("No resolved forecasts yet.")

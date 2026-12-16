@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from stock_intelligence.config import FORECASTS_FILE, LABELS_FILE, PRICES_FILE, setup_logging
+from stock_intelligence.forward.registry import with_defaults
+from stock_intelligence.forward.report import hit_rate_by_ticker
 from stock_intelligence.forward.resolve import resolve_forecasts
 
 logger = logging.getLogger(__name__)
@@ -53,13 +55,7 @@ def _print_summary(forecasts: pd.DataFrame) -> None:
     print(f"Track record: resolved={len(done)} open={open_n}")
     if done.empty:
         return
-    variant = done["variant"].fillna("news") if "variant" in done.columns else "news"
-    print(
-        done.assign(correct=done["correct"].astype(bool), variant=variant)
-        .groupby(["variant", "ticker"])["correct"]
-        .agg(["count", "mean"])
-        .to_string()
-    )
+    print(hit_rate_by_ticker(with_defaults(forecasts)).to_string())
 
 
 if __name__ == "__main__":
