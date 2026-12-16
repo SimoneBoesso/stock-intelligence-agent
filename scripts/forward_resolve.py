@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from stock_intelligence.config import FORECASTS_FILE, LABELS_FILE, PRICES_FILE, setup_logging
+from stock_intelligence.safe_write import save_with_backup
 from stock_intelligence.trading_days import next_trading_day
 
 
@@ -75,7 +76,7 @@ def main() -> None:
     forecasts["label"] = labels_out
     forecasts["correct"] = correct_out
     forecasts["resolved_at_utc"] = resolved_out
-    forecasts.to_parquet(FORECASTS_FILE, index=False)
+    save_with_backup(forecasts, FORECASTS_FILE)
 
     print(f"Resolved {resolved} rows; still open {still_open} → {FORECASTS_FILE}")
     logger.info("resolved=%s open=%s", resolved, still_open)
