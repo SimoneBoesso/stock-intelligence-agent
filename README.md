@@ -19,6 +19,16 @@
 
 *AAPL, MSFT, PG · news-only variant · regenerate with `scripts/make_figures.py`.*
 
+**What happened after 30 trading days** (the same 57 forecasts, 19 per stock)
+
+| Stock | LLM said "beats SPY" | Actually beat SPY | Return vs SPY after 30 days: median (min to max) | LLM correct |
+|---|---|---|---|---|
+| AAPL | 14 of 19 | 19 of 19 | +8.3% (+4.1% to +13.2%) | 14 of 19 |
+| MSFT | 18 of 19 | 4 of 19 | −4.9% (−10.1% to +3.0%) | 5 of 19 |
+| PG | 5 of 19 | 19 of 19 | +16.7% (+11.6% to +24.1%) | 5 of 19 |
+
+*Return vs SPY = stock return minus SPY return, in percentage points. The dashboard shows the full path for each forecast.*
+
 **Reading it honestly**
 
 - On the resolved period the LLM does **worse than the simplest baseline** ("always up"). In the backfill it is right on AAPL and wrong on most MSFT and PG forecasts: it follows the tone of the news (enthusiastic on MSFT, cautious on PG), while the outcomes went the other way.

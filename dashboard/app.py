@@ -38,8 +38,8 @@ forecasts = st.cache_data(data.load_forecasts)()
 TICKERS = [t for t in closes.columns if t != data.BENCHMARK]
 
 
-def returns_chart(returns: pd.DataFrame, marker: pd.Timestamp | None = None) -> alt.LayerChart:
-    """Line chart of returns with a tooltip; ``marker`` draws a vertical line on that day."""
+def returns_chart(returns: pd.DataFrame, markers: dict[str, pd.Timestamp] | None = None) -> alt.LayerChart:
+    """Line chart of returns with a tooltip; ``markers`` draws labelled vertical lines on those days."""
     names = list(returns.columns)
     long = returns.rename_axis("date").reset_index().melt("date", var_name="ticker", value_name="ret")
     long.attrs = {}  # Streamlit cannot serialize the Timestamp kept there
@@ -59,11 +59,13 @@ def returns_chart(returns: pd.DataFrame, marker: pd.Timestamp | None = None) -> 
     )
     zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#999999").encode(y="y:Q")
     layers = [zero, base.mark_line(strokeWidth=2), crosshair]
-    if marker is not None:
-        mark = alt.Chart(pd.DataFrame({"date": [marker], "text": ["forecast"]})).encode(x="date:T")
+    for text, day in (markers or {}).items():
+        mark = alt.Chart(pd.DataFrame({"date": [day], "text": [text]})).encode(x="date:T")
+        at_end = day == returns.index[-1]  # keep the last label inside the plot
         layers += [
             mark.mark_rule(color="#191919", strokeDash=[4, 3]),
-            mark.mark_text(align="left", dx=5, color="#191919").encode(text="text:N", y=alt.value(8)),
+            mark.mark_text(align="right" if at_end else "left", dx=-5 if at_end else 5, color="#191919")
+            .encode(text="text:N", y=alt.value(8)),
         ]
     return alt.layer(*layers).properties(height=320)
 
@@ -101,7 +103,8 @@ def outcome_text(row: pd.Series, window: pd.DataFrame | None) -> str:
 
 def forecast_block() -> None:
     st.subheader("One forecast, explained")
-    st.caption("What the LLM answered on a given day, the news it cited, and what happened next.")
+    st.caption("What the LLM answered, the news it cited, and what happened over the next 30 trading days. "
+               "Live: answered on the forecast date. Backfill: answered later, with only the news before that date.")
     c1, c2, c3 = st.columns(3)
     ticker = c1.selectbox("stock", TICKERS)
     status = c2.selectbox("outcome", ["All", "Resolved", "Open"], index=1)
@@ -112,7 +115,8 @@ def forecast_block() -> None:
         st.info("No forecast matches this choice.")
         return
     idx = c3.selectbox("forecast date", list(rows.index[::-1]),
-                       format_func=lambda i: f"{rows.loc[i, 'forecast_date']} · {rows.loc[i, 'variant']}")
+                       format_func=lambda i: f"{rows.loc[i, 'forecast_date']} · "
+                       f"{'live' if rows.loc[i, 'mode'] == 'forward' else 'backfill'} · {rows.loc[i, 'variant']}")
     row = rows.loc[idx]
     window = data.forecast_window(closes, ticker, row["forecast_date"])
 
@@ -123,13 +127,19 @@ def forecast_block() -> None:
         m3.metric("stock vs SPY so far", "—")
     else:
         gap = window[ticker].iloc[-1] - window[data.BENCHMARK].iloc[-1]
-        m3.metric("stock vs SPY" if pd.notna(row["label"]) else "stock vs SPY so far", f"{gap:+.1%}")
+        m3.metric("stock vs SPY after 30 days" if pd.notna(row["label"]) else "stock vs SPY so far", f"{gap:+.1%}")
     m4.metric("outcome", outcome_text(row, window))
     st.caption(MODE_LABELS[row["mode"]] + f" · model `{row['llm_model']}`")
 
     if window is not None:
-        st.altair_chart(returns_chart(window, marker=window.attrs["entry"]), width="stretch")
-        st.caption("Return from the close the forecast is scored from. The LLM saw nothing from the forecast day on.")
+        markers, elapsed = {"forecast": window.attrs["entry"]}, window.attrs["days_elapsed"]
+        if elapsed == data.HORIZON:
+            markers[f"day {data.HORIZON}: scored here"] = window.index[-1]
+        elif elapsed > 0:
+            markers[f"day {elapsed} of {data.HORIZON}"] = window.index[-1]
+        st.altair_chart(returns_chart(window, markers), width="stretch")
+        st.caption("Return from the close the forecast is scored from; days are trading days. "
+                   "The LLM saw nothing from the forecast day on.")
 
     left, right = st.columns(2)
     with left:
