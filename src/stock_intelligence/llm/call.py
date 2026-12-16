@@ -44,6 +44,8 @@ MODEL_NAME = os.getenv("LLM_MODEL", _CFG["model"])
 MAX_WAIT_SECONDS = int(os.getenv("LLM_MAX_WAIT_SECONDS", "90"))
 MAX_RETRIES = 3
 
+requests_sent = 0  # by this process; lets batch jobs stay under a request budget
+
 
 class DailyLimitError(RuntimeError):
     """Provider asked to wait longer than MAX_WAIT_SECONDS: quota is exhausted."""
@@ -62,8 +64,10 @@ def _retry_after(err: RateLimitError) -> float:
 
 
 def call_llm(prompt: str) -> str:
+    global requests_sent
     client = _client()
     for attempt in range(1, MAX_RETRIES + 1):
+        requests_sent += 1
         try:
             resp = client.chat.completions.create(
                 model=MODEL_NAME,

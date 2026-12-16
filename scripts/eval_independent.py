@@ -15,6 +15,9 @@ metrics feed every arm:
 Resumable and quota-aware: rows are saved after every date to
 data/processed/experiments/eval_<name>_preds.parquet; a rerun skips what is done.
 If the LLM daily quota runs out it saves and exits with code 75: rerun later.
+``--max-calls`` stops the same way before the quota is gone (default on Groq: 80 of
+the 100 daily requests), so the daily forward test still has requests left. The cap
+is per run: launch it once a day, after the daily job.
 
 Usage:
     python scripts/eval_independent.py --name phase_b --start 2025-12-15
@@ -50,6 +53,8 @@ OUT_DIR = BASE_DIR / "data" / "processed" / "experiments"
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 QUOTA_EXIT_CODE = 75
 LLM_ARMS = {"llm_news": False, "llm_news_metrics": True}  # arm -> uses metrics
+GROQ_MAX_CALLS = 80  # of 100 requests/day
+MAX_CALLS_PER_ROW = 2 * len(LLM_ARMS)  # every arm may retry once on invalid JSON
 CONF_BUCKETS = [0.0, 0.6, 0.7, 1.0]
 
 
@@ -122,6 +127,14 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
         for ticker in tickers:
             if (ticker, date) in done_keys:
                 continue
+            if args.max_calls is not None and llm_call.requests_sent + MAX_CALLS_PER_ROW > args.max_calls:
+                done = save(out_path, done, new_rows)
+                total = len(dates) * len(tickers)
+                wanted = {(t, d) for d in dates for t in tickers}
+                n_done = len(wanted & set(zip(done["ticker"], done["date"]))) if not done.empty else 0
+                print(f"CALL CAP: {llm_call.requests_sent} LLM requests sent (max {args.max_calls}). "
+                      f"Saved {n_done}/{total} forecasts; rerun tomorrow, after the daily job, to resume.")
+                return False, n_new + len(new_rows)
             try:
                 row = forecast_one(ticker, date, features, logreg, embedder, args.k, args.sleep)
             except DailyLimitError as e:
@@ -228,8 +241,12 @@ def main() -> None:
     parser.add_argument("--tickers", default=None, help="Comma-separated (default: full universe)")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--sleep", type=float, default=1.0)
+    parser.add_argument("--max-calls", type=int, default=GROQ_MAX_CALLS if llm_call.PROVIDER == "groq" else None,
+                        help="Stop before sending more LLM requests than this (default: 80 on Groq, no cap on Ollama)")
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
+    if args.max_calls is not None and args.max_calls < MAX_CALLS_PER_ROW:
+        parser.error(f"--max-calls must be at least {MAX_CALLS_PER_ROW} (one forecast row)")
 
     out_path = OUT_DIR / f"eval_{args.name}_preds.parquet"
     n_new = 0
