@@ -73,7 +73,7 @@ Full walk-through: [`docs/prediction_pipeline.md`](docs/prediction_pipeline.md).
 | News | `D − 30d ≤ published_at < D`, filtered before top-k | `tests/test_point_in_time_retrieve.py` (incl. a same-day article that must not leak) |
 | Price metrics | last close strictly before `D`; stale data raises | `tests/test_features.py` (changing prices on/after `D` must not change the metrics) |
 | Weekend forecasts | scored from the next session's close, never the previous one | `tests/test_trading_days.py` |
-| Live vs recovered | `mode = forward` vs `backfill`, reported separately | `forward_report.py` |
+| Live vs recovered | `mode = forward` vs `backfill`, reported separately | `scripts/forward/forward_report.py` |
 
 ## Stack
 
@@ -136,16 +136,25 @@ Daily schedule: [`deploy/systemd/README.md`](deploy/systemd/README.md).
 ## Repository layout
 
 ```
-src/stock_intelligence/   config (paths, constants, logging), data (download and normalization), features, labels, baseline, forward test, evaluation, RAG retrieval, prompt, LLM client, schemas
+src/stock_intelligence/   the logic
+  config.py               paths, constants, logging
+  data/                   download and normalization, one module per source
+  features.py labels.py   price metrics and 30-day outcomes
+  baseline.py             logistic regression on the same metrics
+  rag/ agent/ llm/        news index and retrieval, prompt and forecast, LLM client
+  schemas/                the Pydantic Forecast
+  forward/                forecast registry, resolution, report
+  evaluation/             paired statistics, scoring
+  experiments/            experiment log
 scripts/forward_daily.py  the daily job: launches the steps below in order
 scripts/pipeline/         download → transform → news index, labels
 scripts/forward/          log forecasts, resolve them, report, backfill missed days
 scripts/evaluation/       evaluations on past dates
 scripts/tools/            demo, single forecast, figures, sample data
-tests/                    point-in-time, features, trading days, data-quality checks
+tests/                    point-in-time, features, labels, data pipeline, forward test, evaluation, data-quality checks
 dashboard/                Streamlit demo on the sample data
 deploy/systemd/           daily forward-test timer
-docs/                     prediction pipeline, figures
+docs/                     how a forecast is made, figures
 data/sample/              small committed sample used by the demo
 ```
 

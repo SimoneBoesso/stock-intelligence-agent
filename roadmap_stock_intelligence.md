@@ -33,7 +33,8 @@ A system to synthesize and evaluate financial information with LLMs and RAG, bac
 | Variants | `news` vs `news_metrics`, logreg prediction stored on every row |
 | Forward test | systemd timer (catches up missed runs), resolve on next trading day, per-mode/variant report |
 | Backfill | Past dates recovered and reported separately from the live forward test |
-| Docs | `docs/prediction_pipeline.md`, `docs/forward_cron.md` |
+| Docs | `docs/prediction_pipeline.md`, `deploy/systemd/README.md` |
+| Showcase | README with results and chart, sample data, GitHub Actions CI, Streamlit dashboard |
 
 ---
 
@@ -60,14 +61,14 @@ Known gaps: BRK-B returns no Finnhub news (symbol format); GDELT covers 7/20 tic
 | Agent orchestration | LangGraph (planned, §5 phase C) |
 | Evaluation | pandas, scikit-learn; experiment registry CSV |
 | Scheduling | systemd user timer |
-| Demo | Streamlit (planned) |
-| Packaging / CI | Docker (single container), GitHub Actions (planned) |
+| Demo | Streamlit |
+| Packaging / CI | GitHub Actions; Docker (single container, planned) |
 
 ---
 
 ## 5. Remaining roadmap
 
-### Phase A — Showcase (first)
+### Phase A — Showcase (done)
 - README rewritten around what exists **today**: architecture, how to run, results table vs baselines, at least one chart, Limitations, disclaimer.
 - Small `data/sample/` dataset so the pipeline and tests run without API keys.
 - GitHub Actions: `pytest` + `ruff`; badge in the README.
@@ -119,11 +120,11 @@ They add infrastructure, not evidence. A finished, measurable core is worth more
 
 ## 8. Final portfolio checklist
 
-- [ ] README with real architecture, results table and chart
-- [ ] Runs on sample data without API keys; CI green
-- [ ] Point-in-time tests (done) mentioned in README
+- [x] README with real architecture, results table and chart
+- [x] Runs on sample data without API keys; CI green
+- [x] Point-in-time tests mentioned in README
 - [ ] Phase B evaluation: 20 tickers, independent dates, relative metrics
 - [ ] LangGraph agent with guardrails + critique, compared to single call
-- [ ] Streamlit demo of the forward-test track record
-- [ ] Honest "Limitations" section (including negative results)
-- [ ] Disclaimer: not financial advice
+- [x] Streamlit demo of the forward-test track record
+- [x] Honest "Limitations" section (including negative results)
+- [x] Disclaimer: not financial advice

@@ -1,8 +1,7 @@
 # Come nasce una previsione
 
 Questo documento spiega cosa entra in una previsione, come viene usato e come
-viene valutata. Descrive il codice così com'è oggi (`forward_log.py`,
-`features.py`, `retrieve_news.py`, `prompt.py`, `forecast.py`, `baseline.py`).
+viene valutata. I percorsi senza `scripts/` sono relativi a `src/stock_intelligence/`.
 
 > Progetto dimostrativo, non è consulenza finanziaria.
 
@@ -50,19 +49,19 @@ Queste regole sono coperte da test:
 
 | Passo | Cosa succede | Dove |
 |---|---|---|
-| Archivio | News Finnhub (con titolo e sommario) + GDELT (solo titolo, archivio non più aggiornato dal job) → `news.parquet` | `download_news.py`, `download_gdelt.py`, `transform_*.py` |
-| Indice | Testo = titolo + sommario → vettore con `BAAI/bge-small-en-v1.5` → LanceDB, con ticker e `published_at` | `build_news_index.py` |
-| Query | Frase fissa: `"{TICKER} company news earnings"`, trasformata in vettore con lo stesso modello | `forward_log.py` |
-| Filtro | `ticker = TICKER` **e** `D − 30gg ≤ published_at < D`, applicato **prima** della ricerca (`prefilter`) | `retrieve_news.py` |
+| Archivio | News Finnhub (con titolo e sommario) + GDELT (solo titolo, archivio non più aggiornato dal job) → `news.parquet` | `data/finnhub.py`, `data/gdelt.py`, `data/news.py` |
+| Indice | Testo = titolo + sommario → vettore con `BAAI/bge-small-en-v1.5` → LanceDB, con ticker e `published_at` | `rag/index.py` |
+| Query | Frase fissa: `"{TICKER} company news earnings"`, trasformata in vettore con lo stesso modello | `scripts/forward/forward_log.py` |
+| Filtro | `ticker = TICKER` **e** `D − 30gg ≤ published_at < D`, applicato **prima** della ricerca (`prefilter`) | `rag/retrieve_news.py` |
 | Top-k | Le **5** news più vicine alla query (similarità coseno) | `--k`, default 5 |
-| Doppio controllo | Le date vengono ricontrollate in pandas come timestamp veri | `retrieve_news.py` |
+| Doppio controllo | Le date vengono ricontrollate in pandas come timestamp veri | `rag/retrieve_news.py` |
 
 **In pratica:** l'agente riceve le 5 news più "somiglianti" a
 *company news earnings* tra quelle uscite nell'ultimo mese.
 
 ### 3.2 Metriche di prezzo (features)
 
-Calcolate per ticker dai prezzi giornalieri yfinance (chiusure aggiustate) in
+Calcolate in `features.py`, per ticker, dai prezzi giornalieri yfinance (chiusure aggiustate) in
 `prices.parquet`:
 
 | Feature | Formula | Significato |
@@ -103,7 +102,7 @@ Confrontandole si capisce se le metriche aiutano. Se le metriche non ci sono,
 
 ## 5. Dal prompt alla previsione
 
-1. **Prompt** (`prompt.py`): contiene il compito (direzione a 30 giorni contro
+1. **Prompt** (`agent/prompt.py`): contiene il compito (direzione a 30 giorni contro
    SPY), il blocco METRICS (o "No metrics provided") e il blocco NEWS. Per ogni
    news ci sono la data, i primi 500 caratteri, la fonte e l'URL. Le regole sono:
    - usare solo questi dati;
@@ -115,7 +114,7 @@ Confrontandole si capisce se le metriche aiutano. Se le metriche non ci sono,
    - Ogni riga salva il nome del modello usato.
    - Sui limiti di Groq: se il rate limit è breve aspetta e riprova; se è finita
      la quota giornaliera si ferma.
-3. **Parsing e validazione** (`forecast.py` + `schemas/forecast.py`): estrae il
+3. **Parsing e validazione** (`agent/forecast.py` + `schemas/forecast.py`): estrae il
    JSON e lo valida con Pydantic.
 
    | Campo | Vincolo |
@@ -142,14 +141,15 @@ Serve solo come **termine di paragone**: l'LLM non la vede mai.
 - **Output salvato nella riga:**
   - `logreg_pred`, la direzione;
   - `logreg_p_up`, la probabilità di `up`.
-- **Confronto:** `compare_paired` conta solo i casi in cui LLM e logistica
+- **Confronto:** `compare_paired` (`evaluation/stats.py`) conta solo i casi in cui LLM e logistica
   **non sono d'accordo**. Sono gli unici che dicono chi è migliore.
 
 ---
 
 ## 7. Cosa viene salvato e come si valuta
 
-Ogni previsione è una riga di `data/processed/forward_forecasts.parquet`.
+Ogni previsione è una riga di `data/processed/forward_forecasts.parquet`. Una
+previsione salvata non viene mai sostituita, tranne quando la si rifà con `--force` (`forward/registry.py`).
 
 | Gruppo | Colonne |
 |---|---|
@@ -159,7 +159,7 @@ Ogni previsione è una riga di `data/processed/forward_forecasts.parquet`.
 | Contesto | `embed_model`, `llm_model`, `k`, metriche, `logreg_pred`, `logreg_p_up` |
 | Esito | `label`, `correct`, `resolved_at_utc` |
 
-**La label** (`build_labels.py`):
+**La label** (`labels.py`):
 
 ```
 fwd_ret     = close[t+30] / close[t] − 1        (30 giorni di borsa)
@@ -167,12 +167,12 @@ excess_ret  = fwd_ret(titolo) − fwd_ret(SPY)
 label       = up se excess_ret > 0, altrimenti down
 ```
 
-**Il resolve** (`forward_resolve.py`):
+**Il resolve** (`forward/resolve.py`):
 - D viene agganciata al **primo giorno di borsa ≥ D**. Di sabato quindi vale il
   lunedì, mai il venerdì prima.
 - Quando la label esiste, si salvano `label` e `correct = (pred == label)`.
 
-**Il report** (`forward_report.py`) separa i risultati per `mode` e `variant` e
+**Il report** (`forward/report.py`) separa i risultati per `mode` e `variant` e
 mostra:
 - l'hit rate;
 - "sempre up" sulle stesse righe;
