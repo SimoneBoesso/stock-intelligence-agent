@@ -88,6 +88,17 @@ The demo runs on the committed sample in [`data/sample/`](data/sample/README.md)
 
 Add `--llm` to also call a model, with a Groq key or `LLM_PROVIDER=ollama`.
 
+### Dashboard
+
+```bash
+pip install -e ".[demo]"
+streamlit run dashboard/app.py
+```
+
+Price history vs SPY, one forecast explained (answer, cited news, what happened next) and the track record next to the baseline. It runs on the same sample: no API keys, no LLM calls.
+
+![Dashboard: one forecast explained](docs/figures/dashboard.png)
+
 ## Run the full pipeline
 
 ```bash
@@ -118,6 +129,7 @@ Daily schedule: [`deploy/systemd/README.md`](deploy/systemd/README.md).
 src/stock_intelligence/   features, baseline, RAG retrieval, prompt, LLM client, schemas
 scripts/                  download → transform → index → forecast → resolve → report
 tests/                    point-in-time, features, trading days, data-quality checks
+dashboard/                Streamlit demo on the sample data
 deploy/systemd/           daily forward-test timer
 docs/                     prediction pipeline, figures
 data/sample/              small committed sample used by the demo

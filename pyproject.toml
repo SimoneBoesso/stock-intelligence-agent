@@ -21,7 +21,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+demo = [
+  "streamlit",
+]
 dev = [
+  "streamlit",
   "pytest",
   "ruff",
   "matplotlib",
