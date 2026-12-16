@@ -50,3 +50,18 @@ def test_call_cap_stops_and_rerun_resumes_without_duplicates(offline, monkeypatc
     assert finished and n_new == 5
     assert len(offline["rows"]) == 8
     assert not offline["rows"].duplicated(["ticker", "date"]).any()
+
+
+def test_rerun_retries_only_failed_rows(offline, tmp_path):
+    days = [d.strftime("%Y-%m-%d") for d in DAYS]
+    ok = {"pred_llm_news": "up", "pred_llm_news_metrics": "down"}
+    rows = [{"ticker": t, "date": d, **ok} for d in days for t in ("AAPL", "MSFT")]
+    rows[2]["pred_llm_news_metrics"] = None  # LLM call failed: retry
+    rows[5] = {"ticker": "MSFT", "date": days[2], "skip_reason": "no metrics"}  # not a failure: keep
+    offline["rows"] = pd.DataFrame(rows)
+
+    finished, n_new = ev.run(make_args(max_calls=None), tmp_path / "x")
+    assert finished and n_new == 1
+    result = offline["rows"]
+    assert len(result) == 8 and not result.duplicated(["ticker", "date"]).any()
+    assert result.iloc[-1][["ticker", "date"]].tolist() == ["AAPL", days[1]]

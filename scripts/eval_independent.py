@@ -13,7 +13,8 @@ metrics feed every arm:
     always_up          naive baseline
 
 Resumable and quota-aware: rows are saved after every date to
-data/processed/experiments/eval_<name>_preds.parquet; a rerun skips what is done.
+data/processed/experiments/eval_<name>_preds.parquet; a rerun skips what is done
+and retries the rows where an LLM call failed (e.g. no connection).
 If the LLM daily quota runs out it saves and exits with code 75: rerun later.
 ``--max-calls`` stops the same way before the quota is gone (default on Groq: 80 of
 the 100 daily requests), so the daily forward test still has requests left. The cap
@@ -71,6 +72,17 @@ def load_done(path: Path) -> pd.DataFrame:
     return pd.read_parquet(path) if path.exists() else pd.DataFrame()
 
 
+def failed_rows(preds: pd.DataFrame) -> pd.Series:
+    """True where an LLM arm has no prediction. Rows skipped for missing metrics are not failures."""
+    failed = pd.Series(False, index=preds.index)
+    for arm in LLM_ARMS:
+        if f"pred_{arm}" in preds:
+            failed |= preds[f"pred_{arm}"].isna()
+    if "skip_reason" in preds:
+        failed &= preds["skip_reason"].isna()
+    return failed
+
+
 def forecast_one(
     ticker: str, date: str, features: pd.DataFrame, logreg, embedder, k: int, sleep: float
 ) -> dict:
@@ -119,6 +131,10 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
     embedder = SentenceTransformer(EMBED_MODEL)
 
     done = load_done(out_path)
+    failed = failed_rows(done)
+    if failed.any():
+        print(f"Retrying {failed.sum()} forecasts that failed in an earlier run")
+        done = done[~failed].reset_index(drop=True)
     n_new = 0
     done_keys = set(zip(done["ticker"], done["date"])) if not done.empty else set()
 
@@ -149,6 +165,9 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
                   f"logreg={row.get('pred_logreg')}")
         done = save(out_path, done, new_rows)
         n_new += len(new_rows)
+    n_failed = int(failed_rows(done).sum())
+    if n_failed:
+        print(f"WARNING: {n_failed} forecasts failed; rerun the same command to retry them.")
     return True, n_new
 
 
