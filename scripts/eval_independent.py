@@ -50,10 +50,10 @@ from stock_intelligence.config import (
 )
 from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
+from stock_intelligence.labels import find_outcomes
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.rag.retrieve_news import retrieve_news
-from stock_intelligence.trading_days import next_trading_day
 
 LLM_ARMS = {"llm_news": False, "llm_news_metrics": True}  # arm -> uses metrics
 GROQ_MAX_CALLS = 80  # of 100 requests/day
@@ -202,13 +202,8 @@ def mcnemar_p(only_a: int, only_b: int) -> float:
 
 
 def attach_labels(preds: pd.DataFrame, labels: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
-    trading = pd.DatetimeIndex(pd.to_datetime(prices["date"]))
-    lab = labels.assign(date=pd.to_datetime(labels["date"]).dt.strftime("%Y-%m-%d"))
-    lab_map = lab.set_index(["ticker", "date"])["label"]
-    out = preds.copy()
-    out["label_date"] = [next_trading_day(d, trading) for d in out["date"]]
-    out["label"] = [lab_map.get((t, d)) for t, d in zip(out["ticker"], out["label_date"])]
-    return out
+    outcomes = find_outcomes(preds["ticker"], preds["date"], labels, prices["date"])
+    return preds.assign(label_date=[day for day, _ in outcomes], label=[label for _, label in outcomes])
 
 
 def score(preds: pd.DataFrame) -> dict:

@@ -13,8 +13,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from stock_intelligence.config import FORECASTS_FILE, LABELS_FILE, PRICES_FILE, setup_logging
-from stock_intelligence.trading_days import next_trading_day
-
+from stock_intelligence.forward.resolve import resolve_forecasts
 
 logger = logging.getLogger(__name__)
 
@@ -34,47 +33,13 @@ def main() -> None:
     if not LABELS_FILE.exists():
         raise SystemExit(f"Missing {LABELS_FILE}. Run scripts/build_labels.py first.")
 
-    forecasts = pd.read_parquet(FORECASTS_FILE).copy()
-    labels = pd.read_parquet(LABELS_FILE).copy()
-    labels["date"] = pd.to_datetime(labels["date"]).dt.strftime("%Y-%m-%d")
-    lab_map = labels.set_index(["ticker", "date"])["label"]
-    # trading calendar = dates that have prices (forecast on Sat → scored from Mon close)
-    trading_days = pd.DatetimeIndex(pd.to_datetime(pd.read_parquet(PRICES_FILE, columns=["date"])["date"]))
-
-    now = datetime.now(timezone.utc).isoformat()
-    resolved = 0
-    still_open = 0
-    labels_out: list = []
-    correct_out: list = []
-    resolved_out: list = []
-
-    for _, row in forecasts.iterrows():
-        already = pd.notna(row.get("label"))
-        if already and not args.re_resolve:
-            labels_out.append(row["label"])
-            correct_out.append(row["correct"])
-            resolved_out.append(row.get("resolved_at_utc"))
-            continue
-
-        label_date = next_trading_day(row["forecast_date"], trading_days)
-        key = (row["ticker"], label_date)
-        if label_date is not None and key in lab_map.index:
-            true_label = lab_map.loc[key]
-            if isinstance(true_label, pd.Series):
-                true_label = true_label.iloc[0]
-            labels_out.append(true_label)
-            correct_out.append(bool(row["pred"] == true_label))
-            resolved_out.append(now)
-            resolved += 1
-        else:
-            labels_out.append(pd.NA)
-            correct_out.append(pd.NA)
-            resolved_out.append(pd.NA)
-            still_open += 1
-
-    forecasts["label"] = labels_out
-    forecasts["correct"] = correct_out
-    forecasts["resolved_at_utc"] = resolved_out
+    forecasts, resolved, still_open = resolve_forecasts(
+        pd.read_parquet(FORECASTS_FILE),
+        pd.read_parquet(LABELS_FILE),
+        pd.read_parquet(PRICES_FILE, columns=["date"])["date"],
+        now=datetime.now(timezone.utc).isoformat(),
+        re_resolve=args.re_resolve,
+    )
     forecasts.to_parquet(FORECASTS_FILE, index=False)
 
     print(f"Resolved {resolved} rows; still open {still_open} → {FORECASTS_FILE}")

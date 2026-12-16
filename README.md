@@ -136,7 +136,7 @@ Daily schedule: [`deploy/systemd/README.md`](deploy/systemd/README.md).
 ## Repository layout
 
 ```
-src/stock_intelligence/   config (paths, constants, logging), features, baseline, RAG retrieval, prompt, LLM client, schemas
+src/stock_intelligence/   config (paths, constants, logging), features, labels, baseline, forward test, RAG retrieval, prompt, LLM client, schemas
 scripts/                  download → transform → index → forecast → resolve → report
 tests/                    point-in-time, features, trading days, data-quality checks
 dashboard/                Streamlit demo on the sample data
