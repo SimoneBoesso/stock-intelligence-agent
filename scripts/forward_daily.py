@@ -1,10 +1,11 @@
 """Daily forward-test job: refresh news+index → prices/labels → resolve → log forecasts.
 
 Pipeline order matters: ``transform_news`` overwrites news.parquet, then
-``transform_gdelt`` re-appends GDELT; then LanceDB index is rebuilt.
+``transform_gdelt`` re-appends the GDELT articles already on disk; then LanceDB index is rebuilt.
 
-The GDELT download is best effort: its rate limit often refuses requests, and a
-missed day of GDELT must not cost a day of forecasts. Every other step is required.
+GDELT is no longer downloaded here: it supplied about 1% of the retrieved news, and
+its rate limit cost up to 15 minutes per run. ``download_gdelt.py`` still works by hand.
+Every step is required: the first failure stops the job.
 
 Example cron (weekdays 18:30 local, from repo root with venv):
 
@@ -30,34 +31,17 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, cwd=BASE_DIR, check=True)
 
 
-def download_gdelt(py: str, tickers: list[str] | None, days: int) -> bool:
-    """Refresh raw GDELT news. On failure, warn and return False instead of raising.
-
-    Stops at the first failure: the rate limit is shared by all tickers, and each
-    failing one costs about 15 minutes of retries. Articles already on disk are kept.
-    """
-    cmd = [py, str(SCRIPTS / "download_gdelt.py"), "--days", str(days)]
-    for cmd_ticker in [["--ticker", t] for t in tickers] if tickers else [[]]:
-        try:
-            run([*cmd, *cmd_ticker])
-        except subprocess.CalledProcessError as e:
-            print(f"WARNING: GDELT download failed (exit {e.returncode}); "
-                  "continuing with the GDELT news already on disk.", flush=True)
-            return False
-    return True
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Automated forward-test daily job")
     parser.add_argument(
         "--tickers",
         default=None,
-        help="Comma-separated tickers for forward_log / GDELT (default: full universe)",
+        help="Comma-separated tickers for forward_log (default: full universe)",
     )
     parser.add_argument(
         "--skip-news",
         action="store_true",
-        help="Skip Finnhub + GDELT download/transform and news index rebuild",
+        help="Skip the news download/transform and index rebuild",
     )
     parser.add_argument(
         "--skip-prices",
@@ -79,12 +63,6 @@ def main() -> None:
         action="store_true",
         help="Skip forward_report (track record summary)",
     )
-    parser.add_argument(
-        "--gdelt-days",
-        type=int,
-        default=7,
-        help="GDELT timespan in days (default: 7; 1 request/ticker)",
-    )
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--sleep", type=float, default=1.0)
     parser.add_argument("--date", default=None, help="Override forecast date YYYY-MM-DD")
@@ -97,8 +75,7 @@ def main() -> None:
         # Finnhub raw → parquet (overwrite)
         run([py, str(SCRIPTS / "download_news.py")])
         run([py, str(SCRIPTS / "transform_news.py")])
-        # GDELT recent window → merge raw → append parquet
-        download_gdelt(py, tickers, args.gdelt_days)
+        # GDELT articles already on disk → append parquet (no download)
         run([py, str(SCRIPTS / "transform_gdelt.py")])
         run([py, str(SCRIPTS / "build_news_index.py")])
 

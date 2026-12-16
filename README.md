@@ -151,7 +151,8 @@ data/sample/              small committed sample used by the demo
 - **The logistic baseline is close to "always up":** on 2023–2026 data it predicts `up` 99% of the time (probability 0.45–0.58): the price metrics carry almost no signal for this target.
 - **Fixed retrieval query** (`"{TICKER} company news earnings"`): many near-duplicate commentary articles.
 - **Cited sources are not yet checked** against the retrieved news. This is planned as a code guardrail in the LangGraph agent.
-- **Free-tier limits:** Groq allows 100 requests per day per model; GDELT is heavily rate-limited; Finnhub returns no news for BRK-B.
+- **Free-tier limits:** Groq allows 100 requests per day per model; Finnhub returns no news for BRK-B.
+- **One live news source:** the daily job downloads from Finnhub only. GDELT was dropped after measuring it: 2% of the archive, about 1% of the retrieved news (8 of 765), and up to 15 minutes of rate-limit retries per run. Articles already archived are kept, so the evaluation in progress does not change.
 - **Backfill is not a live test:** the news archive was assembled after the fact. Only the forward test is fully clean.
 
 ## Roadmap

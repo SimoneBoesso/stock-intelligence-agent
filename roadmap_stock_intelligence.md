@@ -25,7 +25,7 @@ A system to synthesize and evaluate financial information with LLMs and RAG, bac
 
 | Area | State |
 |---|---|
-| Data | yfinance prices, EDGAR metadata, Finnhub + GDELT news; incremental news archive |
+| Data | yfinance prices, EDGAR metadata, Finnhub news (+ archived GDELT); incremental news archive |
 | Point-in-time | News `[D−30d, D)` and metrics `< D`, both covered by tests |
 | Baselines | Always-up/down, random, logistic regression on the same metrics the agent sees |
 | RAG | LanceDB + `bge-small`, prefiltered by ticker and date window |
@@ -43,7 +43,7 @@ A system to synthesize and evaluate financial information with LLMs and RAG, bac
 |---|---|---|
 | Prices | yfinance | Unofficial: store everything locally |
 | Filings | SEC EDGAR | Metadata only; not used by the agent yet |
-| News | Finnhub (free tier) + GDELT | Finnhub: ~250 items/request, fetched in 1-day chunks and archived; GDELT: noisy, strict rate limit |
+| News | Finnhub (free tier) + GDELT | Finnhub: ~250 items/request, fetched in 1-day chunks and archived; GDELT: noisy, strict rate limit, ~1% of retrieved news; no longer downloaded by the daily job |
 
 Known gaps: BRK-B returns no Finnhub news (symbol format); GDELT covers 7/20 tickers.
 

@@ -2,7 +2,7 @@
 
 Come schedulare `scripts/forward_daily.py` sui giorni lavorativi.
 
-Pipeline eseguita dal job: Finnhub + GDELT → news index → prices/labels → `forward_resolve` → `forward_log` → `forward_report`.
+Pipeline eseguita dal job: Finnhub (+ GDELT già scaricato) → news index → prices/labels → `forward_resolve` → `forward_log` → `forward_report`.
 
 ## Prerequisiti
 
@@ -80,7 +80,7 @@ Adatta path e ticker se serve. Per l’universo intero ometti `--tickers …`.
 
 | Flag | Effetto |
 |---|---|
-| `--tickers AAPL,MSFT` | limita GDELT + log a quei ticker |
+| `--tickers AAPL,MSFT` | limita il log a quei ticker |
 | `--skip-news` / `--skip-prices` / `--skip-resolve` / `--skip-log` / `--skip-report` | salta uno step |
 | `--date YYYY-MM-DD` | override data forecast |
 | `--k` / `--sleep` | top-k RAG e pausa tra ticker (passati a `forward_log`) |
@@ -90,4 +90,4 @@ Adatta path e ticker se serve. Per l’universo intero ometti `--tickers …`.
 - Cron usa l’ora del sistema (`timedatectl` per verificare timezone).
 - L’ambiente di cron è minimale: usa sempre il path assoluto al repo e `.venv/bin/python`, non `python` generico.
 - Le label delle previsioni si popolano quando esistono in `labels.parquet` (di solito dopo ~30 giorni di trading), tipicamente al run successivo di `forward_resolve` dentro questo job.
-- Se GDELT rifiuta le richieste (HTTP 429) il job **non si ferma**: scrive un `WARNING` in `logs/forward_daily.out`, salta i ticker GDELT rimanenti e continua con le notizie GDELT già scaricate. Gli errori degli altri step fermano invece il job.
+- Il job **non scarica più da GDELT**: forniva circa l'1% delle notizie recuperate e il suo limite di richieste (HTTP 429) costava fino a 15 minuti a lancio. Gli articoli GDELT già scaricati restano in archivio; per aggiornarli a mano: `scripts/download_gdelt.py`. Il primo errore di uno step ferma il job.
