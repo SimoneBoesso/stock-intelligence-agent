@@ -1,19 +1,18 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from pathlib import Path
 
 import lancedb
 import logging
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
+from stock_intelligence.config import NEWS_INDEX_DIR
+from stock_intelligence.rag.index import TABLE_NAME
+
 logger = logging.getLogger(__name__)
 
-TABLE_NAME = "news"
-INDEX_DIR = (
-    Path(__file__).resolve().parents[3] / "data" / "indexes" / "news_lancedb"
-)
+INDEX_DIR = NEWS_INDEX_DIR
 DEFAULT_MAX_AGE_DAYS = 30
 
 # build_news_index stores published_at as str(pd.Timestamp UTC), e.g.

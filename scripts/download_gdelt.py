@@ -17,13 +17,8 @@ import logging
 import time
 
 import requests
-import yaml
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-UNIVERSE_FILE = BASE_DIR / "config" / "universe.yaml"
-OUT_DIR = BASE_DIR / "data" / "raw" / "news_gdelt"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "download_gdelt.log"
+from stock_intelligence.config import GDELT_RAW_DIR, load_universe, setup_logging
 
 URL = "https://api.gdeltproject.org/api/v2/doc/doc"
 LOOKBACK_DAYS = 90
@@ -32,18 +27,11 @@ MAX_RECORDS = 250
 SLEEP_SECONDS = 15.0
 MAX_RETRIES = 8
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+GDELT_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
-with open(UNIVERSE_FILE) as f:
-    universe = yaml.safe_load(f)
+universe = load_universe()
 TICKERS: list[str] = universe["tickers"]
 NAMES: dict[str, str] = universe["names"]
 
@@ -218,6 +206,7 @@ def merge_and_save(path: Path, new_articles: list[dict]) -> tuple[int, int]:
 
 
 def main() -> None:
+    setup_logging("download_gdelt")
     parser = argparse.ArgumentParser(description="Download GDELT DOC ArtList news")
     parser.add_argument("--ticker", help="Single ticker (default: full universe)")
     parser.add_argument("--days", type=int, default=LOOKBACK_DAYS, help="Lookback days")
@@ -249,7 +238,7 @@ def main() -> None:
     ok = 0
     fail = 0
     for i, ticker in enumerate(tickers):
-        out_path = OUT_DIR / f"{ticker}.json"
+        out_path = GDELT_RAW_DIR / f"{ticker}.json"
         try:
             if i:
                 time.sleep(SLEEP_SECONDS)
@@ -271,7 +260,7 @@ def main() -> None:
             fail += 1
             time.sleep(_backoff(3))
 
-    print(f"Done. ok={ok} fail={fail} → {OUT_DIR}")
+    print(f"Done. ok={ok} fail={fail} → {GDELT_RAW_DIR}")
     if fail:
         raise SystemExit(1)
 

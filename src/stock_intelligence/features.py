@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-BENCHMARK = "SPY"
+from stock_intelligence.config import BENCHMARK
+
 FEATURE_COLS = ["ret_1d", "ret_5d", "ret_21d", "vol_21d", "ex_ret_5d", "ex_ret_21d"]
 MAX_STALENESS_DAYS = 7  # calendar days; covers long weekends, not a stopped download
 

@@ -18,46 +18,38 @@ import json
 import logging
 import time
 from datetime import date, datetime, timezone
-from pathlib import Path
 
 import pandas as pd
-import yaml
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.forecast import run_forecast
 from stock_intelligence.baseline import fit_logreg, predict_logreg
+from stock_intelligence.config import (
+    EMBED_MODEL,
+    FORECASTS_FILE,
+    LABELS_FILE,
+    PRICES_FILE,
+    QUOTA_EXIT_CODE,
+    load_universe,
+    setup_logging,
+)
 from stock_intelligence.experiments.log import new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.rag.retrieve_news import retrieve_news
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-UNIVERSE_FILE = BASE_DIR / "config" / "universe.yaml"
-OUT_FILE = BASE_DIR / "data" / "processed" / "forward_forecasts.parquet"
-PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
-LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "forward_log.log"
-EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 VARIANTS = ["news", "news_metrics"]
 LLM_MODEL = getattr(llm_call, "MODEL_NAME", "openai/gpt-oss-20b")
-QUOTA_EXIT_CODE = 75  # tells backfill_forward to stop: provider quota exhausted
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
+FORECASTS_FILE.parent.mkdir(parents=True, exist_ok=True)
 logger = logging.getLogger(__name__)
 
 
 def load_existing() -> pd.DataFrame:
-    if not OUT_FILE.exists():
+    if not FORECASTS_FILE.exists():
         return pd.DataFrame()
-    existing = pd.read_parquet(OUT_FILE)
+    existing = pd.read_parquet(FORECASTS_FILE)
     # Rows logged before the `variant` column existed are news-only.
     if "variant" not in existing.columns:
         existing["variant"] = "news"
@@ -76,6 +68,7 @@ def already_logged(existing: pd.DataFrame, ticker: str, forecast_date: str, vari
 
 
 def main() -> None:
+    setup_logging("forward_log")
     parser = argparse.ArgumentParser(description="Log forward-test forecasts (no labels)")
     parser.add_argument("--date", default=None, help="Forecast date YYYY-MM-DD (default: today UTC)")
     parser.add_argument("--ticker", help="Single ticker (default: full universe)")
@@ -103,8 +96,7 @@ def main() -> None:
         parser.error(f"--variants must be a subset of {VARIANTS}")
 
     forecast_date = args.date or date.today().isoformat()
-    with open(UNIVERSE_FILE) as f:
-        universe = yaml.safe_load(f)
+    universe = load_universe()
     tickers = [args.ticker] if args.ticker else list(universe["tickers"])
 
     run_id = new_run_id()
@@ -192,7 +184,7 @@ def main() -> None:
                 print(f"FAIL {ticker} [{variant}]: {e}")
 
     if not new_rows:
-        print(f"No new rows. Registry → {OUT_FILE}")
+        print(f"No new rows. Registry → {FORECASTS_FILE}")
         if quota_hit:
             raise SystemExit(QUOTA_EXIT_CODE)
         return
@@ -210,8 +202,8 @@ def main() -> None:
     else:
         out = pd.concat([existing, add], ignore_index=True)
 
-    out.to_parquet(OUT_FILE, index=False)
-    print(f"Saved {len(add)} new forecasts (total {len(out)}) → {OUT_FILE}")
+    out.to_parquet(FORECASTS_FILE, index=False)
+    print(f"Saved {len(add)} new forecasts (total {len(out)}) → {FORECASTS_FILE}")
     print("Resolve later: python scripts/forward_resolve.py")
     if quota_hit:
         raise SystemExit(QUOTA_EXIT_CODE)

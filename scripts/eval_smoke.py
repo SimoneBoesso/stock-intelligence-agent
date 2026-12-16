@@ -13,29 +13,23 @@ from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.forecast import run_forecast
 from stock_intelligence.baseline import compare_paired, fit_logreg, predict_logreg
+from stock_intelligence.config import (
+    EMBED_MODEL,
+    EVAL_SAMPLE_FILE,
+    EXPERIMENTS_DIR,
+    LABELS_FILE,
+    PRICES_FILE,
+    setup_logging,
+)
 from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.rag.retrieve_news import retrieve_news
 from stock_intelligence.llm import call as llm_call
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-SAMPLE_FILE = BASE_DIR / "data" / "processed" / "eval_sample.parquet"
-PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
-LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
-PREDS_DIR = BASE_DIR / "data" / "processed" / "experiments"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "eval_smoke.log"
-EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 LLM_ARMS = ["llm_rag", "llm_rag_metrics"]
 # Best-effort: read model name from call.py constant if present later
 LLM_MODEL = getattr(llm_call, "MODEL_NAME", "openai/gpt-oss-20b")
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
@@ -99,6 +93,7 @@ def run_llm(sample: pd.DataFrame, *, k: int, sleep_s: float) -> pd.DataFrame:
 
 
 def main() -> None:
+    setup_logging("eval_smoke")
     parser = argparse.ArgumentParser(description="Smoke eval on eval_sample.parquet")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--sleep", type=float, default=1.0)
@@ -106,14 +101,14 @@ def main() -> None:
     parser.add_argument("--notes", default="", help="Free-text note stored in experiment log")
     args = parser.parse_args()
 
-    if not SAMPLE_FILE.exists():
-        raise SystemExit(f"Missing {SAMPLE_FILE}. Run scripts/build_eval_samples.py first.")
+    if not EVAL_SAMPLE_FILE.exists():
+        raise SystemExit(f"Missing {EVAL_SAMPLE_FILE}. Run scripts/build_eval_samples.py first.")
 
     run_id = new_run_id()
-    PREDS_DIR.mkdir(parents=True, exist_ok=True)
+    EXPERIMENTS_DIR.mkdir(parents=True, exist_ok=True)
     preds_path: Path | None = None
 
-    sample = pd.read_parquet(SAMPLE_FILE)
+    sample = pd.read_parquet(EVAL_SAMPLE_FILE)
     print(f"run_id={run_id}")
     print(f"Sample n={len(sample)} (smoke only — not statistically meaningful)")
     print(sample[["ticker", "date", "label"]].to_string(index=False))
@@ -123,7 +118,7 @@ def main() -> None:
 
     if not args.skip_llm:
         preds = run_llm(sample, k=args.k, sleep_s=args.sleep)
-        preds_path = PREDS_DIR / f"{run_id}_preds.parquet"
+        preds_path = EXPERIMENTS_DIR / f"{run_id}_preds.parquet"
         preds.to_parquet(preds_path, index=False)
         # Score every arm on the same rows: those where both LLM calls succeeded.
         sample = preds.dropna(subset=[f"pred_{a}" for a in LLM_ARMS]).reset_index(drop=True)
@@ -151,7 +146,7 @@ def main() -> None:
         kind="smoke_eval",
         n=len(sample),
         metrics=hits,
-        sample_path=str(SAMPLE_FILE),
+        sample_path=str(EVAL_SAMPLE_FILE),
         preds_path=str(preds_path) if preds_path else None,
         notes=args.notes or "Phase 4 smoke eval; tiny n",
         extra={

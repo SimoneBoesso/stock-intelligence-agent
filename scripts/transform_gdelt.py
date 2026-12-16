@@ -7,27 +7,16 @@ Re-run this after ``transform_news.py`` if Finnhub was rebuilt (that script over
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from pathlib import Path
 import hashlib
 import json
 import logging
 
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "transform_gdelt.log"
-RAW_DIR = BASE_DIR / "data" / "raw" / "news_gdelt"
-OUT_FILE = BASE_DIR / "data" / "processed" / "news.parquet"
+from stock_intelligence.config import GDELT_RAW_DIR, NEWS_FILE, setup_logging
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+NEWS_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
@@ -54,7 +43,7 @@ def parse_seendate(value: str | None) -> datetime | None:
 
 def load_gdelt_rows() -> pd.DataFrame:
     rows: list[dict] = []
-    for path in sorted(RAW_DIR.glob("*.json")):
+    for path in sorted(GDELT_RAW_DIR.glob("*.json")):
         ticker = path.stem
         articles = json.loads(path.read_text())
         if not isinstance(articles, list):
@@ -81,17 +70,18 @@ def load_gdelt_rows() -> pd.DataFrame:
 
 
 def main() -> None:
-    if not RAW_DIR.exists():
-        raise SystemExit(f"No GDELT raw dir: {RAW_DIR} (run download_gdelt.py first)")
+    setup_logging("transform_gdelt")
+    if not GDELT_RAW_DIR.exists():
+        raise SystemExit(f"No GDELT raw dir: {GDELT_RAW_DIR} (run download_gdelt.py first)")
 
     gdelt = load_gdelt_rows()
     if gdelt.empty:
-        raise SystemExit(f"No GDELT rows built from {RAW_DIR}")
+        raise SystemExit(f"No GDELT rows built from {GDELT_RAW_DIR}")
 
     gdelt["ingested_at"] = datetime.now(timezone.utc)
 
-    if OUT_FILE.exists():
-        existing = pd.read_parquet(OUT_FILE)
+    if NEWS_FILE.exists():
+        existing = pd.read_parquet(NEWS_FILE)
         before = len(existing)
         combined = pd.concat([existing, gdelt], ignore_index=True)
     else:
@@ -101,11 +91,11 @@ def main() -> None:
     combined = combined.drop_duplicates(subset=["ticker", "url"], keep="first")
     combined = combined.drop_duplicates(subset=["ticker", "article_id"], keep="first")
     combined = combined.sort_values(["ticker", "published_at"]).reset_index(drop=True)
-    combined.to_parquet(OUT_FILE, index=False)
+    combined.to_parquet(NEWS_FILE, index=False)
 
     added = len(combined) - before
-    logger.info("Saved %s articles (+%s GDELT) → %s", len(combined), added, OUT_FILE)
-    print(f"Saved {len(combined)} articles to {OUT_FILE} (added ~{max(added, 0)} new)")
+    logger.info("Saved %s articles (+%s GDELT) → %s", len(combined), added, NEWS_FILE)
+    print(f"Saved {len(combined)} articles to {NEWS_FILE} (added ~{max(added, 0)} new)")
     print(gdelt.groupby("ticker").size().to_string())
 
 

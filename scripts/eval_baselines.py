@@ -1,19 +1,9 @@
 import pandas as pd
 import logging
 import numpy as np
-from pathlib import Path
 
+from stock_intelligence.config import LABELS_FILE, setup_logging
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "eval_baseline.log"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 def eval_baselines(labels: pd.DataFrame) -> dict:
@@ -37,7 +27,8 @@ def eval_baselines(labels: pd.DataFrame) -> dict:
     return metrics
 
 def main():
-    labels = pd.read_parquet(BASE_DIR / "data" / "processed" / "labels.parquet")
+    setup_logging("eval_baseline")
+    labels = pd.read_parquet(LABELS_FILE)
     metrics = eval_baselines(labels)
     logger.info("Metrics: %s", metrics)
 

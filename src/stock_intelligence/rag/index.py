@@ -8,7 +8,6 @@ import lancedb
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
 TABLE_NAME = "news"
 
 

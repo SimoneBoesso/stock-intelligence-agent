@@ -3,29 +3,17 @@
 from __future__ import annotations
 
 import logging
-import sys
-from pathlib import Path
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-SCRIPTS_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPTS_DIR))
+from load_dataset import DEFAULT_SPLIT_DATE, load_dataset, split_dataset
 
-from load_dataset import DEFAULT_SPLIT_DATE, load_dataset, split_dataset  # noqa: E402
+from stock_intelligence.config import setup_logging
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "train_metrics_baseline.log"
 FEATURE_COLS = ["ret_1d", "ret_5d", "ret_21d", "vol_21d"]
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
@@ -34,6 +22,7 @@ def hit_rate(y_true, y_pred) -> float:
 
 
 def main() -> None:
+    setup_logging("train_metrics_baseline")
     dataset = load_dataset()
     train, test = split_dataset(dataset, DEFAULT_SPLIT_DATE)
 

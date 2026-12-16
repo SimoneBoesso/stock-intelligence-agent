@@ -7,23 +7,12 @@ from __future__ import annotations
 
 import argparse
 import logging
-from pathlib import Path
 
 import pandas as pd
 
 from stock_intelligence.baseline import compare_paired
+from stock_intelligence.config import FORECASTS_FILE, setup_logging
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-FORECASTS_FILE = BASE_DIR / "data" / "processed" / "forward_forecasts.parquet"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "forward_report.log"
-
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
@@ -80,6 +69,7 @@ def print_block(name: str, metrics: dict[str, float | int]) -> None:
 
 
 def main() -> None:
+    setup_logging("forward_report")
     parser = argparse.ArgumentParser(description="Forward-test track record summary")
     parser.add_argument(
         "--by-ticker",

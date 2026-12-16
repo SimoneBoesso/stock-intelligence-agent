@@ -1,10 +1,7 @@
 import duckdb
-from pathlib import Path
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-TRANSFORMED_DIR = BASE_DIR / "data" / "processed"
-TRANSFORMED_FILE = TRANSFORMED_DIR / "prices.parquet"
+from stock_intelligence.config import PRICES_FILE
 
 conn = duckdb.connect()
 
@@ -13,7 +10,7 @@ DEFAULT_QUERY = f"""SELECT
   COUNT(*) AS n_rows,
   MIN(date) AS min_date,
   MAX(date) AS max_date
-FROM read_parquet('{TRANSFORMED_FILE.as_posix()}')
+FROM read_parquet('{PRICES_FILE.as_posix()}')
 GROUP BY ticker
 ORDER BY ticker;
 """

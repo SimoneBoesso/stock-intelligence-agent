@@ -34,25 +34,27 @@ import time
 from pathlib import Path
 
 import pandas as pd
-import yaml
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.forecast import run_forecast
 from stock_intelligence.baseline import compare_paired, fit_logreg, predict_logreg
+from stock_intelligence.config import (
+    BENCHMARK,
+    EMBED_MODEL,
+    EXPERIMENTS_DIR,
+    HORIZON_DAYS,
+    LABELS_FILE,
+    PRICES_FILE,
+    QUOTA_EXIT_CODE,
+    load_universe,
+)
 from stock_intelligence.experiments.log import log_experiment, new_run_id
-from stock_intelligence.features import BENCHMARK, build_features, format_metrics, metrics_asof
+from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.rag.retrieve_news import retrieve_news
 from stock_intelligence.trading_days import next_trading_day
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-UNIVERSE_FILE = BASE_DIR / "config" / "universe.yaml"
-PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
-LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
-OUT_DIR = BASE_DIR / "data" / "processed" / "experiments"
-EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-QUOTA_EXIT_CODE = 75
 LLM_ARMS = {"llm_news": False, "llm_news_metrics": True}  # arm -> uses metrics
 GROQ_MAX_CALLS = 80  # of 100 requests/day
 MAX_CALLS_PER_ROW = 2 * len(LLM_ARMS)  # every arm may retry once on invalid JSON
@@ -116,8 +118,7 @@ def forecast_one(
 
 def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
     """Produce missing forecasts. Returns (finished, number of new rows)."""
-    with open(UNIVERSE_FILE) as f:
-        universe = yaml.safe_load(f)
+    universe = load_universe()
     tickers = args.tickers.split(",") if args.tickers else list(universe["tickers"])
 
     prices = pd.read_parquet(PRICES_FILE)
@@ -256,7 +257,7 @@ def main() -> None:
     parser.add_argument("--name", required=True, help="Run name; output eval_<name>_preds.parquet")
     parser.add_argument("--start", default="2025-12-15")
     parser.add_argument("--end", default=None, help="Default: last date that has a label")
-    parser.add_argument("--step", type=int, default=30, help="Trading days between forecast dates")
+    parser.add_argument("--step", type=int, default=HORIZON_DAYS, help="Trading days between forecast dates")
     parser.add_argument("--tickers", default=None, help="Comma-separated (default: full universe)")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--sleep", type=float, default=1.0)
@@ -267,7 +268,7 @@ def main() -> None:
     if args.max_calls is not None and args.max_calls < MAX_CALLS_PER_ROW:
         parser.error(f"--max-calls must be at least {MAX_CALLS_PER_ROW} (one forecast row)")
 
-    out_path = OUT_DIR / f"eval_{args.name}_preds.parquet"
+    out_path = EXPERIMENTS_DIR / f"eval_{args.name}_preds.parquet"
     n_new = 0
     if not args.score_only:
         finished, n_new = run(args, out_path)

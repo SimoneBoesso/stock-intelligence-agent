@@ -1,8 +1,4 @@
-
-
 import pandas as pd
-from sentence_transformers import SentenceTransformer
-from stock_intelligence.rag.retrieve_news import retrieve_news
 
 def build_forecast_prompt(
     ticker: str,
@@ -48,24 +44,3 @@ def build_forecast_prompt(
     - confidence must be a number between 0 and 1
     """
     return prompt
-    
-
-
-
-
-if __name__ == "__main__":
-    
-
-    ticker = "AAPL"
-    forecast_date = "2026-09-28"
-    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
-
-    news_df = retrieve_news(
-        model=model,
-        ticker=ticker,
-        query=f"{ticker} company news earnings",
-        current_date=forecast_date,
-        top_k=5,
-    )
-    prompt = build_forecast_prompt(ticker, forecast_date, news_df, None)
-    print(prompt)

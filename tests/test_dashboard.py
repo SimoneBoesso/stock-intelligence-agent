@@ -15,7 +15,7 @@ def test_chart_window_agrees_with_stored_labels():
     assert len(resolved) > 0
     for _, row in resolved.iterrows():
         window = data.forecast_window(closes, row["ticker"], row["forecast_date"])
-        assert window.attrs["days_elapsed"] == data.HORIZON
+        assert window.attrs["days_elapsed"] == data.HORIZON_DAYS
         beats_spy = window[row["ticker"]].iloc[-1] > window["SPY"].iloc[-1]
         assert ("up" if beats_spy else "down") == row["label"], (row["ticker"], row["forecast_date"])
 

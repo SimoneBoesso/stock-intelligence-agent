@@ -8,17 +8,15 @@ on resolved rows only. Re-run after forward_resolve.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-FORECASTS_FILE = BASE_DIR / "data" / "processed" / "forward_forecasts.parquet"
-OUT_FILE = BASE_DIR / "docs" / "figures" / "results.png"
+from stock_intelligence.config import FIGURES_DIR, FORECASTS_FILE  # noqa: E402
+
+OUT_FILE = FIGURES_DIR / "results.png"
 
 # Categorical slots 1-3 of the validated reference palette (light mode).
 COLORS = {"LLM": "#257de0", "Always up": "#f47230", "Logistic (metrics)": "#00b894"}

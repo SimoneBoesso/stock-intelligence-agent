@@ -6,23 +6,11 @@ from __future__ import annotations
 
 import argparse
 import logging
-from pathlib import Path
 
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
-NEWS_FILE = BASE_DIR / "data" / "processed" / "news.parquet"
-OUT_FILE = BASE_DIR / "data" / "processed" / "eval_sample.parquet"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "build_eval_samples.log"
+from stock_intelligence.config import EVAL_SAMPLE_FILE, LABELS_FILE, NEWS_FILE, setup_logging
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
@@ -75,6 +63,7 @@ def sample_rows(pool: pd.DataFrame, *, n_per_ticker: int, seed: int) -> pd.DataF
 
 
 def main() -> None:
+    setup_logging("build_eval_samples")
     parser = argparse.ArgumentParser(description="Build eval sample for Phase 4")
     parser.add_argument("--n-per-ticker", type=int, default=2)
     parser.add_argument("--min-news", type=int, default=1)
@@ -104,9 +93,9 @@ def main() -> None:
     if "excess_ret" in sample.columns:
         out["excess_ret"] = sample["excess_ret"]
 
-    out.to_parquet(OUT_FILE, index=False)
-    logger.info("Wrote %s rows → %s", len(out), OUT_FILE)
-    print(f"Wrote {len(out)} rows → {OUT_FILE}")
+    out.to_parquet(EVAL_SAMPLE_FILE, index=False)
+    logger.info("Wrote %s rows → %s", len(out), EVAL_SAMPLE_FILE)
+    print(f"Wrote {len(out)} rows → {EVAL_SAMPLE_FILE}")
     print(out.groupby("ticker").size().to_string())
     print("date range:", out["date"].min(), "→", out["date"].max())
     print("label counts:", out["label"].value_counts().to_dict())

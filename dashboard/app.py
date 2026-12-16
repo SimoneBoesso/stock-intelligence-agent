@@ -98,7 +98,7 @@ def price_history_block() -> None:
 def outcome_text(row: pd.Series, window: pd.DataFrame | None) -> str:
     if pd.notna(row["label"]):
         return "correct" if row["label"] == row["pred"] else "wrong"
-    return f"open, day {window.attrs['days_elapsed'] if window is not None else 0} of {data.HORIZON}"
+    return f"open, day {window.attrs['days_elapsed'] if window is not None else 0} of {data.HORIZON_DAYS}"
 
 
 def forecast_block() -> None:
@@ -133,10 +133,10 @@ def forecast_block() -> None:
 
     if window is not None:
         markers, elapsed = {"forecast": window.attrs["entry"]}, window.attrs["days_elapsed"]
-        if elapsed == data.HORIZON:
-            markers[f"day {data.HORIZON}: scored here"] = window.index[-1]
+        if elapsed == data.HORIZON_DAYS:
+            markers[f"day {data.HORIZON_DAYS}: scored here"] = window.index[-1]
         elif elapsed > 0:
-            markers[f"day {elapsed} of {data.HORIZON}"] = window.index[-1]
+            markers[f"day {elapsed} of {data.HORIZON_DAYS}"] = window.index[-1]
         st.altair_chart(returns_chart(window, markers), width="stretch")
         st.caption("Return from the close the forecast is scored from; days are trading days. "
                    "The LLM saw nothing from the forecast day on.")

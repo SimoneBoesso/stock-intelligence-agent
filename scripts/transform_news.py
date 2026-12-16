@@ -1,33 +1,23 @@
 """Normalize Finnhub raw news JSON into data/processed/news.parquet."""
 
 from datetime import datetime, timezone
-from pathlib import Path
 import json
 import logging
 
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "transform_news.log"
-NEWS_DIR = BASE_DIR / "data" / "raw" / "news"
-OUT_FILE = BASE_DIR / "data" / "processed" / "news.parquet"
+from stock_intelligence.config import NEWS_FILE, NEWS_RAW_DIR, setup_logging
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+NEWS_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
+    setup_logging("transform_news")
     rows: list[dict] = []
 
-    for path in NEWS_DIR.glob("*.json"):
+    for path in NEWS_RAW_DIR.glob("*.json"):
         ticker = path.stem
         articles = json.loads(path.read_text())
         if not isinstance(articles, list):
@@ -55,15 +45,15 @@ def main() -> None:
 
     df = pd.DataFrame(rows)
     if df.empty:
-        raise SystemExit(f"No news rows built from {NEWS_DIR}")
+        raise SystemExit(f"No news rows built from {NEWS_RAW_DIR}")
 
     df = df.drop_duplicates(subset=["ticker", "article_id"])
     df["ingested_at"] = datetime.now(timezone.utc)
     df = df.sort_values(["ticker", "published_at"]).reset_index(drop=True)
-    df.to_parquet(OUT_FILE, index=False)
+    df.to_parquet(NEWS_FILE, index=False)
 
-    logger.info("Saved %s articles to %s", len(df), OUT_FILE)
-    print(f"Saved {len(df)} articles to {OUT_FILE}")
+    logger.info("Saved %s articles to %s", len(df), NEWS_FILE)
+    print(f"Saved {len(df)} articles to {NEWS_FILE}")
     print(df.groupby("ticker").size().to_string())
 
 

@@ -25,12 +25,11 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.prompt import build_forecast_prompt
+from stock_intelligence.config import EMBED_MODEL, SAMPLE_DIR
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.rag import retrieve_news as retrieval
-from stock_intelligence.rag.index import MODEL_NAME, build_index, news_documents
+from stock_intelligence.rag.index import build_index, news_documents
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-SAMPLE = BASE_DIR / "data" / "sample"
 QUERY = "{ticker} company news earnings"
 
 
@@ -77,7 +76,7 @@ def show_metrics(prices: pd.DataFrame, ticker: str, date: str) -> dict[str, str]
 
 def show_news(news: pd.DataFrame, ticker: str, date: str, k: int) -> pd.DataFrame:
     section(f"3. Retrieved news for {ticker}: top {k}, published in [{date} - 30 days, {date})")
-    model = SentenceTransformer(MODEL_NAME)
+    model = SentenceTransformer(EMBED_MODEL)
     with tempfile.TemporaryDirectory() as tmp:
         n = build_index(news_documents(news), Path(tmp) / "news_lancedb", model)
         print(f"(built a temporary index of {n} sample headlines)")
@@ -116,9 +115,9 @@ def main() -> None:
     parser.add_argument("--llm", action="store_true", help="Also call the configured LLM")
     args = parser.parse_args()
 
-    prices = pd.read_parquet(SAMPLE / "prices.parquet")
-    news = pd.read_parquet(SAMPLE / "news.parquet")
-    forecasts = pd.read_parquet(SAMPLE / "forward_forecasts.parquet")
+    prices = pd.read_parquet(SAMPLE_DIR / "prices.parquet")
+    news = pd.read_parquet(SAMPLE_DIR / "news.parquet")
+    forecasts = pd.read_parquet(SAMPLE_DIR / "forward_forecasts.parquet")
     if args.ticker not in set(news["ticker"]):
         raise SystemExit(f"{args.ticker} is not in the sample (available: {sorted(set(news['ticker']))})")
 
@@ -132,7 +131,7 @@ def main() -> None:
 
     if args.llm:
         from stock_intelligence.agent.forecast import run_forecast  # needs an LLM provider
-        from stock_intelligence.llm.call import MODEL_NAME as LLM_MODEL
+        from stock_intelligence.llm.call import EMBED_MODEL as LLM_MODEL
 
         section(f"5. Live forecast from {LLM_MODEL}")
         forecast = run_forecast(args.ticker, args.date, hits, metrics)

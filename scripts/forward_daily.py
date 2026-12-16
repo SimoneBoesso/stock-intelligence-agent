@@ -20,10 +20,8 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
-from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-SCRIPTS = BASE_DIR / "scripts"
+from stock_intelligence.config import BASE_DIR, SCRIPTS_DIR
 
 
 def run(cmd: list[str]) -> None:
@@ -73,24 +71,24 @@ def main() -> None:
 
     if not args.skip_news:
         # Finnhub raw → parquet (overwrite)
-        run([py, str(SCRIPTS / "download_news.py")])
-        run([py, str(SCRIPTS / "transform_news.py")])
+        run([py, str(SCRIPTS_DIR / "download_news.py")])
+        run([py, str(SCRIPTS_DIR / "transform_news.py")])
         # GDELT articles already on disk → append parquet (no download)
-        run([py, str(SCRIPTS / "transform_gdelt.py")])
-        run([py, str(SCRIPTS / "build_news_index.py")])
+        run([py, str(SCRIPTS_DIR / "transform_gdelt.py")])
+        run([py, str(SCRIPTS_DIR / "build_news_index.py")])
 
     if not args.skip_prices:
-        run([py, str(SCRIPTS / "download_prices.py")])
-        run([py, str(SCRIPTS / "transform.py")])
-        run([py, str(SCRIPTS / "build_labels.py")])
+        run([py, str(SCRIPTS_DIR / "download_prices.py")])
+        run([py, str(SCRIPTS_DIR / "transform.py")])
+        run([py, str(SCRIPTS_DIR / "build_labels.py")])
 
     if not args.skip_resolve:
-        run([py, str(SCRIPTS / "forward_resolve.py")])
+        run([py, str(SCRIPTS_DIR / "forward_resolve.py")])
 
     if not args.skip_log:
         log_cmd = [
             py,
-            str(SCRIPTS / "forward_log.py"),
+            str(SCRIPTS_DIR / "forward_log.py"),
             "--k",
             str(args.k),
             "--sleep",
@@ -105,7 +103,7 @@ def main() -> None:
             run(log_cmd)
 
     if not args.skip_report:
-        run([py, str(SCRIPTS / "forward_report.py")])
+        run([py, str(SCRIPTS_DIR / "forward_report.py")])
 
     print("forward_daily done.", flush=True)
 

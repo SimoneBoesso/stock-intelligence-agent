@@ -4,31 +4,21 @@ from __future__ import annotations
 
 import argparse
 import logging
-from pathlib import Path
 
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.agent.forecast import run_forecast
+from stock_intelligence.config import EMBED_MODEL, PRICES_FILE, setup_logging
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.rag.retrieve_news import retrieve_news
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "run_forecast.log"
-EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
+    setup_logging("run_forecast")
     parser = argparse.ArgumentParser(description="Run a point-in-time LLM forecast")
     parser.add_argument("--ticker", default="AAPL")
     parser.add_argument("--date", required=True, help="Forecast date (YYYY-MM-DD)")

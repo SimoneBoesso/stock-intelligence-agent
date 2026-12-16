@@ -7,11 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from stock_intelligence.config import BENCHMARK, HORIZON_DAYS, SAMPLE_DIR
 from stock_intelligence.trading_days import next_trading_day
-
-SAMPLE_DIR = Path(__file__).resolve().parents[1] / "data" / "sample"
-BENCHMARK = "SPY"
-HORIZON = 30  # trading days, same as the label
 
 
 def load_closes(sample_dir: Path = SAMPLE_DIR) -> pd.DataFrame:
@@ -49,10 +46,10 @@ def forecast_window(closes: pd.DataFrame, ticker: str, forecast_date: str, befor
     if entry is None:
         return None
     pos = closes.index.get_loc(pd.Timestamp(entry))
-    window = closes[[ticker, BENCHMARK]].iloc[max(0, pos - before): pos + HORIZON + 1]
+    window = closes[[ticker, BENCHMARK]].iloc[max(0, pos - before): pos + HORIZON_DAYS + 1]
     out = window / closes[[ticker, BENCHMARK]].iloc[pos] - 1
     out.attrs["entry"] = pd.Timestamp(entry)
-    out.attrs["days_elapsed"] = min(HORIZON, len(closes) - 1 - pos)
+    out.attrs["days_elapsed"] = min(HORIZON_DAYS, len(closes) - 1 - pos)
     return out
 
 

@@ -14,14 +14,12 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
-from pathlib import Path
 
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-SCRIPTS = BASE_DIR / "scripts"
-SPY_FILE = BASE_DIR / "data" / "raw" / "prices" / "SPY.parquet"
-QUOTA_EXIT_CODE = 75  # same code forward_log.py uses when the LLM quota is gone
+from stock_intelligence.config import BASE_DIR, BENCHMARK, PRICES_RAW_DIR, QUOTA_EXIT_CODE, SCRIPTS_DIR
+
+SPY_FILE = PRICES_RAW_DIR / f"{BENCHMARK}.parquet"
 
 
 def trading_days(start: str, end: str) -> list[str]:
@@ -49,7 +47,7 @@ def main() -> None:
     for day in days:
         for ticker in tickers:
             cmd = [
-                py, str(SCRIPTS / "forward_log.py"),
+                py, str(SCRIPTS_DIR / "forward_log.py"),
                 "--date", day, "--ticker", ticker,
                 "--mode", "backfill",
                 "--k", str(args.k), "--sleep", str(args.sleep),

@@ -1,26 +1,17 @@
 import logging
-from pathlib import Path
 
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "load_dataset.log"
-PROCESSED_DIR = BASE_DIR / "data" / "processed"
+from stock_intelligence.config import FEATURES_FILE, LABELS_FILE, PROCESSED_DIR, setup_logging
+
 DEFAULT_SPLIT_DATE = "2023-01-01"
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
 def load_dataset() -> pd.DataFrame:
-    labels = pd.read_parquet(PROCESSED_DIR / "labels.parquet")
-    features = pd.read_parquet(PROCESSED_DIR / "features.parquet")
+    labels = pd.read_parquet(LABELS_FILE)
+    features = pd.read_parquet(FEATURES_FILE)
 
     labels["date"] = pd.to_datetime(labels["date"])
     features["date"] = pd.to_datetime(features["date"])
@@ -52,6 +43,7 @@ def split_dataset(
 
 
 def main() -> None:
+    setup_logging("load_dataset")
     dataset = load_dataset()
     train, test = split_dataset(dataset, DEFAULT_SPLIT_DATE)
 

@@ -9,29 +9,18 @@ from __future__ import annotations
 import argparse
 import logging
 from datetime import datetime, timezone
-from pathlib import Path
 
 import pandas as pd
 
+from stock_intelligence.config import FORECASTS_FILE, LABELS_FILE, PRICES_FILE, setup_logging
 from stock_intelligence.trading_days import next_trading_day
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-FORECASTS_FILE = BASE_DIR / "data" / "processed" / "forward_forecasts.parquet"
-LABELS_FILE = BASE_DIR / "data" / "processed" / "labels.parquet"
-PRICES_FILE = BASE_DIR / "data" / "processed" / "prices.parquet"
-LOG_DIR = BASE_DIR / "logs"
-LOG_FILE = LOG_DIR / "forward_resolve.log"
 
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
+    setup_logging("forward_resolve")
     parser = argparse.ArgumentParser(description="Resolve forward forecasts against labels")
     parser.add_argument(
         "--re-resolve",

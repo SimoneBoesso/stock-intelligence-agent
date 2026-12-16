@@ -8,9 +8,7 @@ from uuid import uuid4
 
 import pandas as pd
 
-DEFAULT_REGISTRY = (
-    Path(__file__).resolve().parents[3] / "data" / "sample" / "experiments.csv"
-)
+from stock_intelligence.config import EXPERIMENTS_FILE
 
 
 def new_run_id() -> str:
@@ -28,7 +26,7 @@ def log_experiment(
     preds_path: str | None = None,
     notes: str = "",
     extra: dict | None = None,
-    registry_path: Path | str = DEFAULT_REGISTRY,
+    registry_path: Path | str = EXPERIMENTS_FILE,
 ) -> Path:
     """Append one experiment row to the CSV registry."""
     path = Path(registry_path)
