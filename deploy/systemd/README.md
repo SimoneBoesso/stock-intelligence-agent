@@ -12,8 +12,8 @@ parte alla prima accensione successiva.
 4. **Previsioni nuove:** ne registra due per ticker (`news` e `news_metrics`). Quelle già fatte per quella data si saltano.
 5. **Report:** stampa i risultati fino a oggi.
 
-Il primo passo che fallisce ferma il job. Una singola previsione non riuscita invece non lo ferma:
-compare come `FAIL` nell'output. Rilanciare il job è sicuro: non crea duplicati.
+Il primo passo che fallisce ferma il job. Solo le previsioni proseguono con gli altri ticker: se ne manca
+qualcuna, il job finisce con `ERROR: forecasts missing for …`. Rilanciarlo è sicuro: non crea duplicati.
 
 GDELT non viene più scaricato: forniva circa l'1% delle notizie recuperate e il suo limite di richieste
 (HTTP 429) costava fino a 15 minuti a lancio. Per aggiornarlo a mano c'è `scripts/pipeline/download_gdelt.py`.
@@ -40,7 +40,7 @@ Opzionale, per farlo girare anche senza login: `sudo loginctl enable-linger $USE
 ```bash
 systemctl --user list-timers                    # prossimo lancio
 systemctl --user status forward-daily.service   # esito dell'ultimo
-tail -50 logs/forward_daily.out                 # finito bene: "forward_daily done." e nessun FAIL
+tail -50 logs/forward_daily.out                 # finito bene: ultima riga "forward_daily done."
 systemctl --user start forward-daily.service    # lancio a mano
 ```
 
@@ -49,6 +49,7 @@ systemctl --user start forward-daily.service    # lancio a mano
 | `logs/forward_daily.out` | tutto quello che il job stampa, errori compresi |
 | `logs/<nome dello script>.log` | dettagli di un singolo passo, per esempio `logs/forward_log.log` |
 | `data/processed/forward_forecasts.parquet` | registro delle previsioni |
+| `data/processed/backups/` | una copia del registro per ogni giorno in cui viene scritto, le ultime 30 |
 
 ## Opzioni di `forward_daily.py`
 
@@ -61,8 +62,9 @@ systemctl --user start forward-daily.service    # lancio a mano
 
 ## Se qualcosa va storto
 
-- **Previsioni `FAIL`:** rilancia il job lo stesso giorno, fa solo quelle mancanti.
-- **Quota Groq finita:** le previsioni già fatte vengono salvate e il job si ferma. Se lo rilanci lo stesso giorno, fa solo quelle mancanti.
+- **Previsioni mancanti:** rilancia il job lo stesso giorno con `--skip-news --skip-prices --skip-resolve`: fa solo quelle che mancano.
+- **Quota Groq finita:** le previsioni già fatte vengono salvate e i ticker successivi saltati. Si recuperano come sopra.
+- **Registro rovinato:** copia l'ultimo file buono da `data/processed/backups/` sopra `forward_forecasts.parquet`.
 - **Giorni persi:** il lancio recuperato usa la data in cui parte, non quella saltata. I giorni mancanti si
   recuperano con `scripts/forward/backfill_forward.py` e restano separati dalle previsioni dal vivo.
 - **PC spento per settimane:** il download riparte dall'ultima news in archivio e segnala i giorni rimasti senza notizie.

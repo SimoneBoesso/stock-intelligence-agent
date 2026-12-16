@@ -42,6 +42,24 @@ def test_failure_of_a_required_step_stops_the_job(monkeypatch):
     assert "forward_log" not in run_job.steps
 
 
+@pytest.mark.parametrize(("code", "launched", "missing"), [(1, 2, "AAPL"), (75, 1, "AAPL, MSFT")])
+def test_missing_forecasts_end_the_job_with_an_error(monkeypatch, capsys, code, launched, missing):
+    steps = []
+
+    def fake_run(cmd, **kwargs):
+        steps.append(Path(cmd[1]).stem)
+        if steps[-1] == "forward_log" and "AAPL" in cmd:
+            raise subprocess.CalledProcessError(code, cmd)
+
+    monkeypatch.setattr(forward_daily.subprocess, "run", fake_run)
+    monkeypatch.setattr(sys, "argv", ["forward_daily.py", "--tickers", "AAPL,MSFT"])
+    with pytest.raises(SystemExit, match=f"missing for {missing}\\."):
+        forward_daily.main()
+    assert steps.count("forward_log") == launched  # quota gone (75): the next ticker would fail too
+    assert steps[-1] == "forward_report"
+    assert "forward_daily done." not in capsys.readouterr().out
+
+
 def test_backfill_launches_the_forecast_script(monkeypatch):
     launched = []
 

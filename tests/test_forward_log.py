@@ -48,10 +48,17 @@ def job(tmp_path, monkeypatch):
 
     def run(*args: str) -> pd.DataFrame:
         monkeypatch.setattr(sys, "argv", ["forward_log.py", "--date", DAY, "--sleep", "0", *args])
-        forward_log.main()
+        try:
+            forward_log.main()
+        except SystemExit as stop:
+            if stop.code != run.exit_code:
+                raise
+        else:
+            assert run.exit_code == 0
         return pd.read_parquet(registry)
 
     run.registry, run.fail, run.without_metrics, run.answer = registry, {}, set(), "up"
+    run.exit_code = 0
     return run
 
 
@@ -73,10 +80,10 @@ def test_rerun_never_touches_logged_forecasts(job):
 
 
 def test_rerun_adds_only_the_missing_forecast(job):
-    job.fail = {("MSFT", True): RuntimeError("bad reply")}
+    job.fail, job.exit_code = {("MSFT", True): RuntimeError("bad reply")}, 1  # a missing forecast is never silent
     first = job()
     assert len(first) == 3
-    job.fail, job.answer = {}, "down"
+    job.fail, job.exit_code, job.answer = {}, 0, "down"
     out = job()
     assert keys(out)[-1] == ("MSFT", DAY, "news_metrics") and len(out) == 4
     assert out["pred"].tolist() == ["up", "up", "up", "down"]
@@ -99,7 +106,7 @@ def test_quota_saves_what_is_done_and_exits_75(job):
 
 
 def test_missing_metrics_do_not_stop_the_news_series(job):
-    job.without_metrics = {"AAPL"}
+    job.without_metrics, job.exit_code = {"AAPL"}, 1
     out = job("--ticker", "AAPL")
     assert keys(out) == [("AAPL", DAY, "news")]
 

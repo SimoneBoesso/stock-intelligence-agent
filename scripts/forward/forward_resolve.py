@@ -16,6 +16,7 @@ from stock_intelligence.config import FORECASTS_FILE, LABELS_FILE, PRICES_FILE, 
 from stock_intelligence.forward.registry import with_defaults
 from stock_intelligence.forward.report import hit_rate_by_ticker
 from stock_intelligence.forward.resolve import resolve_forecasts
+from stock_intelligence.safe_write import save_with_backup
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +43,7 @@ def main() -> None:
         now=datetime.now(timezone.utc).isoformat(),
         re_resolve=args.re_resolve,
     )
-    forecasts.to_parquet(FORECASTS_FILE, index=False)
+    save_with_backup(forecasts, FORECASTS_FILE)
 
     print(f"Resolved {resolved} rows; still open {still_open} → {FORECASTS_FILE}")
     logger.info("resolved=%s open=%s", resolved, still_open)

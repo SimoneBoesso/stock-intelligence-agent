@@ -8,6 +8,7 @@ those same metrics, so LLM and baseline are always compared on identical rows.
 
 Appends to data/processed/forward_forecasts.parquet.
 Idempotent per (ticker, forecast_date, variant): skips rows that already exist.
+Exits 1 if some forecast failed (the others are saved), 75 if the LLM quota is gone.
 Resolve outcomes later with scripts/forward/forward_resolve.py (~30 trading days).
 """
 
@@ -39,6 +40,7 @@ from stock_intelligence.forward.registry import add_forecasts, is_logged, load_r
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 from stock_intelligence.rag.retrieve_news import retrieve_news
+from stock_intelligence.safe_write import save_with_backup
 
 VARIANTS = ["news", "news_metrics"]
 LLM_MODEL = getattr(llm_call, "MODEL_NAME", "openai/gpt-oss-20b")
@@ -86,6 +88,7 @@ def main() -> None:
     logreg = fit_logreg(features, pd.read_parquet(LABELS_FILE))
     new_rows: list[dict] = []
     quota_hit = False
+    n_failed = 0
 
     print(f"run_id={run_id} forecast_date={forecast_date} tickers={len(tickers)} mode={args.mode}")
 
@@ -107,6 +110,7 @@ def main() -> None:
         except Exception as e:
             logger.exception("FAIL %s: %s", ticker, e)
             print(f"FAIL {ticker}: {e}")
+            n_failed += len(todo)
             continue
 
         # Missing metrics must not stop the news-only series.
@@ -162,20 +166,25 @@ def main() -> None:
             except Exception as e:
                 logger.exception("FAIL %s %s: %s", ticker, variant, e)
                 print(f"FAIL {ticker} [{variant}]: {e}")
+                n_failed += 1
 
     if not new_rows:
         print(f"No new rows. Registry → {FORECASTS_FILE}")
         if quota_hit:
             raise SystemExit(QUOTA_EXIT_CODE)
+        if n_failed:
+            raise SystemExit(1)
         return
 
     add = pd.DataFrame(new_rows)
     out = add_forecasts(existing, add, replace=args.force)
-    out.to_parquet(FORECASTS_FILE, index=False)
+    save_with_backup(out, FORECASTS_FILE)
     print(f"Saved {len(add)} new forecasts (total {len(out)}) → {FORECASTS_FILE}")
     print("Resolve later: python scripts/forward/forward_resolve.py")
     if quota_hit:
         raise SystemExit(QUOTA_EXIT_CODE)
+    if n_failed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,8 @@ Pipeline order matters: ``transform_news`` overwrites news.parquet, then
 
 GDELT is no longer downloaded here: it supplied about 1% of the retrieved news, and
 its rate limit cost up to 15 minutes per run. ``download_gdelt.py`` still works by hand.
-Every step is required: the first failure stops the job.
+Every step is required: the first failure stops the job. Only the forecasts go on with the
+other tickers; if some are missing, the job ends with an error instead of "done".
 
 Example cron (weekdays 18:30 local, from repo root with venv):
 
@@ -21,7 +22,7 @@ import argparse
 import subprocess
 import sys
 
-from stock_intelligence.config import BASE_DIR, SCRIPTS_DIR
+from stock_intelligence.config import BASE_DIR, QUOTA_EXIT_CODE, SCRIPTS_DIR
 
 
 def run(cmd: list[str]) -> None:
@@ -85,6 +86,7 @@ def main() -> None:
     if not args.skip_resolve:
         run([py, str(SCRIPTS_DIR / "forward" / "forward_resolve.py")])
 
+    missing: list[str] = []  # tickers without all of today's forecasts
     if not args.skip_log:
         log_cmd = [
             py,
@@ -96,15 +98,21 @@ def main() -> None:
         ]
         if args.date:
             log_cmd.extend(["--date", args.date])
-        if tickers:
-            for ticker in tickers:
-                run([*log_cmd, "--ticker", ticker])
-        else:
-            run(log_cmd)
+        for i, ticker in enumerate(tickers or ["all"]):
+            try:
+                run([*log_cmd, "--ticker", ticker] if tickers else log_cmd)
+            except subprocess.CalledProcessError as e:
+                if e.returncode == QUOTA_EXIT_CODE:  # the next tickers would fail too
+                    missing += (tickers or ["all"])[i:]
+                    break
+                missing.append(ticker)
 
     if not args.skip_report:
         run([py, str(SCRIPTS_DIR / "forward" / "forward_report.py")])
 
+    if missing:
+        raise SystemExit(f"ERROR: forecasts missing for {', '.join(missing)}. Rerun today with "
+                         "--skip-news --skip-prices --skip-resolve: logged ones are kept.")
     print("forward_daily done.", flush=True)
 
 
