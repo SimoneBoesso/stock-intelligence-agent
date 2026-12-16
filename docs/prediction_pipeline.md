@@ -71,6 +71,8 @@ Calcolate per ticker dai prezzi giornalieri yfinance (chiusure aggiustate) in
 | `ret_5d` | close_t / close_t−5 − 1 | rendimento dell'ultima settimana di borsa |
 | `ret_21d` | close_t / close_t−21 − 1 | rendimento dell'ultimo mese di borsa |
 | `vol_21d` | deviazione standard dei `ret_1d` sugli ultimi 21 giorni | quanto si è mosso il titolo (rischio) |
+| `ex_ret_5d` | `ret_5d` del titolo − `ret_5d` di SPY | ha fatto meglio o peggio del mercato nell'ultima settimana? |
+| `ex_ret_21d` | `ret_21d` del titolo − `ret_21d` di SPY | ha fatto meglio o peggio del mercato nell'ultimo mese? |
 
 - **Quale giorno si usa:** `metrics_asof(ticker, D)` prende l'**ultima riga con
   data < D**. Di sabato o domenica è quindi la chiusura del venerdì.
@@ -80,7 +82,8 @@ Calcolate per ticker dai prezzi giornalieri yfinance (chiusure aggiustate) in
 - **Nel prompt** arrivano formattate come percentuali leggibili, per esempio
   `21-trading-day return: -3.84%` (`format_metrics`).
 
-Le metriche sono **assolute**: non sono confrontate con SPY (vedi §8).
+Le ultime due sono **relative a SPY**, come il target: dicono se il titolo
+sta già facendo meglio o peggio del mercato, non solo se sale o scende.
 
 ---
 
@@ -91,7 +94,7 @@ Per ogni (ticker, D) `forward_log.py` fa **due previsioni sulle stesse news**:
 | Variante | Cosa vede l'LLM |
 |---|---|
 | `news` | solo le 5 news |
-| `news_metrics` | le stesse 5 news + le 4 metriche |
+| `news_metrics` | le stesse 5 news + le 6 metriche |
 
 Confrontandole si capisce se le metriche aiutano. Se le metriche non ci sono,
 `news` si fa comunque e `news_metrics` fallisce senza essere salvata.
@@ -132,7 +135,7 @@ Confrontandole si capisce se le metriche aiutano. Se le metriche non ci sono,
 
 Serve solo come **termine di paragone**: l'LLM non la vede mai.
 
-- **Input:** le **stesse 4 metriche**, con lo stesso sfasamento di un giorno
+- **Input:** le **stesse 6 metriche**, con lo stesso sfasamento di un giorno
   (`lag_features`).
 - **Modello:** `StandardScaler` + `LogisticRegression`, allenato sulle label
   **prima del 2023-01-01** (`baseline.py`).
@@ -179,10 +182,10 @@ mostra:
 
 ## 8. Limiti noti
 
-- **Metriche assolute, target relativo:** l'LLM vede quanto è salito o sceso il
-  titolo, non quanto ha fatto rispetto a SPY. Tende a inseguire il trend.
-- **La logistica è quasi "sempre up":** la sua probabilità di up sta tra 0,52 e
-  0,56, quindi riproduce solo la frequenza delle label `up`.
+- **Le metriche relative a SPY sono state aggiunte il 2026-12-15:** le previsioni
+  `news_metrics` precedenti, se ce ne sono, hanno visto solo le 4 metriche assolute.
+- **La logistica è quasi "sempre up":** sui dati 2023–2026 prevede `up` nel 99%
+  dei casi (probabilità tra 0,45 e 0,58): le metriche di prezzo hanno pochissimo segnale per questo target.
 - **Previsioni non indipendenti:** finestre di 30 giorni che partono a un giorno
   di distanza si sovrappongono quasi del tutto. Molte previsioni consecutive
   valgono circa come una scommessa sola per ticker.

@@ -36,7 +36,7 @@ Next evaluation step (see [roadmap](roadmap_stock_intelligence.md), phase B): me
                     │                           │
           incremental news archive        daily prices
                     │                           │
-     bge-small embeddings → LanceDB     1/5/21-day returns, 21-day volatility
+     bge-small embeddings → LanceDB     returns, volatility, returns vs SPY
                     │                           │
    top-5 news with ticker = T and          closes < D only
    D − 30 days ≤ published_at < D               │
@@ -126,8 +126,7 @@ data/sample/              small committed sample used by the demo
 ## Limitations
 
 - **Small and correlated sample:** 3 tickers, overlapping 30-day windows.
-- **Absolute metrics, relative target:** the LLM sees raw returns, not returns vs SPY, and tends to extrapolate the recent trend.
-- **The logistic baseline is close to "always up":** its probability of `up` stays around 0.52–0.56.
+- **The logistic baseline is close to "always up":** on 2023–2026 data it predicts `up` 99% of the time (probability 0.45–0.58): the price metrics carry almost no signal for this target.
 - **Fixed retrieval query** (`"{TICKER} company news earnings"`): many near-duplicate commentary articles.
 - **Cited sources are not yet checked** against the retrieved news. This is planned as a code guardrail in the LangGraph agent.
 - **Free-tier limits:** Groq allows 100 requests per day per model; GDELT is heavily rate-limited; Finnhub returns no news for BRK-B.

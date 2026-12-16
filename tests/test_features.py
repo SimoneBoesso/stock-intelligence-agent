@@ -23,7 +23,7 @@ DAYS = pd.bdate_range("2026-07-01", periods=60)
 def prices() -> pd.DataFrame:
     rng = np.random.default_rng(0)
     frames = []
-    for ticker in ["AAPL", "MSFT"]:
+    for ticker in ["AAPL", "MSFT", "SPY"]:
         close = 100 * np.cumprod(1 + rng.normal(0, 0.01, len(DAYS)))
         frames.append(pd.DataFrame({"ticker": ticker, "date": DAYS.date, "close": close}))
     return pd.concat(frames, ignore_index=True)
@@ -66,10 +66,14 @@ def test_baseline_trains_on_what_the_agent_would_have_seen(prices):
 
 
 def test_metrics_reach_the_prompt_only_when_given():
-    metrics = {"metrics_asof": "2026-09-09", "ret_1d": 0.0123, "ret_5d": -0.02, "ret_21d": 0.1, "vol_21d": 0.015}
+    metrics = {
+        "metrics_asof": "2026-09-09", "ret_1d": 0.0123, "ret_5d": -0.02, "ret_21d": 0.1, "vol_21d": 0.015,
+        "ex_ret_5d": -0.01, "ex_ret_21d": 0.034,
+    }
     with_metrics = build_forecast_prompt("AAPL", "2026-09-10", pd.DataFrame(), format_metrics(metrics))
     assert "- 1-day return: +1.23%" in with_metrics
     assert "- as of close: 2026-09-09" in with_metrics
+    assert "- 21-trading-day return vs SPY (stock minus SPY): +3.40%" in with_metrics
     assert '"METRICS"' in with_metrics
 
     news_only = build_forecast_prompt("AAPL", "2026-09-10", pd.DataFrame())
@@ -84,3 +88,19 @@ def test_compare_paired_counts_only_disagreements():
     assert compare_paired(label, llm, logreg) == {
         "n": 4, "agree": 2, "only_llm_right": 1, "only_baseline_right": 1,
     }
+
+
+def test_relative_returns_are_stock_minus_spy(prices):
+    features = build_features(prices)
+    assert "SPY" not in set(features["ticker"])
+    day = DAYS[40]
+    closes = prices.assign(date=pd.to_datetime(prices["date"])).pivot(index="date", columns="ticker", values="close")
+    window = closes.loc[:day].iloc[[-22, -1]]  # close 21 trading days ago and on `day`
+    ret = window.iloc[1] / window.iloc[0] - 1
+    row = features[(features["ticker"] == "AAPL") & (pd.to_datetime(features["date"]) == day)].iloc[0]
+    assert row["ex_ret_21d"] == pytest.approx(ret["AAPL"] - ret["SPY"])
+
+
+def test_features_require_the_benchmark(prices):
+    with pytest.raises(ValueError, match="SPY"):
+        build_features(prices[prices["ticker"] != "SPY"])
