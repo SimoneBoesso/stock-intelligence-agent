@@ -31,8 +31,9 @@ def run_forecast(
     news_df: pd.DataFrame,
     metrics: dict | None = None,
     max_retries: int = 1,
+    filings_df: pd.DataFrame | None = None,
 ) -> Forecast:
-    prompt = build_forecast_prompt(ticker, forecast_date, news_df, metrics)
+    prompt = build_forecast_prompt(ticker, forecast_date, news_df, metrics, filings_df)
     last_error: Exception | None = None
 
     for attempt in range(max_retries + 1):

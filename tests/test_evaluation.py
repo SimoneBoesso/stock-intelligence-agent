@@ -54,3 +54,49 @@ def test_score_uses_the_same_complete_rows_for_every_arm():
 
 def test_score_without_labels_is_empty():
     assert score(make_preds().assign(label=None)) == {}
+
+
+# --- ranking (rank IC, top-bottom spread) ---
+def test_p_up_turns_direction_and_confidence_into_one_score():
+    from stock_intelligence.evaluation.scoring import p_up
+
+    out = p_up(pd.Series(["up", "down", "up"]), pd.Series([0.8, 0.7, 0.55]))
+    assert out.round(2).tolist() == [0.8, 0.3, 0.55]
+
+
+def test_rank_ic_sees_a_good_order_that_hit_rate_misses():
+    from stock_intelligence.evaluation.scoring import rank_scores, summarize_ranks
+
+    # the 4-stock example of the docs: order almost right (B and C swapped), hit rate 50%
+    rows = pd.DataFrame({"date": ["d"] * 4, "excess_ret": [0.05, -0.01, 0.02, -0.04]})
+    per_date = rank_scores(rows, pd.Series([0.8, 0.6, 0.4, 0.1]))
+    assert per_date.loc[0, "ic"] == pytest.approx(0.8)
+    assert per_date.loc[0, "spread"] == pytest.approx(0.05 - (-0.04))  # top 20% vs bottom 20%
+    flipped = rank_scores(rows, pd.Series([0.1, 0.4, 0.6, 0.8]))
+    assert flipped.loc[0, "ic"] == pytest.approx(-0.8)
+    r = summarize_ranks("x", pd.concat([per_date, flipped]))
+    assert r.ic_mean == pytest.approx(0.0) and r.dates == 2 and r.share_positive == 0.5
+
+
+def test_dates_with_a_constant_score_are_skipped():
+    from stock_intelligence.evaluation.scoring import rank_scores
+
+    rows = pd.DataFrame({"date": ["d"] * 3, "excess_ret": [0.01, 0.02, 0.03]})
+    assert rank_scores(rows, pd.Series([0.5, 0.5, 0.5])).empty
+
+
+def test_newey_west_t_is_the_usual_t_without_lags_and_smaller_with_overlap():
+    import numpy as np
+
+    from stock_intelligence.evaluation.scoring import newey_west_t
+
+    x = pd.Series([0.1, 0.12, 0.09, -0.02, -0.01, 0.0, 0.08, 0.1, 0.07, -0.03])
+    plain = x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))
+    assert newey_west_t(x, 0) == pytest.approx(plain)
+    assert abs(newey_west_t(x, 2)) < abs(plain)  # neighbours move together: less evidence
+
+
+def test_overlap_lags():
+    from scripts.evaluation.eval_independent import overlap_lags
+
+    assert overlap_lags(30) == 0 and overlap_lags(10) == 2 and overlap_lags(1) == 29

@@ -59,6 +59,20 @@ Queste regole sono coperte da test:
 **In pratica:** l'agente riceve le 5 news più "somiglianti" a
 *company news earnings* tra quelle uscite nell'ultimo mese.
 
+**Versioni del retrieval** (`--retrieval`, salvata in `retrieval_version`):
+
+| Versione | Cosa vede l'LLM |
+|---|---|
+| `v1-vector` (default) | quanto descritto sopra |
+| `v2-hybrid` | 5 news da ricerca vettoriale + BM25 (parole chiave) fuse con RRF, senza titoli quasi uguali |
+| `v3-hybrid-filings` | le news di `v2-hybrid` + i 2 migliori blocchi di filing SEC (item degli 8-K e comunicato, MD&A di 10-Q/10-K) accettati dalla SEC negli ultimi 100 giorni, in una sezione a parte del prompt |
+
+Per i filing l'istante di pubblicazione è l'ora di accettazione SEC
+(`acceptanceDateTime`, UTC), non la data del filing: un 8-K accettato alle 22:00
+non entra nella previsione di quel giorno. Le versioni si confrontano sulle
+stesse righe: `scripts/evaluation/eval_retrieval.py` misura il retrieval da solo
+(NDCG@5), `eval_independent.py --retrieval ...` l'effetto sulle previsioni.
+
 ### 3.2 Metriche di prezzo (features)
 
 Calcolate in `features.py`, per ticker, dai prezzi giornalieri yfinance (chiusure aggiustate) in
@@ -155,8 +169,8 @@ previsione salvata non viene mai sostituita, tranne quando la si rifà con `--fo
 |---|---|
 | Chiave | `ticker`, `forecast_date`, `variant` |
 | Modalità | `mode`: `forward` (fatta in tempo reale) o `backfill` (ricostruita dopo) |
-| Previsione | `pred`, `confidence`, `rationale`, `sources`, `n_news` |
-| Contesto | `embed_model`, `llm_model`, `k`, metriche, `logreg_pred`, `logreg_p_up` |
+| Previsione | `pred`, `confidence`, `rationale`, `sources`, `n_news`, `n_filings` |
+| Contesto | `embed_model`, `llm_model`, `k`, `retrieval_version`, metriche, `logreg_pred`, `logreg_p_up` |
 | Esito | `label`, `correct`, `resolved_at_utc` |
 
 **La label** (`labels.py`):
@@ -178,6 +192,89 @@ mostra:
 - "sempre up" sulle stesse righe;
 - il confronto con la logistica.
 
+### 7.1 Come misuriamo: hit rate e classifica (rank IC)
+
+**Il target non cambia.** È sempre il rendimento a 30 giorni di borsa meno quello
+di SPY (`excess_ret`). Cambia solo come si misura se il modello ci prende.
+
+| | Hit rate | Rank IC |
+|---|---|---|
+| Cosa usa del target | solo il segno (`up`/`down`) | il valore (+5%, −1%…) |
+| Cosa usa della previsione | solo `up`/`down` | `up`/`down` **e** la fiducia |
+| Domanda a cui risponde | "il titolo batterà SPY?" | "quali titoli andranno meglio degli altri?" |
+
+**Perché l'hit rate da solo non basta:**
+1. **Dipende da com'è andato il mercato quel mese.** Se 16 titoli su 20 battono
+   SPY, chi dice sempre `up` fa 80% senza sapere niente. Per questo "sempre up"
+   è così difficile da battere.
+2. **Tutti gli errori pesano uguale.** Indovinare un +0,1% vale come indovinare
+   un +15%; un `up` con fiducia 0,9 vale come uno con fiducia 0,51.
+3. **Non misura quello che serve a chi investe**: scegliere i titoli migliori
+   tra quelli disponibili.
+
+**Come si calcola la classifica** (`evaluation/scoring.py`):
+1. Ogni previsione diventa un punteggio da 0 a 1 (`p_up`): `up` con fiducia c → c,
+   `down` con fiducia c → 1 − c. Più alto = "andrà meglio".
+2. A ogni data si ordinano i 20 titoli per punteggio e, a parte, per `excess_ret`
+   realizzato.
+3. **Rank IC** = correlazione di Spearman tra le due classifiche: +1 identiche,
+   0 nessun legame (caso), −1 una il contrario dell'altra. In finanza già 0,05
+   di media è considerato utile.
+4. Si fa la media sulle date. Accanto: la `t` (media / errore standard; circa 2 o
+   più = difficilmente è fortuna), la quota di date con IC positivo e lo
+   **spread top–bottom 20%**: rendimento in eccesso medio dei primi 4 titoli
+   della classifica meno quello degli ultimi 4.
+
+**Esempio con 4 titoli**
+
+| Titolo | Previsione LLM | Punteggio | Risultato vero |
+|---|---|---|---|
+| A | up, fiducia 0,8 | 0,8 | +5% |
+| B | up, fiducia 0,6 | 0,6 | −1% |
+| C | down, fiducia 0,6 | 0,4 | +2% |
+| D | down, fiducia 0,9 | 0,1 | −4% |
+
+Classifica dell'LLM: A, B, C, D. Classifica vera: A, C, B, D. Ha scambiato solo
+B e C, quindi **rank IC = 0,8**. Eppure l'hit rate è **50%** (sbaglia B e C):
+l'hit rate dice "come una moneta", la classifica dice "quasi perfetta".
+Questo esempio è anche un test (`tests/test_evaluation.py`).
+
+**Date ravvicinate (`--step 10`).** Con 30 giorni tra una data e l'altra le
+finestre non si sovrappongono e le date sono ~7 in un anno. Con `--step 10` sono
+~21, ma la finestra di una data condivide 20 giorni con le 2 successive: i loro
+risultati si muovono insieme. Per questo la `t` del rank IC usa l'errore
+standard di Newey-West (tiene conto delle 2 date vicine), mentre IC 95%
+dell'hit rate e McNemar, che contano ogni riga come indipendente, diventano
+troppo ottimisti: lo script lo segnala. Le date con `--step 10` includono tutte
+quelle con `--step 30`, quindi i risultati a 30 giorni restano ricalcolabili.
+
+`eval_independent.py` stampa entrambe le misure. La logistica ha il suo
+punteggio (`logreg_p_up`); "sempre up" non ha classifica (punteggio costante).
+
+### 7.2 Risultati della fase B (2026-12-21)
+
+140 previsioni: 20 ticker × 7 date distanziate di 30 giorni di borsa (nessuna
+sovrapposizione), `openai/gpt-oss-20b` su Groq, retrieval `v1-vector`.
+
+| Variante | Hit rate [IC 95%] | vs sempre up (McNemar) | Rank IC (t) | Top−bottom 20% |
+|---|---|---|---|---|
+| sempre up | 50,7% [42,5, 58,9] | – | – | – |
+| logistica | 50,7% | – | +0,04 (0,3) | +0,1% |
+| LLM solo news | 47,1% [39,1, 55,4] | p = 0,44 | −0,12 (−2,1) | −4,0% |
+| LLM news + metriche | 44,3% [36,3, 52,6] | p = 0,29 | −0,08 (−0,7) | −3,1% |
+
+- Nessuna variante LLM batte "sempre up" sull'hit rate.
+- La classifica dell'LLM con sole news è **al contrario**: i titoli che mette in
+  cima vanno in media peggio di quelli in fondo (IC negativo in 5 date su 7).
+  Ipotesi: le news dei 30 giorni prima sono già nel prezzo e il titolo tende a
+  invertire (reversal). Con 7 date è un indizio, non una prova: va verificato
+  su date nuove prima di usarlo (girare il segno dopo averlo visto sarebbe
+  scegliere la regola guardando il risultato).
+- **Retrieval `v2-hybrid`** (stesse 140 righe): news più pertinenti (NDCG@5
+  0,636 → 0,697 su etichette di rilevanza) ma previsioni non migliori: solo news
+  40,7% (vs v1: p = 0,078), news + metriche 44,3%; rank IC −0,14 e −0,12.
+  Migliorare il retrieval non basta a migliorare la previsione.
+
 ---
 
 ## 8. Limiti noti
@@ -189,8 +286,11 @@ mostra:
 - **Previsioni non indipendenti:** finestre di 30 giorni che partono a un giorno
   di distanza si sovrappongono quasi del tutto. Molte previsioni consecutive
   valgono circa come una scommessa sola per ticker.
-- **Query fissa e news ripetitive:** giorni vicini vedono quasi le stesse news,
-  quasi tutte commenti di Yahoo Finance.
+- **News ripetitive:** giorni vicini vedono quasi le stesse news, quasi tutte di
+  Yahoo Finance (82% con `v1-vector`). `v2-hybrid` le rende più varie ma non
+  migliora la previsione (7.2).
 - **Confidenza non calibrata:** le previsioni più "sicure" non sono più precise.
+- **Poche date per la classifica:** il rank IC medio si basa su 7 date; per
+  conclusioni solide servono più date o più titoli.
 - **Fonti non verificate:** Pydantic controlla che ci sia una fonte, non che sia
   tra le news recuperate.

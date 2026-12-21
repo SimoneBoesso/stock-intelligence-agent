@@ -28,13 +28,28 @@ def fetch_ticker_ciks(tickers: list[str], user_agent: str) -> dict[str, str]:
 
 
 def filing_rows(ticker: str, submissions: dict) -> list[dict]:
-    """Rows of the filings table: recent 10-K, 10-Q and 8-K."""
+    """Rows of the filings table: recent 10-K, 10-Q and 8-K.
+
+    ``accepted_at`` is the moment the SEC accepted the filing (UTC): the time from
+    which it is public, used for point-in-time retrieval. ``items`` lists the 8-K items.
+    """
     recent = submissions["filings"]["recent"]
     cik = f"{int(submissions['cik']):010d}"
-    columns = zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent["primaryDocument"])
+    n = len(recent["form"])
+    accepted = recent.get("acceptanceDateTime", [None] * n)
+    items = recent.get("items", [""] * n)
+    columns = zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent["primaryDocument"],
+                  accepted, items)
     return [
         {"ticker": ticker, "cik": cik, "form": form, "filed_at": filed_at,
-         "accession_number": accession_number, "primary_document": primary_document}
-        for form, filed_at, accession_number, primary_document in columns
+         "accession_number": accession_number, "primary_document": primary_document,
+         "accepted_at": accepted_at, "items": item_list or ""}
+        for form, filed_at, accession_number, primary_document, accepted_at, item_list in columns
         if form in ALLOWED_FORMS
     ]
+
+
+def filing_url(cik: str, accession_number: str, primary_document: str) -> str:
+    """Public URL of the filing's main document on sec.gov."""
+    return (f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/"
+            f"{accession_number.replace('-', '')}/{primary_document}")

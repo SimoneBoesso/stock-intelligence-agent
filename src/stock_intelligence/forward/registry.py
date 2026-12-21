@@ -21,8 +21,10 @@ def load_registry(path: Path) -> pd.DataFrame:
 
 
 def with_defaults(forecasts: pd.DataFrame) -> pd.DataFrame:
-    """Rows older than the ``mode`` / ``variant`` columns are live, news-only forecasts."""
+    """Rows older than the ``mode`` / ``variant`` / ``retrieval_version`` columns are live,
+    news-only forecasts made with the original vector retrieval."""
     out = _fill(_fill(forecasts.copy(), "mode", "forward"), "variant", "news")
+    out = _fill(out, "retrieval_version", "v1-vector")
     if "logreg_pred" not in out.columns:
         out["logreg_pred"] = pd.NA
     return out

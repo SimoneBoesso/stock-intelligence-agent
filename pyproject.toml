@@ -18,6 +18,7 @@ dependencies = [
   "lancedb",
   "pydantic",
   "openai",
+  "edgartools",  # SEC filings text (scripts/pipeline/download_filings.py)
 ]
 
 [project.optional-dependencies]

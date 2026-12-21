@@ -19,8 +19,12 @@ def check_request(forecast: Forecast, ticker: str, forecast_date: str) -> list[s
     return problems
 
 
-def check_sources(forecast: Forecast, news: pd.DataFrame, has_metrics: bool) -> list[str]:
+def check_sources(
+    forecast: Forecast, news: pd.DataFrame, has_metrics: bool, filings: pd.DataFrame | None = None
+) -> list[str]:
     allowed = set() if news.empty else set(news["url"])
+    if filings is not None and not filings.empty:
+        allowed |= set(filings["url"])
     if has_metrics:
         allowed.add("METRICS")
     return [f"unknown_source: {s}" for s in forecast.sources if s not in allowed]

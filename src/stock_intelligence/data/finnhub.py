@@ -18,9 +18,14 @@ MAX_RETRIES = 5
 GAP_WEEKDAYS = 3  # consecutive weekdays without news that count as a hole
 
 
+def finnhub_symbol(ticker: str) -> str:
+    """Finnhub writes share classes with a dot (BRK.B); yfinance and our data use a dash (BRK-B)."""
+    return ticker.replace("-", ".")
+
+
 def fetch(ticker: str, start: date, end: date, api_key: str) -> list[dict]:
     """One request, with backoff on 429 rate limits."""
-    params = {"symbol": ticker, "from": start.isoformat(), "to": end.isoformat(), "token": api_key}
+    params = {"symbol": finnhub_symbol(ticker), "from": start.isoformat(), "to": end.isoformat(), "token": api_key}
     for attempt in range(1, MAX_RETRIES + 1):
         response = requests.get(URL, params=params, timeout=30)
         if response.status_code == 429:

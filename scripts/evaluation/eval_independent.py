@@ -29,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import math
 import time
 from pathlib import Path
 
@@ -47,13 +48,26 @@ from stock_intelligence.config import (
     QUOTA_EXIT_CODE,
     load_universe,
 )
-from stock_intelligence.evaluation.scoring import calibration, compare_arms, complete_rows, score_arms
+from stock_intelligence.evaluation.scoring import (
+    calibration,
+    compare_arms,
+    complete_rows,
+    p_up,
+    rank_scores,
+    score_arms,
+    summarize_ranks,
+)
 from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.labels import find_outcomes
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
-from stock_intelligence.rag.retrieve_news import retrieve_news
+from stock_intelligence.rag.retrieve_news import (
+    DEFAULT_RETRIEVAL,
+    RETRIEVAL_VERSIONS,
+    retrieve_filings_for_forecast,
+    retrieve_for_forecast,
+)
 
 BASELINES = ["always_up", "logreg"]
 LLM_ARMS = {"llm_news": False, "llm_news_metrics": True}  # arm -> uses metrics
@@ -87,24 +101,29 @@ def failed_rows(preds: pd.DataFrame) -> pd.Series:
 
 
 def forecast_one(
-    ticker: str, date: str, features: pd.DataFrame, logreg, embedder, k: int, sleep: float
+    ticker: str, date: str, features: pd.DataFrame, logreg, embedder, k: int, sleep: float,
+    retrieval: str = DEFAULT_RETRIEVAL,
 ) -> dict:
     """All arms for one (ticker, date). Raises DailyLimitError if the LLM quota is gone."""
-    row: dict = {"ticker": ticker, "date": date, "llm_model": llm_call.MODEL_NAME, "k": k}
+    row: dict = {"ticker": ticker, "date": date, "llm_model": llm_call.MODEL_NAME, "k": k,
+                 "retrieval_version": retrieval}
     metrics = metrics_asof(features, ticker, date)  # ValueError if missing/stale
     pred, p_up = predict_logreg(logreg, metrics)
     row.update({**metrics, "pred_logreg": pred, "logreg_p_up": p_up, "pred_always_up": "up"})
 
-    news = retrieve_news(model=embedder, ticker=ticker, query=f"{ticker} company news earnings",
-                         current_date=date, top_k=k)
+    news = retrieve_for_forecast(model=embedder, ticker=ticker, current_date=date, top_k=k, version=retrieval)
     row["n_news"] = len(news)
+    filings = retrieve_filings_for_forecast(model=embedder, ticker=ticker, current_date=date, version=retrieval)
+    if filings is not None:
+        row["n_filings"] = len(filings)
     if not news.empty:
         row["news_newest"] = str(news["published_at"].max())
         row["news_oldest"] = str(news["published_at"].min())
 
     for arm, with_metrics in LLM_ARMS.items():
         try:
-            forecast = run_forecast(ticker, date, news, format_metrics(metrics) if with_metrics else None)
+            forecast = run_forecast(ticker, date, news, format_metrics(metrics) if with_metrics else None,
+                                    filings_df=filings)
             row[f"pred_{arm}"] = forecast.direction.value
             row[f"conf_{arm}"] = float(forecast.confidence)
             row[f"rationale_{arm}"] = forecast.rationale
@@ -133,6 +152,11 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
     embedder = SentenceTransformer(EMBED_MODEL)
 
     done = load_done(out_path)
+    if not done.empty:
+        used = set(done.get("retrieval_version", pd.Series(dtype=object)).fillna("v1-vector"))
+        if used - {args.retrieval}:
+            raise SystemExit(f"{out_path.name} was made with retrieval {sorted(used)}, not {args.retrieval}: "
+                             "use another --name so the two versions are not mixed")
     failed = failed_rows(done)
     if failed.any():
         print(f"Retrying {failed.sum()} forecasts that failed in an earlier run")
@@ -154,7 +178,7 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
                       f"Saved {n_done}/{total} forecasts; rerun tomorrow, after the daily job, to resume.")
                 return False, n_new + len(new_rows)
             try:
-                row = forecast_one(ticker, date, features, logreg, embedder, args.k, args.sleep)
+                row = forecast_one(ticker, date, features, logreg, embedder, args.k, args.sleep, args.retrieval)
             except DailyLimitError as e:
                 print(f"QUOTA at {date} {ticker}: {e}. Saving and stopping; rerun later to resume.")
                 save(out_path, done, new_rows)
@@ -184,12 +208,29 @@ def save(path: Path, done: pd.DataFrame, new_rows: list[dict]) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- scoring
 def attach_labels(preds: pd.DataFrame, labels: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
+    """Add the outcome of each forecast: ``label`` (up/down) and ``excess_ret`` (the same
+    30-day return vs SPY, as a number; the ranking scores use it)."""
     outcomes = find_outcomes(preds["ticker"], preds["date"], labels, prices["date"])
-    return preds.assign(label_date=[day for day, _ in outcomes], label=[label for _, label in outcomes])
+    out = preds.assign(label_date=[day for day, _ in outcomes], label=[label for _, label in outcomes])
+    if "excess_ret" in labels.columns:
+        rets = labels.assign(label_date=pd.to_datetime(labels["date"]).dt.strftime("%Y-%m-%d"))
+        rets = rets.drop_duplicates(subset=["ticker", "label_date"])[["ticker", "label_date", "excess_ret"]]
+        out = out.drop(columns=["excess_ret"], errors="ignore").merge(rets, on=["ticker", "label_date"], how="left")
+    return out
 
 
-def score(preds: pd.DataFrame) -> dict[str, float]:
-    """Print the scores and return them as one flat row for the experiment registry."""
+def overlap_lags(step: int, horizon: int = HORIZON_DAYS) -> int:
+    """How many following forecast dates share part of a date's 30-day outcome window."""
+    return max(0, math.ceil(horizon / step) - 1)
+
+
+def score(preds: pd.DataFrame, lags: int = 0) -> dict[str, float]:
+    """Print the scores and return them as one flat row for the experiment registry.
+
+    ``lags`` > 0 means that the outcome windows of nearby dates overlap: the rank IC
+    t-statistic is then corrected (Newey-West), while the hit-rate CI and McNemar
+    tests, which count every row as independent, are too optimistic.
+    """
     llm_arms = list(LLM_ARMS)
     arms = [*BASELINES, *llm_arms]
     usable = complete_rows(preds, arms)
@@ -198,6 +239,9 @@ def score(preds: pd.DataFrame) -> dict[str, float]:
         return {}
     print(f"Base rate up: {(usable['label'] == 'up').mean():.3f}   "
           f"dates: {usable['date'].nunique()}   tickers: {usable['ticker'].nunique()}\n")
+    if lags:
+        print(f"NOTE: outcome windows overlap ({lags} neighbouring dates): the hit-rate CI and McNemar p\n"
+              "below treat rows as independent and are too optimistic. The rank IC t is corrected.\n")
 
     results: dict[str, float] = {}
     print(f"{'arm':18s} {'hit':>6s} {'95% CI':>15s} {'bal.acc':>8s} {'%up':>6s}")
@@ -211,6 +255,17 @@ def score(preds: pd.DataFrame) -> dict[str, float]:
         print(f"  {c.arm:17s} vs {c.baseline:9s}: disagree={c.disagree:3d}  llm_right={c.arm_right:3d}  "
               f"{c.baseline}_right={c.baseline_right:3d}  McNemar p={c.p_value:.3f}")
         results[f"{c.arm}_vs_{c.baseline}_p"] = c.p_value
+
+    if "excess_ret" in usable.columns:
+        print("\nRanking on each date (same target, as a number; 0 = no skill):")
+        print(f"  {'arm':18s} {'rank IC':>8s} {'t':>6s} {'IC>0':>6s} {'top-bottom 20%':>15s}")
+        ranked = {"logreg": usable["logreg_p_up"]} if "logreg_p_up" in usable.columns else {}
+        ranked |= {arm: p_up(usable[f"pred_{arm}"], usable[f"conf_{arm}"]) for arm in llm_arms}
+        for arm, arm_score in ranked.items():
+            r = summarize_ranks(arm, rank_scores(usable, arm_score), lags=lags)
+            print(f"  {r.arm:18s} {r.ic_mean:8.3f} {r.ic_t:6.2f} {r.share_positive:6.2f} {r.spread:+15.2%}")
+            results[f"{arm}_rank_ic"] = r.ic_mean
+            results[f"{arm}_spread"] = r.spread
 
     print("\nCalibration (hit rate by stated confidence):")
     for arm in llm_arms:
@@ -226,6 +281,8 @@ def main() -> None:
     parser.add_argument("--step", type=int, default=HORIZON_DAYS, help="Trading days between forecast dates")
     parser.add_argument("--tickers", default=None, help="Comma-separated (default: full universe)")
     parser.add_argument("--k", type=int, default=5)
+    parser.add_argument("--retrieval", choices=RETRIEVAL_VERSIONS, default=DEFAULT_RETRIEVAL,
+                        help=f"News retrieval version (default: {DEFAULT_RETRIEVAL})")
     parser.add_argument("--sleep", type=float, default=1.0)
     parser.add_argument("--max-calls", type=int, default=GROQ_MAX_CALLS if llm_call.PROVIDER == "groq" else None,
                         help="Stop before sending more LLM requests than this (default: 80 on Groq, no cap on Ollama)")
@@ -242,7 +299,7 @@ def main() -> None:
             raise SystemExit(QUOTA_EXIT_CODE)
 
     preds = attach_labels(load_done(out_path), pd.read_parquet(LABELS_FILE), pd.read_parquet(PRICES_FILE))
-    results = score(preds)
+    results = score(preds, lags=overlap_lags(args.step))
     if results and n_new:  # log once per run that added forecasts
         registry = log_experiment(
             run_id=new_run_id(),
@@ -252,7 +309,8 @@ def main() -> None:
             sample_path=str(out_path),
             preds_path=str(out_path),
             notes=f"{args.name}: step={args.step} start={args.start}",
-            extra={"llm_model": llm_call.MODEL_NAME, "embed_model": EMBED_MODEL, "k": args.k},
+            extra={"llm_model": llm_call.MODEL_NAME, "embed_model": EMBED_MODEL, "k": args.k,
+                   "retrieval_version": args.retrieval},
         )
         print(f"\nLogged → {registry}")
 

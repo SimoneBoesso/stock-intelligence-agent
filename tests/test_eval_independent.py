@@ -36,7 +36,8 @@ def offline(monkeypatch, tmp_path):
 
 
 def make_args(max_calls):
-    return SimpleNamespace(tickers="AAPL,MSFT", start="2026-01-01", end=None, step=1, k=5, sleep=0, max_calls=max_calls)
+    return SimpleNamespace(tickers="AAPL,MSFT", start="2026-01-01", end=None, step=1, k=5, sleep=0, max_calls=max_calls,
+                           retrieval="v1-vector")
 
 
 def test_call_cap_stops_and_rerun_resumes_without_duplicates(offline, monkeypatch, tmp_path):

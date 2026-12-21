@@ -1,4 +1,4 @@
-"""The LanceDB news index (shared by build_news_index.py and the demo).
+"""The LanceDB indexes: news (build_news_index.py, the demo) and SEC filings (build_filings_index.py).
 
 The index is updated incrementally: only articles that are not in it yet are
 embedded and added. Embedding the whole archive (200k+ articles) takes about an
@@ -93,6 +93,7 @@ def update_index(
     *,
     full: bool = False,
     chunk_size: int = CHUNK_SIZE,
+    table_name: str = TABLE_NAME,
 ) -> tuple[int, int]:
     """Add the ``docs`` that are not in the index yet. Returns (rows added, rows in the index).
 
@@ -102,7 +103,7 @@ def update_index(
     index_dir = Path(index_dir)
     index_dir.mkdir(parents=True, exist_ok=True)
     db = lancedb.connect(str(index_dir))
-    exists = TABLE_NAME in _table_names(db)
+    exists = table_name in _table_names(db)
     meta = _read_meta(index_dir)
     if exists and meta is None:
         # built before the meta file existed, always with the default model: keep it
@@ -112,10 +113,10 @@ def update_index(
     rebuild = full or not exists or meta != _meta(model_name)
     if rebuild and exists:
         logger.info("Rebuilding the index from scratch (full=%s, meta=%s)", full, _read_meta(index_dir))
-        db.drop_table(TABLE_NAME)
+        db.drop_table(table_name)
 
     docs = docs.drop_duplicates(subset=KEY)
-    table = None if rebuild else db.open_table(TABLE_NAME)
+    table = None if rebuild else db.open_table(table_name)
     if table is not None:
         known = _indexed_keys(table)
         is_new = [key not in known for key in zip(docs["ticker"], docs["article_id"].astype("int64"))]
@@ -126,7 +127,7 @@ def update_index(
     for start in range(0, len(docs), chunk_size):
         rows = _rows(docs.iloc[start : start + chunk_size], model)
         if table is None:
-            table = db.create_table(TABLE_NAME, data=rows, mode="overwrite")
+            table = db.create_table(table_name, data=rows, mode="overwrite")
             (index_dir / META_FILE).write_text(json.dumps(_meta(model_name)))
         else:
             table.add(rows)

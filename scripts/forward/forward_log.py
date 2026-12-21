@@ -39,7 +39,12 @@ from stock_intelligence.features import build_features, format_metrics, metrics_
 from stock_intelligence.forward.registry import add_forecasts, is_logged, load_registry
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
-from stock_intelligence.rag.retrieve_news import retrieve_news
+from stock_intelligence.rag.retrieve_news import (
+    DEFAULT_RETRIEVAL,
+    RETRIEVAL_VERSIONS,
+    retrieve_filings_for_forecast,
+    retrieve_for_forecast,
+)
 from stock_intelligence.safe_write import save_with_backup
 
 VARIANTS = ["news", "news_metrics"]
@@ -68,6 +73,12 @@ def main() -> None:
         help="forward = logged live before the outcome; backfill = past date recovered later",
     )
     parser.add_argument(
+        "--retrieval",
+        choices=RETRIEVAL_VERSIONS,
+        default=DEFAULT_RETRIEVAL,
+        help=f"News retrieval version, stored in the registry (default: {DEFAULT_RETRIEVAL})",
+    )
+    parser.add_argument(
         "--variants",
         default=",".join(VARIANTS),
         help=f"Comma-separated subset of {VARIANTS} (default: all)",
@@ -80,6 +91,7 @@ def main() -> None:
     forecast_date = args.date or date.today().isoformat()
     universe = load_universe()
     tickers = [args.ticker] if args.ticker else list(universe["tickers"])
+    names = universe.get("names", {})
 
     run_id = new_run_id()
     existing = load_registry(FORECASTS_FILE)
@@ -90,7 +102,8 @@ def main() -> None:
     quota_hit = False
     n_failed = 0
 
-    print(f"run_id={run_id} forecast_date={forecast_date} tickers={len(tickers)} mode={args.mode}")
+    print(f"run_id={run_id} forecast_date={forecast_date} tickers={len(tickers)} mode={args.mode} "
+          f"retrieval={args.retrieval}")
 
     for ticker in tickers:
         if quota_hit:
@@ -100,12 +113,20 @@ def main() -> None:
             print(f"SKIP {ticker}: already logged for {forecast_date}")
             continue
         try:
-            news_df = retrieve_news(
+            news_df = retrieve_for_forecast(
                 model=embedder,
                 ticker=ticker,
-                query=f"{ticker} company news earnings",
                 current_date=forecast_date,
                 top_k=args.k,
+                version=args.retrieval,
+                name=names.get(ticker, ticker),
+            )
+            filings_df = retrieve_filings_for_forecast(
+                model=embedder,
+                ticker=ticker,
+                current_date=forecast_date,
+                version=args.retrieval,
+                name=names.get(ticker, ticker),
             )
         except Exception as e:
             logger.exception("FAIL %s: %s", ticker, e)
@@ -131,7 +152,7 @@ def main() -> None:
                 if new_rows:
                     time.sleep(args.sleep)
                 prompt_metrics = format_metrics(metrics) if variant == "news_metrics" else None
-                forecast = run_forecast(ticker, forecast_date, news_df, prompt_metrics)
+                forecast = run_forecast(ticker, forecast_date, news_df, prompt_metrics, filings_df=filings_df)
                 row = {
                     "run_id": run_id,
                     "logged_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -143,9 +164,11 @@ def main() -> None:
                     "rationale": forecast.rationale,
                     "sources": json.dumps(forecast.sources),
                     "n_news": int(len(news_df)),
+                    "n_filings": int(len(filings_df)) if filings_df is not None else pd.NA,
                     "embed_model": EMBED_MODEL,
                     "llm_model": LLM_MODEL,
                     "k": args.k,
+                    "retrieval_version": args.retrieval,
                     "mode": args.mode,
                     **baseline,
                     "label": pd.NA,

@@ -20,12 +20,14 @@ PROCESSED_DIR = DATA_DIR / "processed"
 SAMPLE_DIR = DATA_DIR / "sample"
 EXPERIMENTS_DIR = PROCESSED_DIR / "experiments"
 NEWS_INDEX_DIR = DATA_DIR / "indexes" / "news_lancedb"
+FILINGS_INDEX_DIR = DATA_DIR / "indexes" / "filings_lancedb"
 
 # --- Raw downloads ---
 PRICES_RAW_DIR = RAW_DIR / "prices"
 NEWS_RAW_DIR = RAW_DIR / "news"
 GDELT_RAW_DIR = RAW_DIR / "news_gdelt"
 EDGAR_RAW_DIR = RAW_DIR / "edgar"
+FILINGS_TEXT_RAW_DIR = RAW_DIR / "filings_text"  # one JSON per filing: its sections
 
 # --- Processed tables ---
 PRICES_FILE = PROCESSED_DIR / "prices.parquet"

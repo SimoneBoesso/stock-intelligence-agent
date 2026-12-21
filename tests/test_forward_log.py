@@ -28,7 +28,7 @@ def job(tmp_path, monkeypatch):
     monkeypatch.setattr(forward_log, "SentenceTransformer", lambda name: None)
     monkeypatch.setattr(forward_log, "build_features", lambda prices: None)
     monkeypatch.setattr(forward_log, "fit_logreg", lambda features, labels: None)
-    monkeypatch.setattr(forward_log, "retrieve_news", lambda **kwargs: pd.DataFrame({"url": ["u1", "u2"]}))
+    monkeypatch.setattr(forward_log, "retrieve_for_forecast", lambda **kwargs: pd.DataFrame({"url": ["u1", "u2"]}))
     monkeypatch.setattr(forward_log, "predict_logreg", lambda model, metrics: ("up", 0.55))
     monkeypatch.setattr(forward_log, "format_metrics", lambda metrics: {"1-day return": "+1%"})
 
@@ -37,7 +37,7 @@ def job(tmp_path, monkeypatch):
             raise ValueError(f"Stale metrics for {ticker}")
         return {"metrics_asof": "2026-12-09", "ret_1d": 0.01}
 
-    def run_forecast(ticker, day, news, metrics):
+    def run_forecast(ticker, day, news, metrics, filings_df=None):
         if error := run.fail.get((ticker, metrics is not None)):
             raise error
         return Forecast(ticker=ticker, forecast_date=day, direction=run.answer, confidence=0.7, rationale="r",

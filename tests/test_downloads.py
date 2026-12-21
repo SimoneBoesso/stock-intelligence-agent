@@ -2,7 +2,7 @@ from datetime import date, datetime, timezone
 
 import pandas as pd
 
-from stock_intelligence.data.finnhub import find_gaps, resume_start
+from stock_intelligence.data.finnhub import find_gaps, finnhub_symbol, resume_start
 from stock_intelligence.data.prices import drop_open_session
 
 
@@ -51,3 +51,8 @@ def test_a_hole_still_open_at_the_end_is_reported():
     assert find_gaps(archive("2026-12-01"), date(2026, 12, 1), date(2026, 12, 4)) == [
         (date(2026, 12, 2), date(2026, 12, 4))
     ]
+
+
+def test_finnhub_symbol_uses_dot_for_share_classes():
+    assert finnhub_symbol("BRK-B") == "BRK.B"
+    assert finnhub_symbol("AAPL") == "AAPL"
