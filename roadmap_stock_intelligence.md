@@ -36,6 +36,7 @@ A system to synthesize and evaluate financial information with LLMs and RAG, bac
 | Forward test | systemd timer (catches up missed runs), resolve on next trading day, per-mode/variant report |
 | Backfill | Past dates recovered and reported separately from the live forward test |
 | Docs | `docs/prediction_pipeline.md`, `deploy/systemd/README.md` |
+| Extraction | Done (2026-12-21): `gpt-oss-20b` reads revenue / net income / EPS from 120 earnings releases at 96–100% vs SEC XBRL (`docs/extraction.md`) |
 | Phase B | Done (2026-12-21): no LLM version beats "always up"; better retrieval and filings did not help (README) |
 | Showcase | README with results and chart, sample data, GitHub Actions CI, Streamlit dashboard |
 
@@ -94,6 +95,7 @@ Graph: `retrieve → analyze → guardrails → critique → decide`, at most on
 - **critique (LLM):** semantic checks code cannot do — is the rationale only extrapolating the recent trend? is it consistent with the metrics vs SPY? does it rely on stale or irrelevant news?
 - **decide:** final direction and confidence.
 - Measured against the single-call version on the same rows (Phase B protocol). Kept only if it helps, reported either way.
+- First node available and measured: earnings-release extraction (`extraction/earnings.py`, 96–100% vs XBRL).
 - Lesson from phase B: more information did not help the single call. First candidate design: the LLM **extracts** numeric
   scores from news and filings (earnings surprise, guidance change, tone) and a logistic model decides; scored with rank IC.
 

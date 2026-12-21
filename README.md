@@ -8,6 +8,13 @@
 
 > **Disclaimer:** demonstration project, not financial advice.
 
+**Two results, both measured against an independent ground truth:**
+
+| Question | Answer |
+|---|---|
+| Can the LLM **read** an earnings release? | **Yes.** `gpt-oss-20b` extracts quarterly revenue, net income and diluted EPS from 120 press releases with 96–100% accuracy against the figures filed with the SEC ([below](#result-2-reading-earnings-releases-december-2026)). |
+| Can it **forecast** whether a stock beats the market over 30 trading days? | **No.** No version beats "always up", and better retrieval or SEC filings do not help ([below](#results-phase-b-december-2026)). |
+
 ---
 
 ## Results (phase B, December 2026)
@@ -52,6 +59,28 @@ Before spending LLM calls, each strategy is scored on the news it returns: NDCG@
 - **A suspicious number, traced to its cause.** The reranker first scored 0.169: 60% of its results had no label and counted as irrelevant. After labeling them it scores 0.428. The script now reports label coverage and warns when it is incomplete.
 
 *Regenerate with `scripts/evaluation/eval_retrieval.py`. The recap and source columns are measured on all 160 pairs, without labels.*
+
+---
+
+## Result 2: reading earnings releases (December 2026)
+
+**Protocol** ([written before the run](docs/extraction.md)). For every earnings 8-K (item 2.02) of the 20 stocks since July 2025 (120 press releases), the LLM reads the full release (EX-99.1) and returns the GAAP figures of the quarter just ended. Each figure is compared with what the company later tagged in XBRL in its 10-Q/10-K (SEC companyfacts): a ground truth that depends neither on the LLM nor on us. Correct = within 1% (releases round to $0.1 billion) or 1 cent for EPS. Pre-registered threshold: ≥ 95% on revenue and EPS with `gpt-oss-20b`.
+
+| Field | gpt-oss-20b [95% CI] | gpt-oss-120b | gpt-oss-20b, protocol v1 |
+|---|---|---|---|
+| Revenue | **96.1%** (99/103) [90.4–98.5] | 97.1% | 84.6% (99/117) |
+| Net income | **96.4%** (107/111) [91.1–98.6] | 98.2% | 91.5% (107/117) |
+| Diluted EPS | **100%** (82/82) [95.5–100] | 100% | 93.2% (82/88) |
+
+**Reading it honestly**
+
+- **The pre-registered protocol (v1) missed the threshold** (84.6% on revenue). Reading every error showed that 26 of the 34 were not extraction errors: six AbbVie "item 2.02" 8-Ks are guidance updates, not earnings releases, and Berkshire and Exxon never state revenue in their releases. The LLM correctly answered `null` in all 26.
+- **Protocol v2 was written down and committed before rescoring:** a field whose true value does not appear in the release in any standard format (`15,423`, `15.4 billion`, `0.52`) is left out. The rule is deterministic, uses no LLM and no judgement, and only re-judges the same answers. Both versions are reported.
+- **The 8 remaining errors, read one by one:** 4 revenue-definition cases caused by an ambiguous prompt (Costco net sales vs total revenue with membership fees; Chevron "total revenues and other income"), 2 rounded headline figures instead of the exact table value (P&G), 2 wrong lines (Exxon net income including non-controlling interests). No unit ("in millions") or sign errors.
+- **The bigger model is not needed:** `gpt-oss-120b` gains 1–2 points, within noise.
+- **Next:** the prompt fixes for these cases will be tested only on releases the prompt has never seen (January–February 2027 earnings season).
+
+*Reproduce with `scripts/pipeline/download_earnings_sources.py` and `scripts/evaluation/eval_extraction.py --name v1` (~120 LLM calls, a few cents).*
 
 ---
 
