@@ -271,9 +271,13 @@ sovrapposizione), `openai/gpt-oss-20b` su Groq, retrieval `v1-vector`.
   su date nuove prima di usarlo (girare il segno dopo averlo visto sarebbe
   scegliere la regola guardando il risultato).
 - **Retrieval `v2-hybrid`** (stesse 140 righe): news più pertinenti (NDCG@5
-  0,636 → 0,697 su etichette di rilevanza) ma previsioni non migliori: solo news
+  0,629 → 0,692 su 30 coppie ticker-data, p = 0,09: un indizio, non una prova;
+  etichette di rilevanza assegnate da un'AI, vedi 8) ma previsioni non migliori: solo news
   40,7% (vs v1: p = 0,078), news + metriche 44,3%; rank IC −0,14 e −0,12.
   Migliorare il retrieval non basta a migliorare la previsione.
+- **Reranking con cross-encoder, provato e scartato:** NDCG@5 0,428, sotto
+  `v2-hybrid` (0,692) e sotto il baseline (0,629). Porta in alto più recap di
+  prezzo (18% contro 7% di `v2-hybrid`) e meno fonti diverse (1,2 contro 1,9 su 5 news).
 
 ---
 
@@ -289,6 +293,10 @@ sovrapposizione), `openai/gpt-oss-20b` su Groq, retrieval `v1-vector`.
 - **News ripetitive:** giorni vicini vedono quasi le stesse news, quasi tutte di
   Yahoo Finance (82% con `v1-vector`). `v2-hybrid` le rende più varie ma non
   migliora la previsione (7.2).
+- **Etichette di rilevanza assegnate da un'AI:** le 420 etichette usate per
+  l'NDCG non sono umane e non sono ancora state ricontrollate a mano. Le 90 delle
+  news trovate solo dal rerank sono state aggiunte dopo, leggendo solo i titoli e
+  sapendo da quale strategia venivano.
 - **Confidenza non calibrata:** le previsioni più "sicure" non sono più precise.
 - **Poche date per la classifica:** il rank IC medio si basa su 7 date; per
   conclusioni solide servono più date o più titoli.

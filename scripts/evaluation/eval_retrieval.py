@@ -16,7 +16,7 @@ Automatic measures per strategy (means over the bench): age of the news in days,
 share of holdings/flows noise, share of templated daily price recaps, share of headlines naming the company, share of
 near-duplicate pairs, number of distinct sources, share of lists shorter than k.
 
-Human relevance (NDCG@k):
+Relevance labels (NDCG@k; the current v1/v3 labels were assigned by an AI, not by people):
     1. --export-labels 30   writes a CSV with the union of every strategy's top-k for 30 pairs
     2. fill the ``relevance`` column: 0 = not useful, 1 = somewhat, 2 = clearly useful
     3. --labels <csv>       scores every strategy with NDCG@k on those labels
@@ -164,7 +164,11 @@ def export_labels(hits: pd.DataFrame, n_pairs: int, path: Path, seed: int = 0) -
           "Fill 'relevance': 0 = not useful, 1 = somewhat, 2 = clearly useful for this forecast.")
 
 
-def score_labels(hits: pd.DataFrame, path: Path, k: int) -> pd.Series:
+def score_labels(hits: pd.DataFrame, path: Path, k: int) -> pd.DataFrame:
+    """Mean NDCG@k per strategy, plus the share of its top-k that has a label.
+
+    Unlabeled items count as 0 in NDCG, so a strategy with coverage < 1 is underestimated.
+    """
     labels = pd.read_csv(path).dropna(subset=["relevance"])
     rel = {(t, d): dict(zip(g["article_id"], g["relevance"].astype(int)))
            for (t, d), g in labels.groupby(["ticker", "date"])}
@@ -172,8 +176,10 @@ def score_labels(hits: pd.DataFrame, path: Path, k: int) -> pd.Series:
     for (ticker, date, strategy), g in hits.groupby(["ticker", "date", "strategy"]):
         if (ticker, date) in rel:
             ranked = g.sort_values("rank")["article_id"].tolist()
-            rows.append({"strategy": strategy, "ndcg": ndcg_at_k(ranked, rel[(ticker, date)], k)})
-    scores = pd.DataFrame(rows).groupby("strategy")["ndcg"].agg(["mean", "count"])
+            rows.append({"strategy": strategy, "ndcg": ndcg_at_k(ranked, rel[(ticker, date)], k),
+                         "coverage": np.mean([i in rel[(ticker, date)] for i in ranked[:k]])})
+    scores = pd.DataFrame(rows).groupby("strategy").agg(
+        mean=("ndcg", "mean"), count=("ndcg", "count"), coverage=("coverage", "mean"))
     return scores.reindex(STRATEGIES).dropna(how="all").round(3)
 
 
@@ -208,7 +214,12 @@ def main() -> None:
         export_labels(hits, args.export_labels, EXPERIMENTS_DIR / f"retrieval_{args.name}_labels.csv")
     if args.labels:
         print(f"\nNDCG@{args.k} on the relevance labels:")
-        print(score_labels(hits, args.labels, args.k).to_string())
+        scores = score_labels(hits, args.labels, args.k)
+        print(scores.to_string())
+        partial = scores.index[scores["coverage"] < 1].tolist()
+        if partial:
+            print(f"WARNING: unlabeled news in the top-{args.k} of {', '.join(partial)} count as 0: "
+                  "their NDCG is underestimated. Label the missing items before comparing.")
 
 
 if __name__ == "__main__":

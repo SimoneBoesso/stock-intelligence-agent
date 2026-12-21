@@ -96,6 +96,19 @@ def test_download_sections_8k_skips_exhibit_list_and_clips_press_release(fake_ed
     assert len(sections[1]["text"].split()) == fl.MAX_PRESS_RELEASE_WORDS
 
 
+def test_a_missing_8k_item_does_not_lose_the_filing(fake_edgar):
+    class Strict(FakeReport):
+        def __getitem__(self, key):  # like edgartools: an absent item raises
+            if key not in self.texts:
+                raise KeyError(f"has no {key!r}")
+            return self.texts[key]
+
+    fake_edgar["x"] = Strict({"3.03": "Rights of holders changed."}, releases=["Press text"])
+    meta = {"ticker": "AMZN", "cik": "1018724", "form": "8-K", "filed_at": "2026-03-13",
+            "accession_number": "x", "items": "8.01,3.03"}
+    assert [s["name"] for s in fl.download_sections(meta)] == ["Item 3.03", "Press release"]
+
+
 def test_download_sections_10q_keeps_mda(fake_edgar):
     fake_edgar["q"] = FakeReport({"Part I, Item 2": "Net sales increased.", "Part I, Item 1": "tables"})
     meta = {"ticker": "AAPL", "cik": "320193", "form": "10-Q", "filed_at": "2026-07-31", "accession_number": "q"}

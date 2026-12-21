@@ -101,6 +101,20 @@ def _clip_words(text: str, max_words: int) -> str:
     return text if len(words) <= max_words else " ".join(words[:max_words])
 
 
+def _item_text(report, number: str) -> str | None:
+    """Text of an 8-K item, or None if the parser cannot find it.
+
+    The SEC metadata and the document can disagree (an AMZN 8-K listed as item 8.01
+    whose text only has "Item 3" and "Item 4"): edgartools then raises instead of
+    returning None. A missing item must not cost the whole filing.
+    """
+    getter = getattr(report, "get", None)
+    try:
+        return getter(number) if callable(getter) else report[number]
+    except (KeyError, LookupError, ValueError):
+        return None
+
+
 def download_sections(meta: dict) -> list[dict]:
     """Sections worth indexing of one filing, as [{"name", "text"}]. Needs network access to sec.gov.
 
@@ -119,7 +133,7 @@ def download_sections(meta: dict) -> list[dict]:
             number = item_number(item)
             if not number or number in SKIP_ITEMS:
                 continue
-            text = report[number]
+            text = _item_text(report, number)
             if text and text.strip():
                 sections.append({"name": f"Item {number}", "text": text.strip()})
         releases = report.press_releases

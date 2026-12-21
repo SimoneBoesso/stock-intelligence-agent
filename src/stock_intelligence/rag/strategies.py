@@ -2,7 +2,7 @@
 
 Pure functions: lexical scoring (BM25), rank fusion (RRF), near-duplicate removal,
 and the measures used to judge a top-k list (age, noise, company mention,
-duplicates, NDCG@K against human relevance labels).
+duplicates, NDCG@K against relevance labels).
 """
 
 from __future__ import annotations
