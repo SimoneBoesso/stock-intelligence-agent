@@ -11,17 +11,20 @@ import sys
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
+for _path in (_ROOT / "src", _ROOT):  # so the hosted demo runs without installing the whole package
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
 
 import altair as alt  # noqa: E402
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from dashboard import data  # noqa: E402
+from stock_intelligence.config import FIGURES_DIR  # noqa: E402
 
 # A ticker keeps its color in every chart; SPY is the gray reference.
 COLORS = {"AAPL": "#257de0", "MSFT": "#f47230", "PG": "#00b894", data.BENCHMARK: "#666666"}
+REPO_URL = "https://github.com/SimoneBoesso/stock-intelligence-agent"
 PERIODS = {"1 month": 1, "3 months": 3, "6 months": 6, "Since January 2026": None}
 MODE_LABELS = {"forward": "Live (logged before the outcome)", "backfill": "Backfill (past dates, recovered later)"}
 
@@ -183,8 +186,17 @@ def track_record_block() -> None:
     st.warning(
         "So far the LLM does worse than the baseline. These are not independent tests: forecasts on consecutive "
         "days share almost the same 30-day outcome, so this is close to one bet per stock. "
-        "An evaluation on 19 stocks and non-overlapping dates is in progress."
+        "The evaluation below is the one to trust."
     )
+
+
+def evaluation_block() -> None:
+    st.subheader("Evaluation on 20 stocks")
+    st.caption("140 forecasts per version and input on 7 dates, 30 trading days apart, so outcomes do not overlap "
+               "(the 21-date row overlaps). "
+               "No version beats always answering \"beats SPY\", and better retrieval did not mean better forecasts.")
+    st.image(str(FIGURES_DIR / "phase_b.png"))
+    st.caption(f"Method, tables and limitations: [README]({REPO_URL}#readme)")
 
 
 price_history_block()
@@ -193,7 +205,9 @@ forecast_block()
 st.divider()
 track_record_block()
 st.divider()
+evaluation_block()
+st.divider()
 st.caption(
     "Prices: yfinance · News: Finnhub, GDELT (headlines and links only) · "
-    "Code: [github.com/SimoneBoesso/stock-intelligence-agent](https://github.com/SimoneBoesso/stock-intelligence-agent)"
+    f"Code: [github.com/SimoneBoesso/stock-intelligence-agent]({REPO_URL})"
 )
