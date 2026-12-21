@@ -37,6 +37,7 @@ from stock_intelligence.extraction.earnings import FIELDS, STATUSES, extract_fig
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
 
+NOT_SCORED = ("no_truth", "not_in_text")  # nothing to compare: out of the accuracy
 COLUMNS = ["ticker", "accession_number", "released", "field", "predicted", "truth", "concept", "method",
            "status", "status_v1", "period_end_true", "period_end_pred", "period_ok", "llm_model", "error", "scored_at"]
 
@@ -146,7 +147,7 @@ def report(rows: pd.DataFrame) -> dict[str, float]:
     print(f"\n{'field':12s} {'n':>4s} {'accuracy':>9s} {'95% CI':>15s}  " + " ".join(f"{s:>11s}" for s in STATUSES))
     for field in FIELDS:
         g = rows[rows["field"] == field]
-        scored = g[g["status"] != "no_truth"]
+        scored = g[~g["status"].isin(NOT_SCORED)]
         n, ok = len(scored), int((scored["status"] == "correct").sum())
         lo, hi = wilson(ok, n) if n else (float("nan"), float("nan"))
         counts = g["status"].value_counts()
@@ -162,7 +163,7 @@ def report(rows: pd.DataFrame) -> dict[str, float]:
     period_ok = per_release["period_ok"].mean()
     print(f"\nperiod_end correct: {period_ok:.1%} of {n_releases}")
     results["period_end_accuracy"] = float(period_ok)
-    scored = rows[rows["status"] != "no_truth"]
+    scored = rows[~rows["status"].isin(NOT_SCORED)]
     all_ok = scored.groupby("accession_number")["status"].apply(lambda s: (s == "correct").all())
     print(f"releases with every verifiable field correct: {all_ok.mean():.1%} of {len(all_ok)}")
     results["release_all_correct"] = float(all_ok.mean())

@@ -129,6 +129,10 @@ def test_eval_extraction_scores_and_resumes(tmp_path, monkeypatch, capsys):
     rescored = ev.rescore(rows, ["AAPL"]).set_index(["accession_number", "field"])
     assert rescored.loc[("a-q1", "net_income"), "status"] == "not_in_text"
     assert rescored.loc[("a-q1", "net_income"), "status_v1"] == "scale_error"
+    v2 = ev.report(rescored.reset_index())
+    assert v2["net_income_accuracy"] != v2["net_income_accuracy"]  # NaN: the only verifiable field left out
+    assert v2["revenue_accuracy"] == 1.0
+    assert v2["net_income_accuracy_v1"] == 0.0
 
 
 def test_value_in_text_recognises_the_usual_formats():

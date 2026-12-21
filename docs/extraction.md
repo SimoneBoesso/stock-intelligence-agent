@@ -72,9 +72,47 @@ python scripts/evaluation/eval_extraction.py --name v1
 LLM_MODEL=openai/gpt-oss-120b python scripts/evaluation/eval_extraction.py --name v1_120b
 ```
 
-## 7. Risultati
+## 7. Risultati (2026-12-21)
 
-*(da compilare dopo il run, senza cambiare le sezioni sopra)*
+120 comunicati (8-K con item 2.02) di 20 società, luglio 2025 – dicembre 2026.
+Stesse risposte dell'LLM giudicate con le regole v1 (pre-registrate) e v2
+(regola `not_in_text`, aggiunta dopo il run v1 e prima del ricalcolo, §8).
+
+| Campo | gpt-oss-20b · v2 [IC 95%] | gpt-oss-120b · v2 | gpt-oss-20b · v1 |
+|---|---|---|---|
+| Ricavi | **96,1%** (99/103) [90,4–98,5] | 97,1% (100/103) | 84,6% (99/117) |
+| Utile netto | **96,4%** (107/111) [91,1–98,6] | 98,2% (109/111) | 91,5% (107/117) |
+| EPS diluito | **100%** (82/82) [95,5–100] | 100% (82/82) | 93,2% (82/88) |
+| Fine del trimestre | 93,3% | 94,2% | – |
+| Comunicati con tutti i campi corretti | 92,8% | 95,5% | 82,9% |
+
+**Esito rispetto alla soglia (≥ 95% su ricavi ed EPS con gpt-oss-20b).**
+- Protocollo v1: **non raggiunta** (84,6% e 93,2%).
+- Protocollo v2: **raggiunta come stima** (96,1% e 100%). Per l'EPS anche il
+  limite inferiore dell'intervallo supera il 95%; per i ricavi no (90,4%).
+
+**Perché v1 e v2 differiscono (26 campi `not_in_text`).** 18 campi vengono da 6
+8-K di AbbVie che non sono comunicati sugli utili (aggiornamenti della guidance
+sulle spese di R&S acquisite); 6 dai ricavi di Berkshire e 2 da quelli di Exxon,
+che i loro comunicati non riportano. In tutti questi casi l'LLM ha risposto
+`null`, cioè correttamente.
+
+**Gli 8 errori restanti (gpt-oss-20b), letti uno per uno.**
+
+| Causa | Casi | Di chi è |
+|---|---|---|
+| Definizione dei ricavi: Costco *net sales* invece dei ricavi totali (con le quote di iscrizione); Chevron *total revenues and other income* invece di *sales and other operating revenues* | 4 | prompt (diceva "total revenue / net sales") |
+| Cifra arrotondata del titolo ("$4.8 billion") invece del valore esatto in tabella (4.750 e 4.731 milioni): scarto 1,05% e 1,46% | 2 | LLM, lieve |
+| Exxon: utile *incluse* le minoranze (16.022) invece dell'utile attribuibile (15.413); un utile non estratto | 2 | LLM |
+
+**Altre osservazioni.**
+- Il modello da 120b non cambia il quadro (1–2 punti, nel rumore): il 20b basta.
+- Nessun errore di scala ("in millions") né di segno: i casi temuti non si sono visti.
+- Le date di fine trimestre sbagliate sono quasi tutte di J&J (fiscale a 52
+  settimane: il comunicato non scrive la data e l'LLM mette la fine del mese).
+- Limite: 120 comunicati di 20 grandi società, che scrivono comunicati molto
+  ordinati. Su società più piccole o comunicati meno standard l'accuratezza
+  può essere più bassa.
 
 ## 8. Modifiche al protocollo
 
