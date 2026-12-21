@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/SimoneBoesso/stock-intelligence-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/SimoneBoesso/stock-intelligence-agent/actions/workflows/ci.yml)
 
+**[▶ Live demo](https://stock-intelligence-agent.streamlit.app)** (sample data, no sign-up)
+
 **An evaluation framework for LLM + RAG systems on financial data.** An LLM reads point-in-time news and price metrics and forecasts whether a stock will beat the market over the next 30 trading days; the project's focus is measuring that forecast honestly — no look-ahead, real baselines, a live forward test, and negative results reported as such.
 
 > **Disclaimer:** demonstration project, not financial advice.
