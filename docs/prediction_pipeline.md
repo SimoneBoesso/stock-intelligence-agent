@@ -270,6 +270,12 @@ sovrapposizione), `openai/gpt-oss-20b` su Groq, retrieval `v1-vector`.
   invertire (reversal). Con 7 date è un indizio, non una prova: va verificato
   su date nuove prima di usarlo (girare il segno dopo averlo visto sarebbe
   scegliere la regola guardando il risultato).
+- **21 date** (`--step 10`, finestre sovrapposte, `t` di Newey-West): solo news
+  48,0%, news + metriche 44,4%, sempre up 50,6%; rank IC −0,08 (t −1,75) e −0,05
+  (t −1,1), negativo in 15 date su 21. L'indizio di "classifica al contrario" si
+  indebolisce con più date e resta non significativo.
+- **Retrieval `v3-hybrid-filings`** (stesse 140 righe): solo news 44,3%, news +
+  metriche 41,4%; rank IC −0,15 e −0,10. I filing non cambiano nulla di misurabile.
 - **Retrieval `v2-hybrid`** (stesse 140 righe): news più pertinenti (NDCG@5
   0,629 → 0,692 su 30 coppie ticker-data, p = 0,09: un indizio, non una prova;
   etichette di rilevanza assegnate da un'AI, vedi 8) ma previsioni non migliori: solo news

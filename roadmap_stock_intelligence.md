@@ -28,12 +28,15 @@ A system to synthesize and evaluate financial information with LLMs and RAG, bac
 | Data | yfinance prices, EDGAR metadata, Finnhub news (+ archived GDELT); incremental news archive |
 | Point-in-time | News `[D−30d, D)` and metrics `< D`, both covered by tests |
 | Baselines | Always-up/down, random, logistic regression on the same metrics the agent sees |
-| RAG | LanceDB + `bge-small`, prefiltered by ticker and date window |
+| RAG | LanceDB + `bge-small`, prefiltered by ticker and date window; retrieval versions v1 vector / v2 hybrid (BM25 + RRF) / v3 + SEC filings, stored per forecast |
+| Filings | 8-K items + press releases, 10-Q/10-K MD&A via edgartools; point-in-time on the SEC acceptance time; separate LanceDB table |
+| Evaluation | Hit rate, McNemar, calibration, rank IC with Newey-West t; retrieval scored on its own (NDCG@5) |
 | LLM | Single call → Pydantic `Forecast`; Groq (official) / Ollama (dev); quota-aware |
 | Variants | `news` vs `news_metrics`, logreg prediction stored on every row |
 | Forward test | systemd timer (catches up missed runs), resolve on next trading day, per-mode/variant report |
 | Backfill | Past dates recovered and reported separately from the live forward test |
 | Docs | `docs/prediction_pipeline.md`, `deploy/systemd/README.md` |
+| Phase B | Done (2026-12-21): no LLM version beats "always up"; better retrieval and filings did not help (README) |
 | Showcase | README with results and chart, sample data, GitHub Actions CI, Streamlit dashboard |
 
 ---
@@ -74,7 +77,10 @@ Known gaps: BRK-B returns no Finnhub news (symbol format); GDELT covers 7/20 tic
 - GitHub Actions: `pytest` + `ruff`; badge in the README.
 - Clean, descriptive commit messages from now on.
 
-### Phase B — A result that holds up
+### Phase B — A result that holds up (done, 2026-12-21)
+Result: on 7 independent dates × 20 stocks no LLM version beats "always up"; hybrid retrieval
+(NDCG@5 0.636 → 0.697) and SEC filings do not improve the forecasts; the LLM's ranking leans
+negative (rank IC −0.08 on 21 dates, not significant). Details in the README and `docs/prediction_pipeline.md` §7.
 - Metrics **relative to SPY** (stock return − SPY return on the same windows), for both the LLM and the logistic baseline.
 - Run on all **20 tickers**.
 - Evaluation on dates spaced **≥ 30 trading days apart** (independent outcomes), balanced up/down.
@@ -88,6 +94,8 @@ Graph: `retrieve → analyze → guardrails → critique → decide`, at most on
 - **critique (LLM):** semantic checks code cannot do — is the rationale only extrapolating the recent trend? is it consistent with the metrics vs SPY? does it rely on stale or irrelevant news?
 - **decide:** final direction and confidence.
 - Measured against the single-call version on the same rows (Phase B protocol). Kept only if it helps, reported either way.
+- Lesson from phase B: more information did not help the single call. First candidate design: the LLM **extracts** numeric
+  scores from news and filings (earnings surprise, guidance change, tone) and a logistic model decides; scored with rank IC.
 
 ### Phase D — Demo
 - Streamlit page: forward-test track record, per-variant results, one forecast with its sources and rationale.
@@ -95,7 +103,9 @@ Graph: `retrieve → analyze → guardrails → critique → decide`, at most on
 
 ### Phase E — Later, only with enough independent resolved forecasts
 - Confidence recalibration from forward-test outcomes.
-- Better retrieval: query variants, noise filter (e.g. "shares sold by …" items), source diversity; evaluated with retrieval metrics first (age, relevance), then hit rate.
+- Wider universe (S&P 100): the cheapest way to measure a ranking signal precisely.
+- Check the negative rank IC on the live forward test (new dates) before using it.
+- Retrieval (measured in phase B): hybrid helps relevance, not forecasts; the cross-encoder reranker, with the current query, favours price-move recaps.
 
 ---
 
@@ -123,7 +133,7 @@ They add infrastructure, not evidence. A finished, measurable core is worth more
 - [x] README with real architecture, results table and chart
 - [x] Runs on sample data without API keys; CI green
 - [x] Point-in-time tests mentioned in README
-- [ ] Phase B evaluation: 20 tickers, independent dates, relative metrics
+- [x] Phase B evaluation: 20 tickers, independent dates, relative metrics
 - [ ] LangGraph agent with guardrails + critique, compared to single call
 - [x] Streamlit demo of the forward-test track record
 - [x] Honest "Limitations" section (including negative results)

@@ -8,34 +8,31 @@
 
 ---
 
-## Results so far
+## Results (phase B, December 2026)
 
-![Hit rate vs baselines](docs/figures/results.png)
+![Hit rate and rank IC per retrieval version](docs/figures/phase_b.png)
 
-| Set | Resolved | LLM hit rate | Always "up" |
-|---|---|---|---|
-| Forward test (logged live, before the outcome) | 6 | 67% | 100% |
-| Backfill (past dates, recovered later) | 51 | 39% | 71% |
+**Protocol.** 20 large US stocks, forecast dates 30 trading days apart (no overlapping outcome windows), every input point-in-time, `openai/gpt-oss-20b` on Groq. Target: does the stock beat SPY over the next 30 trading days? Every version is scored on the **same rows** as "always up" and a logistic regression on price metrics, and the arms are compared pairwise.
 
-*AAPL, MSFT, PG · news-only variant · regenerate with `scripts/tools/make_figures.py`.*
+| Retrieval (what the LLM reads) | Rows | LLM · news | LLM · news + metrics | Always "up" | Rank IC · news (t) |
+|---|---|---|---|---|---|
+| v1: vector search, 5 news | 140 | 47.1% | 44.3% | 50.7% | −0.12 (−2.1) |
+| v2: hybrid (vector + BM25), 5 news | 140 | 40.7% | 44.3% | 50.7% | −0.14 (−1.7) |
+| v3: v2 + 2 SEC filing chunks (8-K, 10-Q/10-K MD&A) | 140 | 44.3% | 41.4% | 50.7% | −0.15 (−1.1) |
+| v1 on 21 dates, 10 trading days apart | 420 | 48.0% | 44.4% | 50.6% | −0.08 (−1.8)* |
 
-**What happened after 30 trading days** (the same 57 forecasts, 19 per stock)
-
-| Stock | LLM said "beats SPY" | Actually beat SPY | Return vs SPY after 30 days: median (min to max) | LLM correct |
-|---|---|---|---|---|
-| AAPL | 14 of 19 | 19 of 19 | +8.3% (+4.1% to +13.2%) | 14 of 19 |
-| MSFT | 18 of 19 | 4 of 19 | −4.9% (−10.1% to +3.0%) | 5 of 19 |
-| PG | 5 of 19 | 19 of 19 | +16.7% (+11.6% to +24.1%) | 5 of 19 |
-
-*Return vs SPY = stock return minus SPY return, in percentage points. The dashboard shows the full path for each forecast.*
+*Overlapping windows: the t uses Newey-West standard errors. Rank IC = Spearman correlation, on each date, between the LLM's score and the realized excess return of the 20 stocks (0 = no skill); see [how it is measured](docs/prediction_pipeline.md#71-come-misuriamo-hit-rate-e-classifica-rank-ic).*
 
 **Reading it honestly**
 
-- On the resolved period the LLM does **worse than the simplest baseline** ("always up"). In the backfill it is right on AAPL and wrong on most MSFT and PG forecasts: it follows the tone of the news (enthusiastic on MSFT, cautious on PG), while the outcomes went the other way.
-- These are **not 57 independent tests.** Forecasts made on consecutive days share almost the same 30-day outcome window, so the resolved backfill is close to one bet per ticker. The evidence is "no sign it works yet", not "it is proven worse".
-- Confidence is **not calibrated**: higher-confidence forecasts were not more accurate.
+- **No version beats "always up".** With v1 the gap is not significant (McNemar p = 0.44 news, 0.29 news + metrics); news-only v2 is significantly worse (p = 0.009).
+- **Better retrieval did not mean better forecasts.** Hybrid retrieval was measured on its own first: NDCG@5 0.636 → 0.697 on relevance labels (`scripts/evaluation/eval_retrieval.py`). The forecasts did not improve, and adding SEC filings changed nothing measurable either. More or more relevant information is not the bottleneck for this target.
+- **The LLM's ranking leans the wrong way:** the stocks it likes most did slightly worse (rank IC negative on 15 of 21 dates). This is consistent with news being already priced in and reversing, but it is **not significant** (|t| < 2 on 21 dates) and it shrank as dates were added. It is tracked on the live forward test, not used.
+- **Confidence is not calibrated:** forecasts stated with confidence > 0.7 were not more accurate.
 
-Next evaluation step (see [roadmap](roadmap_stock_intelligence.md), phase B): metrics relative to SPY, all 20 tickers, dates spaced ≥ 30 trading days apart.
+![Rank IC on each date](docs/figures/phase_b_rank_ic.png)
+
+*Regenerate with `scripts/tools/make_phase_b_figures.py`. A live forward test (AAPL, MSFT, PG, logged daily before the outcome) keeps running alongside; its figure is `scripts/tools/make_figures.py`.*
 
 ---
 
@@ -160,11 +157,13 @@ data/sample/              small committed sample used by the demo
 
 ## Limitations
 
-- **Small and correlated sample:** 3 tickers, overlapping 30-day windows.
+- **Few independent dates:** a year of full news history gives 7 non-overlapping 30-day windows; the 21-date run overlaps and is corrected, not independent.
+- **20 mega-caps only:** the most efficiently priced stocks; a ranking signal needs a wider universe to be measured precisely.
+- **Relevance labels by an AI:** the NDCG labels for the retrieval comparison were assigned blind by an LLM, not by people.
 - **The logistic baseline is close to "always up":** on 2023–2026 data it predicts `up` 99% of the time (probability 0.45–0.58): the price metrics carry almost no signal for this target.
-- **Fixed retrieval query** (`"{TICKER} company news earnings"`): many near-duplicate commentary articles.
+- **Retrieval:** v1 (default) uses one fixed query and returns mostly Yahoo commentary; v2/v3 are measured but off by default because they did not improve the forecasts.
 - **Cited sources are not yet checked** against the retrieved news. This is planned as a code guardrail in the LangGraph agent.
-- **Free-tier limits:** Groq allows 100 requests per day per model; Finnhub returns no news for BRK-B.
+- **API limits:** the evaluations ran on Groq's pay-as-you-go tier (cents per run); the free tier allows 100 requests per day per model. Finnhub returns no news for BRK-B.
 - **One live news source:** the daily job downloads from Finnhub only. GDELT was dropped after measuring it: 2% of the archive, about 1% of the retrieved news (8 of 765), and up to 15 minutes of rate-limit retries per run. Articles already archived are kept, so the evaluation in progress does not change.
 - **Backfill is not a live test:** the news archive was assembled after the fact. Only the forward test is fully clean.
 
