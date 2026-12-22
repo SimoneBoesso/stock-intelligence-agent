@@ -28,6 +28,8 @@ NEWS_RAW_DIR = RAW_DIR / "news"
 GDELT_RAW_DIR = RAW_DIR / "news_gdelt"
 EDGAR_RAW_DIR = RAW_DIR / "edgar"
 FILINGS_TEXT_RAW_DIR = RAW_DIR / "filings_text"  # one JSON per filing: its sections
+PRESS_RELEASES_RAW_DIR = RAW_DIR / "press_releases"  # full EX-99.1 of earnings 8-Ks (item 2.02)
+XBRL_RAW_DIR = RAW_DIR / "xbrl"  # SEC companyfacts: reported figures, ground truth for extraction
 
 # --- Processed tables ---
 PRICES_FILE = PROCESSED_DIR / "prices.parquet"

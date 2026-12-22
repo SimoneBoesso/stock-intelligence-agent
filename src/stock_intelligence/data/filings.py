@@ -146,3 +146,16 @@ def download_sections(meta: dict) -> list[dict]:
         if text and text.strip():
             sections.append({"name": "MD&A", "text": text.strip()})
     return sections
+
+
+def download_press_release(meta: dict) -> str | None:
+    """Full text of the press release (EX-99.1) of an 8-K, not clipped. Needs network access to sec.gov."""
+    from edgar import Filing
+
+    filing = Filing(form=meta["form"], filing_date=meta["filed_at"], company=meta["ticker"],
+                    cik=int(meta["cik"]), accession_no=meta["accession_number"])
+    releases = filing.obj().press_releases
+    if not releases:
+        return None
+    text = releases[0].text()
+    return text.strip() if text and text.strip() else None
