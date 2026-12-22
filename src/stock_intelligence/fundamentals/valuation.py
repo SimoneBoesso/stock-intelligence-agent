@@ -100,3 +100,22 @@ def value_company(table: pd.DataFrame, market: dict, kind: str) -> Valuation:
                       "past_growth": past, "growth_source": source, "growth_base": growth,
                       "growth_prudent": growth / 2, "discount_rate": DISCOUNT_RATE,
                       "terminal_growth": TERMINAL_GROWTH, "years": GROWTH_YEARS}, note)
+
+
+def valuation_facts(v: Valuation) -> list:
+    """The valuation as citable facts (V1, V2, ...), like the metrics."""
+    from stock_intelligence.fundamentals.metrics import Metric  # here: metrics imports this module
+
+    facts = [
+        ("Intrinsic value of the whole company, base scenario", v.base, "USD", ""),
+        ("Intrinsic value of the whole company, prudent scenario", v.prudent, "USD", ""),
+        ("Market value of the whole company today", v.market_cap, "USD", ""),
+        ("Margin of safety, base scenario (1 - market value / intrinsic value)", v.margin_base, "%",
+         f"at least {MARGIN_REQUIRED:.0%} for a buy"),
+        ("Margin of safety, prudent scenario", v.margin_prudent, "%", ""),
+    ]
+    out = []
+    for i, (name, value, unit, rule) in enumerate(facts, start=1):
+        passed = None if not rule or value is None else value >= MARGIN_REQUIRED
+        out.append(Metric(f"V{i}", name, value, unit, rule, passed))
+    return out

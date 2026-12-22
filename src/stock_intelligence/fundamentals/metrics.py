@@ -128,7 +128,7 @@ def compute_metrics(table: pd.DataFrame, market: dict, kind: str) -> list[Metric
     rows: list[tuple[str, float | None, str, str, bool | None]] = []  # name, value, unit, rule, passed
 
     def add(name, value, unit, rule="", passed=None):
-        rows.append((name, _num(value), unit, rule, passed))
+        rows.append((name, _num(value), unit, rule, None if passed is None else bool(passed)))
 
     roe_mean, roe_min = _mean(roe), _num(roe.min())
     roe_floor = 0.10 if kind in (BANK, INSURER) else 0.15

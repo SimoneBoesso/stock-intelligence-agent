@@ -194,4 +194,11 @@ scripts/       analyze.py (CLI), precompute_demo.py
   - la stabilità dei margini si misura come **calo massimo in un anno** (≤ 5 punti), non come differenza tra massimo e minimo, che puniva i margini in crescita;
   - i controlli sui numeri usano dati costruiti a mano nei test (il CI non ha i dati SEC); su quelli reali ho verificato a campione XOM e MSFT.
 - 2026-12-22, fase 4: gli embedding si salvano per filing in `data/cache/embeddings/` e si calcolano in `update_data.py`. Su CPU il primo calcolo richiede 9 s per MSFT (166 passaggi) e 69 s per JPM (992); dalla cache l'indice si costruisce in 0,02–0,12 s e una ricerca richiede 0,01–0,1 s. Il tool `search_filings` assegna gli id F1, F2… ai passaggi restituiti, e `verify` controlla le citazioni nel codice.
+- 2026-12-22, fase 5 (con buona parte della 6):
+  - il grafo LangGraph è già quello finale: analista e ricercatore in parallelo, poi `check` (codice), bull e bear in parallelo, giudice; traccia con tempi, chiamate ai tool e token per ogni nodo; limiti del codice sul voto;
+  - gli agenti con tool sono sotto-grafi ReAct scritti con `StateGraph` e `ToolNode` (non l'agente prebuilt), con un tetto alle chiamate (analista 10, ricercatore 5);
+  - la risposta finale strutturata si chiede su un trascritto testuale delle ricerche: con le chiamate ai tool nel contesto, `gpt-oss` a volte chiamava ancora un tool invece di rispondere, e Groq rifiutava la risposta. Serve anche `max_completion_tokens` alto (16k): il ragionamento consuma il budget;
+  - la valutazione ha i suoi id (V1–V5), con la regola del 25% scritta, e gli id citati dentro il testo non contano come numeri;
+  - il giudice non può scartare fatti, ma le sue motivazioni passano lo stesso controllo dei punti: i problemi si mostrano (`verdict_problems`). Su MSFT, nella prima prova, aveva scritto "un calo del 30%", che era un suo calcolo, e sbagliato;
+  - prime prove: MSFT **wait** (qualità eccellente), JPM **wait** (buona); circa 70 s e circa 70k token per analisi; affermazioni scartate dal codice: 4–7 su 17–20 (citazioni accorciate con "…", numeri non presenti nella frase citata).
 - 2026-12-22: orchestrazione con **LangGraph** invece di un grafo scritto a mano (scelta dell'utente: è riconoscibile in un portfolio).

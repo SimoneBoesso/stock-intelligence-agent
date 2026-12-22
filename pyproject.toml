@@ -14,7 +14,9 @@ dependencies = [
   "python-dotenv",
   "sentence-transformers",
   "pydantic",
-  "openai",
+  "langgraph",  # orchestration of the agents
+  "langchain-openai",  # chat models (Groq and Ollama speak the OpenAI API)
+  "tavily-python",  # web search
   "edgartools",  # SEC filings text
   "yfinance",  # prices and market value
 ]
