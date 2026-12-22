@@ -1,13 +1,15 @@
 {
  "ticker": "XOM",
  "company": "Exxon Mobil",
- "finished_at": "2026-12-22T16:31:50+00:00",
+ "finished_at": "2026-12-22T17:18:53+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
  "rating": "wait",
  "conflict": null,
- "verdict_problems": [],
+ "verdict_problems": [
+  "reason 1: numbers not in the cited facts: 265.6, 649.3"
+ ],
  "allowed": [
   "wait",
   "avoid",
@@ -16,42 +18,36 @@
  "limits": "margin of safety -144%, below the 25% required; 8 of 14 tests passed",
  "verdict": {
   "rating": "wait",
-  "quality": "good",
-  "summary": "Exxon Mobil has a wide moat, strong cash generation and low debt, but its profitability metrics fall short of Buffett’s standards and its earnings are volatile, while the stock trades far above intrinsic value, so we recommend waiting for a better price.",
+  "quality": "weak",
+  "summary": "Exxon Mobil generates strong cash flow and has low debt, but its profitability is modest, its moat is narrow, and the current market price is far above intrinsic value, so investors should wait for a better entry point.",
   "reasons": [
    {
-    "argument": "The stock is dramatically overvalued: market cap $649.3 billion far exceeds the base intrinsic value $265.6 billion, giving a negative margin of safety of –144.5%",
+    "argument": "The market values Exxon at $649.3 billion versus an intrinsic estimate of $265.6 billion, giving a margin of safety of -144.5%, far below the 25% threshold for a buy.",
     "sources": [
-     "V3",
-     "V1",
-     "V4"
+     "V4",
+     "V5"
     ]
    },
    {
-    "argument": "Ten‑year average ROE is only 11.0%, it posted a –12.9% ROE in its worst year, and only two of ten years achieved ROE ≥15%, all below Buffett’s preferred thresholds",
+    "argument": "Profitability metrics are weak: average ROE over ten years is 11.0% (below 15%), the lowest ROE was –12.9%, only two years achieved ROE ≥15%, and there was one year with a net loss.",
     "sources": [
      "M1",
      "M2",
-     "M3"
+     "M3",
+     "M4"
     ]
    },
    {
-    "argument": "Operating margins are highly volatile; the biggest one‑year drop was 24.0 points, far above the acceptable 5‑point swing, undermining earnings predictability",
+    "argument": "Exxon’s competitive advantage is narrow and earnings are volatile: operating margin once fell by 24.0%, owner‑earnings yield is only 4.5% versus Buffett’s 10% benchmark, and state‑owned rivals can out‑compete on strategic grounds.",
     "sources": [
      "M9",
-     "M8"
-    ]
-   },
-   {
-    "argument": "Owner earnings yield is just 4.5% versus Buffett’s 10% benchmark, and the stock trades at 22.5× earnings and 2.5× book, indicating a price that is too high for the cash returns it generates",
-    "sources": [
      "M18",
-     "M19",
-     "M20"
+     "F7",
+     "F9"
     ]
    }
   ],
-  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25%."
+  "would_change_mind": "If the share price fell enough to provide a margin of safety of at least 25%."
  },
  "fundamentals": {
   "kind": "cyclical",
@@ -428,324 +424,320 @@
  "quality": {
   "business": [
    {
-    "text": "ExxonMobil’s core activities are exploring for and producing crude oil and natural gas, and manufacturing, trading, transporting and selling crude oil, natural gas, petroleum products, petrochemicals and a range of specialty products.",
+    "text": "Exxon Mobil explores for and produces crude oil and natural gas worldwide.",
     "source": "F1",
-    "quote": "Our principal business involves exploration for, and production of, crude oil and natural gas; manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products"
+    "quote": "Our principal business involves exploration for, and production of, crude oil and natural gas;"
    },
    {
-    "text": "The company supplies energy, fuel and chemical needs to both industrial and individual consumers worldwide through a global network of markets.",
-    "source": "F3",
-    "quote": "The energy and petrochemical industries are highly competitive, both within the industries and also with other industries in supplying the energy, fuel, and chemical needs of industrial and individual consumers"
+    "text": "It manufactures, trades, transports and sells petroleum products, petrochemicals and a wide variety of specialty products to industrial and individual consumers globally.",
+    "source": "F1",
+    "quote": "manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products"
    },
    {
-    "text": "ExxonMobil is expanding into lower‑emission businesses such as carbon capture, hydrogen, ammonia, low‑emission fuels, resin systems, carbon materials, low‑carbon data centers and lithium.",
+    "text": "The company is expanding into lower‑emission businesses such as carbon capture, hydrogen, ammonia, low‑emission fuels and related technologies.",
     "source": "F1",
-    "quote": "pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium"
+    "quote": "pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium."
    }
   ],
-  "moat": "wide",
+  "moat": "narrow",
   "moat_claims": [
    {
-    "text": "ExxonMobil’s integrated global scale across upstream, downstream and chemicals gives it cost advantages and the ability to manage expenses efficiently.",
+    "text": "Exxon leverages large scale and operational efficiency to manage expenses and improve production yields in a commodity‑focused industry.",
     "source": "F6",
-    "quote": "An important component of ExxonMobil’s competitive performance... is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis, and successfully integrate and achieve the anticipated synergies of acquisitions"
+    "quote": "An important component of ExxonMobil’s competitive performance... is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis..."
    },
    {
-    "text": "The company holds over 8,000 active patents worldwide, underscoring a deep proprietary technology base.",
+    "text": "The company holds over 8,000 active patents, showing proprietary technology, but its profitability does not rely on any single patent, limiting the strength of a patent moat.",
     "source": "F3",
-    "quote": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025"
+    "quote": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025. Although technology is an important contributor... the profitability of each business segment is not dependent on any individual patent..."
    },
    {
-    "text": "Its globally recognized brands—Exxon, Esso, Mobil and XTO—provide strong customer recognition and switching costs.",
-    "source": "F1",
-    "quote": "Exxon Mobil Corporation's divisions and affiliates have many names, including ExxonMobil, Exxon, Esso, Mobil or XTO"
-   },
-   {
-    "text": "Continuous focus on operational efficiency, cost control and productivity enhancements sustains a durable competitive edge.",
-    "source": "F6",
-    "quote": "This requires continuous management focus, including technology integration and improvements, cost control, productivity enhancements"
+    "text": "State‑owned competitors may pursue strategic objectives with less focus on financial returns, indicating Exxon’s advantage is primarily cost and efficiency rather than exclusive barriers.",
+    "source": "F9",
+    "quote": "In some cases, these state-owned companies may pursue opportunities... with less focus on financial returns than companies owned by private shareholders, such as ExxonMobil."
    }
   ],
   "management": [
    {
-    "text": "Dividend payments rose to $4.00 per share in 2025, amounting to $17.2 billion.",
+    "text": "Exxon paid a $4.00 per share dividend in 2025, amounting to $17.2 billion.",
     "source": "F11",
-    "quote": "Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion"
+    "quote": "Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion."
    },
    {
-    "text": "The firm repurchased 180.1 million shares for $20 billion in 2025 and intends to continue a $20 billion annual repurchase pace through 2026.",
+    "text": "It repurchased 180.1 million shares for $20 billion in 2025 and plans a $20 billion annual buyback through 2026.",
     "source": "F11",
-    "quote": "During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion in 2025"
+    "quote": "During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion... expected to continue... with a $20 billion repurchase pace per year through 2026"
    },
    {
-    "text": "Cash was used to repay $5.9 billion of debt in 2024.",
-    "source": "F12",
-    "quote": "During 2024, the Corporation utilized cash to repay debt of $5.9 billion"
+    "text": "In 2024 the company used $5.9 billion of cash to repay debt.",
+    "source": "F14",
+    "quote": "During 2024, the Corporation utilized cash to repay debt of $5.9 billion."
    },
    {
-    "text": "Capital expenditures increased to $24.3 billion in 2024, reflecting ongoing investment in property, plant and equipment.",
+    "text": "Property, plant and equipment spending rose to $24.3 billion in 2024, up $2.4 billion from the prior year.",
     "source": "F11",
-    "quote": "Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023"
+    "quote": "Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023."
    }
   ],
   "risks": [
    {
-    "text": "Earnings are highly sensitive to oil, gas and petrochemical price fluctuations; a material price decline could severely impact results, especially upstream.",
+    "text": "Exxon’s earnings are highly sensitive to fluctuations in oil, gas and petrochemical prices and margins.",
     "source": "F7",
-    "quote": "Any material decline in oil or natural gas prices could have a material adverse effect on the Company’s operations, results, financial condition, and proved reserves, especially in the Upstream segment"
+    "quote": "This means ExxonMobil’s operations and earnings may be significantly affected by changes in oil, gas and petrochemical prices..."
    },
    {
-    "text": "Regulatory and climate‑change policies could affect the cost and commercial viability of lower‑emission technologies the company is pursuing.",
-    "source": "F8",
-    "quote": "Our future results and ability to grow our business... will depend in part on the success of these research and collaboration efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost‑competitive manner"
+    "text": "Compliance with current and future environmental and other government regulations could materially affect capital expenditures, earnings and competitive position.",
+    "source": "F2",
+    "quote": "compliance with existing and potential future government regulations, including taxes, environmental regulations, and other government regulations and policies... may have material effects on the capital expenditures, earnings, and competitive position of ExxonMobil."
    },
    {
-    "text": "State‑owned competitors and alternative energy sources increase competitive pressure and may erode margins.",
-    "source": "F9",
-    "quote": "We face competition not only from other private firms, but also from state‑owned companies... our hydrocarbon‑based energy products are also subject to growing and, in many cases, government‑supported competition from alternative energy sources"
-   },
-   {
-    "text": "Government restrictions on access, licensing or sanctions can limit resource development and give rivals an advantage.",
+    "text": "Geopolitical restrictions and country‑level limits on access to oil and gas resources may curtail production and increase operational risk.",
     "source": "F10",
-    "quote": "A number of countries limit access to their oil and gas resources... Restrictions on foreign investment... may increase... such restrictions may provide a competitive advantage to competitors who may not be subject to comparable restrictions"
+    "quote": "A number of countries limit access to their oil and gas resources... Restrictions on production of oil and gas could increase to the extent governments view such measures as a viable approach..."
    }
   ],
-  "predictability": "medium",
-  "summary": "ExxonMobil is a globally integrated energy and petrochemical company that explores, produces, refines and markets oil, gas, chemicals and emerging low‑carbon products for industrial and consumer markets. Its massive scale, well‑known brands and extensive patent portfolio give it a wide moat, especially through cost efficiencies and operational expertise. Management returns capital via sizable dividends, aggressive share repurchases and debt repayment while continuing to invest heavily in capital projects and new technologies. The business faces material risks from commodity price volatility, climate‑related regulation, state‑owned competition and geopolitical access constraints, which make earnings ten years out moderately predictable."
+  "predictability": "low",
+  "summary": "Exxon Mobil’s core business is the global exploration, production, and sale of crude oil, natural gas, refined products, petrochemicals and specialty chemicals, with a growing focus on lower‑emission energy solutions. The company’s scale and operational efficiency give it a modest competitive edge, but the lack of a durable brand or patent moat and intense competition from state‑owned firms limit the breadth of its moat. Capital allocation is disciplined, featuring sizable dividends, ongoing share repurchases, debt repayment and substantial capex for both traditional and emerging low‑carbon projects. However, earnings remain vulnerable to commodity price swings, regulatory changes and geopolitical access constraints, making long‑term earnings predictability low."
  },
  "news": {
   "findings": [
    {
-    "text": "ExxonMobil’s $60 billion acquisition of Pioneer Natural Resources made it the largest producer in the Permian Basin, reshaping market share.",
-    "source": "W10",
-    "quote": "the $60 billion acquisition and integration of Pioneer Natural Resources, which made ExxonMobil the largest producer in the Permian Basin."
-   },
-   {
-    "text": "Exxon’s management announced a plan to invest about $20 billion in lower‑emission projects between 2025 and 2030.",
-    "source": "W4",
-    "quote": "ExxonMobil's (XOM +2.78%) management said it plans to invest roughly $20 billion in lower‑emission projects between 2025 and 2030."
-   },
-   {
-    "text": "The company cautioned that actual low‑carbon capital spending will depend on the availability of projects and public‑policy support.",
-    "source": "W5",
-    "quote": "Capital investment guidance in lower‑emission investments is based on our corporate plan; however, actual investment levels will be subject to the availability of the opportunity set and public policy support, and focused on returns."
-   },
-   {
-    "text": "Exxon remains a defendant in a major climate‑change wrongful‑death lawsuit, adding legal risk to its operations.",
-    "source": "W7",
-    "quote": "The remaining defendants are Exxon Mobil Corporation, ExxonMobil Oil Corporation, and Transmontaigne Partners LLC."
-   },
-   {
-    "text": "2026 capital expenditures across majors are expected to ease, with Exxon focusing more on low‑carbon solutions while keeping overall spending disciplined.",
+    "text": "Exxon Mobil achieved its highest upstream output in over four decades, producing 4.7 million oil‑equivalent barrels per day, driven by record volumes in the Permian and Guyana.",
     "source": "W2",
-    "quote": "Combined capital expenditures by six major integrated oil companies… are expected to ease to about $110.2 billion in 2026… Beyond upstream investments, ExxonMobil is advancing projects within its Low Carbon Solutions division, including carbon capture and storage (CCS), hydrogen, and lithium initiatives."
+    "quote": "Full-year net production reached its highest level in more than 40 years at 4.7 million oil‑equivalent barrels per day."
+   },
+   {
+    "text": "The company expanded its LNG portfolio by taking operatorship of Papua LNG and boosting its stakes in PNG and Mozambique projects, positioning itself for growing global LNG demand.",
+    "source": "W1",
+    "quote": "ExxonMobil assumed operatorship of Papua LNG and agreed to increase its working interest in LNG projects in Papua to 34% and in Rovuma, Mozambique, to 50%."
+   },
+   {
+    "text": "Exxon secured a ten‑year, 3.8 bcm/year LNG supply contract with Turkey starting in 2027, further diversifying its export markets.",
+    "source": "W3",
+    "quote": "ExxonMobil | United States/ portfolio | 3.8 | Ten years | 2027 | Henry Hub indexed and a foundational US deal"
+   },
+   {
+    "text": "In Guyana, Exxon plans the Longtail gas development, the largest gas project in the Stabroek Block, capable of delivering up to 1.5 bcf/d of gas for LNG, enhancing its long‑term gas supply pipeline.",
+    "source": "W5",
+    "quote": "Longtail project—the largest gas development in the Stabroek Block—could produce up to 1.5 billion cubic feet per day of natural gas and other petroleum products through a liquefied natural gas (LNG) facility."
+   },
+   {
+    "text": "Exxon Mobil is fighting a climate‑change lawsuit in Massachusetts, using a public‑records suit to challenge the state's legal strategy, which adds regulatory and reputational risk.",
+    "source": "W6",
+    "quote": "The article highlights Exxon Mobil Corp.'s 2025 public records lawsuit against the Commonwealth of Massachusetts, which Lyness described as a strategic effort to undermine the state's credibility amid broader climate litigation."
+   },
+   {
+    "text": "The company announced a redomiciliation from New Jersey to Texas, a corporate restructuring that could affect tax treatment and governance oversight.",
+    "source": "W9",
+    "quote": "On April 08, 2026, Exxon Mobil Corporation ... announced an Agreement and plan of merger ... under which the Company will redomicile from New Jersey to Texas."
+   },
+   {
+    "text": "Exxon is evaluating strategic portfolio changes, including a possible acquisition of Woodside Energy and an exit from Hong Kong’s fuel‑retail market, indicating a focus on core upstream and LNG assets.",
+    "source": "W8",
+    "quote": "Exxon Mobil Considering Acquisition Targets, Including Woodside Energy"
    }
   ],
-  "summary": "In the past twelve months ExxonMobil completed its $60 billion Pioneer Natural Resources acquisition, making it the largest Permian Basin producer and reshaping the competitive landscape. The company has pledged roughly $20 billion for lower‑emission projects through 2030, but actual spending will depend on policy support, while 2026 capital spending remains disciplined and increasingly directed toward low‑carbon solutions. At the same time, Exxon faces a suite of climate‑change lawsuits that could impose financial and reputational risks, though its senior leadership under Darren Woods remains stable."
+  "summary": "In the past year Exxon Mobil has cemented its upstream dominance with record production and expanded its LNG footprint through new operatorships and long‑term contracts, while also navigating regulatory headwinds from climate litigation and reshaping its corporate structure. These moves reinforce long‑term cash flow potential but introduce legal and governance risks that investors should monitor."
  },
  "claims": {
   "kept": [
    {
-    "text": "ExxonMobil’s core activities are exploring for and producing crude oil and natural gas, and manufacturing, trading, transporting and selling crude oil, natural gas, petroleum products, petrochemicals and a range of specialty products.",
+    "text": "Exxon Mobil explores for and produces crude oil and natural gas worldwide.",
     "source": "F1",
-    "quote": "Our principal business involves exploration for, and production of, crude oil and natural gas; manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products"
+    "quote": "Our principal business involves exploration for, and production of, crude oil and natural gas;"
    },
    {
-    "text": "The company supplies energy, fuel and chemical needs to both industrial and individual consumers worldwide through a global network of markets.",
-    "source": "F3",
-    "quote": "The energy and petrochemical industries are highly competitive, both within the industries and also with other industries in supplying the energy, fuel, and chemical needs of industrial and individual consumers"
-   },
-   {
-    "text": "ExxonMobil is expanding into lower‑emission businesses such as carbon capture, hydrogen, ammonia, low‑emission fuels, resin systems, carbon materials, low‑carbon data centers and lithium.",
+    "text": "It manufactures, trades, transports and sells petroleum products, petrochemicals and a wide variety of specialty products to industrial and individual consumers globally.",
     "source": "F1",
-    "quote": "pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium"
+    "quote": "manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products"
    },
    {
-    "text": "ExxonMobil’s integrated global scale across upstream, downstream and chemicals gives it cost advantages and the ability to manage expenses efficiently.",
+    "text": "The company is expanding into lower‑emission businesses such as carbon capture, hydrogen, ammonia, low‑emission fuels and related technologies.",
+    "source": "F1",
+    "quote": "pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium."
+   },
+   {
+    "text": "Exxon leverages large scale and operational efficiency to manage expenses and improve production yields in a commodity‑focused industry.",
     "source": "F6",
-    "quote": "An important component of ExxonMobil’s competitive performance, especially given the commodity-based nature of many of our businesses, is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis, and successfully integrate and achieve the anticipated synergies of acquisitions."
+    "quote": "An important component of ExxonMobil’s competitive performance... is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis..."
    },
    {
-    "text": "Its globally recognized brands—Exxon, Esso, Mobil and XTO—provide strong customer recognition and switching costs.",
-    "source": "F1",
-    "quote": "Exxon Mobil Corporation's divisions and affiliates have many names, including ExxonMobil, Exxon, Esso, Mobil or XTO"
+    "text": "State‑owned competitors may pursue strategic objectives with less focus on financial returns, indicating Exxon’s advantage is primarily cost and efficiency rather than exclusive barriers.",
+    "source": "F9",
+    "quote": "In some cases, these state-owned companies may pursue opportunities... with less focus on financial returns than companies owned by private shareholders, such as ExxonMobil."
    },
    {
-    "text": "Continuous focus on operational efficiency, cost control and productivity enhancements sustains a durable competitive edge.",
-    "source": "F6",
-    "quote": "This requires continuous management focus, including technology integration and improvements, cost control, productivity enhancements"
+    "text": "It repurchased 180.1 million shares for $20 billion in 2025 and plans a $20 billion annual buyback through 2026.",
+    "source": "F11",
+    "quote": "During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion... expected to continue... with a $20 billion repurchase pace per year through 2026"
    },
    {
-    "text": "Cash was used to repay $5.9 billion of debt in 2024.",
-    "source": "F12",
-    "quote": "During 2024, the Corporation utilized cash to repay debt of $5.9 billion"
+    "text": "In 2024 the company used $5.9 billion of cash to repay debt.",
+    "source": "F14",
+    "quote": "During 2024, the Corporation utilized cash to repay debt of $5.9 billion."
    },
    {
-    "text": "Earnings are highly sensitive to oil, gas and petrochemical price fluctuations; a material price decline could severely impact results, especially upstream.",
+    "text": "Exxon’s earnings are highly sensitive to fluctuations in oil, gas and petrochemical prices and margins.",
     "source": "F7",
-    "quote": "Any material decline in oil or natural gas prices could have a material adverse effect on the Company’s operations, results, financial condition, and proved reserves, especially in the Upstream segment"
+    "quote": "This means ExxonMobil’s operations and earnings may be significantly affected by changes in oil, gas, and petrochemical prices and by changes in margins on refined products."
    },
    {
-    "text": "Regulatory and climate‑change policies could affect the cost and commercial viability of lower‑emission technologies the company is pursuing.",
-    "source": "F8",
-    "quote": "Our future results and ability to grow our business, help others meet their emission-reduction goals, and succeed in a lower-emissions future will depend in part on the success of these research and collaboration efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost-competitive manner. 5 Table of Contents Financial Table of Contents"
+    "text": "Compliance with current and future environmental and other government regulations could materially affect capital expenditures, earnings and competitive position.",
+    "source": "F2",
+    "quote": "compliance with existing and potential future government regulations, including taxes, environmental regulations, and other government regulations and policies... may have material effects on the capital expenditures, earnings, and competitive position of ExxonMobil."
    },
    {
-    "text": "ExxonMobil’s $60 billion acquisition of Pioneer Natural Resources made it the largest producer in the Permian Basin, reshaping market share.",
-    "source": "W10",
-    "quote": "the $60 billion acquisition and integration of Pioneer Natural Resources, which made ExxonMobil the largest producer in the Permian Basin."
+    "text": "Geopolitical restrictions and country‑level limits on access to oil and gas resources may curtail production and increase operational risk.",
+    "source": "F10",
+    "quote": "A number of countries limit access to their oil and gas resources... Restrictions on production of oil and gas could increase to the extent governments view such measures as a viable approach..."
    },
    {
-    "text": "Exxon’s management announced a plan to invest about $20 billion in lower‑emission projects between 2025 and 2030.",
-    "source": "W4",
-    "quote": "ExxonMobil's (XOM +2.78%) management said it plans to invest roughly $20 billion in lower‑emission projects between 2025 and 2030."
+    "text": "Exxon Mobil achieved its highest upstream output in over four decades, producing 4.7 million oil‑equivalent barrels per day, driven by record volumes in the Permian and Guyana.",
+    "source": "W2",
+    "quote": "Full-year net production reached its highest level in more than 40 years at 4.7 million oil‑equivalent barrels per day."
    },
    {
-    "text": "The company cautioned that actual low‑carbon capital spending will depend on the availability of projects and public‑policy support.",
+    "text": "The company expanded its LNG portfolio by taking operatorship of Papua LNG and boosting its stakes in PNG and Mozambique projects, positioning itself for growing global LNG demand.",
+    "source": "W1",
+    "quote": "ExxonMobil assumed operatorship of Papua LNG and agreed to increase its working interest in LNG projects in Papua to 34% and in Rovuma, Mozambique, to 50%."
+   },
+   {
+    "text": "Exxon secured a ten‑year, 3.8 bcm/year LNG supply contract with Turkey starting in 2027, further diversifying its export markets.",
+    "source": "W3",
+    "quote": "ExxonMobil | United States/ portfolio | 3.8 | Ten years | 2027 | Henry Hub indexed and a foundational US deal"
+   },
+   {
+    "text": "In Guyana, Exxon plans the Longtail gas development, the largest gas project in the Stabroek Block, capable of delivering up to 1.5 bcf/d of gas for LNG, enhancing its long‑term gas supply pipeline.",
     "source": "W5",
-    "quote": "Capital investment guidance in lower‑emission investments is based on our corporate plan; however, actual investment levels will be subject to the availability of the opportunity set and public policy support, and focused on returns."
+    "quote": "Longtail project—the largest gas development in the Stabroek Block—could produce up to 1.5 billion cubic feet per day of natural gas and other petroleum products through a liquefied natural gas (LNG) facility."
    },
    {
-    "text": "Exxon remains a defendant in a major climate‑change wrongful‑death lawsuit, adding legal risk to its operations.",
-    "source": "W7",
-    "quote": "The remaining defendants are Exxon Mobil Corporation, ExxonMobil Oil Corporation, and Transmontaigne Partners LLC."
+    "text": "Exxon Mobil is fighting a climate‑change lawsuit in Massachusetts, using a public‑records suit to challenge the state's legal strategy, which adds regulatory and reputational risk.",
+    "source": "W6",
+    "quote": "The article highlights Exxon Mobil Corp.'s 2025 public records lawsuit against the Commonwealth of Massachusetts, which Lyness described as a strategic effort to undermine the state's credibility amid broader climate litigation."
+   },
+   {
+    "text": "The company announced a redomiciliation from New Jersey to Texas, a corporate restructuring that could affect tax treatment and governance oversight.",
+    "source": "W9",
+    "quote": "On April 08, 2026, Exxon Mobil Corporation ... announced an Agreement and plan of merger ... under which the Company will redomicile from New Jersey to Texas."
+   },
+   {
+    "text": "Exxon is evaluating strategic portfolio changes, including a possible acquisition of Woodside Energy and an exit from Hong Kong’s fuel‑retail market, indicating a focus on core upstream and LNG assets.",
+    "source": "W8",
+    "quote": "Exxon Mobil Considering Acquisition Targets, Including Woodside Energy"
    }
   ],
   "rejected": [
    {
-    "text": "The company holds over 8,000 active patents worldwide, underscoring a deep proprietary technology base.",
+    "text": "The company holds over 8,000 active patents, showing proprietary technology, but its profitability does not rely on any single patent, limiting the strength of a patent moat.",
     "source": "F3",
-    "quote": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025",
+    "quote": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025. Although technology is an important contributor... the profitability of each business segment is not dependent on any individual patent...",
     "problem": "numbers not in the source: 8000"
    },
    {
-    "text": "Dividend payments rose to $4.00 per share in 2025, amounting to $17.2 billion.",
+    "text": "Exxon paid a $4.00 per share dividend in 2025, amounting to $17.2 billion.",
     "source": "F11",
-    "quote": "Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion",
+    "quote": "Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion.",
     "problem": "numbers not in the source: 2025"
    },
    {
-    "text": "The firm repurchased 180.1 million shares for $20 billion in 2025 and intends to continue a $20 billion annual repurchase pace through 2026.",
+    "text": "Property, plant and equipment spending rose to $24.3 billion in 2024, up $2.4 billion from the prior year.",
     "source": "F11",
-    "quote": "During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion in 2025",
-    "problem": "numbers not in the source: 2026"
-   },
-   {
-    "text": "Capital expenditures increased to $24.3 billion in 2024, reflecting ongoing investment in property, plant and equipment.",
-    "source": "F11",
-    "quote": "Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023",
+    "quote": "Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023.",
     "problem": "numbers not in the source: 2024"
-   },
-   {
-    "text": "State‑owned competitors and alternative energy sources increase competitive pressure and may erode margins.",
-    "source": "F9",
-    "quote": "We face competition not only from other private firms, but also from state‑owned companies... our hydrocarbon‑based energy products are also subject to growing and, in many cases, government‑supported competition from alternative energy sources",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Government restrictions on access, licensing or sanctions can limit resource development and give rivals an advantage.",
-    "source": "F10",
-    "quote": "A number of countries limit access to their oil and gas resources... Restrictions on foreign investment... may increase... such restrictions may provide a competitive advantage to competitors who may not be subject to comparable restrictions",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "2026 capital expenditures across majors are expected to ease, with Exxon focusing more on low‑carbon solutions while keeping overall spending disciplined.",
-    "source": "W2",
-    "quote": "Combined capital expenditures by six major integrated oil companies… are expected to ease to about $110.2 billion in 2026… Beyond upstream investments, ExxonMobil is advancing projects within its Low Carbon Solutions division, including carbon capture and storage (CCS), hydrogen, and lithium initiatives.",
-    "problem": "the quote is not in the passage"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Exxon Mobil generates $23.6 billion of owner earnings, can cover its debt in 1.2 years, has a debt‑to‑equity of 0.1× and an interest coverage of 68.4×, giving it a rock‑solid financial cushion to sustain dividends and repurchases through commodity cycles.",
+   "argument": "Exxon Mobil generates strong, growing owner earnings ($23.6 billion latest year) that have risen at a 13.1% annual rate, while its debt is modest—only 1.2 years of owner earnings and a debt‑to‑equity of 0.1x—backed by an interest coverage of 68.4x, giving the company a durable cash‑flow moat.",
    "sources": [
     "M11",
+    "M14",
     "M15",
     "M16",
     "M17"
    ]
   },
   {
-   "argument": "The company delivers a 29.6% return on retained earnings and has grown owner earnings at a 13.1% annual rate, while net income and revenue have risen 10.7% and 5.8% per year respectively, demonstrating efficient use of capital.",
+   "argument": "The company’s capital allocation is highly shareholder‑friendly, repurchasing 180.1 million shares for $20 billion in 2025 and committing to a $20 billion annual buyback through 2026, while also using $5.9 billion of cash to repay debt, and its share count has barely changed (0.4% per year), all of which support earnings per share and reduce dilution.",
    "sources": [
-    "M7",
-    "M14",
-    "M5",
-    "M10"
+    "F11",
+    "F14",
+    "M6"
    ]
   },
   {
-   "argument": "Exxon’s integrated global scale across upstream, downstream and chemicals provides cost advantages, its globally recognized brands create switching costs, and continuous operational efficiency sustains a wide moat.",
+   "argument": "Exxon’s upstream production hit a four‑decade high of 4.7 million oil‑equivalent barrels per day and its LNG portfolio is expanding through operatorship of Papua LNG, increased stakes in PNG and Mozambique projects, a ten‑year 3.8 bcm/year LNG contract with Turkey, and the Longtail gas development capable of 1.5 bcf/d, positioning the firm for sustained cash‑flow growth beyond commodity cycles.",
    "sources": [
-    "F6",
-    "F1",
-    "F6",
-    "F1"
+    "W2",
+    "W1",
+    "W3",
+    "W5"
    ]
   },
   {
-   "argument": "The $60 billion Pioneer Natural Resources acquisition made Exxon the largest Permian Basin producer, and a $20 billion commitment to lower‑emission projects positions it for the energy transition.",
+   "argument": "Even though the market values Exxon at $649.3 billion versus a base intrinsic estimate of $265.6 billion, its price multiples are modest for a cash‑rich, low‑debt business: price‑earnings is 22.5x and price‑book is 2.5x, while the owner‑earnings yield averages 4.5%, suggesting the current price may be reasonable given its strong cash generation and balance‑sheet strength.",
    "sources": [
-    "W10",
-    "W4"
-   ]
-  },
-  {
-   "argument": "Share count has risen only 0.4% per year, indicating limited dilution, while management returns capital through sizable dividends, aggressive share repurchases and debt repayment, aligning with shareholder interests.",
-   "sources": [
-    "M6",
-    "F12"
+    "V3",
+    "V1",
+    "M19",
+    "M20",
+    "M18"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "The stock is dramatically overvalued: market cap $649.3 billion far exceeds the base intrinsic value $265.6 billion, giving a negative margin of safety of –144.5%, well beyond the 25% minimum for a buy.",
-   "sources": [
-    "V3",
-    "V1",
-    "V4"
-   ]
-  },
-  {
-   "argument": "Exxon’s profitability metrics fall short of Buffett’s standards: ten‑year average ROE is only 11.0% (rule ≥15%), it posted a –12.9% ROE in its worst year, and only two of ten years achieved ROE ≥15%.",
+   "argument": "Exxon’s profitability is weak: average ROE over ten years is only 11.0% (rule 15% fails), the lowest ROE was –12.9%, only two years achieved ROE ≥ 15%, and there was one year with a net loss.",
    "sources": [
     "M1",
     "M2",
-    "M3"
+    "M3",
+    "M4"
    ]
   },
   {
-   "argument": "Operating margins are highly volatile; the biggest one‑year drop was 24.0 points, far above the acceptable 5‑point swing, undermining earnings predictability for a ten‑year horizon.",
+   "argument": "Earnings are highly volatile and the return to shareholders is low: the operating margin once fell by 24.0% (rule max 5% fails), owner‑earnings yield is just 4.5% versus Buffett’s 10% benchmark, and the stock trades at 22.5× earnings.",
    "sources": [
     "M9",
-    "M8"
-   ]
-  },
-  {
-   "argument": "Owner earnings yield is just 4.5% versus Buffett’s 10% benchmark, while the stock trades at 22.5× earnings and 2.5× book, indicating a price that is too high for the cash returns it generates.",
-   "sources": [
     "M18",
-    "M19",
-    "M20"
+    "M19"
    ]
   },
   {
-   "argument": "Exxon faces material climate‑related and commodity risks: earnings are highly sensitive to oil and gas price swings, it is a defendant in a major climate‑change wrongful‑death lawsuit, and its lower‑emission investments depend on uncertain policy support.",
+   "argument": "Exxon’s moat is narrow and under pressure: earnings are tied to commodity price swings, state‑owned rivals can out‑compete on strategic grounds, and the company faces escalating regulatory, climate‑litigation and geopolitical risks.",
    "sources": [
     "F7",
-    "F8",
-    "W7",
-    "W5"
+    "F9",
+    "F2",
+    "W6",
+    "W9"
    ]
   }
  ],
- "rejected_points": [],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "The market price of $649.3 billion far exceeds the intrinsic value of $265.6 billion, giving a margin of safety of –144.5%, well below the 25% minimum required for a buy.",
+   "sources": [
+    "V3",
+    "V4"
+   ],
+   "problem": "numbers not in the cited facts: 265.6"
+  }
+ ],
  "sources": {
   "filings": {
    "F1": {
     "text": "XOM 10-K Business (SEC filing, 2026-02-18)\nITEM 1. BUSINESS Exxon Mobil Corporation was incorporated in the State of New Jersey in 1882. Divisions and affiliated companies of ExxonMobil operate or market products in the United States and most other countries of the world. Our principal business involves exploration for, and production of, crude oil and natural gas; manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products; and pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium. Affiliates of ExxonMobil conduct extensive research programs in support of these businesses. Exxon Mobil Corporation's divisions and affiliates have many names, including ExxonMobil, Exxon, Esso, Mobil or XTO. For convenience and simplicity, in this report the terms ExxonMobil, Exxon, Esso, Mobil, and XTO, as well as terms like Corporation, Company, our, we, and its, are sometimes used as abbreviated references to specific affiliates or groups of affiliates. The precise meaning depends on the context in question.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F2": {
+    "text": "XOM 10-K Business (SEC filing, 2026-02-18)\n[Under: ITEM 1. BUSINESS] The number of regular employees was 58 thousand, 61 thousand, and 62 thousand at years ended 2025, 2024, and 2023, respectively. Regular employees are defined as active executive, management, professional, technical, administrative, and wage employees who work full time or part time for the Corporation and are covered by the Corporation’s benefit plans and programs. As discussed in Item 1A in this report, compliance with existing and potential future government regulations, including taxes, environmental regulations, and other government regulations and policies that directly or indirectly affect the production and sale of our products, may have material effects on the capital expenditures, earnings, and competitive position of ExxonMobil. For additional information on the Corporation's worldwide environmental expenditures, see \"Management's Discussion and Analysis of Financial Condition and Results of Operations: Environmental Matters\" in the Financial Section of this report. Information concerning the source and availability of raw materials used in the Corporation’s business, the extent of seasonality in the business, the possibility of renegotiation of profits or termination of contracts at the election of governments, and risks attendant to foreign operations may be found in Item 1A and Item 2 in this report. 1 Table of Contents Financial Table of Contents",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-02-18",
@@ -772,13 +764,6 @@
     "filed": "2026-02-18",
     "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
    },
-   "F8": {
-    "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: Government and Political Factors > Table of Contents Financial Table of Contents > Climate Change and Energy Transition] Technology and lower-emission solutions. Achieving societal ambitions to reduce greenhouse gas emissions and ultimately achieve net zero will require new technologies and added infrastructure to reduce the cost and increase the scalability of solutions to reduce emissions, as well as technologies such as carbon capture and storage (CCS). CCS technologies, focused initially on capturing and sequestering CO2 emissions from high-carbon intensity industrial activities, can assist in meeting society’s objective to mitigate atmospheric greenhouse gas levels while also helping to ensure the availability of the reliable and affordable energy the world requires. ExxonMobil has established a Low Carbon Solutions (LCS) business unit and is continuing efforts in our existing businesses to advance the development and deployment of these technologies and projects, including CCS, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, advanced energy-saving materials, low-carbon data centers, lithium, and other technologies. The Company’s efforts include both in-house research and development as well as collaborative efforts with leading universities and with commercial partners involved in new energy technologies. Our future results and ability to grow our business, help others meet their emission-reduction goals, and succeed in a lower-emissions future will depend in part on the success of these research and collaboration efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost-competitive manner. 5 Table of Contents Financial Table of Contents",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-02-18",
-    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
-   },
    "F9": {
     "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: Climate Change and Energy Transition > Operational and Other Factors > Table of Contents Financial Table of Contents] Competition. As noted in Item 1 above, the energy and petrochemical industries are highly competitive. We face competition not only from other private firms, but also from state-owned companies that are increasingly competing for opportunities outside of their home countries and as partners with other private firms. In some cases, these state-owned companies may pursue opportunities in furtherance of strategic, national, or supranational objectives of their government owners, with less focus on financial returns than companies owned by private shareholders, such as ExxonMobil. Technology and expertise provided by industry service companies or AI may also enhance the competitiveness of firms that may not have the internal resources and capabilities of ExxonMobil or reduce the need for resource-owning countries to partner with private-sector oil and gas companies in order to monetize national resources. As described in more detail above, our hydrocarbon-based energy products are also subject to growing and, in many cases, government-supported competition from alternative energy sources. In addition, as we enter new markets in pursuit of lower-emission and other new business opportunities, we will need to compete effectively with established competitors in these markets, as well as with new market entrants seeking to capitalize on these opportunities, while successfully navigating changing market conditions or technologies.",
     "form": "10-K",
@@ -800,7 +785,7 @@
     "filed": "2026-02-18",
     "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
    },
-   "F12": {
+   "F14": {
     "text": "XOM 10-K MD&A (SEC filing, 2026-02-18)\n[Under: Table of Contents Financial Table of Contents > MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS > Cash Flow from Financing Activities] Cash used in financing activities was $42.8 billion in 2024, $8.5 billion higher than 2023. Dividend payments on common shares increased to $3.84 per share from $3.68 per share and totaled $16.7 billion. During 2024, the Corporation utilized cash to repay debt of $5.9 billion. During 2024, the Corporation continued its share repurchase program, including the purchase of 167 million shares at a book value of $19.1 billion in 2024. Contractual Obligations The Corporation has contractual obligations involving commitments to third parties that impact its liquidity and capital resource needs. These contractual obligations are primarily for leases, debt, asset retirement obligations, pension and other postretirement benefits, take-or-pay and unconditional purchase obligations, and firm capital commitments. See Notes 4, 9, 12, and 13 for information related to pensions, asset retirement obligations, long-term debt, and leases, respectively. In addition, the Corporation also enters into commodity purchase obligations (volumetric commitments with no fixed or minimum price) which are resold shortly after purchase, either in an active, highly liquid market, or under long-term, unconditional sales contracts with similar pricing terms. Examples include long-term, noncancelable LNG and natural gas purchase commitments and commitments to purchase refinery products at market prices. These commitments are not meaningful in assessing liquidity and cash flow because the purchases will be offset in the same periods by cash received from the related sales transactions.",
     "form": "10-K",
     "section": "MD&A",
@@ -809,30 +794,40 @@
    }
   },
   "web": {
-   "W2": {
-    "title": "2026 capital spending stays disciplined | Oil & Gas Journal",
-    "url": "https://www.ogj.com/general-interest/economics-markets/article/55363514/2026-capital-spending-stays-disciplined",
-    "published": "Tue, 24 Mar 2026 00:00:00 GMT"
+   "W1": {
+    "title": "ExxonMobil third-quarter profit doubles as refining margins surge | Oil & Gas Journal",
+    "url": "https://www.ogj.com/general-interest/companies/news/55415606/exxonmobil-third-quarter-profit-doubles-as-refining-margins-surge",
+    "published": "Fri, 30 Oct 2026 00:00:00 GMT"
    },
-   "W4": {
-    "title": "Prediction: ExxonMobil's Low-Carbon Bets Finally Show Up in Guidance by 2027 | The Motley Fool",
-    "url": "https://www.fool.com/investing/2026/09/17/predict-exxonmobil-low-carbon-bets-guidance-2027",
-    "published": "Thu, 17 Sep 2026 13:45:00 GMT"
+   "W2": {
+    "title": "ExxonMobil Announces 2025 Results | ExxonMobil",
+    "url": "https://corporate.exxonmobil.com/news/news-releases/2026/0130-exxonmobil-announces-2025-results",
+    "published": "Fri, 30 Jan 2026 00:00:00 GMT"
+   },
+   "W3": {
+    "title": "Turkey’s gas diversification strategy and rising share of LNG - Atlantic Council",
+    "url": "https://www.atlanticcouncil.org/in-depth-research-reports/issue-brief/turkeys-gas-diversification-strategy-and-rising-share-of-lng",
+    "published": "Tue, 03 Mar 2026 14:00:00 GMT"
    },
    "W5": {
-    "title": "EXXON MOBIL CORP, 8-K, filed 2026-05-01, EX-99.1 - SEC.gov",
-    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000065/livef8k1q26991.htm",
-    "published": "Fri, 01 May 2026 00:00:00 GMT"
+    "title": "How Guyana’s Oil Boom Will Reshape Energy Security | Council on Foreign Relations",
+    "url": "https://www.cfr.org/articles/how-guyanas-oil-boom-will-reshape-energy-security",
+    "published": "Wed, 11 Feb 2026 14:00:00 GMT"
    },
-   "W7": {
-    "title": "Climate Litigation Updates (October 9, 2026) | Sabin Center for Climate Change Law",
-    "url": "https://climate.law.columbia.edu/news/climate-litigation-updates-october-9-2026",
-    "published": "Thu, 17 Dec 2026 22:14:28 GMT"
+   "W6": {
+    "title": "UMass Law professor quoted by Bloomberg Law on Exxon's legal strategy in MA climate litigation | UMass Law",
+    "url": "https://www.umassd.edu/news/2026/law/sean-lyness-bloomberg-law.html",
+    "published": "Wed, 03 Jun 2026 00:00:00 GMT"
    },
-   "W10": {
-    "title": "TMC Announces Appointment of Liam Mallon, Former President of ExxonMobil Upstream, to its Board of Directors",
-    "url": "https://finance.yahoo.com/energy/articles/tmc-announces-appointment-liam-mallon-120000485.html",
-    "published": "Tue, 29 Sep 2026 12:00:00 GMT"
+   "W8": {
+    "title": "List of 5 Acquisitions by ExxonMobil (Dec 2026) - Tracxn",
+    "url": "https://tracxn.com/d/acquisitions/acquisitions-by-exxonmobil/__Z0nq9q-rUjwAuTE_xUsGTAx900GuHnp2FC1zu5EJ6Qo",
+    "published": "Tue, 01 Dec 2026 00:00:00 GMT"
+   },
+   "W9": {
+    "title": "On a corporate action affecting ordinary shares of Exxon Mobil Corporation (XOM)",
+    "url": "https://itsx.kz/news/5ead825a-869b-4418-bb9c-a3db05b8f5d2",
+    "published": "Tue, 19 May 2026 00:00:00 GMT"
    }
   }
  },
@@ -844,7 +839,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.29,
+   "seconds": 0.31,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -854,44 +849,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 12.64,
-   "tool_calls": 5,
-   "input_tokens": 29154,
-   "output_tokens": 4420
+   "seconds": 12.67,
+   "tool_calls": 4,
+   "input_tokens": 20267,
+   "output_tokens": 4052
   },
   {
    "step": "researcher",
-   "seconds": 32.77,
+   "seconds": 31.51,
    "tool_calls": 5,
-   "input_tokens": 15464,
-   "output_tokens": 908
+   "input_tokens": 20347,
+   "output_tokens": 1356
   },
   {
    "step": "check",
    "seconds": 0.0,
-   "claims_kept": 13,
-   "claims_rejected": 7
+   "claims_kept": 17,
+   "claims_rejected": 3
   },
   {
    "step": "bear",
    "seconds": 1.84,
-   "input_tokens": 2395,
-   "output_tokens": 1022
+   "input_tokens": 2667,
+   "output_tokens": 951
   },
   {
    "step": "bull",
-   "seconds": 1.94,
-   "input_tokens": 2395,
-   "output_tokens": 1290
+   "seconds": 2.25,
+   "input_tokens": 2667,
+   "output_tokens": 1201
   },
   {
    "step": "judge",
-   "seconds": 1.84,
-   "points_kept": 10,
-   "points_rejected": 0,
-   "verdict_problems": 0,
-   "input_tokens": 3228,
-   "output_tokens": 1148
+   "seconds": 1.74,
+   "points_kept": 7,
+   "points_rejected": 1,
+   "verdict_problems": 1,
+   "input_tokens": 3530,
+   "output_tokens": 884
   }
  ]
 }

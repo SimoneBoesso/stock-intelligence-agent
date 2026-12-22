@@ -1,7 +1,7 @@
 {
  "ticker": "HD",
  "company": "Home Depot",
- "finished_at": "2026-12-22T16:40:35+00:00",
+ "finished_at": "2026-12-22T17:20:55+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
@@ -17,34 +17,33 @@
  "verdict": {
   "rating": "wait",
   "quality": "good",
-  "summary": "Home Depot enjoys a wide moat, strong brand, and robust cash generation, but its market price exceeds intrinsic value and its leverage is high. These factors give a negative margin of safety and financial risk, so the stock is not a buy at current levels. Waiting for a price correction is prudent.",
+  "summary": "Home Depot benefits from a wide moat, strong cash generation and consistent operating performance, but its current price exceeds intrinsic value and its leverage is high. The business quality is good, yet the valuation and debt risk suggest waiting for a better entry point.",
   "reasons": [
    {
-    "argument": "The market price is above intrinsic value, giving a negative margin of safety of -8.1% (base) and -41.6% (prudent), well short of the required 25% cushion.",
+    "argument": "The company generates robust, repeatable cash and benefits from a durable wide moat, evidenced by high owner earnings, strong interest coverage and strategic assets.",
     "sources": [
-     "V4",
-     "V5"
-    ]
-   },
-   {
-    "argument": "Debt‑to‑equity is 3.9×, far above the acceptable 0.8× threshold, increasing financial risk.",
-    "sources": [
-     "M16"
-    ]
-   },
-   {
-    "argument": "The business has a durable moat with the world’s largest home‑improvement network, strong brand, proprietary products and generates $12.6 billion owner earnings growing 7.1% annually, with debt repayable in 3.2 years and interest coverage 8.7×.",
-    "sources": [
-     "F1",
-     "F12",
      "M11",
      "M14",
      "M15",
-     "M17"
+     "M17",
+     "F1",
+     "F5",
+     "F7",
+     "F9",
+     "F3"
+    ]
+   },
+   {
+    "argument": "However, the stock trades above intrinsic value (margin of safety -8.1%) and carries a high debt‑to‑equity ratio (3.9×), resulting in a low owner‑earnings yield and valuation risk.",
+    "sources": [
+     "V4",
+     "M16",
+     "M18",
+     "M19"
     ]
    }
   ],
-  "would_change_mind": "If the margin of safety became positive and at least 25% above market value, the rating would shift to buy."
+  "would_change_mind": "If the margin of safety improved to at least 25%, indicating the market price is well below intrinsic value, the rating would shift to buy."
  },
  "fundamentals": {
   "kind": "standard",
@@ -56,7 +55,7 @@
    {
     "id": "M1",
     "name": "Average return on equity, 10 years",
-    "value": 4.349767765865173,
+    "value": 4.349937767282824,
     "unit": "%",
     "rule": "at least 15%",
     "passed": true
@@ -64,7 +63,7 @@
    {
     "id": "M2",
     "name": "Lowest return on equity in a year",
-    "value": 1.4558165835603762,
+    "value": 1.4554053359379016,
     "unit": "%",
     "rule": "at least 10%: good in bad years too",
     "passed": true
@@ -88,7 +87,7 @@
    {
     "id": "M5",
     "name": "Net income growth per year (10 years, 3-year averages)",
-    "value": 0.06867933430752915,
+    "value": 0.06866202803985044,
     "unit": "%",
     "rule": "positive",
     "passed": true
@@ -104,7 +103,7 @@
    {
     "id": "M7",
     "name": "Return on retained earnings (extra earnings per dollar kept)",
-    "value": 0.11040656973613357,
+    "value": 0.11037960027196046,
     "unit": "%",
     "rule": "at least 15%: each dollar kept earns well",
     "passed": false
@@ -200,7 +199,7 @@
    {
     "id": "M19",
     "name": "Price over earnings (latest year)",
-    "value": 23.069695284467837,
+    "value": 23.0762139889845,
     "unit": "x",
     "rule": "",
     "passed": null
@@ -328,7 +327,7 @@
    {
     "year_end": "2022-01-30",
     "revenue": 151157000000.0,
-    "net_income": 16430000000.0,
+    "net_income": 16433000000.0,
     "operating_income": 23040000000.0,
     "eps_diluted": 15.53,
     "shares_diluted": 1058000000.0,
@@ -346,7 +345,7 @@
    {
     "year_end": "2023-01-29",
     "revenue": 157403000000.0,
-    "net_income": 17110000000.0,
+    "net_income": 17105000000.0,
     "operating_income": 24039000000.0,
     "eps_diluted": 16.69,
     "shares_diluted": 1025000000.0,
@@ -364,7 +363,7 @@
    {
     "year_end": "2024-01-28",
     "revenue": 152669000000.0,
-    "net_income": 15140000000.0,
+    "net_income": 15143000000.0,
     "operating_income": 21689000000.0,
     "eps_diluted": 15.11,
     "shares_diluted": 1002000000.0,
@@ -382,7 +381,7 @@
    {
     "year_end": "2025-02-02",
     "revenue": 159514000000.0,
-    "net_income": 14810000000.0,
+    "net_income": 14806000000.0,
     "operating_income": 21526000000.0,
     "eps_diluted": 14.91,
     "shares_diluted": 993000000.0,
@@ -400,7 +399,7 @@
    {
     "year_end": "2026-02-01",
     "revenue": 164683000000.0,
-    "net_income": 14160000000.0,
+    "net_income": 14156000000.0,
     "operating_income": 20890000000.0,
     "eps_diluted": 14.23,
     "shares_diluted": 995000000.0,
@@ -420,318 +419,346 @@
  "quality": {
   "business": [
    {
-    "text": "Home Depot is the world’s largest home improvement retailer, offering a wide assortment of products and services in stores and online.",
+    "text": "Home Depot is the world’s largest home‑improvement retailer, selling a broad range of products and services through its stores and online channels.",
     "source": "F1",
-    "quote": "The Home Depot, Inc. is the world’s largest home improvement retailer based on net sales for fiscal 2025. We offer our customers a wide assortment of home improvement products, building materials, lawn and garden products, décor products, and facilities MRO products, in stores and online."
+    "quote": "The Home Depot, Inc. is the world’s largest home improvement retailer ... We offer our customers a wide assortment of home improvement products, building materials, lawn and garden products, décor products, and facilities MRO products, in stores and online."
    },
    {
-    "text": "It sells building materials, appliances, décor, lawn and garden items and provides installation services and tool rental to DIY shoppers and professional contractors.",
+    "text": "Its merchandise includes appliances, bath, building materials, electrical, flooring, hardware, garden, kitchen, lighting, lumber, paint, plumbing, power tools and storage, plus installation and tool‑rental services.",
     "source": "F2",
-    "quote": "A typical Home Depot store stocks approximately 30,000 to 40,000 items... including Appliances, Bath, Building Materials, ... and we also provide a number of services, including home improvement installation services, and tool and equipment rental."
+    "quote": "A typical Home Depot store stocks approximately 30,000 to 40,000 items ... including ... Appliances, Bath, Building Materials, Electrical, Flooring, Hardware, Indoor Garden, Kitchen & Blinds, Lighting, Lumber, Millwork, Outdoor Garden, Paint, Plumbing, Power, and Storage & Organization."
    },
    {
-    "text": "Revenue comes from sales of both national‑brand and proprietary products, with proprietary lines delivering higher margins.",
-    "source": "F12",
-    "quote": "These proprietary products help differentiate us from other retailers and generally carry higher margins than national brand products."
+    "text": "Revenue is generated from both DIY customers and professional (Pro) customers who purchase in‑store, online, or via the company’s digital platforms.",
+    "source": "F3",
+    "quote": "Home Depot is primarily a project retailer, and it is our goal to help customers solve problems across their entire project."
    }
   ],
   "moat": "wide",
   "moat_claims": [
    {
-    "text": "Home Depot’s brand is a recognized product authority in home improvement, supported by its scale and premier real‑estate portfolio.",
-    "source": "F11",
-    "quote": "Our brand, excellent customer service, product authority in home improvement, ... scale, premier real estate portfolio ... are distinct competitive advantages."
+    "text": "The company’s brand and scale, with over 2,300 stores and a premier real‑estate portfolio, give it a dominant market presence.",
+    "source": "F1",
+    "quote": "We operate 2,359 stores located throughout the U.S. (including ...), Canada, and Mexico."
    },
    {
-    "text": "Its extensive, automated supply‑chain network provides fast, reliable delivery, creating a cost advantage and making customers reluctant to switch.",
+    "text": "Exclusive and proprietary product lines, created through strategic supplier alliances, provide higher margins and differentiate Home Depot from competitors.",
+    "source": "F7",
+    "quote": "We have formed strategic alliances and exclusive relationships with certain suppliers ... We have also developed relationships ... to offer proprietary products that ... generally carry higher margins than national brand products."
+   },
+   {
+    "text": "A best‑in‑class supply chain with multiple distribution‑center platforms and rapid‑deployment centers enables fast, reliable product availability.",
     "source": "F5",
-    "quote": "We continue to focus on building best-in-class competitive advantages in our supply chain... achieving the fastest, most efficient and most reliable delivery capabilities in home improvement."
+    "quote": "We continue to focus on building best-in-class competitive advantages in our supply chain ... our supply chain includes multiple distribution center platforms ... rapid deployment centers, stocking distribution centers, bulk distribution centers..."
    },
    {
-    "text": "Proprietary and exclusive product relationships give Home Depot higher margins and differentiate it from competitors.",
-    "source": "F12",
-    "quote": "We have formed strategic alliances and exclusive relationships with certain suppliers to market products... We have also developed relationships with certain suppliers to allow us to offer proprietary products... generally carry higher margins."
+    "text": "Deep relationships with professional contractors and a culture‑driven associate workforce create intangible, hard‑to‑replicate advantages.",
+    "source": "F9",
+    "quote": "Our culture and our associates provide intangible and hard‑to‑replicate competitive advantages..."
    },
    {
-    "text": "Deep relationships with professional contractors and a culture of knowledgeable associates create high switching costs.",
-    "source": "F14",
-    "quote": "Our culture and our associates provide intangible and hard-to-replicate competitive advantages... Our associates are essential to providing the experience and service that our customers expect."
+    "text": "An interconnected digital experience that blends physical stores with e‑commerce keeps customers engaged across multiple touchpoints.",
+    "source": "F3",
+    "quote": "We continue to enhance our capabilities to provide our customers with a frictionless interconnected shopping experience across our stores, branches, online..."
    }
   ],
   "management": [
    {
-    "text": "Home Depot follows a disciplined capital allocation hierarchy: reinvest in the business first, then pay dividends, and finally repurchase shares.",
-    "source": "F15",
-    "quote": "This approach first prioritizes investing in the business, followed by paying dividends, with the intent of then returning excess cash to shareholders in the form of share repurchases."
+    "text": "Home Depot follows a disciplined capital allocation hierarchy: first reinvest in the business, then pay dividends, and finally use excess cash for share repurchases, which have been paused to reduce debt after the SRS acquisition.",
+    "source": "F10",
+    "quote": "This approach first prioritizes investing in the business, followed by paying dividends, with the intent of then returning excess cash to shareholders in the form of share repurchases. In March 2024, we paused share repurchases ... as we seek to reduce our outstanding debt."
    },
    {
-    "text": "It invested $2.7 billion in capital expenditures during the first nine months of fiscal 2026 and plans about $4 billion for the full year.",
-    "source": "F15",
-    "quote": "During the first nine months of fiscal 2026, we invested $2.7 billion back into our business... we plan to invest approximately $4 billion back into the business in fiscal 2026."
+    "text": "In the first nine months of fiscal 2026 the company spent $2.7 billion on capital expenditures and expects about $4 billion for the full year to fund new stores, maintenance, digital upgrades and Pro initiatives.",
+    "source": "F10",
+    "quote": "During the first nine months of fiscal 2026, we invested $2.7 billion ... we plan to invest approximately $4 billion back into the business in the form of capital expenditures in fiscal 2026..."
    },
    {
-    "text": "The company paid $7.0 billion in cash dividends in the first nine months of fiscal 2026 and raised the quarterly dividend 1.3% to $2.33 per share.",
-    "source": "F19",
-    "quote": "During the first nine months of fiscal 2026, we paid cash dividends of $7.0 billion... we announced a 1.3% increase in our quarterly cash dividend from $2.30 to $2.33 per share."
+    "text": "The quarterly cash dividend was raised 1.3% to $2.33 per share, and $7.0 billion in dividends were paid in FY2026.",
+    "source": "F14",
+    "quote": "In February 2026, we announced a 1.3% increase in our quarterly cash dividend from $2.30 to $2.33 per share. During the first nine months of fiscal 2026, we paid cash dividends of $7.0 billion to shareholders."
    },
    {
-    "text": "Home Depot acquired SRS and GMS, adding over 1,250 locations to expand its specialty trade distribution network.",
-    "source": "F4",
-    "quote": "In fiscal 2024, we acquired SRS... In fiscal 2025, SRS completed the acquisition of GMS... At the end of fiscal 2025, SRS, which includes GMS, operated over 1,250 locations throughout the U.S. and Canada."
+    "text": "Home Depot maintains a $15 billion share‑repurchase authorization, with about $11.7 billion still available as of November 2026.",
+    "source": "F14",
+    "quote": "As of November 1, 2026, approximately $11.7 billion of the $15.0 billion share repurchase authorization remained available."
    }
   ],
   "risks": [
    {
-    "text": "Intense competition from brick‑and‑mortar, online and specialty retailers could erode prices and market share.",
-    "source": "F6",
-    "quote": "Strong competition could adversely affect prices and demand for our products and services and could decrease our market share."
+    "text": "A slowdown in the housing market, high interest rates and reduced home‑turnover can depress consumer spending on home‑improvement projects.",
+    "source": "F16",
+    "quote": "high interest rate environment ... have impacted housing affordability. ... historically low levels of housing turnover, which has reduced demand for projects..."
    },
    {
-    "text": "Regulatory, cybersecurity and data‑privacy requirements may increase costs and expose the company to litigation.",
-    "source": "F7",
-    "quote": "These changing rules, regulations and stakeholder expectations have resulted in, and may continue to result in, increased general and administrative expenses, heightened risks of litigation and enforcement actions."
+    "text": "Increasing regulatory scrutiny and expectations around cybersecurity, data privacy and consumer‑protection could raise compliance costs and expose the company to litigation.",
+    "source": "F15",
+    "quote": "regulators, customers, shareholders, associates ... focus on cybersecurity, data privacy ... may continue to result in increased general and administrative expenses, heightened risks of litigation..."
    },
    {
-    "text": "Labor market pressures and high associate turnover raise training and retention costs.",
-    "source": "F9",
-    "quote": "These positions often have high turnover rates, which can lead to increased training and retention costs, particularly in a competitive labor market."
+    "text": "Severe weather, natural disasters or geopolitical events can disrupt the supply chain and limit inventory availability.",
+    "source": "F17",
+    "quote": "These events may affect our information systems and digital platforms... disrupt or disable the operations of stores... and portions of our supply chain and distribution network..."
    },
    {
-    "text": "If Home Depot cannot maintain its delivery speed and supply‑chain efficiency, its margins could suffer.",
-    "source": "F8",
-    "quote": "Our ability to be competitive on delivery and pickup times, options and costs depends on many factors... Failure to successfully manage these factors... could negatively impact... profit margins."
+    "text": "Operating in international markets adds complexity; failure to manage those challenges could hurt sales and profitability.",
+    "source": "F15",
+    "quote": "If we cannot successfully manage the challenges presented by operating in international markets, we may not be successful in our international operations and our sales and profitability may be negatively impacted."
    }
   ],
-  "predictability": "high",
-  "summary": "Home Depot operates the world’s largest network of home‑improvement stores, selling a broad range of building materials, appliances, décor and related services to both DIY customers and professional contractors. Its wide moat stems from a powerful brand, scale, an advanced supply‑chain, proprietary product lines and deep relationships with pros, all of which create high switching costs. Management allocates capital prudently, investing heavily in stores and digital capabilities, paying sizable dividends, and using share‑repurchases while reducing debt after recent acquisitions of SRS and GMS. The main long‑term risks are fierce competition, regulatory and cybersecurity pressures, labor costs and the need to sustain delivery speed, but the company’s stable margins and consistent owner earnings make future earnings relatively predictable."
+  "predictability": "medium",
+  "summary": "Home Depot is the dominant home‑improvement retailer, selling a vast assortment of products and services to both DIY and professional customers through a massive store network and integrated digital platforms. Its wide moat stems from brand strength, scale, proprietary product lines, a best‑in‑class supply chain, deep Pro relationships, and a culture‑driven associate force. Management allocates capital prudently, investing heavily in stores and technology, raising dividends, and maintaining a sizable share‑repurchase program while working to reduce debt. However, the business faces macro‑economic, regulatory, and supply‑chain risks that make long‑term earnings less certain, leading to a medium‑level predictability assessment."
  },
  "news": {
   "findings": [
    {
-    "text": "Home Depot appointed Richard McPhail as chief executive officer effective November 23, 2026, with Ann-Marie Campbell named president and COO and Jordan Broggi as CFO.",
-    "source": "W6",
-    "quote": "The Home Depot announced Tuesday that its board of directors has appointed Richard McPhail as chief executive officer and elected him to the company’s board, effective Nov. 23."
+    "text": "Home Depot announced that CFO Richard McPhail will become CEO effective Nov. 23, succeeding Ted Decker.",
+    "source": "W7",
+    "quote": "During its third-quarter 2026 earnings report Tuesday (Nov. 17), Home Depot announced that Chief Financial Officer Richard McPhail will become CEO effective Nov. 23, succeeding Ted Decker, who will remain board chair."
    },
    {
-    "text": "The company completed an $18.25 billion acquisition of SRS in June 2024 and SRS’s $5.5 billion purchase of GMS in September 2025, expanding its specialty distribution footprint for professional customers.",
-    "source": "W8",
-    "quote": "The company completed its $18.25 billion acquisition of SRS in June 2024, adding a major roofing, landscaping and pool distribution platform. SRS then completed its $5.5 billion acquisition of GMS in September 2025, expanding into drywall, ceilings, steel framing and other interior construction products."
+    "text": "The company projects fiscal 2026 total sales growth of about 4.5% and earnings-per-share growth of 2%.",
+    "source": "W7",
+    "quote": "Home Depot now expects fiscal 2026 total sales growth of approximately 4.5%, comparable sales growth of 1.4% and adjusted earnings-per-share growth of 2%."
    },
    {
-    "text": "Home Depot remains the market leader with a 34% unit share, but Lowe's and Walmart are gaining share, putting pressure on its dominance.",
-    "source": "W1",
-    "quote": "Home Depot leads home improvement retailer unit share at 34%, followed by Lowe's at 25%... Lowe’s and Walmart are gaining retailer share, while Home Depot defends its lead through the strongest conversion in the category."
+    "text": "Home Depot is expanding its B2B business by using AI‑driven project planning to influence contractor purchasing before orders are placed.",
+    "source": "W7",
+    "quote": "Home Depot is moving upstream in B2B purchasing, using AI project planning to influence material decisions before orders are placed."
    },
    {
-    "text": "Customers have filed a lawsuit claiming a share of the $730 million tariff refunds Home Depot received, creating potential litigation exposure.",
+    "text": "A class‑action lawsuit alleges Home Depot illegally used automated license‑plate‑recognition cameras to track customers and share data with law enforcement.",
     "source": "W4",
-    "quote": "Home Depot received $730 million in tariff refunds. Now customers are suing, arguing shoppers who paid higher prices deserve a share."
+    "quote": "Home Depot is facing a new class action lawsuit alleging it illegally used automated license plate recognition technology to track customers’ vehicles."
    },
    {
-    "text": "Fiscal 2026 guidance projects total sales growth of about 4.5%, comparable‑sales growth of roughly 1.4%, roughly 15 new stores, a gross margin near 33%, and an operating margin around 12.4%.",
-    "source": "W11",
-    "quote": "Fiscal 2026 Guidance ... Total sales growth of approximately 4.5% ... Comparable sales growth of approximately 1.4% ... Approximately 15 new stores ... Gross margin of approximately 33.0% ... Operating margin of approximately 12.4%."
+    "text": "Home Depot retains roughly 52% of U.S. home‑improvement retail revenue, far ahead of Lowe’s 30% share, keeping its market dominance secure.",
+    "source": "W8",
+    "quote": "Home Depot's roughly 52% share of U.S. home improvement retail revenue is not under near-term threat from Lowe's, Menards, Tractor Supply or Amazon."
+   },
+   {
+    "text": "The company expects the 2026 home‑improvement market to be flat, ranging from a 1% contraction to a 1% growth, limiting sales upside.",
+    "source": "W6",
+    "quote": "For 2026, we expect the home improvement market could see outcomes between a contraction of negative 1% to growth of positive 1%."
    }
   ],
-  "summary": "Home Depot entered 2026 with a leadership transition to Richard McPhail as CEO and a refreshed executive team, while continuing to integrate large acquisitions such as SRS and GMS to deepen its Pro‑market distribution network. The retailer still commands the largest unit share in the home‑improvement sector, but Lowe's and Walmart are eroding its lead, and a customer lawsuit over a $730 million tariff refund adds a legal risk. The company’s fiscal 2026 guidance projects modest sales and comparable‑sales growth, modest margin expansion, and about 15 new stores, suggesting steady but not spectacular long‑term momentum."
+  "summary": "In the past year Home Depot underwent a top‑level leadership change, promoting its CFO to CEO and outlining modest 4.5% sales growth guidance for fiscal 2026. It is deepening its B2B focus with AI‑driven purchasing while maintaining a dominant 52% market share, but faces a privacy‑related class action over license‑plate cameras and a flat housing market that caps near‑term sales growth."
  },
  "claims": {
   "kept": [
    {
-    "text": "Home Depot is the world’s largest home improvement retailer, offering a wide assortment of products and services in stores and online.",
+    "text": "Home Depot is the world’s largest home‑improvement retailer, selling a broad range of products and services through its stores and online channels.",
     "source": "F1",
-    "quote": "The Home Depot, Inc. is the world’s largest home improvement retailer based on net sales for fiscal 2025. We offer our customers a wide assortment of home improvement products, building materials, lawn and garden products, décor products, and facilities MRO products, in stores and online."
+    "quote": "The Home Depot, Inc. is the world’s largest home improvement retailer ... We offer our customers a wide assortment of home improvement products, building materials, lawn and garden products, décor products, and facilities MRO products, in stores and online."
    },
    {
-    "text": "Revenue comes from sales of both national‑brand and proprietary products, with proprietary lines delivering higher margins.",
-    "source": "F12",
-    "quote": "These proprietary products help differentiate us from other retailers and generally carry higher margins than national brand products."
+    "text": "Its merchandise includes appliances, bath, building materials, electrical, flooring, hardware, garden, kitchen, lighting, lumber, paint, plumbing, power tools and storage, plus installation and tool‑rental services.",
+    "source": "F2",
+    "quote": "A typical Home Depot store stocks approximately 30,000 to 40,000 items during the year, including both national brand name and proprietary products, across the following merchandising departments: Appliances, Bath, Building Materials, Electrical, Flooring, Hardware, Indoor Garden, Kitchen & Blinds, Lighting, Lumber, Millwork, Outdoor Garden, Paint, Plumbing, Power, and Storage & Organization."
    },
    {
-    "text": "Home Depot follows a disciplined capital allocation hierarchy: reinvest in the business first, then pay dividends, and finally repurchase shares.",
-    "source": "F15",
-    "quote": "This approach first prioritizes investing in the business, followed by paying dividends, with the intent of then returning excess cash to shareholders in the form of share repurchases."
+    "text": "Revenue is generated from both DIY customers and professional (Pro) customers who purchase in‑store, online, or via the company’s digital platforms.",
+    "source": "F3",
+    "quote": "Home Depot is primarily a project retailer, and it is our goal to help customers solve problems across their entire project."
    },
    {
-    "text": "Intense competition from brick‑and‑mortar, online and specialty retailers could erode prices and market share.",
-    "source": "F6",
-    "quote": "Strong competition could adversely affect prices and demand for our products and services and could decrease our market share."
-   },
-   {
-    "text": "Regulatory, cybersecurity and data‑privacy requirements may increase costs and expose the company to litigation.",
+    "text": "Exclusive and proprietary product lines, created through strategic supplier alliances, provide higher margins and differentiate Home Depot from competitors.",
     "source": "F7",
-    "quote": "These changing rules, regulations and stakeholder expectations have resulted in, and may continue to result in, increased general and administrative expenses, heightened risks of litigation and enforcement actions."
+    "quote": "We have formed strategic alliances and exclusive relationships with certain suppliers ... We have also developed relationships ... to offer proprietary products that ... generally carry higher margins than national brand products."
    },
    {
-    "text": "Labor market pressures and high associate turnover raise training and retention costs.",
+    "text": "A best‑in‑class supply chain with multiple distribution‑center platforms and rapid‑deployment centers enables fast, reliable product availability.",
+    "source": "F5",
+    "quote": "We continue to focus on building best-in-class competitive advantages in our supply chain ... our supply chain includes multiple distribution center platforms ... rapid deployment centers, stocking distribution centers, bulk distribution centers..."
+   },
+   {
+    "text": "Deep relationships with professional contractors and a culture‑driven associate workforce create intangible, hard‑to‑replicate advantages.",
     "source": "F9",
-    "quote": "These positions often have high turnover rates, which can lead to increased training and retention costs, particularly in a competitive labor market."
+    "quote": "Our culture and our associates provide intangible and hard‑to‑replicate competitive advantages..."
    },
    {
-    "text": "The company completed an $18.25 billion acquisition of SRS in June 2024 and SRS’s $5.5 billion purchase of GMS in September 2025, expanding its specialty distribution footprint for professional customers.",
-    "source": "W8",
-    "quote": "The company completed its $18.25 billion acquisition of SRS in June 2024, adding a major roofing, landscaping and pool distribution platform. SRS then completed its $5.5 billion acquisition of GMS in September 2025, expanding into drywall, ceilings, steel framing and other interior construction products."
+    "text": "An interconnected digital experience that blends physical stores with e‑commerce keeps customers engaged across multiple touchpoints.",
+    "source": "F3",
+    "quote": "We continue to enhance our capabilities to provide our customers with a frictionless interconnected shopping experience across our stores, branches, online..."
    },
    {
-    "text": "Customers have filed a lawsuit claiming a share of the $730 million tariff refunds Home Depot received, creating potential litigation exposure.",
+    "text": "Home Depot follows a disciplined capital allocation hierarchy: first reinvest in the business, then pay dividends, and finally use excess cash for share repurchases, which have been paused to reduce debt after the SRS acquisition.",
+    "source": "F10",
+    "quote": "This approach first prioritizes investing in the business, followed by paying dividends, with the intent of then returning excess cash to shareholders in the form of share repurchases. In March 2024, we paused share repurchases ... as we seek to reduce our outstanding debt."
+   },
+   {
+    "text": "The quarterly cash dividend was raised 1.3% to $2.33 per share, and $7.0 billion in dividends were paid in FY2026.",
+    "source": "F14",
+    "quote": "In February 2026, we announced a 1.3% increase in our quarterly cash dividend from $2.30 to $2.33 per share. During the first nine months of fiscal 2026, we paid cash dividends of $7.0 billion to shareholders."
+   },
+   {
+    "text": "A slowdown in the housing market, high interest rates and reduced home‑turnover can depress consumer spending on home‑improvement projects.",
+    "source": "F16",
+    "quote": "high interest rate environment ... have impacted housing affordability. ... historically low levels of housing turnover, which has reduced demand for projects..."
+   },
+   {
+    "text": "Operating in international markets adds complexity; failure to manage those challenges could hurt sales and profitability.",
+    "source": "F15",
+    "quote": "If we cannot successfully manage the challenges presented by operating in international markets, we may not be successful in our international operations and our sales and profitability may be negatively impacted."
+   },
+   {
+    "text": "Home Depot announced that CFO Richard McPhail will become CEO effective Nov. 23, succeeding Ted Decker.",
+    "source": "W7",
+    "quote": "During its third-quarter 2026 earnings report Tuesday (Nov. 17), Home Depot announced that Chief Financial Officer Richard McPhail will become CEO effective Nov. 23, succeeding Ted Decker, who will remain board chair."
+   },
+   {
+    "text": "The company projects fiscal 2026 total sales growth of about 4.5% and earnings-per-share growth of 2%.",
+    "source": "W7",
+    "quote": "Home Depot now expects fiscal 2026 total sales growth of approximately 4.5%, comparable sales growth of 1.4% and adjusted earnings-per-share growth of 2%."
+   },
+   {
+    "text": "Home Depot is expanding its B2B business by using AI‑driven project planning to influence contractor purchasing before orders are placed.",
+    "source": "W7",
+    "quote": "Home Depot is moving upstream in B2B purchasing, using AI project planning to influence material decisions before orders are placed."
+   },
+   {
+    "text": "A class‑action lawsuit alleges Home Depot illegally used automated license‑plate‑recognition cameras to track customers and share data with law enforcement.",
     "source": "W4",
-    "quote": "Home Depot received $730 million in tariff refunds. Now customers are suing, arguing shoppers who paid higher prices deserve a share."
+    "quote": "Home Depot is facing a new class action lawsuit alleging it illegally used automated license plate recognition technology to track customers’ vehicles."
+   },
+   {
+    "text": "The company expects the 2026 home‑improvement market to be flat, ranging from a 1% contraction to a 1% growth, limiting sales upside.",
+    "source": "W6",
+    "quote": "For 2026, we expect the home improvement market could see outcomes between a contraction of negative 1% to growth of positive 1%."
    }
   ],
   "rejected": [
    {
-    "text": "It sells building materials, appliances, décor, lawn and garden items and provides installation services and tool rental to DIY shoppers and professional contractors.",
-    "source": "F2",
-    "quote": "A typical Home Depot store stocks approximately 30,000 to 40,000 items... including Appliances, Bath, Building Materials, ... and we also provide a number of services, including home improvement installation services, and tool and equipment rental.",
+    "text": "The company’s brand and scale, with over 2,300 stores and a premier real‑estate portfolio, give it a dominant market presence.",
+    "source": "F1",
+    "quote": "We operate 2,359 stores located throughout the U.S. (including ...), Canada, and Mexico.",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "Home Depot’s brand is a recognized product authority in home improvement, supported by its scale and premier real‑estate portfolio.",
-    "source": "F11",
-    "quote": "Our brand, excellent customer service, product authority in home improvement, ... scale, premier real estate portfolio ... are distinct competitive advantages.",
+    "text": "In the first nine months of fiscal 2026 the company spent $2.7 billion on capital expenditures and expects about $4 billion for the full year to fund new stores, maintenance, digital upgrades and Pro initiatives.",
+    "source": "F10",
+    "quote": "During the first nine months of fiscal 2026, we invested $2.7 billion ... we plan to invest approximately $4 billion back into the business in the form of capital expenditures in fiscal 2026...",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "Its extensive, automated supply‑chain network provides fast, reliable delivery, creating a cost advantage and making customers reluctant to switch.",
-    "source": "F5",
-    "quote": "We continue to focus on building best-in-class competitive advantages in our supply chain... achieving the fastest, most efficient and most reliable delivery capabilities in home improvement.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Proprietary and exclusive product relationships give Home Depot higher margins and differentiate it from competitors.",
-    "source": "F12",
-    "quote": "We have formed strategic alliances and exclusive relationships with certain suppliers to market products... We have also developed relationships with certain suppliers to allow us to offer proprietary products... generally carry higher margins.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Deep relationships with professional contractors and a culture of knowledgeable associates create high switching costs.",
+    "text": "Home Depot maintains a $15 billion share‑repurchase authorization, with about $11.7 billion still available as of November 2026.",
     "source": "F14",
-    "quote": "Our culture and our associates provide intangible and hard-to-replicate competitive advantages... Our associates are essential to providing the experience and service that our customers expect.",
-    "problem": "the quote is not in the passage"
+    "quote": "As of November 1, 2026, approximately $11.7 billion of the $15.0 billion share repurchase authorization remained available.",
+    "problem": "numbers not in the source: 15"
    },
    {
-    "text": "It invested $2.7 billion in capital expenditures during the first nine months of fiscal 2026 and plans about $4 billion for the full year.",
+    "text": "Increasing regulatory scrutiny and expectations around cybersecurity, data privacy and consumer‑protection could raise compliance costs and expose the company to litigation.",
     "source": "F15",
-    "quote": "During the first nine months of fiscal 2026, we invested $2.7 billion back into our business... we plan to invest approximately $4 billion back into the business in fiscal 2026.",
+    "quote": "regulators, customers, shareholders, associates ... focus on cybersecurity, data privacy ... may continue to result in increased general and administrative expenses, heightened risks of litigation...",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "The company paid $7.0 billion in cash dividends in the first nine months of fiscal 2026 and raised the quarterly dividend 1.3% to $2.33 per share.",
-    "source": "F19",
-    "quote": "During the first nine months of fiscal 2026, we paid cash dividends of $7.0 billion... we announced a 1.3% increase in our quarterly cash dividend from $2.30 to $2.33 per share.",
+    "text": "Severe weather, natural disasters or geopolitical events can disrupt the supply chain and limit inventory availability.",
+    "source": "F17",
+    "quote": "These events may affect our information systems and digital platforms... disrupt or disable the operations of stores... and portions of our supply chain and distribution network...",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "Home Depot acquired SRS and GMS, adding over 1,250 locations to expand its specialty trade distribution network.",
-    "source": "F4",
-    "quote": "In fiscal 2024, we acquired SRS... In fiscal 2025, SRS completed the acquisition of GMS... At the end of fiscal 2025, SRS, which includes GMS, operated over 1,250 locations throughout the U.S. and Canada.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "If Home Depot cannot maintain its delivery speed and supply‑chain efficiency, its margins could suffer.",
-    "source": "F8",
-    "quote": "Our ability to be competitive on delivery and pickup times, options and costs depends on many factors... Failure to successfully manage these factors... could negatively impact... profit margins.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Home Depot appointed Richard McPhail as chief executive officer effective November 23, 2026, with Ann-Marie Campbell named president and COO and Jordan Broggi as CFO.",
-    "source": "W6",
-    "quote": "The Home Depot announced Tuesday that its board of directors has appointed Richard McPhail as chief executive officer and elected him to the company’s board, effective Nov. 23.",
-    "problem": "numbers not in the source: 2026"
-   },
-   {
-    "text": "Home Depot remains the market leader with a 34% unit share, but Lowe's and Walmart are gaining share, putting pressure on its dominance.",
-    "source": "W1",
-    "quote": "Home Depot leads home improvement retailer unit share at 34%, followed by Lowe's at 25%... Lowe’s and Walmart are gaining retailer share, while Home Depot defends its lead through the strongest conversion in the category.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Fiscal 2026 guidance projects total sales growth of about 4.5%, comparable‑sales growth of roughly 1.4%, roughly 15 new stores, a gross margin near 33%, and an operating margin around 12.4%.",
-    "source": "W11",
-    "quote": "Fiscal 2026 Guidance ... Total sales growth of approximately 4.5% ... Comparable sales growth of approximately 1.4% ... Approximately 15 new stores ... Gross margin of approximately 33.0% ... Operating margin of approximately 12.4%.",
-    "problem": "the quote is not in the passage"
+    "text": "Home Depot retains roughly 52% of U.S. home‑improvement retail revenue, far ahead of Lowe’s 30% share, keeping its market dominance secure.",
+    "source": "W8",
+    "quote": "Home Depot's roughly 52% share of U.S. home improvement retail revenue is not under near-term threat from Lowe's, Menards, Tractor Supply or Amazon.",
+    "problem": "numbers not in the source: 30"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Home Depot generates massive, growing owner earnings of $12.6 billion, has delivered owner‑earnings growth of 7.1% per year, and its debt can be repaid in just 3.2 years of earnings, with interest coverage of 8.7×, underscoring cash strength.",
+   "argument": "Home Depot generates strong, repeatable cash: owner earnings of $12.6 billion last year, growing at a 7.1% annual rate, with debt that can be repaid in just 3.2 years of earnings and an interest‑coverage ratio of 8.7×, underscoring financial resilience.",
    "sources": [
     "M11",
     "M14",
     "M15",
-    "M17",
-    "M18"
+    "M17"
    ]
   },
   {
-   "argument": "The company enjoys a wide moat built on the world’s largest home‑improvement network, a powerful brand, scale, an advanced supply chain and proprietary product lines that command higher margins, creating high switching costs for DIY and professional customers.",
+   "argument": "The company enjoys a wide moat built on the world’s largest home‑improvement brand, a best‑in‑class supply chain, exclusive proprietary product lines, deep professional‑contractor relationships and an integrated digital experience that together create pricing power and barriers to entry.",
    "sources": [
     "F1",
-    "F12"
+    "F5",
+    "F7",
+    "F9",
+    "F3"
    ]
   },
   {
-   "argument": "Management follows a disciplined capital‑allocation hierarchy—reinvesting first, then paying dividends and finally repurchasing shares—while consistently reducing share count by 2.4% per year, delivering shareholder value without dilution.",
+   "argument": "Home Depot’s performance metrics are exceptional: a 10‑year average ROE of 435% (lowest 145.5%), zero net‑loss years, 6.4% annual revenue growth and a stable 14.2% operating margin with only a 1.1% worst‑year dip, demonstrating durable profitability.",
    "sources": [
-    "F15",
-    "M6"
-   ]
-  },
-  {
-   "argument": "Revenue has risen 6.4% per year and net income 6.9% per year over the past decade, while operating margins have averaged 14.2% and never fell more than 1.1 point in a single year, indicating predictable, high‑margin growth.",
-   "sources": [
-    "M10",
-    "M5",
+    "M1",
+    "M2",
+    "M4",
     "M8",
+    "M10",
     "M9"
    ]
   },
   {
-   "argument": "Home Depot’s average ROE of 435.0% over ten years, with a lowest ROE of 145.6% and zero years of net loss, demonstrates exceptional profitability and resilience despite occasional equity negatives.",
+   "argument": "Management allocates capital prudently—share count has fallen 2.4% per year through buybacks, the dividend was raised 1.3% to $2.33 per share, and a clear hierarchy prioritises reinvestment before returns, aligning with shareholder interests.",
    "sources": [
-    "M1",
-    "M2",
-    "M4"
+    "M6",
+    "F10",
+    "F14"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "The market price exceeds intrinsic value, giving a negative margin of safety of -8.1% in the base case and -41.6% in the prudent case, far short of the required 25% cushion.",
+   "argument": "Home Depot carries a debt‑to‑equity ratio of 3.9×, far above the 0.8× threshold, exposing the company to financial risk if earnings dip, especially given its reliance on debt to fund operations.",
    "sources": [
-    "V4",
-    "V5"
+    "M16",
+    "M15"
    ]
   },
   {
-   "argument": "Home Depot carries a very high leverage, with debt‑to‑equity at 3.9×, well above the acceptable 0.8× threshold, increasing financial risk.",
-   "sources": [
-    "M16"
-   ]
-  },
-  {
-   "argument": "Owner earnings yield is only 4.8%, roughly half of Buffett’s 10% benchmark, and the stock trades at 23.1× earnings and 25.5× book, indicating overvaluation.",
+   "argument": "Owner‑earnings yield is only 4.8%, less than half of Buffett’s 10% benchmark, and the stock trades at 23.1× earnings, indicating the price is high relative to cash generation.",
    "sources": [
     "M18",
-    "M19",
-    "M20"
+    "M19"
    ]
   },
   {
-   "argument": "Intense competition from other brick‑and‑mortar, online and specialty retailers threatens pricing power and market share, potentially eroding the moat.",
+   "argument": "A privacy‑related class‑action over license‑plate cameras and the challenges of international expansion introduce regulatory and operational risks that could erode the brand and the moat built on customer trust.",
    "sources": [
-    "F6"
-   ]
-  },
-  {
-   "argument": "A pending lawsuit over the $730 million tariff refund exposes the company to uncertain litigation costs.",
-   "sources": [
-    "W4"
+    "W4",
+    "F15"
    ]
   }
  ],
- "rejected_points": [],
+ "rejected_points": [
+  {
+   "side": "bull",
+   "argument": "Guidance for fiscal 2026 projects 4.5% sales growth and the rollout of AI‑driven B2B purchasing expands the high‑margin professional segment, while Home Depot already commands about a 52% market share, positioning it for continued top‑line momentum.",
+   "sources": [
+    "W7"
+   ],
+   "problem": "numbers not in the cited facts: 4.5, 52"
+  },
+  {
+   "side": "bear",
+   "argument": "The stock trades at $326.7 billion, above the base intrinsic value of $302.3 billion, giving a negative margin of safety of –8.1% and –41.6% in a prudent scenario, well short of the ≥25% safety buffer Buffett requires.",
+   "sources": [
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 302.3"
+  },
+  {
+   "side": "bear",
+   "argument": "The home‑improvement market is expected to be flat in 2026 (‑1% to +1%) and the company only projects 4.5% sales growth, reflecting limited upside amid high interest rates and weak housing turnover.",
+   "sources": [
+    "W6",
+    "W7",
+    "F16"
+   ],
+   "problem": "numbers not in the cited facts: 4.5"
+  }
+ ],
  "sources": {
   "filings": {
    "F1": {
@@ -748,8 +775,8 @@
     "filed": "2026-03-18",
     "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
    },
-   "F4": {
-    "text": "HD 10-K Business (SEC filing, 2026-03-18)\n[Under: INTRODUCTION] In fiscal 2024, we acquired SRS, a leading residential specialty trade distribution company across several verticals engaged in the distribution of residential and commercial roofing products and complementary building products, landscape supplies, and swimming pool supplies serving the professional roofer, landscaper, and pool contractor. In fiscal 2025, SRS completed the acquisition of GMS, a leading distributor of specialty building products, including drywall, ceilings, steel framing and other complementary construction products. At the end of fiscal 2025, SRS, which includes GMS, operated over 1,250 locations throughout the U.S. and Canada, most of which have a distribution center, material handling and delivery equipment, and inventory. Following the GMS acquisition, SRS is organized as four different lines of business: roofing and building products, interior and construction products, landscape, and pool. Each line of business was determined to represent an operating segment, none of which are deemed reportable segments. Unless otherwise indicated or the context otherwise requires, when we refer to “The Home Depot,” “Home Depot,” the “Company,” “we,” “us” or “our” in this report, we are referring to The Home Depot, Inc. and its consolidated subsidiaries. The Home Depot, Inc. is a Delaware corporation that was incorporated in 1978. Our Store Support Center (corporate headquarters) is located at 2455 Paces Ferry Road, Atlanta, Georgia 30339. Our telephone number at that address is (770) 433-8211. OUR BUSINESS OUR STRATEGY",
+   "F3": {
+    "text": "HD 10-K Business (SEC filing, 2026-03-18)\n[Under: Intellectual Property > COMPETITION AND SEASONALITY > INTERCONNECTED SHOPPING EXPERIENCE] We continue to enhance our capabilities to provide our customers with a frictionless interconnected shopping experience across our stores, branches, online, on the job site, and in their homes, focusing on continued investments in our mobile applications and websites to enhance the customer experience. When we discuss the “interconnected experience,” we are referring to our customers’ many touchpoints across our physical and digital assets throughout their entire shopping journey. Home Depot is primarily a project retailer, and it is our goal to help customers solve problems across their entire project. We aim to provide the best experience across our physical and digital assets, throughout the entire shopping journey from inspiration to post-purchase support, and we believe that engagement with customers across different touchpoints has driven increases in sales. Fiscal 2025 Form 10-K 4 Table of Contents Digital Experience Enhancements to our digital platforms are critical for our increasingly interconnected customers, who often research products and check available inventory online before visiting one of our stores to view products in person or talk to an associate and then making their purchase either in store or online. While in the store, or following a visit to one of our stores, customers may also go online to access ratings and reviews, compare prices, view our extended assortment, and purchase additional products. Our investments in a truly interconnected experience are focused on bringing together the power of our physical presence and the frictionless interaction of our digital capabilities.",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-03-18",
@@ -762,95 +789,76 @@
     "filed": "2026-03-18",
     "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
    },
-   "F6": {
-    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: STRATEGIC RISKS > Table of Contents] Strong competition could adversely affect prices and demand for our products and services and could decrease our market share. Our industry is highly competitive, highly fragmented, and evolving. As a result, we face competition for customers for our products and services from a variety of retailers (including those operating reseller marketplaces), suppliers, service providers, distributors and manufacturers that sell products directly to their respective customer bases. These competitors range from traditional brick-and-mortar, to multichannel, to exclusively online, and they include a number of other home improvement retailers; local, regional and national hardware stores; electrical, plumbing and building materials supply houses; and lumber yards. With respect to some products and services, we also compete with specialty design stores, showrooms, discount stores, paint stores, specialty and mass digital retailers, warehouse clubs, MRO distributors, national and local wholesale supply distributors, home décor retailers, and other retailers, as well as with providers of home improvement services and tool and equipment rental. Online and other digital capabilities, as well as AI tools, facilitate competitive entry, price transparency, and comparison shopping, increasing the level of competition we face.",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-03-18",
-    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
-   },
    "F7": {
-    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: OPERATIONAL RISKS > MARKET, LEGAL, FINANCIAL, REGULATORY, AND OTHER EXTERNAL RISKS > Table of Contents] In addition, regulators, customers, shareholders, associates, and other stakeholders remain focused on cybersecurity, data privacy, human capital management and sustainability matters and related disclosures. These changing rules, regulations and stakeholder expectations have resulted in, and may continue to result in, increased general and administrative expenses, heightened risks of litigation and enforcement actions, and increased management time and attention spent complying with or meeting such regulations and expectations. Initiatives and goals related to these matters could be difficult and expensive to implement, the technologies needed to implement them may not be cost effective and may not advance at a sufficient pace or scale, and we could be criticized or face reputational or regulatory risks regarding the accuracy, adequacy or completeness of the disclosures. Regulators, customers, and other stakeholders are also increasingly focusing on federal, state, and local consumer-protection laws and regulations, including those that could relate to how Home Depot prices, discounts, or advertises the products that it sells. This increased attention has resulted in and may continue to result in increased general and administrative expenses, heightened risks of litigation and enforcement actions, and increased management time and attention spent on managing the Company’s response to those matters and its compliance with consumer-protection laws and regulations. Fiscal 2025 Form 10-K 20 Table of Contents If we cannot successfully manage the challenges presented by operating in international markets, we may not be successful in our international operations and our sales and profitability may be negatively impacted.",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-03-18",
-    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
-   },
-   "F8": {
-    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: STRATEGIC RISKS > Table of Contents] We compete primarily based on customer experience; price; quality; product availability, assortment, and innovation; and delivery options and capabilities, both in-store and online. We also compete based on store and branch location and appearance, presentation of merchandise, and ease of shopping experience throughout every step of the customer’s project, from inspiration and research to any post-purchase support. Our Pros also look for dedicated sales support, competitive credit and pricing options, project planning tools, professional and reliable deliveries, and product depth and job lot quantities, particularly for their complex project needs. Furthermore, with respect to delivery options, customers are seeking faster and/or guaranteed delivery times, real-time updates on delivery status, low-price or free shipping, and/or convenient pickup options. Our ability to be competitive on delivery and pickup times, options and costs depends on many factors, including leveraging the momentum of our investments in our supply chain and our interconnected capabilities to further enhance the customer shopping experience. Failure to successfully manage these factors and offer competitive delivery and pickup options could negatively impact the demand for our products and services and our profit margins.",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-03-18",
-    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
-   },
-   "F9": {
-    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: STRATEGIC RISKS > OPERATIONAL RISKS > Table of Contents] Our customers expect a high level of customer service and product knowledge from our associates. To meet the needs and expectations of our customers, we must attract, develop and retain a large number of highly qualified associates, including those with specialized product and project knowledge who can help serve our Pros, and maintain a productive relationship with those associates. Our ability to meet our labor needs while controlling labor costs is subject to numerous factors, including increased market pressures with respect to prevailing wage rates, unemployment levels, and health and other insurance costs; the impact of legislation or regulations governing labor relations, employment, immigration, minimum wage, and healthcare benefits; changing demographics and expectations among the workforce; safety and security in our stores and other facilities; and our brand and reputation within the labor market. We compete with other retail businesses for many of our associates in hourly positions, and we invest significant resources in training and motivating them to maintain a high level of job satisfaction. These positions often have high turnover rates, which can lead to increased training and retention costs, particularly in a competitive labor market. We have faced and may continue to face additional challenges in recruiting and retaining associates due to wage pressure; flexible scheduling needs; health and safety concerns; and challenges related to a remote or hybrid working environment for associates who work in our support centers. These factors, together with competition among potential employers, have resulted in and may continue to result in",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-03-18",
-    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
-   },
-   "F11": {
-    "text": "HD 10-K Business (SEC filing, 2026-03-18)\n[Under: INTRODUCTION > OUR BUSINESS > OUR STRATEGY] The Home Depot is focused on leveraging its distinct competitive advantages – our brand, excellent customer service, product authority in home improvement, knowledgeable associates and culture, scale, premier real estate portfolio, digital and interconnected experience, supply chain network, and our deep relationships with Pros – to take advantage of the significant growth opportunities in the highly fragmented markets in which we operate. In fiscal 2025, we strategically invested across our business to advance our growth strategy: •Drive our core and culture by supporting our associates so that they can deliver the best customer experience in home improvement; •Deliver a frictionless interconnected customer experience, regardless of whether our customers choose to engage and shop with us in-store or through our digital properties; and •Win with Pros through our differentiated value proposition and ecosystem of capabilities. We believe that this strategy will help us grow faster than the market and deliver value to our shareholders. Driven by our core values, our Inverted Pyramid model reminds us who matters most – our customers and our associates. These values, embedded in our culture since the Company’s founding, continue to guide us as our business evolves. Fiscal 2025 Form 10-K 1 Table of Contents DELIVER SHAREHOLDER VALUE We seek to deliver on our objective to create shareholder value through our disciplined approach to capital allocation. Our capital allocation principles are as follows: •First, we intend to reinvest in our business to drive growth faster than the market.",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-03-18",
-    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
-   },
-   "F12": {
     "text": "HD 10-K Business (SEC filing, 2026-03-18)\n[Under: Table of Contents > DIFM Customers > OUR PRODUCTS AND SERVICES] Our merchandising organization delivers product innovation, assortment and value, which reinforces our position as the product authority in home improvement and is one of our distinctive competitive advantages. At the same time, we remain focused on offering the right products at everyday value in our stores and online. The strong strategic relationships that our merchandising organization builds with our vendors position us to deliver on our goals for our customers and offer a compelling business proposition for these market-leading suppliers. As part of our focus on product differentiation, we have formed strategic alliances and exclusive relationships with certain suppliers to market products under a variety of well-recognized brand names. We have also developed relationships with certain suppliers to allow us to offer proprietary products that are comparable to national brands. These proprietary products help differentiate us from other retailers and generally carry higher margins than national brand products.",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-03-18",
     "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
    },
-   "F14": {
+   "F9": {
     "text": "HD 10-K Business (SEC filing, 2026-03-18)\n[Under: Table of Contents > SUSTAINABILITY AND HUMAN CAPITAL MANAGEMENT > Focus on Our People] Our culture and our associates provide intangible and hard-to-replicate competitive advantages, which have been key to helping us navigate challenging market conditions. Our associates are essential to providing the experience and service that our customers expect. To preserve and protect that customer experience, we focus on cultivating a compelling associate experience, which we believe supports our ability to attract and retain our associates. This includes investing in competitive wages and benefits while also providing the culture, tools, training, and development opportunities that make working at The Home Depot an enjoyable and rewarding experience. These actions are the foundation of our core values of Taking Care of our People, Entrepreneurial Spirit, Building Strong Relationships, and Respect for all People. Culture and Values. The Home Depot has a strong commitment to ethics and integrity, and we are a values- and culture-centric business. Our commitment to our core values drives our approach to human capital management. Our culture is based on our servant leadership philosophy represented by the inverted pyramid, which puts primary importance on our customers and our associates by positioning them at the top, with senior management at the base in a support role. We bring our culture to life through our core values, which serve as the foundation of our business and as the guiding principles behind the decisions we make every day.",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-03-18",
     "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
    },
-   "F15": {
+   "F10": {
     "text": "HD 10-Q MD&A (SEC filing, 2026-11-20)\n[Under: Return on Invested Capital > Table of Contents > LIQUIDITY AND CAPITAL RESOURCES] Our material cash requirements include contractual and other obligations arising in the normal course of business. Our contractual obligations include long-term debt and related interest payments, operating and finance lease obligations, and purchase obligations. In addition to our cash requirements, we follow a disciplined approach to capital allocation. This approach first prioritizes investing in the business, followed by paying dividends, with the intent of then returning excess cash to shareholders in the form of share repurchases. In March 2024, we paused share repurchases in connection with the SRS acquisition and do not have plans to resume share repurchases in fiscal 2026 as we seek to reduce our outstanding debt. During the first nine months of fiscal 2026, we invested $2.7 billion back into our business in the form of capital expenditures. In line with our expectation of approximately 2.5% of fiscal 2026 net sales, we plan to invest approximately $4 billion back into our business in the form of capital expenditures in fiscal 2026 across initiatives supporting our strategy of driving our core and culture, including building new stores and maintaining existing stores, delivering a frictionless interconnected experience, and winning with Pros. However, as in the past, we may adjust our capital expenditures to support the operations of the business, to enhance long-term strategic positioning, or in response to the economic environment, as necessary or appropriate. We may also utilize acquisitions to help accelerate our strategic initiatives.",
     "form": "10-Q",
     "section": "MD&A",
     "filed": "2026-11-20",
     "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm"
    },
-   "F19": {
+   "F14": {
     "text": "HD 10-Q MD&A (SEC filing, 2026-11-20)\n[Under: Return on Invested Capital > Table of Contents > LIQUIDITY AND CAPITAL RESOURCES] In February 2026, we announced a 1.3% increase in our quarterly cash dividend from $2.30 to $2.33 per share. During the first nine months of fiscal 2026, we paid cash dividends of $7.0 billion to shareholders. We intend to pay a dividend in the future; however, any future dividend is subject to declaration by our Board based on our earnings, capital requirements, financial condition, and other factors considered relevant by our Board. In August 2023, our Board approved a $15.0 billion share repurchase authorization that replaced the previous authorization of $15.0 billion, which was approved in August 2022. The August 2023 authorization does not have a prescribed expiration date. As of November 1, 2026, approximately $11.7 billion of the $15.0 billion share repurchase authorization remained available. Fiscal Q3 2026 Form 10-Q 20 Table of Contents DEBT",
     "form": "10-Q",
     "section": "MD&A",
     "filed": "2026-11-20",
     "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm"
+   },
+   "F15": {
+    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: OPERATIONAL RISKS > MARKET, LEGAL, FINANCIAL, REGULATORY, AND OTHER EXTERNAL RISKS > Table of Contents] In addition, regulators, customers, shareholders, associates, and other stakeholders remain focused on cybersecurity, data privacy, human capital management and sustainability matters and related disclosures. These changing rules, regulations and stakeholder expectations have resulted in, and may continue to result in, increased general and administrative expenses, heightened risks of litigation and enforcement actions, and increased management time and attention spent complying with or meeting such regulations and expectations. Initiatives and goals related to these matters could be difficult and expensive to implement, the technologies needed to implement them may not be cost effective and may not advance at a sufficient pace or scale, and we could be criticized or face reputational or regulatory risks regarding the accuracy, adequacy or completeness of the disclosures. Regulators, customers, and other stakeholders are also increasingly focusing on federal, state, and local consumer-protection laws and regulations, including those that could relate to how Home Depot prices, discounts, or advertises the products that it sells. This increased attention has resulted in and may continue to result in increased general and administrative expenses, heightened risks of litigation and enforcement actions, and increased management time and attention spent on managing the Company’s response to those matters and its compliance with consumer-protection laws and regulations. Fiscal 2025 Form 10-K 20 Table of Contents If we cannot successfully manage the challenges presented by operating in international markets, we may not be successful in our international operations and our sales and profitability may be negatively impacted.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
+   },
+   "F16": {
+    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: OPERATIONAL RISKS > MARKET, LEGAL, FINANCIAL, REGULATORY, AND OTHER EXTERNAL RISKS > Table of Contents] decide against purchasing home improvement products and services, causing them to delay purchasing decisions, or impacting their ability to pay for products and services. Other factors beyond our control – including unemployment and foreclosure rates; inventory loss due to theft (including as a result of organized retail crime); inflation or deflation; interest rate fluctuations, including central banks’ actions to control inflation; tariff and trade policy; fuel and other energy costs; raw material or other shortages; labor and healthcare costs; the availability of financing; the state of the credit markets, including mortgages, home equity loans and consumer credit; changes in policy and regulations, including with respect to tax rates; prolonged government shutdowns; weather and natural disasters (including the potential impacts of climate change); acts of terrorism or violence, including active shooter situations; public health issues, including pandemics or quarantines and related impacts; geopolitical tensions or conflicts, or military conflicts or acts of war, as well as any related sanctions or other government or private responses; civil unrest, and potential societal shifts in investment in large home improvement projects could further adversely affect, and in certain cases has adversely affected, demand for our products and services, our costs of doing business, and our financial performance. For instance, the high interest rate environment that persisted throughout fiscal 2025 and the significant increase in home prices in recent years have impacted housing affordability. Together, these factors have contributed to historically low levels of housing turnover, which has reduced demand for projects and other purchases",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
+   },
+   "F17": {
+    "text": "HD 10-K Risk factors (SEC filing, 2026-03-18)\n[Under: STRATEGIC RISKS > OPERATIONAL RISKS > Table of Contents] affect consumer spending and confidence and consumers’ disposable income, particularly with respect to home improvement or construction projects. They can also adversely affect our work force and prevent associates and customers from reaching our stores, branches and other facilities. They can, temporarily or on a long-term basis, disrupt or disable the operations of stores, branches, other facilities and support centers, and portions of our supply chain and distribution network, including causing reductions in the availability of inventory and disruptions of utility services. In addition, these events may affect our information systems and digital platforms, resulting in disruptions to various aspects of our operations, including our ability to transact with customers and fulfill orders; to communicate with our stores, branches, other facilities or support centers or senior management; or to access financial or banking systems. Unseasonable, unexpected or extreme weather conditions such as excessive precipitation, warm temperatures during the winter season, or prolonged or extreme periods of warm or cold temperatures could render a portion of our inventory incompatible with customer needs and adversely impact our financial results. Demand for certain of our products has historically been influenced by the occurrence of seasonal events, such as storms. The impact of these events on our sales varies depending on their location, frequency and magnitude. Sustained periods without such events can lead, and in the past have led, to lower sales compared to prior periods.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm"
    }
   },
   "web": {
-   "W1": {
-    "title": "Home Improvement Market Share & Trends: Q1 2026 | OpenBrand",
-    "url": "https://openbrand.com/newsroom/blog/home-improvement-market-share-trends-rankings-infographic",
-    "published": "Thu, 19 Nov 2026 17:27:41 GMT"
-   },
    "W4": {
-    "title": "WSB-TV on Facebook: \"Home Depot Faces Lawsuit Over $730M Tariff Refunds\"",
-    "url": "https://www.facebook.com/wsbtv/videos/home-depot-faces-lawsuit-over-730m-tariff-refunds/1885513635953187",
-    "published": "Wed, 25 Nov 2026 10:02:16 GMT"
+    "title": "Home Depot class action alleges shoppers’ license plate data shared with law enforcement",
+    "url": "https://topclassactions.com/lawsuit-settlements/lawsuit-news/home-depot-class-action-alleges-shoppers-license-plate-data-shared-with-law-enforcement",
+    "published": "Wed, 20 May 2026 15:00:00 GMT"
    },
    "W6": {
-    "title": "Atlanta-based Home Depot names longtime exec as new CEO",
-    "url": "https://www.wabe.org/atlanta-based-home-depot-names-longtime-exec-as-new-ceo",
-    "published": "Tue, 17 Nov 2026 16:58:00 GMT"
+    "title": "The Home Depot Predicts a Rough Housing Market in 2026 - Here is What They Are Saying...",
+    "url": "https://www.youtube.com/watch?v=mpIw62qgax0",
+    "published": "Sat, 24 Jan 2026 00:00:00 GMT"
+   },
+   "W7": {
+    "title": "Home Depot’s $43 Billion Quarter Hides a B2B Profitability Test",
+    "url": "https://www.pymnts.com/earnings/2026/home-depot-43-billion-dollar-quarter-hides-b2b-profitability-test",
+    "published": "Tue, 17 Nov 2026 16:44:28 GMT"
    },
    "W8": {
-    "title": "Home Depot Realigns Organization to Accelerate Pro Growth | National Association of Wholesaler-Distributors",
-    "url": "https://www.naw.org/mdm/news/home-depot-realigns-organization-to-accelerate-pro-growth",
-    "published": "Fri, 31 Jul 2026 00:00:00 GMT"
-   },
-   "W11": {
-    "title": "Q3 2026 The Home Depot, Inc. Earnings Release",
-    "url": "https://ir.homedepot.com/~/media/Files/H/HomeDepot-IR/press-release/q3-2026-earnings-release.pdf",
-    "published": "Tue, 17 Nov 2026 13:02:33 GMT"
+    "title": "Home Depot's Retail Rule: A Giant Defends Its Turf",
+    "url": "https://www.mmcginvest.com/post/home-depot-s-retail-rule-a-giant-defends-its-turf-in-a-changing-market",
+    "published": "Thu, 19 Feb 2026 12:37:26 GMT"
    }
   }
  },
@@ -862,7 +870,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.27,
+   "seconds": 0.31,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -872,44 +880,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 22.04,
+   "seconds": 13.39,
    "tool_calls": 4,
-   "input_tokens": 19421,
-   "output_tokens": 4417
+   "input_tokens": 19348,
+   "output_tokens": 3441
   },
   {
    "step": "researcher",
-   "seconds": 33.9,
+   "seconds": 23.94,
    "tool_calls": 5,
-   "input_tokens": 16214,
-   "output_tokens": 3290
+   "input_tokens": 13973,
+   "output_tokens": 634
   },
   {
    "step": "check",
-   "seconds": 0.01,
-   "claims_kept": 8,
-   "claims_rejected": 12
+   "seconds": 0.0,
+   "claims_kept": 16,
+   "claims_rejected": 6
   },
   {
    "step": "bear",
-   "seconds": 1.63,
-   "input_tokens": 2014,
-   "output_tokens": 896
+   "seconds": 2.04,
+   "input_tokens": 2644,
+   "output_tokens": 1248
   },
   {
    "step": "bull",
-   "seconds": 2.96,
-   "input_tokens": 2014,
-   "output_tokens": 1721
+   "seconds": 2.76,
+   "input_tokens": 2644,
+   "output_tokens": 1800
   },
   {
    "step": "judge",
-   "seconds": 2.15,
-   "points_kept": 10,
-   "points_rejected": 0,
+   "seconds": 1.54,
+   "points_kept": 7,
+   "points_rejected": 3,
    "verdict_problems": 0,
-   "input_tokens": 2770,
-   "output_tokens": 1161
+   "input_tokens": 3339,
+   "output_tokens": 864
   }
  ]
 }

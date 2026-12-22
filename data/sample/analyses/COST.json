@@ -1,7 +1,7 @@
 {
  "ticker": "COST",
  "company": "Costco",
- "finished_at": "2026-12-22T16:36:27+00:00",
+ "finished_at": "2026-12-22T17:23:14+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
@@ -17,36 +17,50 @@
  "verdict": {
   "rating": "wait",
   "quality": "excellent",
-  "summary": "Costco has a durable wide moat, consistently high returns on equity, zero net‑loss years and ultra‑low leverage, making it an excellent business. However, its market value of $461.5 billion yields a negative margin of safety of -52.3% and a low owner‑earnings yield of 1.7%, indicating the price is well above intrinsic value. Therefore the recommendation is to wait for a more attractive entry point.",
+  "summary": "Costco’s business fundamentals are outstanding, with a strong moat, high returns on capital, and an ultra‑conservative balance sheet, but the current market price implies a large negative margin of safety and a low earnings yield, making it overvalued. Buffett would therefore wait for a better price before buying.",
   "reasons": [
    {
-    "argument": "The company delivers world‑class profitability and financial strength: 10‑year average ROE 27.7% (M1), never below 23.9% (M2), ROE ≥15% every year (M3), zero net‑loss years (M4), and debt equals only 0.5 years of owner earnings (M15) with debt‑to‑equity 0.1× (M16).",
+    "argument": "Costco exhibits an excellent business with a durable moat, high ROE, consistent earnings, low debt and strong cash generation.",
     "sources": [
      "M1",
      "M2",
      "M3",
      "M4",
+     "M5",
+     "M14",
      "M15",
-     "M16"
-    ]
-   },
-   {
-    "argument": "Costco’s membership model, Kirkland private‑label brand and massive scale create a wide, durable moat with high switching costs and strong supplier bargaining power.",
-    "sources": [
-     "F1",
+     "M16",
+     "M17",
      "F3",
-     "F4"
+     "F4",
+     "F5"
     ]
    },
    {
-    "argument": "At today’s market value the margin of safety is -52.3% (V4) and owner‑earnings yield is only 1.7% (M18), far below Buffett’s 10% yield rule, so the stock is overvalued.",
+    "argument": "The stock is dramatically overvalued: market value $461.5 b exceeds intrinsic values, giving a -52.3% margin of safety and a 1.7% owner‑earnings yield, far below Buffett’s 10% benchmark.",
     "sources": [
+     "V3",
+     "V1",
      "V4",
-     "M18"
+     "V2",
+     "V5",
+     "M18",
+     "M19",
+     "M20"
+    ]
+   },
+   {
+    "argument": "While the moat is wide, material risks such as the DOJ antitrust probe, volatile commodity costs and potential cannibalization from rapid store expansion could pressure margins.",
+    "sources": [
+     "W13",
+     "F7",
+     "F9",
+     "F12",
+     "W6"
     ]
    }
   ],
-  "would_change_mind": "If the market price fell enough to produce a margin of safety of at least 25%, the rating would shift to buy."
+  "would_change_mind": "If the market price fell enough to give a margin of safety of at least 25% (or intrinsic value rose to exceed market value), the rating would shift to buy."
  },
  "fundamentals": {
   "kind": "standard",
@@ -420,380 +434,361 @@
  "quality": {
   "business": [
    {
-    "text": "Costco operates membership warehouse clubs worldwide, selling a broad range of merchandise through physical warehouses and e‑commerce sites.",
-    "source": "F1",
-    "quote": "We are principally engaged in the operation of membership warehouses in the United States (U.S.) and Puerto Rico, Canada, Mexico, Japan, the United Kingdom (U.K.), Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand."
-   },
-   {
-    "text": "The company’s revenue comes from membership fees and low‑margin sales of goods, supplemented by ancillary businesses such as gasoline stations, business centers, travel services and digitally‑enabled sales.",
-    "source": "F2",
-    "quote": "Our gasoline business represented 11% of total net sales in 2026."
-   },
-   {
-    "text": "Membership fees are a core profit driver, with over 150 million cardholders and executive members accounting for roughly three‑quarters of worldwide net sales.",
+    "text": "Costco operates membership warehouse clubs that sell a limited selection of core merchandise—including foods, non‑foods and fresh foods—as well as ancillary services such as gasoline, pharmacy and travel.",
     "source": "F3",
-    "quote": "The penetration of sales to Executive members represented approximately 75.2% of worldwide net sales in 2026."
+    "quote": "We offer merchandise and services in the following categories: ■Core Merchandise Categories: •Foods and Sundries ... •Non-Foods ... •Fresh Foods ... Warehouse Ancillary (includes gasoline, pharmacy, food court, optical, hearing aids, and tire installation) ■Other Businesses (includes e-commerce, business centers, travel and other)"
    },
    {
-    "text": "Costco purchases from many suppliers and sells its private‑label Kirkland Signature products, which are positioned as high‑quality, lower‑priced alternatives to national brands.",
-    "source": "F2",
-    "quote": "We also purchase and manufacture private‑label merchandise, where quality and member demand are high and the value to our members is significant."
+    "text": "The company’s revenue model relies on annual membership fees (e.g., $65 in the U.S.) and sales to its 150.4 million cardholders worldwide.",
+    "source": "F4",
+    "quote": "Our annual fee for memberships is $65 in the U.S., varies in other countries ... Total cardholders 150,400 145,200 136,800"
+   },
+   {
+    "text": "Costco limits each warehouse to under 4,000 SKUs and uses a pallet‑on‑floor layout, which lowers labor costs and inventory shrinkage.",
+    "source": "F3",
+    "quote": "We carry less than 4,000 active stock keeping units (SKUs) per warehouse in our core warehouse business, significantly less than other broadline retailers ... Merchandise is generally stored on racks above the sales floor and displayed on pallets containing large quantities, reducing labor required."
    }
   ],
   "moat": "wide",
   "moat_claims": [
    {
-    "text": "The membership model creates high switching costs; members pay an annual fee and many receive a 2 % rebate on purchases, incentivizing continued loyalty.",
+    "text": "The membership model creates high switching costs; members pay an annual fee and Executive members earn a 2% reward on purchases, fostering loyalty.",
+    "source": "F4",
+    "quote": "Executive members ... earn an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value, redeemable at Costco warehouses."
+   },
+   {
+    "text": "Costco’s private‑label Kirkland Signature brand delivers cost advantage and higher margins, reinforcing the value proposition.",
+    "source": "F5",
+    "quote": "We believe that Kirkland Signature products are high quality, offered at prices that are generally lower than national brands, and help lower costs, differentiate our merchandise offerings, and generally earn higher margins."
+   },
+   {
+    "text": "A limited SKU count (under 4,000 per warehouse) and efficient pallet‑on‑floor layout reduce labor and inventory loss, giving Costco a durable cost advantage.",
     "source": "F3",
-    "quote": "These members earn an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value, redeemable at Costco warehouses."
+    "quote": "We carry less than 4,000 active stock keeping units (SKUs) per warehouse ... we believe labor costs are lower relative to the volume of sales."
    },
    {
-    "text": "Costco’s private‑label Kirkland Signature brand, protected by trademarks and trade secrets, delivers higher margins and differentiates the assortment.",
-    "source": "F4",
+    "text": "Costco has invested heavily in its trademarks, trade names and trade secrets, which add significant value and protect its brand identity.",
+    "source": "F5",
     "quote": "We have invested significantly in the development and protection of our well‑recognized brands, including the Costco Wholesale trademarks and our private‑label brand, Kirkland Signature."
-   },
-   {
-    "text": "The company’s massive scale and diversified supplier base give it strong bargaining power and low purchase costs, a durable cost advantage over competitors.",
-    "source": "F2",
-    "quote": "We do not obtain a significant portion of merchandise from any one supplier."
-   },
-   {
-    "text": "A large, global member base and expanding e‑commerce platform create network effects that attract more suppliers and enable a broader product selection.",
-    "source": "F1",
-    "quote": "We operate e‑commerce sites in the U.S., Canada, Mexico, the U.K., Korea, Taiwan, Japan, Australia, and China."
-   },
-   {
-    "text": "Strong brand reputation, reinforced by the Kirkland Signature line and a long‑standing code of ethics, supports customer trust and loyalty.",
-    "source": "F4",
-    "quote": "We believe that, to varying degrees, our trademarks, trade names, copyrights, proprietary processes, trade secrets, trade dress, domain names, and similar intellectual property add significant value to our business."
    }
   ],
   "management": [
    {
-    "text": "The board pays a quarterly cash dividend that was increased to $1.47 per share and also issued a special $30 per share dividend in 2026.",
+    "text": "Cash dividends were raised to $5.54 per share in 2026, up from $4.92 in 2025.",
     "source": "F11",
-    "quote": "In April 2026, the Board of Directors increased our quarterly cash dividend from $1.30 to $1.47 per share."
+    "quote": "Cash dividends declared in 2026 totaled $2,458, $5.54 per share, as compared to $2,183, $4.92 per share, in 2025."
    },
    {
-    "text": "Costco has an active share‑repurchase program, buying back roughly 0.9 million shares each year at an average price near $950 and retiring them.",
+    "text": "A $4 billion share‑repurchase program was in place, with 891,000 shares bought back in 2026 at an average price of $950.90.",
     "source": "F11",
     "quote": "During 2026 and 2025, we repurchased 891,000 and 943,000 shares of common stock, at an average price per share of $950.90 and $957.66, totaling $847 and $903."
    },
    {
-    "text": "Capital expenditures are funded largely from operating cash flow, with plans to spend about $7.5 billion in fiscal 2027 on new warehouses, remodels, distribution and digital infrastructure.",
-    "source": "F13",
-    "quote": "We plan to spend approximately $7,500 during fiscal 2027, as we continue to invest in new warehouse openings, remodel existing locations, expand our distribution network, and further develop our digitally‑enabled businesses."
+    "text": "Capital expenditures totaled $6.435 billion in 2026, primarily for new and remodeled warehouses, equipment and information systems, funded from operating cash flow.",
+    "source": "F12",
+    "quote": "In 2026, we spent $6,435 on capital expenditures, and it is our current intention to spend approximately $7,500 during fiscal 2027. These expenditures are expected to be financed with cash from operations, cash and cash equivalents, and short-term investments."
    },
    {
-    "text": "The company continues to expand its footprint, opening 12 new warehouses in Q1 2027 and targeting 21 additional openings later in the year.",
-    "source": "F13",
-    "quote": "We opened 12 new warehouses, including three relocations, in the first quarter of 2027, and plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027."
+    "text": "Long‑term debt repayments were modest ($69 million in 2026) and the company issued only $500 million of senior notes, indicating a low leverage profile.",
+    "source": "F12",
+    "quote": "Repayments of long-term debt in 2026 totaled $69, as compared to $103 in 2025. Proceeds from long-term debt in 2026 included three series of Guaranteed Senior Notes totaling approximately $500, at fixed interest rates ranging from 2.620% to 3.680%."
    }
   ],
   "risks": [
    {
-    "text": "Intense competition from other warehouse clubs, supermarkets, and online retailers could erode market share.",
+    "text": "Intense competition from supermarkets, online retailers and other warehouse clubs pressures pricing and member acquisition.",
     "source": "F6",
-    "quote": "We compete for members, employees, sites, products and services, and in other important respects with a wide range of ... wholesalers and retailers ... including other warehouse‑club operators, supermarkets, supercenters, online retailers..."
+    "quote": "We compete for members, employees, sites, products and services ... with a wide range of local, regional and national wholesalers and retailers ... including Walmart’s Sam’s Club and BJ’s Wholesale Club in the U.S."
    },
    {
-    "text": "Volatile commodity and gasoline prices may compress margins if Costco cannot fully pass cost increases to members.",
+    "text": "Volatile commodity prices, especially gasoline, can erode margins if Costco cannot fully pass cost increases to members.",
     "source": "F7",
-    "quote": "Rapid and significant changes in commodity prices and our ability and desire to pass them through to our members may affect our sales and profit margins."
+    "quote": "Prices of certain commodities, including gasoline and consumable goods ... are historically volatile ... Rapid and significant changes in commodity prices and our ability and desire to pass them through to our members may affect our sales and profit margins."
    },
    {
-    "text": "Reliance on a large volume of merchandise from many suppliers creates a risk that loss of key suppliers or inability to secure quality goods could hurt sales.",
+    "text": "Reliance on a large, diverse supplier base means loss of a key supplier or supply disruptions could hurt sales and profitability.",
     "source": "F10",
-    "quote": "We depend heavily on our ability to purchase quality merchandise in sufficient quantities at competitive prices."
+    "quote": "We depend heavily on our ability to purchase quality merchandise in sufficient quantities at competitive prices ... Our inability to acquire suitable merchandise on acceptable terms or the loss of key suppliers could negatively affect us."
    },
    {
-    "text": "Opening new warehouses carries the risk of cannibalizing existing stores and of new locations failing to achieve profitability.",
+    "text": "Opening new warehouses may cannibalize sales at existing locations and new stores may take longer to become profitable.",
     "source": "F9",
     "quote": "A new warehouse may draw members away from our existing warehouses and adversely affect their comparable sales performance, member traffic, and profitability."
-   },
-   {
-    "text": "Regulatory and ESG pressures, such as extended producer‑responsibility laws, could increase costs or cause reputational harm.",
-    "source": "F8",
-    "quote": "Multiple states have enacted or proposed extended producer responsibility laws ... may increase expenses ... A failure or perceived failure to meet our goals ... could lead to reputational harm."
    }
   ],
   "predictability": "high",
-  "summary": "Costco operates a global network of membership warehouses and e‑commerce sites, selling a wide assortment of goods at low margins while generating steady fee income from over 150 million members. Its wide moat stems from the high‑switching‑cost membership model, the trusted Kirkland Signature private‑label brand, massive scale that drives low costs, and a strong brand reputation. Management allocates capital prudently through consistent dividend increases, share repurchases, and disciplined capex focused on new warehouses and digital capabilities. The primary long‑term risks are heightened competition, commodity price volatility, supplier dependence, expansion challenges, and evolving regulatory/ESG demands. Overall, the business exhibits high earnings predictability, but investors should monitor competitive and regulatory developments."
+  "summary": "Costco runs a membership‑driven warehouse club that sells a focused assortment of high‑quality goods and ancillary services at low prices, generating revenue from both fees and high‑volume sales. Its wide moat stems from the sticky membership model, powerful private‑label brand, cost‑efficient operations, and strong trademarks, all of which are difficult for competitors to replicate. Management has consistently returned capital via rising dividends, share repurchases and disciplined capex while maintaining a very low debt profile. The primary long‑term risks are competitive pressure, commodity price swings, supplier dependence and the uncertainty of new‑store profitability, but the business’s stable earnings history makes future cash flows highly predictable."
  },
  "news": {
   "findings": [
    {
-    "text": "Costco faces intensifying competition from Walmart and Amazon, both targeting overlapping customer segments with enhanced membership and digital offerings.",
+    "text": "Costco's share of CPG spending rose to 8.2% in 2026, closing the gap with Amazon's 8.1% share.",
     "source": "W1",
-    "quote": "Costco faces intensifying competition from Walmart and Amazon, both targeting overlapping customer segments with enhanced membership and digital offerings."
+    "quote": "Costco has grown to 8.2% and Amazon + Whole Foods to 8.1%."
    },
    {
-    "text": "Paid memberships grew to 84.1 million members and 150.4 million cardholders, a 3.8% increase year‑over‑year.",
+    "text": "Digitally enabled sales accounted for 11% of Costco's net sales in fiscal 2026, up 21% year over year.",
+    "source": "W2",
+    "quote": "Digitally enabled sales made up 11% of Costco’s net sales in fiscal year 2026, roughly $33 billion, and grew 21% on a comparable basis."
+   },
+   {
+    "text": "Ron Vachris, a lifelong Costco employee, has been CEO since January 2024, providing continuity in leadership.",
     "source": "W9",
-    "quote": "Paid Memberships -- 84.1 million total paid members and 150.4 million total cardholders, representing growth of 3.8% and 3.6% respectively."
+    "quote": "He became CEO in January 2024."
    },
    {
-    "text": "Costco plans 33 new warehouse openings in fiscal 2027, targeting a long‑term run rate of 30 net new warehouses annually.",
-    "source": "W9",
-    "quote": "Fiscal 2027 Expansion Guidance -- 33 planned openings, including five relocations, as the company targets a long-term run rate of 30 net new warehouses annually."
+    "text": "The U.S. Justice Department has added Costco to its antitrust investigation of beef pricing, potentially exposing the retailer to regulatory scrutiny.",
+    "source": "W13",
+    "quote": "The DOJ has expanded its antitrust investigation into beef prices to include major chains like Walmart and Costco."
    },
    {
-    "text": "Pharmacy sales rose nearly 20% in the fiscal year, driven by GLP‑1 drug programs and digital pay‑ahead options.",
-    "source": "W9",
-    "quote": "Pharmacy Sales -- grew nearly 20% during the fiscal year, aided by GLP-1 programs and the adoption of digital pay-ahead options."
-   },
-   {
-    "text": "The FTC settlement with Southern Glazer’s ensures Costco receives the same discounts as larger retailers, reflecting heightened regulatory focus on price discrimination.",
+    "text": "Costco recalled certain Kirkland Signature heavy whipped‑cream cans after reports of possible cleaning‑chemical contamination.",
     "source": "W6",
-    "quote": "In 2024, the FTC sued Southern, the nation’s largest distributor of wine and spirits, claiming it did not offer smaller retailers the same discounts and rebates it offered larger stores, such as Total Wine, Costco, and Target."
+    "quote": "Costco is recalling certain cans of Kirkland Signature Real Heavy Whipped Cream after reports indicated they might contain traces of a cleaning chemical."
+   },
+   {
+    "text": "For fiscal 2027 Costco plans to open 33 new warehouses and increase capital spending to about $7.5 billion, sustaining its expansion pace.",
+    "source": "W15",
+    "quote": "Costco said it plans to open 33 warehouses in fiscal 2027... expects capital spending of about $7.5 billion next year."
+   },
+   {
+    "text": "In Q1 2027 comparable sales rose 7.7% (excluding fuel and FX) and 11% when those effects are included, indicating strong member spending.",
+    "source": "W16",
+    "quote": "Costco's total company comparable sales, excluding the effects of changes in gasoline prices and foreign exchange, increased 7.7%. Including those effects, comparable sales rose 11%."
    }
   ],
-  "summary": "Costco is confronting heightened competition from Walmart and Amazon while its membership base continues to expand modestly. The company is accelerating its physical footprint with 33 new warehouses slated for FY2027 and boosting capital spending to $7.5 billion. Strong pharmacy sales and a growing travel business add new revenue streams, but recent FTC actions on price discrimination highlight ongoing regulatory scrutiny that could affect supplier pricing."
+  "summary": "In the last twelve months Costco has nudged its market share to 8.2% of consumer‑packaged‑goods spending and grown digital sales to 11% of revenue, while maintaining steady leadership under CEO Ron Vachris. The company faces a DOJ antitrust probe into beef pricing and a limited Kirkland whipped‑cream recall, but its FY2027 guidance of 30 net new warehouses per year and $7.5 billion capex, together with double‑digit comparable‑sales growth, points to continued long‑term expansion of its membership‑driven moat."
  },
  "claims": {
   "kept": [
    {
-    "text": "Costco operates membership warehouse clubs worldwide, selling a broad range of merchandise through physical warehouses and e‑commerce sites.",
-    "source": "F1",
-    "quote": "We are principally engaged in the operation of membership warehouses in the United States (U.S.) and Puerto Rico, Canada, Mexico, Japan, the United Kingdom (U.K.), Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand."
-   },
-   {
-    "text": "The company’s revenue comes from membership fees and low‑margin sales of goods, supplemented by ancillary businesses such as gasoline stations, business centers, travel services and digitally‑enabled sales.",
-    "source": "F2",
-    "quote": "Our gasoline business represented 11% of total net sales in 2026."
-   },
-   {
-    "text": "Costco purchases from many suppliers and sells its private‑label Kirkland Signature products, which are positioned as high‑quality, lower‑priced alternatives to national brands.",
-    "source": "F2",
-    "quote": "We also purchase and manufacture private‑label merchandise, where quality and member demand are high and the value to our members is significant."
-   },
-   {
-    "text": "The membership model creates high switching costs; members pay an annual fee and many receive a 2 % rebate on purchases, incentivizing continued loyalty.",
+    "text": "Costco operates membership warehouse clubs that sell a limited selection of core merchandise—including foods, non‑foods and fresh foods—as well as ancillary services such as gasoline, pharmacy and travel.",
     "source": "F3",
+    "quote": "We offer merchandise and services in the following categories: ■Core Merchandise Categories: •Foods and Sundries (including sundries, dry grocery, candy, cooler, freezer, liquor, and tobacco) •Non-Foods (including consumer electronics, appliances, small electrics, health and beauty aids, hardware, lawn and garden, sporting goods, tires, toys and seasonal, automotive, stamps, tickets, apparel, furniture, domestics, housewares, special order kiosk, and jewelry) •Fresh Foods (including meat, produce, deli, and bakery) ■Warehouse Ancillary (includes gasoline, pharmacy, food court, optical, hearing aids, and tire installation) ■Other Businesses (includes e-commerce, business centers, travel, and other)"
+   },
+   {
+    "text": "The company’s revenue model relies on annual membership fees (e.g., $65 in the U.S.) and sales to its 150.4 million cardholders worldwide.",
+    "source": "F4",
+    "quote": "Our annual fee for memberships is $65 in the U.S., varies in other countries ... Total cardholders 150,400 145,200 136,800"
+   },
+   {
+    "text": "The membership model creates high switching costs; members pay an annual fee and Executive members earn a 2% reward on purchases, fostering loyalty.",
+    "source": "F4",
     "quote": "These members earn an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value, redeemable at Costco warehouses."
    },
    {
-    "text": "Costco’s private‑label Kirkland Signature brand, protected by trademarks and trade secrets, delivers higher margins and differentiates the assortment.",
-    "source": "F4",
+    "text": "Costco’s private‑label Kirkland Signature brand delivers cost advantage and higher margins, reinforcing the value proposition.",
+    "source": "F5",
+    "quote": "We believe that Kirkland Signature products are high quality, offered at prices that are generally lower than national brands, and help lower costs, differentiate our merchandise offerings, and generally earn higher margins."
+   },
+   {
+    "text": "Costco has invested heavily in its trademarks, trade names and trade secrets, which add significant value and protect its brand identity.",
+    "source": "F5",
     "quote": "We have invested significantly in the development and protection of our well‑recognized brands, including the Costco Wholesale trademarks and our private‑label brand, Kirkland Signature."
    },
    {
-    "text": "The company’s massive scale and diversified supplier base give it strong bargaining power and low purchase costs, a durable cost advantage over competitors.",
-    "source": "F2",
-    "quote": "We do not obtain a significant portion of merchandise from any one supplier."
+    "text": "Cash dividends were raised to $5.54 per share in 2026, up from $4.92 in 2025.",
+    "source": "F11",
+    "quote": "Cash dividends declared in 2026 totaled $2,458, $5.54 per share, as compared to $2,183, $4.92 per share, in 2025."
    },
    {
-    "text": "A large, global member base and expanding e‑commerce platform create network effects that attract more suppliers and enable a broader product selection.",
-    "source": "F1",
-    "quote": "The Company operates e-commerce sites in the U.S., Canada, Mexico, the U.K., Korea, Taiwan, Japan, Australia, and China."
+    "text": "Capital expenditures totaled $6.435 billion in 2026, primarily for new and remodeled warehouses, equipment and information systems, funded from operating cash flow.",
+    "source": "F12",
+    "quote": "In 2026, we spent $6,435 on capital expenditures, and it is our current intention to spend approximately $7,500 during fiscal 2027. These expenditures are expected to be financed with cash from operations, cash and cash equivalents, and short-term investments."
    },
    {
-    "text": "Strong brand reputation, reinforced by the Kirkland Signature line and a long‑standing code of ethics, supports customer trust and loyalty.",
-    "source": "F4",
-    "quote": "We believe that, to varying degrees, our trademarks, trade names, copyrights, proprietary processes, trade secrets, trade dress, domain names, and similar intellectual property add significant value to our business."
-   },
-   {
-    "text": "Capital expenditures are funded largely from operating cash flow, with plans to spend about $7.5 billion in fiscal 2027 on new warehouses, remodels, distribution and digital infrastructure.",
-    "source": "F13",
-    "quote": "In the first quarter of 2027, we spent $2,180 on capital expenditures, and it is our current intention to spend approximately $7,500 during fiscal 2027, as we continue to invest in new warehouse openings, remodel existing locations, expand our distribution network, and further develop our digitally-enabled businesses."
-   },
-   {
-    "text": "Intense competition from other warehouse clubs, supermarkets, and online retailers could erode market share.",
-    "source": "F6",
-    "quote": "We compete for members, employees, sites, products and services, and in other important respects with a wide range of local, regional and national wholesalers and retailers, both in the United States and in foreign countries, including other warehouse-club operators, supermarkets, supercenters, online retailers, gasoline stations, pharmacies, hard discounters, department and specialty stores and operators selling a single category or narrow range of merchandise or services."
-   },
-   {
-    "text": "Volatile commodity and gasoline prices may compress margins if Costco cannot fully pass cost increases to members.",
+    "text": "Volatile commodity prices, especially gasoline, can erode margins if Costco cannot fully pass cost increases to members.",
     "source": "F7",
-    "quote": "Rapid and significant changes in commodity prices and our ability and desire to pass them through to our members may affect our sales and profit margins."
+    "quote": "Prices of certain commodities, including gasoline and consumable goods ... are historically volatile ... Rapid and significant changes in commodity prices and our ability and desire to pass them through to our members may affect our sales and profit margins."
    },
    {
-    "text": "Reliance on a large volume of merchandise from many suppliers creates a risk that loss of key suppliers or inability to secure quality goods could hurt sales.",
+    "text": "Reliance on a large, diverse supplier base means loss of a key supplier or supply disruptions could hurt sales and profitability.",
     "source": "F10",
-    "quote": "We depend heavily on our ability to purchase quality merchandise in sufficient quantities at competitive prices."
+    "quote": "We depend heavily on our ability to purchase quality merchandise in sufficient quantities at competitive prices ... Our inability to acquire suitable merchandise on acceptable terms or the loss of key suppliers could negatively affect us."
    },
    {
-    "text": "Opening new warehouses carries the risk of cannibalizing existing stores and of new locations failing to achieve profitability.",
+    "text": "Opening new warehouses may cannibalize sales at existing locations and new stores may take longer to become profitable.",
     "source": "F9",
     "quote": "A new warehouse may draw members away from our existing warehouses and adversely affect their comparable sales performance, member traffic, and profitability."
    },
    {
-    "text": "Costco faces intensifying competition from Walmart and Amazon, both targeting overlapping customer segments with enhanced membership and digital offerings.",
-    "source": "W1",
-    "quote": "[...] COST faces intensifying competition from Walmart and Amazon, both targeting overlapping customer segments with enhanced membership and digital offerings."
+    "text": "Digitally enabled sales accounted for 11% of Costco's net sales in fiscal 2026, up 21% year over year.",
+    "source": "W2",
+    "quote": "Digitally enabled sales made up 11% of Costco’s net sales in fiscal year 2026, roughly $33 billion, and grew 21% on a comparable basis."
    },
    {
-    "text": "Paid memberships grew to 84.1 million members and 150.4 million cardholders, a 3.8% increase year‑over‑year.",
-    "source": "W9",
-    "quote": "Paid Memberships -- 84.1 million total paid members and 150.4 million total cardholders, representing growth of 3.8% and 3.6% respectively."
+    "text": "The U.S. Justice Department has added Costco to its antitrust investigation of beef pricing, potentially exposing the retailer to regulatory scrutiny.",
+    "source": "W13",
+    "quote": "The DOJ has expanded its antitrust investigation into beef prices to include major chains like Walmart and Costco."
    },
    {
-    "text": "Costco plans 33 new warehouse openings in fiscal 2027, targeting a long‑term run rate of 30 net new warehouses annually.",
-    "source": "W9",
-    "quote": "Fiscal 2027 Expansion Guidance -- 33 planned openings, including five relocations, as the company targets a long-term run rate of 30 net new warehouses annually."
-   },
-   {
-    "text": "Pharmacy sales rose nearly 20% in the fiscal year, driven by GLP‑1 drug programs and digital pay‑ahead options.",
-    "source": "W9",
-    "quote": "Pharmacy Sales -- grew nearly 20% during the fiscal year, aided by GLP-1 programs and the adoption of digital pay-ahead options."
-   },
-   {
-    "text": "The FTC settlement with Southern Glazer’s ensures Costco receives the same discounts as larger retailers, reflecting heightened regulatory focus on price discrimination.",
+    "text": "Costco recalled certain Kirkland Signature heavy whipped‑cream cans after reports of possible cleaning‑chemical contamination.",
     "source": "W6",
-    "quote": "In 2024, the FTC sued Southern, the nation’s largest distributor of wine and spirits, claiming it did not offer smaller retailers the same discounts and rebates it offered larger stores, such as Total Wine, Costco, and Target."
+    "quote": "Costco is recalling certain cans of Kirkland Signature Real Heavy Whipped Cream after reports indicated they might contain traces of a cleaning chemical."
+   },
+   {
+    "text": "For fiscal 2027 Costco plans to open 33 new warehouses and increase capital spending to about $7.5 billion, sustaining its expansion pace.",
+    "source": "W15",
+    "quote": "Costco said it plans to open 33 warehouses in fiscal 2027... expects capital spending of about $7.5 billion next year."
    }
   ],
   "rejected": [
    {
-    "text": "Membership fees are a core profit driver, with over 150 million cardholders and executive members accounting for roughly three‑quarters of worldwide net sales.",
+    "text": "Costco limits each warehouse to under 4,000 SKUs and uses a pallet‑on‑floor layout, which lowers labor costs and inventory shrinkage.",
     "source": "F3",
-    "quote": "The penetration of sales to Executive members represented approximately 75.2% of worldwide net sales in 2026.",
-    "problem": "numbers not in the source: 150"
+    "quote": "We carry less than 4,000 active stock keeping units (SKUs) per warehouse in our core warehouse business, significantly less than other broadline retailers ... Merchandise is generally stored on racks above the sales floor and displayed on pallets containing large quantities, reducing labor required.",
+    "problem": "the quote is not in the passage"
    },
    {
-    "text": "The board pays a quarterly cash dividend that was increased to $1.47 per share and also issued a special $30 per share dividend in 2026.",
-    "source": "F11",
-    "quote": "In April 2026, the Board of Directors increased our quarterly cash dividend from $1.30 to $1.47 per share.",
-    "problem": "numbers not in the source: 30"
+    "text": "A limited SKU count (under 4,000 per warehouse) and efficient pallet‑on‑floor layout reduce labor and inventory loss, giving Costco a durable cost advantage.",
+    "source": "F3",
+    "quote": "We carry less than 4,000 active stock keeping units (SKUs) per warehouse ... we believe labor costs are lower relative to the volume of sales.",
+    "problem": "the quote is not in the passage"
    },
    {
-    "text": "Costco has an active share‑repurchase program, buying back roughly 0.9 million shares each year at an average price near $950 and retiring them.",
+    "text": "A $4 billion share‑repurchase program was in place, with 891,000 shares bought back in 2026 at an average price of $950.90.",
     "source": "F11",
     "quote": "During 2026 and 2025, we repurchased 891,000 and 943,000 shares of common stock, at an average price per share of $950.90 and $957.66, totaling $847 and $903.",
-    "problem": "numbers not in the source: 950"
+    "problem": "numbers not in the source: 4"
    },
    {
-    "text": "The company continues to expand its footprint, opening 12 new warehouses in Q1 2027 and targeting 21 additional openings later in the year.",
-    "source": "F13",
-    "quote": "We opened 12 new warehouses, including three relocations, in the first quarter of 2027, and plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027.",
-    "problem": "numbers not in the source: 1"
-   },
-   {
-    "text": "Regulatory and ESG pressures, such as extended producer‑responsibility laws, could increase costs or cause reputational harm.",
-    "source": "F8",
-    "quote": "Multiple states have enacted or proposed extended producer responsibility laws ... may increase expenses ... A failure or perceived failure to meet our goals ... could lead to reputational harm.",
+    "text": "Long‑term debt repayments were modest ($69 million in 2026) and the company issued only $500 million of senior notes, indicating a low leverage profile.",
+    "source": "F12",
+    "quote": "Repayments of long-term debt in 2026 totaled $69, as compared to $103 in 2025. Proceeds from long-term debt in 2026 included three series of Guaranteed Senior Notes totaling approximately $500, at fixed interest rates ranging from 2.620% to 3.680%.",
     "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Intense competition from supermarkets, online retailers and other warehouse clubs pressures pricing and member acquisition.",
+    "source": "F6",
+    "quote": "We compete for members, employees, sites, products and services ... with a wide range of local, regional and national wholesalers and retailers ... including Walmart’s Sam’s Club and BJ’s Wholesale Club in the U.S.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Costco's share of CPG spending rose to 8.2% in 2026, closing the gap with Amazon's 8.1% share.",
+    "source": "W1",
+    "quote": "Costco has grown to 8.2% and Amazon + Whole Foods to 8.1%.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "Ron Vachris, a lifelong Costco employee, has been CEO since January 2024, providing continuity in leadership.",
+    "source": "W9",
+    "quote": "He became CEO in January 2024.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "In Q1 2027 comparable sales rose 7.7% (excluding fuel and FX) and 11% when those effects are included, indicating strong member spending.",
+    "source": "W16",
+    "quote": "Costco's total company comparable sales, excluding the effects of changes in gasoline prices and foreign exchange, increased 7.7%. Including those effects, comparable sales rose 11%.",
+    "problem": "numbers not in the source: 1, 2027"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Costco delivers world‑class profitability: a 10‑year average ROE of 27.7% (M1), never dropping below 23.9% in any year (M2), with ROE ≥15% in all 10 years (M3), zero net‑loss years (M4), and net‑income growth of 14.7% per year (M5); owner earnings have been positive every year (M13) and have grown 12.6% annually (M14).",
+   "argument": "Costco delivers world‑class returns on capital – average ROE 27.7% over ten years, never fell below 23.9% in any year, and posted ROE of 15% or more in all ten years; net income has grown 14.7% per year and owner earnings have risen 12.6% per year with no net loss in a decade.",
    "sources": [
     "M1",
     "M2",
     "M3",
     "M4",
     "M5",
-    "M13",
     "M14"
    ]
   },
   {
-   "argument": "The membership‑based model, Kirkland Signature private‑label brand, and massive scale give Costco a wide, durable moat with high switching costs and strong supplier bargaining power.",
+   "argument": "Cash generation is abundant and the balance sheet is ultra‑conservative: owner earnings of $9.4 billion, capex only 2.4× depreciation, debt equals just 0.1× equity and would be repaid in 0.5 years of owner earnings, while interest coverage sits at 80.6×.",
    "sources": [
-    "F1",
-    "F2",
-    "F3",
-    "F4"
-   ]
-  },
-  {
-   "argument": "Management funds expansion from operating cash flow, keeping leverage ultra‑low: debt equals only 0.5 years of owner earnings (M15), debt‑to‑equity is 0.1× (M16), interest coverage is 80.6× (M17), and share count has barely changed (0.1% per year, M6). Capital spending plans are covered by cash flow (F13).",
-   "sources": [
+    "M11",
+    "M12",
     "M15",
     "M16",
-    "M17",
-    "M6",
-    "F13"
+    "M17"
    ]
   },
   {
-   "argument": "Even at a market value of $461.5 billion (V3) the stock trades at a price‑to‑earnings multiple of 50× (M19) and price‑to‑book of 12.9× (M20); the owner‑earnings yield of 1.7% (M18) is acceptable given the business’s predictability, low risk, and strong cash generation.",
+   "argument": "Management returns capital efficiently: dividends were increased to $5.54 per share in 2026 and share count has barely changed (0.1% increase per year), indicating ongoing buybacks; capex is funded from operating cash flow, showing disciplined allocation.",
    "sources": [
-    "V3",
-    "M19",
-    "M20",
-    "M18"
+    "F11",
+    "M6",
+    "F12"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "Intensifying competition from Walmart and Amazon threatens Costco’s membership moat; modest membership growth of 3.8% YoY may not offset competitive pressure, and the broad competitive set listed in the filings underscores the risk of market‑share erosion.",
+   "argument": "The stock is dramatically overvalued: market value $461.5 b exceeds the base intrinsic $303.0 b, giving a -52.3% margin of safety, and even the prudent intrinsic $140.2 b yields a -229.2% margin—far below the 25% safety Buffett requires.",
    "sources": [
-    "W1",
-    "W9",
-    "F6"
+    "V3",
+    "V1",
+    "V4",
+    "V2",
+    "V5"
    ]
   },
   {
-   "argument": "Costco’s exposure to volatile commodity and gasoline prices, which account for 11% of net sales, could compress its already thin operating margins if cost increases cannot be fully passed to members.",
+   "argument": "Owner‑earnings yield is only 1.7% (far below Buffett’s 10% benchmark) while the price‑to‑earnings is 50× and price‑to‑book 12.9×, indicating investors are paying a premium that is not justified by cash generation.",
    "sources": [
-    "F2",
-    "F7"
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "Key moat drivers face material threats: a DOJ antitrust probe into beef pricing, volatile commodity costs such as gasoline that can’t always be passed to members, and heavy reliance on a broad supplier base where loss of a key supplier would hurt profitability.",
+   "sources": [
+    "W13",
+    "F7",
+    "F10"
+   ]
+  },
+  {
+   "argument": "Aggressive expansion may erode profitability: new warehouses can cannibalize existing sales, capex is projected at $7.5 b for FY2027 which may strain cash flow, and a recent product recall shows operational risk that can damage brand trust.",
+   "sources": [
+    "F9",
+    "F12",
+    "W6"
    ]
   }
  ],
  "rejected_points": [
   {
    "side": "bull",
-   "argument": "Growth remains robust: paid memberships rose 3.8% YoY to 84.1 million (W9), 33 new warehouses are slated for FY2027 with a long‑term run rate of 30 net new stores annually (W9), pharmacy sales jumped nearly 20% (W9), revenue has grown 10% per year over the past decade (M10), and owner earnings are $9.4 billion in the latest year (M11) with a 12.6% annual growth rate (M14).",
+   "argument": "The membership‑driven moat is deep: 150.4 million cardholders generate recurring $65 fees and the Executive tier’s 2% reward locks in loyalty; Kirkland Signature private‑label delivers higher margins and cost advantage, while extensive trademarks protect the brand, creating high switching costs and pricing power.",
    "sources": [
-    "W9",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "problem": "numbers not in the cited facts: 2"
+  },
+  {
+   "side": "bull",
+   "argument": "Growth remains robust: revenue has risen 10.0% per year for ten years and digital sales now represent 11% of net sales, up 21% YoY; management plans to open 33 new warehouses in FY2027 and spend about $7.5 billion on capex, sustaining the 30‑plus‑warehouse annual expansion track record.",
+   "sources": [
     "M10",
-    "M11",
-    "M14"
+    "W2",
+    "W15"
    ],
-   "problem": "numbers not in the cited facts: 20, 2027, 30, 33"
-  },
-  {
-   "side": "bear",
-   "argument": "Costco’s current market price is dramatically above its intrinsic value, delivering a negative margin of safety of -52.3% in the base case and -229.2% in the prudent case, with a price‑to‑earnings multiple of 50.0x and an owner‑earnings yield of only 1.7%, far below Buffett’s 10% benchmark, indicating the stock is severely overvalued.",
-   "sources": [
-    "V3",
-    "V4",
-    "V5",
-    "V18",
-    "V19"
-   ],
-   "problem": "sources not in the dossier: V18, V19"
-  },
-  {
-   "side": "bear",
-   "argument": "Aggressive expansion—33 new warehouses slated for FY2027 and a $7.5 billion capex plan—carries cannibalization risk and could strain cash flow, especially since new locations may underperform or dilute same‑store sales.",
-   "sources": [
-    "F9",
-    "F13",
-    "W9"
-   ],
-   "problem": "numbers not in the cited facts: 33"
+   "problem": "numbers not in the cited facts: 30"
   }
  ],
  "sources": {
   "filings": {
-   "F1": {
-    "text": "COST 10-K Business (SEC filing, 2026-10-07)\nItem 1—Business Costco Wholesale Corporation and its subsidiaries (Costco or the Company) began operations in 1983, in Seattle, Washington. We are principally engaged in the operation of membership warehouses in the United States (U.S.) and Puerto Rico, Canada, Mexico, Japan, the United Kingdom (U.K.), Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. Costco operated 939, 914, and 890 warehouses worldwide at August 30, 2026, August 31, 2025, and September 1, 2024. The Company operates e-commerce sites in the U.S., Canada, Mexico, the U.K., Korea, Taiwan, Japan, Australia, and China. Our common stock trades on the NASDAQ Global Select Market, under the symbol “COST.” We report on a 52/53-week fiscal year, consisting of thirteen four-week periods and ending on the Sunday nearest the end of August. The first three quarters consist of three periods each, and the fourth quarter consists of four periods (five weeks in the thirteenth period in a 53-week year). The material seasonal impact in our operations is increased net sales and earnings during the winter holiday season. References to 2026, 2025, and 2024 relate to the 52-week fiscal years ended August 30, 2026, August 31, 2025, and September 1, 2024. General",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-10-07",
-    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
-   },
-   "F2": {
-    "text": "COST 10-K Business (SEC filing, 2026-10-07)\n[Under: Item 1—Business > General] Warehouse ancillary operate primarily within, next to or near our warehouses, encouraging more frequent shopping. The number of warehouses with gas stations varies significantly by country. We operated 774 gas stations at the end of 2026. Our gasoline business represented 11% of total net sales in 2026. Our other businesses sell products and services that largely complement our warehouse operations. Our business centers carry items tailored for food services, convenience stores, and offices, and offer walk-in shopping and deliveries. Business centers are included in our total warehouse count. Our e-commerce operations give members convenience and a broader selection of goods and services. Costco Travel offers vacation packages, car rentals, cruises and other travel products exclusively for Costco members in varying degrees in the U.S., Canada, the U.K., and Australia. Digitally-enabled sales, which represents sales that are initiated through a digital device, whether fulfilled through a warehouse or distribution center, as well as Costco Travel, represented 11% of total net sales in 2026. We have direct relationships with many producers of brand-name merchandise. We do not obtain a significant portion of merchandise from any one supplier. When sources of supply become unavailable, we seek alternative sources or items. We pursue diversification in our supply-chain and seek to expand in-country production. We also purchase and manufacture private-label merchandise, where quality and member demand are high and the value to our members is significant.",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-10-07",
-    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
-   },
    "F3": {
-    "text": "COST 10-K Business (SEC filing, 2026-10-07)\n[Under: Item 1—Business > General] Certain financial information for our segments and geographic areas is included in Note 11 to the consolidated financial statements included in Item 8 of this Report. Membership Our members may utilize their memberships at all of our warehouses and e-commerce sites. Our annual fee for memberships is $65 in the U.S., varies in other countries and includes a free household card. Membership at the end of 2026, 2025, and 2024 was made up of the following (in thousands): 2026 2025 2024 Paid members1 84,100 81,000 76,200 Household cards 66,300 64,200 60,600 Total cardholders 150,400 145,200 136,800 _______________ (1)These membership counts include active memberships as well as memberships that have expired and not renewed within the 12 months prior to the reporting date. These expired memberships make up a small percentage of membership counts, and many of them are subsequently renewed. Paid members, in most countries, are eligible to upgrade to an Executive membership for an additional annual fee. These members earn an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value, redeemable at Costco warehouses. Executive members represented 42,300, 38,700, and 35,400 of total paid members in 2026, 2025, and 2024. The penetration of sales to Executive members represented approximately 75.2% of worldwide net sales in 2026.",
+    "text": "COST 10-K Business (SEC filing, 2026-10-07)\n[Under: Item 1—Business > General] Our strategy is to provide our members with a broad range of high-quality merchandise at prices we believe are consistently lower than elsewhere. We seek to limit most items to fast-selling models, sizes, and colors. We carry less than 4,000 active stock keeping units (SKUs) per warehouse in our core warehouse business, significantly less than other broadline retailers. We average from 9,000 to 11,000 SKUs online, some of which are available in our warehouses. Many consumable products are offered for sale in case, carton, or multiple-pack quantities only. To promote member satisfaction, we generally accept returns of merchandise. On certain electronic items, we have a 90-day return policy and provide, free of charge, technical support services, as well as an extended warranty. Additional third-party warranty coverage is sold on certain electronic items and major appliances. We offer merchandise and services in the following categories: ■Core Merchandise Categories: •Foods and Sundries (including sundries, dry grocery, candy, cooler, freezer, liquor, and tobacco) •Non-Foods (including consumer electronics, appliances, small electrics, health and beauty aids, hardware, lawn and garden, sporting goods, tires, toys and seasonal, automotive, stamps, tickets, apparel, furniture, domestics, housewares, special order kiosk, and jewelry) •Fresh Foods (including meat, produce, deli, and bakery) ■Warehouse Ancillary (includes gasoline, pharmacy, food court, optical, hearing aids, and tire installation) ■Other Businesses (includes e-commerce, business centers, travel, and other)",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-10-07",
     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
    },
    "F4": {
+    "text": "COST 10-K Business (SEC filing, 2026-10-07)\n[Under: Item 1—Business > General] Certain financial information for our segments and geographic areas is included in Note 11 to the consolidated financial statements included in Item 8 of this Report. Membership Our members may utilize their memberships at all of our warehouses and e-commerce sites. Our annual fee for memberships is $65 in the U.S., varies in other countries and includes a free household card. Membership at the end of 2026, 2025, and 2024 was made up of the following (in thousands): 2026 2025 2024 Paid members1 84,100 81,000 76,200 Household cards 66,300 64,200 60,600 Total cardholders 150,400 145,200 136,800 _______________ (1)These membership counts include active memberships as well as memberships that have expired and not renewed within the 12 months prior to the reporting date. These expired memberships make up a small percentage of membership counts, and many of them are subsequently renewed. Paid members, in most countries, are eligible to upgrade to an Executive membership for an additional annual fee. These members earn an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value, redeemable at Costco warehouses. Executive members represented 42,300, 38,700, and 35,400 of total paid members in 2026, 2025, and 2024. The penetration of sales to Executive members represented approximately 75.2% of worldwide net sales in 2026.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-10-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+   },
+   "F5": {
     "text": "COST 10-K Business (SEC filing, 2026-10-07)\n[Under: Inclusion > Well Being > Competition] Our industry is highly competitive, based on factors such as price, merchandise quality and selection, location, convenience, distribution strategy, and customer service. We compete on a worldwide basis with global, national, and regional wholesalers and retailers, including supermarkets, supercenters, online retailers, gasoline stations, hard discounters, department and specialty stores, and operators selling a single category or narrow range of merchandise. Walmart, Target, Kroger, and Amazon are among our significant general merchandise retail competitors in the U.S. We also compete with other warehouse clubs, including Walmart’s Sam’s Club and BJ’s Wholesale Club in the U.S. Many of the metropolitan areas in the U.S. and certain of our Other International locations have multiple competing clubs. Intellectual Property We believe that, to varying degrees, our trademarks, trade names, copyrights, proprietary processes, trade secrets, trade dress, domain names, and similar intellectual property add significant value to our business and are important to our success. We have invested significantly in the development and protection of our well-recognized brands, including the Costco Wholesale trademarks and our private-label brand, Kirkland Signature. We believe that Kirkland Signature products are high quality, offered at prices that are generally lower than national brands, and help lower costs, differentiate our merchandise offerings, and generally earn higher margins. We expect to continue to increase the sales penetration of our private-label items.",
     "form": "10-K",
     "section": "Business",
@@ -809,13 +804,6 @@
    },
    "F7": {
     "text": "COST 10-K Risk factors (SEC filing, 2026-10-07)\n[Under: Item 1A—Risk Factors > Business and Operating Risks > Market and Other External Risks] Prices of certain commodities, including gasoline and consumable goods used in manufacturing and our warehouse retail operations, are historically volatile and are subject to fluctuations arising from changes in domestic and international supply and demand, inflationary pressures, labor costs, competition, market speculation, government regulations, taxes, and periodic delays in delivery. Rapid and significant changes in commodity prices and our ability and desire to pass them through to our members may affect our sales and profit margins. These factors could also increase our merchandise costs and selling, general and administrative expenses, and otherwise adversely affect our operations and financial results. General economic conditions can also be affected by events like the outbreak of hostilities or acts of terrorism. Inflationary factors, such as increases in merchandise costs, may adversely affect our business, financial condition and results of operations. We may not be able to adjust prices to sufficiently offset the effect of cost increases without negatively impacting consumer demand. 14 Suppliers may be unable to timely provide us with quality merchandise at competitive prices or may fail to adhere to our high standards, resulting in adverse effects on our business, merchandise inventories, sales, and profits.",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-10-07",
-    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
-   },
-   "F8": {
-    "text": "COST 10-K Risk factors (SEC filing, 2026-10-07)\n[Under: Business and Operating Risks > Market and Other External Risks > Legal and Regulatory Risks] We are committed to doing what is right for the business, our members, employees, and shareholders over the long-term. Costco has set public targets and disclosed intentions for future action regarding sustainability. There are dependencies outside of our control impacting our ability to meet our goals, including but not limited to: economic conditions, ability to access technology at an appropriate cost or scale, the ability to procure sufficient clean energy at competitive market rates to meet future operational and supplier needs, unforeseen operational and implementation challenges, termination or contraction of policies or systems which support our capital investments, and collaboration with third parties. We may not make adequate and timely investments or successfully implement strategies that will effectively achieve our sustainability-related goals. Furthermore, international, federal, state, and local regulatory authorities, private organizations and individuals may challenge our approach to ESG issues, including allegations that we failed in our efforts, should not have undertaken such efforts, or that we improperly engaged other entities in our approach to ESG issues. A failure or perceived failure to meet our goals or otherwise meet evolving and diverse stakeholder expectations could lead to reputational harm. Multiple states have enacted or proposed extended producer responsibility laws requiring us to enact policies and processes and will increase expenses in the form of fees paid to the state governments, or subject us to fines and penalties, among other effects.",
     "form": "10-K",
     "section": "Risk factors",
     "filed": "2026-10-07",
@@ -842,29 +830,49 @@
     "filed": "2026-10-07",
     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
    },
-   "F13": {
-    "text": "COST 10-Q MD&A (SEC filing, 2026-12-16)\n[Under: Cash Flows from Operating Activities > Cash Flows from Investing Activities > Capital Expenditure Plans] Our primary requirements for capital are acquiring land, buildings, and equipment for new and remodeled warehouses, information systems, and manufacturing and distribution facilities. In the first quarter of 2027, we spent $2,180 on capital expenditures, and it is our current intention to spend approximately $7,500 during fiscal 2027, as we continue to invest in new warehouse openings, remodel existing locations, expand our distribution network, and further develop our digitally-enabled businesses. These expenditures are expected to be financed with cash from operations, cash and cash equivalents, and 25 short-term investments. We opened 12 new warehouses, including three relocations, in the first quarter of 2027, and plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027. There can be no assurance that current expectations will be realized, and plans are subject to change upon further review of our capital expenditure needs and the economic environment. Cash Flows from Financing Activities Net cash used in financing activities totaled $1,310 in the first quarter of 2027, compared to $1,167 in the first quarter of 2026. Cash flow used in financing activities during the first quarter of 2027 was primarily related to the payment of dividends, withholding taxes on stock-based awards, and repurchases of common stock. Dividends",
-    "form": "10-Q",
+   "F12": {
+    "text": "COST 10-K MD&A (SEC filing, 2026-10-07)\n[Under: Cash Flows from Operating Activities > Cash Flows from Investing Activities > Capital Expenditure Plans] Our primary requirements for capital are acquiring land, buildings, and equipment for new and remodeled warehouses, information systems, and manufacturing and distribution facilities. In 2026, we spent $6,435 on capital expenditures, and it is our current intention to spend approximately $7,500 during fiscal 2027. These expenditures are expected to be financed with cash from operations, cash and cash equivalents, and short-term investments. We opened 28 new warehouses, including three relocations, in 2026, and plan to open up to 33 new warehouses, including five relocations, in 2027. There can be no assurance that current expectations will be realized, and plans are subject to change upon further review of our capital expenditure needs and the economic environment. Cash Flows from Financing Activities Net cash used in financing activities totaled $3,355 in 2026, compared to $3,775 in 2025. Cash flow used in financing activities primarily related to the payment of dividends, repurchases of common stock, repayments of short-term borrowings and long-term debt, and withholding taxes on stock-based awards. Cash flow provided by financing activities included proceeds from short-term borrowings and issuance of long-term debt. Long-term Debt Proceeds from long-term debt in 2026 included three series of Guaranteed Senior Notes totaling approximately $500, at fixed interest rates ranging from 2.620% to 3.680%, issued by our Japan subsidiary, as compared to no proceeds in 2025. Repayments of long-term debt in 2026 totaled $69, as compared to $103 in 2025. Dividends",
+    "form": "10-K",
     "section": "MD&A",
-    "filed": "2026-12-16",
-    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm"
+    "filed": "2026-10-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
    }
   },
   "web": {
    "W1": {
-    "title": "Costco: Walmart And Amazon Are Competing For More Than Membership Fees (NASDAQ:COST) | Seeking Alpha",
-    "url": "https://seekingalpha.com/article/4958146-costco-walmart-amazon-competing-for-more-than-membership-fees",
-    "published": "Tue, 27 Oct 2026 19:25:21 GMT"
+    "title": "Amazon is at the heels of Costco for No. 2 in market share",
+    "url": "https://www.supermarketnews.com/grocery-operations/amazon-is-at-the-heels-of-costco-for-no-2-in-market-share",
+    "published": "Thu, 17 Dec 2026 18:45:59 GMT"
+   },
+   "W2": {
+    "title": "Costco’s $297 Billion Year Shows How Competitive Retail Is - NetChoice",
+    "url": "https://netchoice.org/costcos-297-billion-year-shows-how-competitive-retail-is",
+    "published": "Thu, 10 Dec 2026 19:29:11 GMT"
    },
    "W6": {
-    "title": "FTC Settles Price Discrimination Lawsuit Against Southern Glazer’s | Freshfields",
-    "url": "https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/ftc-settles-price-discrimination-lawsuit-against-southern-glazers-102o4ql",
-    "published": "Tue, 06 Oct 2026 17:56:08 GMT"
+    "title": "Costco recalls Kirkland Signature whipped cream over contamination concerns",
+    "url": "https://topclassactions.com/lawsuit-settlements/lawsuit-news/costco-recalls-kirkland-signature-whipped-cream-over-contamination-concerns",
+    "published": "Wed, 25 Nov 2026 14:00:00 GMT"
    },
    "W9": {
-    "title": "Costco (COST) Q4 2026 Earnings Call Transcript | The Motley Fool",
-    "url": "https://www.fool.com/earnings/call-transcripts/2026/09/29/costco-cost-q4-2026-earnings-call-transcript",
-    "published": "Tue, 29 Sep 2026 06:54:36 GMT"
+    "title": "Ron Vachris, President & CEO, Costco Wholesale, 5/11/26",
+    "url": "https://www.youtube.com/watch?v=uXk4-oB50HQ",
+    "published": "Tue, 12 May 2026 00:00:00 GMT"
+   },
+   "W13": {
+    "title": "Publix Costco Aldi Beef Probe Marks Major Expansion of DOJ Antitrust Reach - USA Herald",
+    "url": "https://usaherald.com/publix-costco-aldi-beef-probe-marks-major-expansion-of-doj-antitrust-reach",
+    "published": "Fri, 04 Sep 2026 18:48:45 GMT"
+   },
+   "W15": {
+    "title": "Earnings call transcript: Costco beats Q4 2026 forecasts, shares edge higher By Investing.com",
+    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-costco-beats-q4-2026-forecasts-shares-edge-higher-93CH-4916339",
+    "published": "Thu, 24 Sep 2026 22:13:18 GMT"
+   },
+   "W16": {
+    "title": "Costco Wholesale Corp. Q1 2027 Earnings Call: Live Updates of $COST Earnings, Stock Forecast",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/costco-wholesale-corp-q1-2027-232031637.html",
+    "published": "Thu, 10 Dec 2026 23:20:31 GMT"
    }
   }
  },
@@ -876,7 +884,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.27,
+   "seconds": 0.3,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -886,44 +894,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 13.84,
+   "seconds": 11.15,
    "tool_calls": 3,
-   "input_tokens": 12976,
-   "output_tokens": 3615
+   "input_tokens": 13248,
+   "output_tokens": 3489
   },
   {
    "step": "researcher",
-   "seconds": 31.04,
+   "seconds": 33.16,
    "tool_calls": 5,
-   "input_tokens": 17325,
-   "output_tokens": 948
+   "input_tokens": 23623,
+   "output_tokens": 788
   },
   {
    "step": "check",
-   "seconds": 0.0,
-   "claims_kept": 18,
-   "claims_rejected": 5
+   "seconds": 0.01,
+   "claims_kept": 14,
+   "claims_rejected": 8
   },
   {
    "step": "bear",
-   "seconds": 1.64,
-   "input_tokens": 2699,
-   "output_tokens": 760
+   "seconds": 2.15,
+   "input_tokens": 2529,
+   "output_tokens": 1018
   },
   {
    "step": "bull",
-   "seconds": 2.66,
-   "input_tokens": 2699,
-   "output_tokens": 1640
+   "seconds": 2.15,
+   "input_tokens": 2529,
+   "output_tokens": 1477
   },
   {
    "step": "judge",
-   "seconds": 1.84,
-   "points_kept": 6,
-   "points_rejected": 3,
+   "seconds": 1.94,
+   "points_kept": 7,
+   "points_rejected": 2,
    "verdict_problems": 0,
-   "input_tokens": 3415,
-   "output_tokens": 900
+   "input_tokens": 3290,
+   "output_tokens": 1012
   }
  ]
 }

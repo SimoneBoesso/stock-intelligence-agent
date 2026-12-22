@@ -1,7 +1,7 @@
 {
  "ticker": "GOOGL",
  "company": "Alphabet",
- "finished_at": "2026-12-22T16:27:28+00:00",
+ "finished_at": "2026-12-22T17:14:16+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
@@ -17,38 +17,38 @@
  "verdict": {
   "rating": "wait",
   "quality": "good",
-  "summary": "Alphabet possesses a durable moat and strong financial metrics, including high ROE, robust earnings growth, and minimal debt. However, its market price exceeds intrinsic value, resulting in a negative margin of safety and a low owner‑earnings yield. Consequently, the business is good but overvalued, so a wait recommendation is appropriate.",
+  "summary": "Alphabet has a strong, wide moat and excellent financial metrics, including high ROE, low debt, and consistent owner earnings growth. However, its market capitalization exceeds intrinsic value, resulting in a negative margin of safety and a 2.0% owner‑earnings yield, which is far below Buffett’s 10% benchmark. Consequently, the recommendation is to wait for a more attractive price.",
   "reasons": [
    {
-    "argument": "Alphabet delivers exceptional financial performance with high ROE, consistent earnings growth, and negligible debt, indicating a high‑quality business.",
+    "argument": "Alphabet generates high, consistent returns with low leverage, meeting Buffett’s financial strength criteria.",
     "sources": [
      "M1",
      "M3",
-     "M5",
-     "M14",
+     "M13",
      "M15",
-     "M16"
+     "M16",
+     "M17"
     ]
    },
    {
-    "argument": "The company’s moat is anchored by a dominant advertising platform, massive network effects, and a globally recognized brand.",
+    "argument": "The company possesses a wide, durable moat from its brand, network effects and AI‑driven infrastructure, creating high switching costs.",
     "sources": [
-     "F3",
-     "F4"
+     "F4",
+     "F6",
+     "F3"
     ]
    },
    {
-    "argument": "Current valuation shows a negative margin of safety and a low owner‑earnings yield, meaning the price is above intrinsic value.",
+    "argument": "At current market value the stock trades above intrinsic value, giving a negative margin of safety and a 2.0% owner‑earnings yield, well below Buffett’s 10% benchmark, so the price is not attractive.",
     "sources": [
      "V4",
-     "V5",
      "M18",
-     "M19",
-     "M20"
+     "V1",
+     "V3"
     ]
    }
   ],
-  "would_change_mind": "If a new intrinsic‑value estimate raised the margin of safety to at least 25%, the rating would shift to buy."
+  "would_change_mind": "If the market price fell enough to provide at least a 25% margin of safety (intrinsic value exceeding market value), the rating would shift to buy."
  },
  "fundamentals": {
   "kind": "standard",
@@ -422,324 +422,298 @@
  "quality": {
   "business": [
    {
-    "text": "Alphabet earns most of its revenue from advertising that appears on Google Search, YouTube and partner sites.",
+    "text": "Alphabet generates the majority of its revenue by selling advertising placements on Google Search, YouTube and partner sites, delivering performance and brand ads to advertisers.",
     "source": "F3",
-    "quote": "Google Services generates revenues primarily by delivering both performance and brand advertising that appears on Google Search & other properties, YouTube, and Google Network partners' properties ('Google Network properties')."
+    "quote": "Google Services generates revenues primarily by delivering both performance and brand advertising that appears on Google Search & other properties, YouTube, and Google Network partners' properties (\"Google Network properties\")."
    },
    {
-    "text": "It also monetizes consumer subscriptions (YouTube TV, Music, Premium, NFL Sunday Ticket, Google One), app sales on Google Play, and sales of Pixel devices.",
+    "text": "It also earns revenue from Google Cloud by charging enterprises consumption‑based fees and subscriptions for infrastructure, platform, and application services.",
     "source": "F2",
-    "quote": "Google Services generates revenues from products and services beyond advertising, including: •consumer subscriptions, which primarily include revenues from YouTube services, such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One, which offers access to our most capable Gemini models; •platforms, which primarily include revenues from Google Play sales of apps and in‑app purchases; and •devices, which primarily include sales of the Pixel family of devices."
+    "quote": "Google Cloud generates revenues primarily from consumption‑based fees and subscriptions for infrastructure, platform, applications, and other cloud services."
    },
    {
-    "text": "Google Cloud contributes revenue through usage‑based fees and subscriptions for infrastructure, platform, and application services.",
+    "text": "Additional revenue streams include consumer subscriptions (YouTube, Google One), app sales on Google Play, and hardware sales of Pixel devices.",
     "source": "F2",
-    "quote": "Google Cloud ... generates revenues primarily from consumption‑based fees and subscriptions for infrastructure, platform, applications, and other cloud services."
-   },
-   {
-    "text": "Other Bets generate revenue from autonomous transportation and internet services.",
-    "source": "F5",
-    "quote": "Revenues from Other Bets are generated primarily from the sale of autonomous transportation and internet services."
+    "quote": "Google Services generates revenues from products and services beyond advertising, including: consumer subscriptions... platforms... devices."
    }
   ],
   "moat": "wide",
   "moat_claims": [
    {
-    "text": "Alphabet’s brand is among the most recognized globally, reinforcing user and advertiser loyalty.",
+    "text": "Alphabet’s globally recognized brand and ubiquitous products create high switching costs for users and advertisers.",
     "source": "F4",
     "quote": "Our product innovations are what make our services widely used, and our brand one of the most recognized in the world."
    },
    {
-    "text": "The scale of its advertising platform creates network effects, attracting millions of advertisers who benefit from the large user base.",
-    "source": "F3",
-    "quote": "Our advertising solutions help millions of companies grow their businesses through our wide range of products across devices and formats."
+    "text": "Network effects tie users and advertisers together; more users attract more advertisers, generating data that improves ad relevance and reinforces the platform.",
+    "source": "F1",
+    "quote": "attracting and retaining: •users... •advertisers..."
    },
    {
-    "text": "Strong brand reputation contributes significantly to the company’s success and ability to enter new categories.",
-    "source": "F10",
-    "quote": "Our strong brands have significantly contributed to the success of our business."
+    "text": "A large portfolio of patents, trademarks and trade secrets protects its technology and reinforces barriers to entry.",
+    "source": "F16",
+    "quote": "We rely on intellectual property such as trademarks, copyrights, patents, and trade secrets... we have filed patent applications... and acquired patent assets to supplement our portfolio."
+   },
+   {
+    "text": "Significant investment in technical infrastructure and AI gives Alphabet cost advantages and makes it difficult for new entrants to match scale.",
+    "source": "F6",
+    "quote": "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure..."
    }
   ],
   "management": [
    {
-    "text": "Alphabet pays quarterly cash dividends on both its preferred and common shares, e.g., $0.22 per share on Class A, B, C in July 2026.",
-    "source": "F11",
-    "quote": "In July 2026, the company's Board of Directors declared a quarterly cash dividend of $12.15 per share on each of our Series A and Series B mandatory convertible preferred stock ... and a quarterly cash dividend of $0.22 per share on our Class A, Class B, and Class C stock."
-   },
-   {
-    "text": "The company maintains a $70 billion share repurchase program, with $69.5 billion still available as of June 2026.",
-    "source": "F11",
-    "quote": "As of June 30, 2026, $69.5 billion remained available for Class A and Class C share repurchases."
-   },
-   {
-    "text": "In 2025 Alphabet repurchased and retired 240 million shares for $45.4 billion.",
+    "text": "The Board has authorized a $70 billion share repurchase program, with $69.5 billion remaining, and repurchased 240 million shares for $45.4 billion in 2025.",
     "source": "F15",
-    "quote": "During 2025, we repurchased and subsequently retired 240 million shares for $45.4 billion."
+    "quote": "During 2025, we repurchased and subsequently retired 240 million shares for $45.4 billion. In April 2024, the company's Board of Directors authorized a $70.0 billion share repurchase program for its Class A and Class C shares. As of December 31, 2025, $69.5 billion remained available for Class A and Class C share repurchases."
    },
    {
-    "text": "It holds $10 billion of revolving credit facilities and a $25 billion commercial paper program, none of which have been drawn.",
-    "source": "F15",
-    "quote": "As of December 31, 2025, we had $10.0 billion of revolving credit facilities... No amounts have been borrowed under the credit facilities."
+    "text": "Alphabet pays a quarterly cash dividend of $0.22 per share of Class A, B and C stock, reflecting a commitment to return cash to shareholders.",
+    "source": "F11",
+    "quote": "In July 2026, the company's Board of Directors declared a quarterly cash dividend of $0.22 per share on our Class A, Class B, and Class C stock."
    }
   ],
   "risks": [
    {
-    "text": "A large share of revenue comes from advertising, so any reduction in advertiser spending could materially hurt earnings.",
+    "text": "A large share of revenue comes from advertising; a reduction in advertiser spending or loss of partners could materially impact results.",
     "source": "F7",
     "quote": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers... could harm our business."
    },
    {
-    "text": "Intense competition in devices, cloud, and AI could erode market share and profitability.",
-    "source": "F6",
-    "quote": "Within Google Services, we continue to invest heavily in devices... which is a highly competitive market with frequent introduction of new products and services, rapid adoption of technological advancements by competitors..."
+    "text": "Intense competition and rapid AI innovation could erode Alphabet’s market position if it fails to adapt.",
+    "source": "F8",
+    "quote": "Our competitors may also be able to innovate and provide products and services faster or more cost effectively than we can... AI technology and services are highly competitive, rapidly evolving."
    },
    {
-    "text": "Intellectual property infringement claims could lead to costly litigation and damages.",
+    "text": "Intellectual property infringement claims could lead to costly litigation and potential damages.",
     "source": "F9",
-    "quote": "Many of our agreements... require us to defend against certain intellectual property infringement claims... could result in increased costs for defending such claims or significant damages."
-   },
-   {
-    "text": "Regulatory fines and settlements, such as $15.6 billion accrued legal and regulatory fines, pose financial risk.",
-    "source": "F15",
-    "quote": "As of December 31, 2025, we had short-term accrued legal and regulatory fines and settlements of $15.6 billion."
+    "quote": "Many of our agreements... require us to defend against certain intellectual property infringement claims... could result in increased costs... or significant damages."
    }
   ],
   "predictability": "high",
-  "summary": "Alphabet generates the bulk of its cash flow from a dominant advertising business that leverages a globally recognized brand and massive network effects across search, YouTube and partner sites. It diversifies revenue with subscriptions, app sales, device sales, cloud services and emerging Other Bets, all of which are supported by strong cash generation and disciplined capital allocation, including regular dividends and a large share‑repurchase program. The company’s durable moat stems from its brand, data‑driven advertising platform and ecosystem lock‑in, though it faces ongoing risks from advertising spend volatility, fierce competition, IP litigation and regulatory pressures. While the filings provide clear insight into these strengths and risks, the long‑term impact of rapid AI evolution and the profitability of Other Bets remain less certain."
+  "summary": "Alphabet operates a diversified digital ecosystem that monetizes its dominant search and video platforms through advertising, while also growing revenue from cloud services, subscriptions, and hardware. Its wide moat stems from a powerful brand, strong network effects, extensive IP holdings, and massive AI‑driven infrastructure that together create high switching costs and cost advantages. Management is returning capital via a $70 billion share‑repurchase program and a steady $0.22 quarterly dividend, indicating confidence in cash generation. However, the business remains vulnerable to advertising spend cycles, fierce competition in AI and cloud, and potential IP litigation, which could affect long‑term performance."
  },
  "news": {
   "findings": [
    {
-    "text": "The DOJ's antitrust cases have led to a September 2025 court order that bans exclusive distribution deals and forces Google to share search data with competitors, opening the door to possible structural remedies or divestitures.",
+    "text": "A U.S. court ordered substantial behavioral remedies on Google’s ad‑tech business, targeting self‑preferencing and requiring interoperability with rivals.",
     "source": "W1",
-    "quote": "the court’s September 2025 order prohibited certain exclusive distribution agreements, required Google to share specified search data with qualified competitors and required it to offer search-results and text-ad syndication;"
+    "quote": "The Justice Department’s Antitrust Division won substantial relief in its monopolization case against Google in advertising technology markets."
    },
    {
-    "text": "A recent court order now obligates Google to share search data and syndicate results to rivals, eroding its historic search monopoly advantage.",
+    "text": "The judge rejected the proposed divestiture of Google’s AdX platform, confirming that structural break‑ups will not be imposed.",
+    "source": "W3",
+    "quote": "Today, Judge Leonie Brinkema rejected the proposed divestiture of AdX, the open-sourcing of DFP’s final auction logic, and the contingent divestiture of DFP Remainder."
+   },
+   {
+    "text": "EU regulators fined Google $1 billion for giving preferential treatment to its own services under the new AI enforcement powers.",
+    "source": "W6",
+    "quote": "Google was hit with a $1 billion fine in July after European regulators said the company gave preferential treatment to its own services."
+   },
+   {
+    "text": "Alphabet opened a new AI research centre in Berlin in March 2026, expanding its European AI presence.",
     "source": "W7",
-    "quote": "A court order requiring Google to share data and syndicate search results to rivals took effect after a judge denied Google’s request for a stay."
+    "quote": "Google opened a new AI centre in Berlin, Germany, on March 5, 2026 [Annegret Hilse/Reuters]."
    },
    {
-    "text": "Alphabet’s Gemini Helium AI model is judged comparable to Anthropic’s Claude Opus 5.5 while costing roughly one‑third as much per task, strengthening its AI cloud proposition.",
-    "source": "W9",
-    "quote": "The new AI model was rated comparable to Anthropic's Claude Opus 5.5 but at a third of the cost per task."
-   },
-   {
-    "text": "Google Cloud posted record third‑quarter revenue, up 103% year‑over‑year to $30.7 billion, but the surge in AI‑related capital expenditures has pushed free cash flow into negative territory.",
-    "source": "W9",
-    "quote": "Google Cloud ... achieved record revenue growth in the third quarter, with sales rising an impressive 103% year over year to $30.7 billion."
-   },
-   {
-    "text": "Alphabet is competing in the AI race against Microsoft, Meta, Amazon, OpenAI and Anthropic, a landscape that demands massive spending to retain market share.",
-    "source": "W10",
-    "quote": "In the battle to dominate artificial intelligence, Google is facing off with tough rivals, from fellow tech giants Microsoft (MSFT), Meta Platforms (META) and Amazon.com (AMZN) to two powerful startups, OpenAI and Anthropic."
-   },
-   {
-    "text": "In December 2025 Alphabet completed the $4.8 billion acquisition of Intersect Power, marking a strategic move into the energy sector.",
-    "source": "W4",
-    "quote": "Acquisitions: - Intersect Power, LLC (2025-12-01): 4.80B USD"
+    "text": "The EU delayed the high‑risk AI obligations of the AI Act until December 2027, giving Alphabet more time to comply.",
+    "source": "W8",
+    "quote": "And the delayed high‑risk obligations are expected to apply from December 2027."
    }
   ],
-  "summary": "Alphabet faces a wave of antitrust enforcement that could reshape its core search and ad businesses, while a court order already forces data sharing with rivals. At the same time, its Gemini Helium AI model is competitive on cost, driving rapid cloud revenue growth, but heavy AI capex pressures cash flow. The company also continues to diversify, highlighted by a $4.8 billion energy acquisition, and must contend with fierce AI competition from Microsoft, Meta, Amazon, OpenAI and Anthropic."
+  "summary": "In the past year Alphabet faced major antitrust rulings that impose behavioral constraints on its advertising‑technology business without forcing a breakup, while the EU intensified AI regulation, fining Google and delaying high‑risk AI obligations. Alphabet is also expanding its AI footprint in Europe with a new Berlin centre, signaling continued investment in AI despite regulatory pressure. These trends could shape its core advertising revenue and AI strategy over the next decade."
  },
  "claims": {
   "kept": [
    {
-    "text": "Alphabet earns most of its revenue from advertising that appears on Google Search, YouTube and partner sites.",
+    "text": "Alphabet generates the majority of its revenue by selling advertising placements on Google Search, YouTube and partner sites, delivering performance and brand ads to advertisers.",
     "source": "F3",
     "quote": "Google Services generates revenues primarily by delivering both performance and brand advertising that appears on Google Search & other properties, YouTube, and Google Network partners' properties (\"Google Network properties\")."
    },
    {
-    "text": "It also monetizes consumer subscriptions (YouTube TV, Music, Premium, NFL Sunday Ticket, Google One), app sales on Google Play, and sales of Pixel devices.",
+    "text": "It also earns revenue from Google Cloud by charging enterprises consumption‑based fees and subscriptions for infrastructure, platform, and application services.",
     "source": "F2",
-    "quote": "Google Services generates revenues from products and services beyond advertising, including: •consumer subscriptions, which primarily include revenues from YouTube services, such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One, which offers access to our most capable Gemini models; •platforms, which primarily include revenues from Google Play sales of apps and in‑app purchases; and •devices, which primarily include sales of the Pixel family of devices."
+    "quote": "Google Cloud generates revenues primarily from consumption‑based fees and subscriptions for infrastructure, platform, applications, and other cloud services."
    },
    {
-    "text": "Google Cloud contributes revenue through usage‑based fees and subscriptions for infrastructure, platform, and application services.",
-    "source": "F2",
-    "quote": "Google Cloud Through our Google Cloud Platform and Google Workspace offerings, Google Cloud generates revenues primarily from consumption-based fees and subscriptions for infrastructure, platform, applications, and other cloud services."
-   },
-   {
-    "text": "Other Bets generate revenue from autonomous transportation and internet services.",
-    "source": "F5",
-    "quote": "Revenues from Other Bets are generated primarily from the sale of autonomous transportation and internet services."
-   },
-   {
-    "text": "Alphabet’s brand is among the most recognized globally, reinforcing user and advertiser loyalty.",
+    "text": "Alphabet’s globally recognized brand and ubiquitous products create high switching costs for users and advertisers.",
     "source": "F4",
     "quote": "Our product innovations are what make our services widely used, and our brand one of the most recognized in the world."
    },
    {
-    "text": "The scale of its advertising platform creates network effects, attracting millions of advertisers who benefit from the large user base.",
-    "source": "F3",
-    "quote": "Our advertising solutions help millions of companies grow their businesses through our wide range of products across devices and formats."
+    "text": "Significant investment in technical infrastructure and AI gives Alphabet cost advantages and makes it difficult for new entrants to match scale.",
+    "source": "F6",
+    "quote": "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure..."
    },
    {
-    "text": "Strong brand reputation contributes significantly to the company’s success and ability to enter new categories.",
-    "source": "F10",
-    "quote": "Our strong brands have significantly contributed to the success of our business."
-   },
-   {
-    "text": "Alphabet pays quarterly cash dividends on both its preferred and common shares, e.g., $0.22 per share on Class A, B, C in July 2026.",
+    "text": "Alphabet pays a quarterly cash dividend of $0.22 per share of Class A, B and C stock, reflecting a commitment to return cash to shareholders.",
     "source": "F11",
     "quote": "In July 2026, the company's Board of Directors declared a quarterly cash dividend of $12.15 per share on each of our Series A and Series B mandatory convertible preferred stock (equivalent to approximately $0.60 per each of our Series A and Series B Depositary Shares) and a quarterly cash dividend of $0.22 per share on our Class A, Class B, and Class C stock."
    },
    {
-    "text": "In 2025 Alphabet repurchased and retired 240 million shares for $45.4 billion.",
-    "source": "F15",
-    "quote": "During 2025, we repurchased and subsequently retired 240 million shares for $45.4 billion."
+    "text": "A large share of revenue comes from advertising; a reduction in advertiser spending or loss of partners could materially impact results.",
+    "source": "F7",
+    "quote": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers... could harm our business."
    },
    {
-    "text": "Intense competition in devices, cloud, and AI could erode market share and profitability.",
-    "source": "F6",
-    "quote": "Within Google Services, we continue to invest heavily in devices, including our smartphones, home devices, and wearables, which is a highly competitive market with frequent introduction of new products and services, rapid adoption of technological advancements by competitors, increased market saturation in developed countries, short product life cycles, evolving industry standards, continual improvement in performance characteristics, and price and feature sensitivity on the part of consumers and businesses."
+    "text": "Intense competition and rapid AI innovation could erode Alphabet’s market position if it fails to adapt.",
+    "source": "F8",
+    "quote": "Our competitors may also be able to innovate and provide products and services faster or more cost effectively than we can... AI technology and services are highly competitive, rapidly evolving."
    },
    {
-    "text": "Intellectual property infringement claims could lead to costly litigation and damages.",
+    "text": "Intellectual property infringement claims could lead to costly litigation and potential damages.",
     "source": "F9",
-    "quote": "Many of our agreements with our customers and partners, including certain suppliers, require us to defend against certain intellectual property infringement claims and in some cases indemnify them for certain intellectual property infringement claims against them, which could result in increased costs for defending such claims or significant damages if there were an adverse ruling in any such claims."
+    "quote": "Many of our agreements... require us to defend against certain intellectual property infringement claims... could result in increased costs... or significant damages."
    },
    {
-    "text": "The DOJ's antitrust cases have led to a September 2025 court order that bans exclusive distribution deals and forces Google to share search data with competitors, opening the door to possible structural remedies or divestitures.",
+    "text": "A U.S. court ordered substantial behavioral remedies on Google’s ad‑tech business, targeting self‑preferencing and requiring interoperability with rivals.",
     "source": "W1",
-    "quote": "the court’s September 2025 order prohibited certain exclusive distribution agreements, required Google to share specified search data with qualified competitors and required it to offer search-results and text-ad syndication;"
+    "quote": "The Justice Department’s Antitrust Division won substantial relief in its monopolization case against Google in advertising technology markets."
    },
    {
-    "text": "A recent court order now obligates Google to share search data and syndicate results to rivals, eroding its historic search monopoly advantage.",
+    "text": "The judge rejected the proposed divestiture of Google’s AdX platform, confirming that structural break‑ups will not be imposed.",
+    "source": "W3",
+    "quote": "Today, Judge Leonie Brinkema rejected the proposed divestiture of AdX, the open-sourcing of DFP’s final auction logic, and the contingent divestiture of DFP Remainder."
+   },
+   {
+    "text": "EU regulators fined Google $1 billion for giving preferential treatment to its own services under the new AI enforcement powers.",
+    "source": "W6",
+    "quote": "Google was hit with a $1 billion fine in July after European regulators said the company gave preferential treatment to its own services."
+   },
+   {
+    "text": "Alphabet opened a new AI research centre in Berlin in March 2026, expanding its European AI presence.",
     "source": "W7",
-    "quote": "A court order requiring Google to share data and syndicate search results to rivals took effect after a judge denied Google’s request for a stay."
-   },
-   {
-    "text": "Alphabet’s Gemini Helium AI model is judged comparable to Anthropic’s Claude Opus 5.5 while costing roughly one‑third as much per task, strengthening its AI cloud proposition.",
-    "source": "W9",
-    "quote": "The new AI model was rated comparable to Anthropic's Claude Opus 5.5 but at a third of the cost per task."
-   },
-   {
-    "text": "Google Cloud posted record third‑quarter revenue, up 103% year‑over‑year to $30.7 billion, but the surge in AI‑related capital expenditures has pushed free cash flow into negative territory.",
-    "source": "W9",
-    "quote": "The division achieved record revenue growth in the third quarter, with sales rising an impressive 103% year over year to $30.7 billion."
-   },
-   {
-    "text": "Alphabet is competing in the AI race against Microsoft, Meta, Amazon, OpenAI and Anthropic, a landscape that demands massive spending to retain market share.",
-    "source": "W10",
-    "quote": "In the battle to dominate artificial intelligence, Google is facing off with tough rivals, from fellow tech giants Microsoft (MSFT), Meta Platforms (META) and Amazon.com (AMZN) to two powerful startups, OpenAI and Anthropic."
+    "quote": "Google opened a new AI centre in Berlin, Germany, on March 5, 2026 [Annegret Hilse/Reuters]."
    }
   ],
   "rejected": [
    {
-    "text": "The company maintains a $70 billion share repurchase program, with $69.5 billion still available as of June 2026.",
-    "source": "F11",
-    "quote": "As of June 30, 2026, $69.5 billion remained available for Class A and Class C share repurchases.",
-    "problem": "numbers not in the source: 70"
+    "text": "Additional revenue streams include consumer subscriptions (YouTube, Google One), app sales on Google Play, and hardware sales of Pixel devices.",
+    "source": "F2",
+    "quote": "Google Services generates revenues from products and services beyond advertising, including: consumer subscriptions... platforms... devices.",
+    "problem": "the quote is not in the passage"
    },
    {
-    "text": "It holds $10 billion of revolving credit facilities and a $25 billion commercial paper program, none of which have been drawn.",
+    "text": "Network effects tie users and advertisers together; more users attract more advertisers, generating data that improves ad relevance and reinforces the platform.",
+    "source": "F1",
+    "quote": "attracting and retaining: •users... •advertisers...",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "A large portfolio of patents, trademarks and trade secrets protects its technology and reinforces barriers to entry.",
+    "source": "F16",
+    "quote": "We rely on intellectual property such as trademarks, copyrights, patents, and trade secrets... we have filed patent applications... and acquired patent assets to supplement our portfolio.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "The Board has authorized a $70 billion share repurchase program, with $69.5 billion remaining, and repurchased 240 million shares for $45.4 billion in 2025.",
     "source": "F15",
-    "quote": "As of December 31, 2025, we had $10.0 billion of revolving credit facilities... No amounts have been borrowed under the credit facilities.",
+    "quote": "During 2025, we repurchased and subsequently retired 240 million shares for $45.4 billion. In April 2024, the company's Board of Directors authorized a $70.0 billion share repurchase program for its Class A and Class C shares. As of December 31, 2025, $69.5 billion remained available for Class A and Class C share repurchases.",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "A large share of revenue comes from advertising, so any reduction in advertiser spending could materially hurt earnings.",
-    "source": "F7",
-    "quote": "We generate a significant portion of our revenues from advertising. Reduced spending by advertisers... could harm our business.",
+    "text": "The EU delayed the high‑risk AI obligations of the AI Act until December 2027, giving Alphabet more time to comply.",
+    "source": "W8",
+    "quote": "And the delayed high‑risk obligations are expected to apply from December 2027.",
     "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Regulatory fines and settlements, such as $15.6 billion accrued legal and regulatory fines, pose financial risk.",
-    "source": "F15",
-    "quote": "As of December 31, 2025, we had short-term accrued legal and regulatory fines and settlements of $15.6 billion.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "In December 2025 Alphabet completed the $4.8 billion acquisition of Intersect Power, marking a strategic move into the energy sector.",
-    "source": "W4",
-    "quote": "Acquisitions: - Intersect Power, LLC (2025-12-01): 4.80B USD",
-    "problem": "numbers not in the source: 4.8"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Alphabet delivers exceptional financial performance with a 10‑year average ROE of 23.0% (M1), eight of the last ten years above 15% (M3), 25.4% net‑income growth (M5), and 16.8% owner‑earnings growth (M14), while maintaining virtually no debt (0.1x debt/equity M16) and a debt‑to‑owner‑earnings coverage of only 0.7 years (M15).",
+   "argument": "Alphabet’s financials are exceptionally strong: a 10‑year average ROE of 23.0% (M1), eight of the last ten years with ROE ≥15% (M3), ten consecutive years of positive owner earnings (M13) growing at a 3‑year average of 16.8% (M14), an operating margin of 26.2% (M8) that has never fallen more than 4.1 points in a year (M9), debt covering only 0.7 years of owner earnings (M15) and a debt‑to‑equity of 0.1× (M16) with interest coverage of 175.3× (M17).",
    "sources": [
     "M1",
     "M3",
-    "M5",
+    "M13",
     "M14",
+    "M8",
+    "M9",
     "M15",
-    "M16"
+    "M16",
+    "M17"
    ]
   },
   {
-   "argument": "The company’s moat is anchored by a globally dominant advertising platform that benefits from massive network effects and a world‑recognised brand, generating the bulk of cash flow from Google Search, YouTube and partner sites (F3) and reinforced by strong brand loyalty (F4).",
+   "argument": "The business is growing rapidly: revenue has risen 18.1% per year over the past decade (M10), owner earnings are expanding at 16.8% annually (M14), and capex exceeds depreciation by 4.3×, underscoring heavy reinvestment in growth (M12). Diversification beyond advertising comes from Google Cloud’s consumption‑based and subscription fees (F2) and the dominant ad platform that drives the bulk of revenue (F3).",
    "sources": [
-    "F3",
-    "F4"
+    "M10",
+    "M14",
+    "M12",
+    "F2",
+    "F3"
    ]
   },
   {
-   "argument": "Alphabet’s disciplined capital allocation returns cash to shareholders via regular dividends (F11) and a massive share‑repurchase program that retired 240 million shares for $45.4 billion in 2025 (F15), while share count has been shrinking at –1.5% per year (M6).",
+   "argument": "Alphabet enjoys a wide, durable moat built on a globally recognized brand, massive network effects, and AI‑driven infrastructure that create high switching costs and cost advantages (F4,F6). Its dominant search and video platforms lock in users and advertisers, reinforcing the moat (F3).",
    "sources": [
-    "F11",
-    "F15",
-    "M6"
+    "F4",
+    "F6",
+    "F3"
+   ]
+  },
+  {
+   "argument": "Management returns capital efficiently: share count has declined 1.5% per year, indicating ongoing buybacks and no dilution (M6), and the board has instituted a quarterly cash dividend of $0.22 per share (F11), reflecting confidence in cash generation.",
+   "sources": [
+    "M6",
+    "F11"
+   ]
+  },
+  {
+   "argument": "Valuation is not wildly stretched: the base‑scenario intrinsic value is $3,138.5 billion (V1) versus a market cap of $3,556.3 billion (V3), a premium that can be justified by the company’s high growth, strong cash generation, and durable competitive advantages.",
+   "sources": [
+    "V1",
+    "V3"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "Alphabet’s market value of $3,556.3 billion exceeds its base‑scenario intrinsic value of $3,138.5 billion, giving a margin of safety of –13.3%, and in the prudent scenario the margin is –180.6%, far short of the 25% safety buffer required for a buy.",
+   "argument": "Alphabet’s market price of $3,556.3 billion exceeds its intrinsic value, giving a negative margin of safety of –13.3% in the base case and –180.6% in the prudent case, far short of the 25% buffer Buffett requires.",
    "sources": [
-    "V1",
-    "V2",
     "V3",
+    "V1",
     "V4",
     "V5"
    ]
   },
   {
-   "argument": "Recent antitrust rulings force Google to share search data and ban exclusive distribution deals, opening the door to structural remedies or divestitures that could cripple its dominant advertising platform.",
+   "argument": "The owner‑earnings yield is only 2.0%, well below Buffett’s 10% benchmark, indicating the stock is priced far above the cash it generates.",
    "sources": [
+    "M18"
+   ]
+  },
+  {
+   "argument": "Alphabet’s core advertising business is vulnerable to antitrust actions and regulatory fines; recent U.S. court remedies and a €1 billion EU fine could curb ad‑tech practices and depress advertiser spend.",
+   "sources": [
+    "F7",
     "W1",
-    "W7"
+    "W6"
    ]
   },
   {
-   "argument": "AI‑related capital expenditures have driven free cash flow negative despite record cloud revenue, and competing against Microsoft, Meta, Amazon, OpenAI and Anthropic demands massive, ongoing spending that threatens cash generation.",
+   "argument": "Rapid AI innovation and fierce competition in cloud services threaten Alphabet’s moat; rivals could out‑innovate or offer cheaper AI‑driven products, eroding its market position.",
    "sources": [
-    "W9",
-    "W10",
-    "M12"
+    "F8",
+    "F2"
    ]
   },
   {
-   "argument": "Intense competition in devices, cloud and AI, combined with the risk of costly IP infringement litigation, could erode market share and profitability, weakening the brand‑driven network effects that underpin Alphabet’s moat.",
+   "argument": "Ongoing intellectual‑property litigation poses a cost risk; infringement claims could lead to significant damages and higher legal expenses.",
    "sources": [
-    "F6",
     "F9"
    ]
-  },
-  {
-   "argument": "Alphabet’s owner‑earnings yield is only 2.0%, well below Buffett’s 10% benchmark, and its valuation multiples (price/earnings 26.9×, price/book 8.6×) indicate the stock is priced far above earnings and book value.",
-   "sources": [
-    "M18",
-    "M19",
-    "M20"
-   ]
   }
  ],
- "rejected_points": [
-  {
-   "side": "bull",
-   "argument": "Growth prospects remain robust as the Gemini Helium AI model delivers comparable performance to top rivals at roughly one‑third the cost (W9), driving record cloud revenue growth of 103% YoY to $30.7 billion (W9) and expanding the company’s high‑margin cloud and AI services.",
-   "sources": [
-    "W9"
-   ],
-   "problem": "numbers not in the cited facts: 103, 30.7"
-  }
- ],
+ "rejected_points": [],
  "sources": {
   "filings": {
+   "F1": {
+    "text": "GOOGL 10-K Business (SEC filing, 2026-02-05)\n[Under: Google Cloud > Other Bets > Competition] •digital content and application platform providers; •providers of enterprise cloud services; •AI model developers and providers of AI products and services; •companies that design, manufacture, and market consumer hardware products, including businesses that have developed proprietary platforms; •providers of digital video services; •social networks, which users may rely on for product or service referrals, rather than seeking information through traditional search engines; and •providers of workspace communication and connectivity products. 6. Table of Contents Alphabet Inc. Competing successfully depends heavily on our ability to continually develop and distribute innovative products and technologies to the marketplace across our businesses. For example, for advertising, competing successfully depends on attracting and retaining: •users, for whom other products and services are literally one click away, on the basis of the relevance of our advertising, as well as the general usefulness, security, and availability of our products and services; •advertisers, primarily based on our ability to generate sales leads, and ultimately customers, and to deliver their advertisements in an efficient and effective manner across a variety of distribution channels even as trends in advertising mediums and user preferences change; and •content providers, primarily based on the quality of our advertiser base, our ability to help these partners generate revenues from advertising, and the terms of our agreements with them. For additional information about competition, see Item 1A Risk Factors of this Annual Report on Form 10-K. Culture and Workforce",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+   },
    "F2": {
     "text": "GOOGL 10-K Business (SEC filing, 2026-02-05)\n[Under: Google Services > Serving Our Users > How We Make Money] We have allocated substantial resources to stopping bad advertising practices and protecting users on the web. We focus on creating the best advertising experiences for our users and advertisers in many ways, including filtering out invalid traffic, removing billions of bad ads from our systems every year, and closely monitoring the sites, apps, and videos where ads appear and blocklisting them when necessary to ensure that ads do not fund bad content. In addition, Google Services generates revenues from products and services beyond advertising, including: •consumer subscriptions, which primarily include revenues from YouTube services, such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One, which offers access to our most capable Gemini models; •platforms, which primarily include revenues from Google Play sales of apps and in-app purchases; and •devices, which primarily include sales of the Pixel family of devices. Google Cloud Through our Google Cloud Platform and Google Workspace offerings, Google Cloud generates revenues primarily from consumption-based fees and subscriptions for infrastructure, platform, applications, and other cloud services. Customers use Google Cloud in multiple ways such as: 5. Table of Contents Alphabet Inc.",
     "form": "10-K",
@@ -761,13 +735,6 @@
     "filed": "2026-02-05",
     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
    },
-   "F5": {
-    "text": "GOOGL 10-K Business (SEC filing, 2026-02-05)\n[Under: How We Make Money > Google Cloud > Other Bets] Across Alphabet, we are also using technology to try to solve big problems that affect a wide variety of industries, including transportation and health technology. Alphabet’s investment in the portfolio of Other Bets includes businesses that are at various stages of development, ranging from those in the research and development phase, such as X, our moonshot factory focused on developing breakthrough technologies, to those that are scaling commercialization, such as Waymo, which is expanding to more cities domestically, entering international markets, and further scaling operations. Other Bets operate as independent companies and some of them have their own boards with independent members and outside investors. While these early-stage businesses naturally come with considerable uncertainty, some of them are already generating revenue and making important strides in their industries. Revenues from Other Bets are generated primarily from the sale of autonomous transportation and internet services. Competition Our business is characterized by rapid change as well as new and disruptive technologies. We face formidable competition in every aspect of our business, including but not limited to, from: •general purpose search engines and information services; •vertical search engines and e-commerce providers for queries on topics such as those related to travel, jobs, and health, which users may navigate directly to rather than go through Google; •online advertising platforms and networks, including online shopping and streaming services; •other forms of advertising, such as billboards, magazines, newspapers, radio, and television, as our advertisers typically advertise in multiple media, both online and offline;",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-02-05",
-    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
-   },
    "F6": {
     "text": "GOOGL 10-K Risk factors (SEC filing, 2026-02-05)\n[Under: ITEM 1A.RISK FACTORS > Risks Specific to our Company] We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives. Changes in facts and circumstances such as changes to historical asset performance, expected technology advancements, and future network deployment plans could change the period over which we expect to benefit from the asset and impact our financial condition and operating results. Innovations in our products and services could also result in changes to user and customer behavior and affect our revenue trends. These endeavors involve significant risks and uncertainties, including diversion of resources and management attention from current operations, different monetization models, and the use of alternative investment, governance, or compensation structures that may fail to adequately align incentives across the company or otherwise accomplish their objectives. 9. Table of Contents Alphabet Inc. Within Google Services, we continue to invest heavily in devices, including our smartphones, home devices, and wearables, which is a highly competitive market with frequent introduction of new products and services, rapid adoption of technological advancements by competitors, increased market saturation in developed countries, short product life cycles, evolving industry standards, continual improvement in performance characteristics, and price and feature sensitivity on the part of consumers and businesses. There can be no assurance we will be able to provide devices that compete effectively.",
     "form": "10-K",
@@ -782,15 +749,15 @@
     "filed": "2026-02-05",
     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
    },
-   "F9": {
-    "text": "GOOGL 10-K Risk factors (SEC filing, 2026-02-05)\n[Under: Risks Specific to our Company > Risks Related to our Industry > Risks Related to Laws, Regulations, and Policies] Many of our agreements with our customers and partners, including certain suppliers, require us to defend against certain intellectual property infringement claims and in some cases indemnify them for certain intellectual property infringement claims against them, which could result in increased costs for defending such claims or significant damages if there were an adverse ruling in any such claims. Such customers and partners may also discontinue the use of our products, services, and technologies, as a result of injunctions or otherwise, which could 20. Table of Contents Alphabet Inc. result in loss of revenues and harm our business. Moreover, intellectual property indemnities provided to us by our suppliers, when obtainable, may not cover all damages and losses suffered by us and our customers arising from intellectual property infringement claims. Furthermore, in connection with our divestitures, we have agreed, and may in the future agree, to provide indemnification for certain potential liabilities, including those associated with intellectual property claims. Regardless of their merits, intellectual property claims are often time consuming and expensive to litigate or settle. To the extent such claims are successful, they could harm our business, including our product and service offerings, financial condition, and operating results. We could be subject to changes in tax rates, the adoption of new US or international tax legislation, or exposure to additional tax liabilities.",
+   "F8": {
+    "text": "GOOGL 10-K Risk factors (SEC filing, 2026-02-05)\n[Under: ITEM 1A.RISK FACTORS > Risks Specific to our Company] We have many competitors in different industries. Our current and potential domestic and international competitors range from large and established companies to emerging start-ups. Some competitors have longer operating histories and well-established relationships in various sectors. They can use their experience and resources in ways that could affect our competitive position, including by making acquisitions and entering into other strategic arrangements; continuing to invest heavily in technical infrastructure, research and development, and in talent; initiating intellectual property and competition claims (whether or not meritorious); and continuing to compete for users, advertisers, customers, and content providers. Further, discrepancies in enforcement of existing laws may enable our lesser known competitors to aggressively interpret those laws without commensurate scrutiny, thereby affording them competitive advantages. Our competitors may also be able to innovate and provide products and services faster or more cost effectively than we can or may foresee the need for products and services before we do. We are developing frontier generative AI models and building AI capabilities into products and services across the company, tailoring them to the evolving preferences of our users and customers. AI technology and services are highly competitive, rapidly evolving, and require significant investment, including technical infrastructure, development, and operational costs. Our ability to deploy certain AI technologies critical for our products and services and for our business strategy may depend on the availability and pricing of third-party equipment and other technical infrastructure operations costs, including network capacity, energy, and equipment costs. Additionally, other companies may develop 10.",
     "form": "10-K",
     "section": "Risk factors",
     "filed": "2026-02-05",
     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
    },
-   "F10": {
-    "text": "GOOGL 10-K Risk factors (SEC filing, 2026-02-05)\n[Under: ITEM 1A.RISK FACTORS > Risks Specific to our Company] Any significant impairment of our intellectual property rights could harm our business and ability to compete. Protecting our intellectual property rights is costly and time consuming; any increase in unauthorized use could make it more expensive to do business and harm our financial condition and operating results. Our business depends on strong brands, and failing to maintain and enhance our brands would hurt our ability to expand our base of users, advertisers, customers, content providers, and other partners. Our strong brands have significantly contributed to the success of our business. Maintaining and enhancing the brands within Google Services, Google Cloud, and Other Bets increases our ability to enter new categories and launch 11. Table of Contents Alphabet Inc.",
+   "F9": {
+    "text": "GOOGL 10-K Risk factors (SEC filing, 2026-02-05)\n[Under: Risks Specific to our Company > Risks Related to our Industry > Risks Related to Laws, Regulations, and Policies] Many of our agreements with our customers and partners, including certain suppliers, require us to defend against certain intellectual property infringement claims and in some cases indemnify them for certain intellectual property infringement claims against them, which could result in increased costs for defending such claims or significant damages if there were an adverse ruling in any such claims. Such customers and partners may also discontinue the use of our products, services, and technologies, as a result of injunctions or otherwise, which could 20. Table of Contents Alphabet Inc. result in loss of revenues and harm our business. Moreover, intellectual property indemnities provided to us by our suppliers, when obtainable, may not cover all damages and losses suffered by us and our customers arising from intellectual property infringement claims. Furthermore, in connection with our divestitures, we have agreed, and may in the future agree, to provide indemnification for certain potential liabilities, including those associated with intellectual property claims. Regardless of their merits, intellectual property claims are often time consuming and expensive to litigate or settle. To the extent such claims are successful, they could harm our business, including our product and service offerings, financial condition, and operating results. We could be subject to changes in tax rates, the adoption of new US or international tax legislation, or exposure to additional tax liabilities.",
     "form": "10-K",
     "section": "Risk factors",
     "filed": "2026-02-05",
@@ -809,33 +776,40 @@
     "section": "MD&A",
     "filed": "2026-02-05",
     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+   },
+   "F16": {
+    "text": "GOOGL 10-K Business (SEC filing, 2026-02-05)\n[Under: Competition > Culture and Workforce > Government Regulation] Our compliance with these laws and regulations may be onerous and could, individually or in the aggregate, increase our cost of doing business, make our products and services less useful, limit our ability to pursue certain business practices or offer certain products and services (either in certain geographies or at all), cause us to change our business models and operations, affect our competitive position relative to our peers, or otherwise harm our business, reputation, financial condition, and operating results. For additional information about government regulation applicable to our business, see Item 1A Risk Factors; Trends in Our Business and Financial Effect in Part II, Item 7; and Legal Matters in Note 10 of the Notes to Consolidated Financial Statements included in Part II, Item 8 of this Annual Report on Form 10-K. 7. Table of Contents Alphabet Inc. Intellectual Property We rely on intellectual property such as trademarks, copyrights, patents, and trade secrets, as well as confidentiality procedures and contractual provisions, to protect our proprietary technology and our brand. We have registered, and applied for the registration of, US and international trademarks, service marks, domain names, and copyrights. We have also filed patent applications in the US and foreign countries covering certain of our technology, and acquired patent assets to supplement our portfolio. We have licensed in the past, and expect that we may license in the future, certain of our rights to other parties. For additional information, see Item 1A Risk Factors of this Annual Report on Form 10-K.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
    }
   },
   "web": {
    "W1": {
-    "title": "Google Antitrust Losses: What They Mean for Big Tech",
-    "url": "https://www.bestlawyers.com/article/google-antitrust-cases-big-tech-winning-streak/8519",
-    "published": "Fri, 02 Oct 2026 07:00:00 GMT"
+    "title": "Office of Public Affairs | Department of Justice Again Wins Substantial Relief Against Google | United States Department of Justice",
+    "url": "https://www.justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google",
+    "published": "Wed, 16 Sep 2026 23:04:45 GMT"
    },
-   "W4": {
-    "title": "Alphabet Inc.",
-    "url": "https://tavily.com/knowledge/company/0V1Av8gxVPi7",
-    "published": "date unknown"
+   "W3": {
+    "title": "CCIA’s Response to Court Ruling on Google Ad Tech Remedies in DOJ Antitrust Case - CCIA",
+    "url": "https://ccianet.org/news/2026/09/ccias-response-to-court-ruling-on-google-ad-tech-remedies-in-doj-antitrust-case",
+    "published": "Wed, 02 Sep 2026 16:50:41 GMT"
+   },
+   "W6": {
+    "title": "Anthropic, OpenAI among firms facing new EU AI Act enforcement powers",
+    "url": "https://www.cnbc.com/2026/08/03/eu-ai-act-enforcement-powers.html",
+    "published": "Mon, 03 Aug 2026 10:59:18 GMT"
    },
    "W7": {
-    "title": "Microsoft or Alphabet: If I Could Only Own 1 AI Giant Until Retirement, This Is It - 24/7 Wall St.",
-    "url": "https://247wallst.com/investing/2026/10/06/microsoft-or-alphabet-if-i-could-only-own-1-ai-giant-until-retirement-this-is-it",
-    "published": "Tue, 06 Oct 2026 12:00:24 GMT"
+    "title": "What came into force with the EU’s AI Act this week – and what didn’t | Technology News | Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/8/6/what-came-into-force-with-the-eus-ai-act-this-week-and-what-didnt",
+    "published": "Thu, 06 Aug 2026 12:45:13 GMT"
    },
-   "W9": {
-    "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-21-222015166.html",
-    "published": "Mon, 21 Dec 2026 22:20:15 GMT"
-   },
-   "W10": {
-    "title": "Google Stock: Alphabet's AI Race Isn’t Just About Models. It’s About Monetization. | Investor's Business Daily",
-    "url": "https://www.investors.com/news/technology/google-stock-artificial-intelligence-ai-models-gemini",
-    "published": "Mon, 27 Apr 2026 14:55:35 GMT"
+   "W8": {
+    "title": "EU AI Act compliance deadline is here: What to watch | TechTarget",
+    "url": "https://www.techtarget.com/news/EU-AI-Act-compliance-deadline-is-here-What-to-watch/834059",
+    "published": "Thu, 30 Jul 2026 17:33:00 GMT"
    }
   }
  },
@@ -847,7 +821,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.28,
+   "seconds": 0.3,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -857,44 +831,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 12.81,
-   "tool_calls": 3,
-   "input_tokens": 13020,
-   "output_tokens": 3927
+   "seconds": 11.77,
+   "tool_calls": 4,
+   "input_tokens": 20301,
+   "output_tokens": 3587
   },
   {
    "step": "researcher",
-   "seconds": 28.53,
+   "seconds": 28.16,
    "tool_calls": 5,
-   "input_tokens": 17446,
-   "output_tokens": 871
+   "input_tokens": 9790,
+   "output_tokens": 802
   },
   {
    "step": "check",
-   "seconds": 0.01,
-   "claims_kept": 16,
+   "seconds": 0.0,
+   "claims_kept": 12,
    "claims_rejected": 5
   },
   {
    "step": "bear",
-   "seconds": 1.63,
-   "input_tokens": 2671,
-   "output_tokens": 1026
+   "seconds": 1.43,
+   "input_tokens": 2174,
+   "output_tokens": 902
   },
   {
    "step": "bull",
-   "seconds": 1.56,
-   "input_tokens": 2671,
-   "output_tokens": 798
+   "seconds": 2.76,
+   "input_tokens": 2174,
+   "output_tokens": 1438
   },
   {
    "step": "judge",
-   "seconds": 1.55,
-   "points_kept": 8,
-   "points_rejected": 1,
+   "seconds": 1.99,
+   "points_kept": 10,
+   "points_rejected": 0,
    "verdict_problems": 0,
-   "input_tokens": 3468,
-   "output_tokens": 849
+   "input_tokens": 3137,
+   "output_tokens": 995
   }
  ]
 }

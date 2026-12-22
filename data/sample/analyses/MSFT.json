@@ -1,7 +1,7 @@
 {
  "ticker": "MSFT",
  "company": "Microsoft",
- "finished_at": "2026-12-22T16:26:56+00:00",
+ "finished_at": "2026-12-22T17:13:43+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
@@ -17,44 +17,35 @@
  "verdict": {
   "rating": "wait",
   "quality": "excellent",
-  "summary": "Microsoft’s business meets Buffett’s criteria for an excellent company: high ROE, strong moat, low debt and consistent cash generation. However the market price exceeds the intrinsic‑value estimate, giving a negative margin of safety and a low earnings yield, so the stock is not a buy at today’s price. The recommendation is to wait for a better entry point.",
+  "summary": "Microsoft demonstrates an excellent business with a durable wide moat, consistently high ROE (average 36.9% over ten years) and strong cash generation, low debt and high interest coverage. However the current market value ($3,416.9 billion) exceeds the base‑case intrinsic value ($3,346.8 billion), giving a negative margin of safety of –2.1%, so the stock is priced at or above its estimated worth. Therefore we recommend waiting for a better price.",
   "reasons": [
    {
-    "argument": "Microsoft delivers world‑class profitability with a 10‑year average ROE of 36.9% and has never posted a net loss, indicating a durable competitive advantage.",
+    "argument": "The company delivers outstanding profitability and predictability: average ROE 36.9%, never below 19.4%, 10‑year operating margin 39.5% with only 0.3% contraction, and consistent owner‑earnings growth.",
     "sources": [
      "M1",
-     "M4",
-     "F3",
-     "F7",
-     "F1"
+     "M2",
+     "M3",
+     "M8",
+     "M9"
     ]
    },
    {
-    "argument": "The company generates massive owner earnings ($67.0 billion) and carries minimal debt (0.6 years to repay, debt‑to‑equity 0.1x, interest coverage 50.9x), providing a very safe balance sheet.",
+    "argument": "Microsoft’s moat is wide, built on cloud datacenter economies of scale, internally developed products that create high switching costs, and a protected IP portfolio.",
     "sources": [
-     "M11",
-     "M15",
-     "M16",
-     "M17"
+     "F3",
+     "F6",
+     "F7"
     ]
    },
    {
-    "argument": "Current valuation shows a negative margin of safety (‑2.1% base) and an owner‑earnings yield of only 2.1%, far below Buffett’s 10% benchmark, indicating the stock is over‑priced.",
+    "argument": "The market price is essentially at intrinsic value, yielding a negative margin of safety of –2.1% (base case) and –173.3% (prudent case), well below the 25% safety buffer Buffett requires.",
     "sources": [
      "V4",
-     "M18"
-    ]
-   },
-   {
-    "argument": "Regulatory investigations in the EU/UK and cybersecurity vulnerabilities pose risks to the cloud moat and could increase costs.",
-    "sources": [
-     "W6",
-     "W7",
-     "F10"
+     "V5"
     ]
    }
   ],
-  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25% (or owner‑earnings yield rose to ~10%), the rating would become buy."
+  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25%, the rating would shift to buy."
  },
  "fundamentals": {
   "kind": "standard",
@@ -428,306 +419,321 @@
  "quality": {
   "business": [
    {
-    "text": "Microsoft sells operating systems, server applications, productivity software, cloud services, devices and gaming content to both enterprise and consumer customers, earning revenue through licensing, subscriptions, hardware sales and advertising.",
-    "source": "F3",
+    "text": "Microsoft offers operating systems, server and business applications, development tools, video games, and devices such as PCs, tablets, and consoles to both enterprise and consumer customers.",
+    "source": "F1",
     "quote": "Our products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games. We also design and sell devices, including PCs, tablets, gaming and entertainment consoles, other intelligent devices, and related accessories."
    },
    {
-    "text": "The company reaches customers via direct sales to large enterprises and public‑sector organizations and indirect sales through a broad network of partners and OEMs, offering flexible volume‑purchasing programs.",
-    "source": "F2",
-    "quote": "Distribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses."
+    "text": "The company generates most of its revenue from subscription‑based cloud services (Azure, Microsoft 365) and OEM licensing, with recent growth driven by the Microsoft Cloud.",
+    "source": "F18",
+    "quote": "Revenue increased $50.1 billion or 18% driven by growth in Microsoft Cloud. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud."
    },
    {
-    "text": "Microsoft’s primary growth drivers are its cloud platform (Azure, Microsoft 365) and subscription‑based services, which provide recurring revenue and high operating margins.",
-    "source": "F22",
-    "quote": "We generate revenue by offering a wide range of cloud‑based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices."
+    "text": "Sales are made via direct enterprise teams and an extensive indirect partner network, including OEM licensing and online marketplaces.",
+    "source": "F2",
+    "quote": "Distribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses. Indirect sales activities serve customers through a broad network of partners... OEMs license and preinstall certain Microsoft software on devices that are sold to end customers."
    }
   ],
   "moat": "wide",
   "moat_claims": [
    {
-    "text": "Microsoft’s cloud business enjoys economies of scale in datacenters that lower cost per unit, improve utilization and reduce application‑maintenance labor, giving it a cost advantage over smaller rivals.",
+    "text": "Microsoft’s cloud platform leverages economies of scale in its datacenters, lowering unit costs and improving resource utilization.",
     "source": "F3",
-    "quote": "Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi‑tenancy locations that lower application maintenance labor costs."
+    "quote": "Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi-tenancy locations that lower application maintenance labor costs."
    },
    {
-    "text": "The firm protects a broad portfolio of patents, copyrights, trademarks and trade secrets and actively enforces them, creating a durable intellectual‑property moat.",
+    "text": "It protects a broad portfolio of patents, copyrights, trademarks and trade secrets, actively enforcing them worldwide.",
     "source": "F7",
-    "quote": "We protect our intellectual property investments in a variety of ways. We work actively in the U.S. and internationally to ensure the enforcement of copyright, patent, trademark, trade secret, and other protections that apply to our software and hardware products..."
+    "quote": "We protect our intellectual property investments in a variety of ways. We work actively in the U.S. and internationally to ensure the enforcement of copyright, patent, trademark, trade secret, and other protections that apply to our software and hardware products, services, business plans, and branding."
    },
    {
-    "text": "Microsoft’s platforms (Azure, Microsoft 365, LinkedIn, GitHub) generate network effects, where more users and developers increase ecosystem value and make switching costly.",
-    "source": "F5",
-    "quote": "LinkedIn connects the world’s professionals to make them more productive and successful and transforms the way companies hire, market, sell, and learn. In addition to LinkedIn’s free services, LinkedIn offers monetized solutions designed to offer AI‑enabled insights and productivity."
-   },
-   {
-    "text": "Enterprise customers rely on integrated Microsoft products (Windows, Office, Azure) and long‑term contracts, creating high switching costs and strong customer lock‑in.",
-    "source": "F1",
-    "quote": "Our server products provide customers with advantages in performance, total costs of ownership, and productivity by delivering superior applications, development tools, compatibility with a broad base of hardware and software applications, security, and manageability."
+    "text": "Most products are developed internally, giving Microsoft product differentiation and control that create switching costs for customers and developers.",
+    "source": "F6",
+    "quote": "We develop most of our products and services internally which allows us to maintain competitive advantages that come from product differentiation and closer technical control over our products and services."
    }
   ],
   "management": [
    {
-    "text": "Microsoft repurchased 36 million shares for $16.7 billion in FY2026 and 6 million shares for $2.9 billion in Q3 2026, showing active capital return via buybacks.",
+    "text": "In FY2026 Microsoft repurchased 36 million shares for $16.7 billion, continuing a $60 billion share‑repurchase program.",
     "source": "F14",
-    "quote": "During fiscal years 2026 and 2025, we repurchased 36 million shares and 31 million shares of our common stock for $16.7 billion and $13.0 billion, respectively... For the three months ended September 30 2026 ... we repurchased 6 million shares ... for $2.9 billion."
+    "quote": "During fiscal years 2026 and 2025, we repurchased 36 million shares and 31 million shares of our common stock for $16.7 billion and $13.0 billion, respectively, through our share repurchase program."
    },
    {
-    "text": "The Board declared $27.0 billion in dividends in FY2026 and $7.3 billion in the September 2026 quarter, indicating a consistent dividend policy.",
+    "text": "The board declared $27.0 billion in dividends for FY2026, underscoring a commitment to return cash to shareholders.",
     "source": "F14",
-    "quote": "Dividends During fiscal years 2026 and 2025, our Board of Directors declared dividends totaling $27.0 billion and $24.7 billion, respectively."
+    "quote": "Dividends During fiscal years 2026 and 2025, our Board of Directors declared dividends totaling $27.0 billion and $24.7 billion, respectively."
    },
    {
-    "text": "Microsoft continues strategic acquisitions, such as the 2023 purchase of Activision Blizzard and ongoing partnerships with OpenAI, to expand its product portfolio and AI capabilities.",
-    "source": "F19",
-    "quote": "For example, in October 2023 we completed our acquisition of Activision Blizzard, Inc. Additionally, we have a long‑term strategic partnership with OpenAI."
+    "text": "Cash, cash equivalents and short‑term investments were $64.5 billion as of September 30 2026, providing ample liquidity for operations and investments.",
+    "source": "F16",
+    "quote": "Cash, cash equivalents, and short-term investments totaled $64.5 billion and $76.8 billion as of September 30, 2026 and June 30, 2026, respectively."
+   },
+   {
+    "text": "Operating expenses rose $4.9 billion, reflecting ongoing investment in AI talent, cloud compute capacity and research and development.",
+    "source": "F18",
+    "quote": "Operating expenses increased $4.9 billion or 7% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio..."
    }
   ],
   "risks": [
    {
-    "text": "AI development and deployment may expose Microsoft to reputational, competitive, legal and regulatory liabilities if models are flawed or generate harmful content.",
+    "text": "AI model flaws or harmful content could expose Microsoft to reputational, legal or competitive damage.",
     "source": "F9",
-    "quote": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability... Our AI models and the methodologies used to train them may be flawed."
+    "quote": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability... Our AI models and the methodologies used to train them may be flawed... Content generated by AI systems may be offensive, illegal, inaccurate, or otherwise harmful."
    },
    {
-    "text": "Cybersecurity vulnerabilities, including those introduced by AI‑generated code or supply‑chain components, could lead to data breaches, service disruptions and higher costs.",
+    "text": "Vulnerabilities in AI‑generated code or open‑source components may increase the risk of cyber‑attacks on Microsoft’s products.",
     "source": "F10",
     "quote": "Our products are highly complex and weaknesses may exist in our development processes. For example, code generated by AI could include errors, deficiencies, or vulnerabilities that increase our exposure to cyberattacks."
    },
    {
-    "text": "Supply‑chain constraints and inadequate datacenter capacity could limit Microsoft’s ability to meet demand for cloud services and hardware, hurting revenue.",
+    "text": "Insufficient datacenter capacity or component shortages could limit the company’s ability to meet demand for cloud and hardware offerings.",
     "source": "F12",
-    "quote": "inadequate datacenter capacity to support the delivery and continued development of our products and services... Component shortages, excess or obsolete inventory, or price reductions... could adversely affect our business, operations, financial condition, and results of operations."
+    "quote": "inadequate datacenter capacity to support the delivery and continued development of our products and services. Component shortages, excess or obsolete inventory, or price reductions resulting in inventory adjustments have and may increase our cost of revenue."
+   },
+   {
+    "text": "Security breaches could disrupt services, delay product development and compromise confidential information.",
+    "source": "F13",
+    "quote": "Breaches of our facilities, network, or data security can disrupt the security of our systems and business applications, impair our ability to provide services to our customers... result in product development delays, compromise confidential or technical business information..."
    }
   ],
   "predictability": "high",
-  "summary": "Microsoft operates a diversified technology business that sells software, cloud services, devices and gaming content to both enterprises and consumers, with revenue largely driven by recurring subscription models and high‑margin cloud offerings. Its wide moat stems from massive datacenter economies of scale, a strong IP portfolio, network‑effect platforms such as Azure, Microsoft 365, LinkedIn and GitHub, and high switching costs for enterprise customers. Management returns excess cash through sizable share buybacks and dividends while pursuing strategic acquisitions to bolster AI and content capabilities. The main uncertainties are AI‑related legal and reputational risk, cybersecurity threats, and potential supply‑chain or datacenter capacity constraints that could affect growth."
+  "summary": "Microsoft operates a diversified technology business that sells operating systems, cloud services, productivity software, devices and gaming products to enterprises and consumers, with revenue increasingly driven by subscription‑based cloud offerings. Its wide moat stems from massive datacenter economies of scale, a strong protected IP portfolio and internally developed, differentiated products that create high switching costs. Management consistently returns excess cash via share repurchases and sizable dividends while maintaining ample liquidity and investing heavily in AI and cloud infrastructure. The primary long‑term uncertainties relate to AI‑related reputational and regulatory risks, cybersecurity threats, and potential datacenter or supply‑chain constraints."
  },
  "news": {
   "findings": [
    {
-    "text": "Azure's global cloud infrastructure share fell to 19% in Q3 2026, indicating a modest decline relative to competitors.",
+    "text": "Azure’s share of the global cloud‑infrastructure market slipped to roughly one‑fifth, trailing AWS’s dominant lead, indicating heightened competitive pressure on Microsoft’s core growth engine.",
     "source": "W1",
-    "quote": "Azure reached 19% of global cloud infrastructure share in Q3 2026, down from 20% a year earlier."
+    "quote": "Microsoft held 19%, down from 20%."
    },
    {
-    "text": "Synergy Research Group estimates Azure held 21% of the market in Q1 2026, still behind AWS's 28% share.",
-    "source": "W4",
-    "quote": "According to estimates from Synergy Research Group, Amazon’s market share ... amounted to 28 percent in the first quarter of 2026, ahead of Microsoft's Azure platform at 21 percent."
-   },
-   {
-    "text": "EU and UK regulators are intensifying scrutiny of Microsoft’s cloud licensing, with the European Commission planning to wrap up its investigation by November 2026.",
-    "source": "W6",
-    "quote": "The European Commission aims to conclude the market investigations on AWS and Azure by November 2026."
-   },
-   {
-    "text": "Microsoft settled the CISPE cloud‑licensing complaint by paying €20 million and revising its terms to let European providers run its software at equal prices.",
-    "source": "W7",
-    "quote": "Microsoft agreed to pay €20 million to smaller cloud providers and to update its software licensing terms to allow European providers to run Microsoft software on their own platforms at prices equal to Microsoft’s."
-   },
-   {
-    "text": "Microsoft acquired Osmos, an agentic AI data‑engineering platform, to strengthen AI‑driven data workflows in its Fabric ecosystem.",
-    "source": "W13",
-    "quote": "Microsoft announces acquisition of Osmos, an agentic AI data engineering platform designed to help simplify complex and time‑consuming data workflows."
-   },
-   {
-    "text": "The company reported $45.2 billion of capital expenditures in the September quarter, underscoring continued heavy investment in Azure and AI infrastructure.",
+    "text": "In Q1 2026 Azure held only 21% of the worldwide cloud‑infrastructure market, while Amazon captured 28%, underscoring a widening gap with the market leader.",
     "source": "W2",
-    "quote": "Microsoft, which remained ahead of Google Cloud in market share, spent $45.2 billion on capex in the same three-month period, the company’s EVP and CFO Amy Hood said during a Wednesday earnings call."
+    "quote": "According to estimates from Synergy Research Group, Amazon’s market share in the worldwide cloud infrastructure market amounted to 28 percent in the first quarter of 2026, ahead of Microsoft's Azure platform at 21 percent and Google Cloud at 14 percent."
    },
    {
-    "text": "Microsoft named Ayman AlGhamdi President of Microsoft Arabia to lead the launch of a new Saudi Arabia cloud region, expanding its Middle‑East presence.",
-    "source": "W10",
-    "quote": "Microsoft appoints Ayman AlGhamdi as President, Microsoft Arabia, effective July 5, 2026, to lead the launch of its Saudi Arabia cloud region."
+    "text": "Microsoft settled the EU‑CISPE cloud‑licensing complaint for about €20 million and faces a UK Competition and Markets Authority probe into licensing practices that may be steering customers toward Azure, exposing the firm to antitrust risk.",
+    "source": "W3",
+    "quote": "Microsoft settled the CISPE cloud licensing complaint for approximately €20 million, but AWS, Google, and Alibaba remain excluded from any remedy."
+   },
+   {
+    "text": "The company’s AI business now runs at a $37 billion annual revenue rate, up 123% year‑over‑year, and management expects Azure capacity to remain constrained through 2026, highlighting both a high‑margin growth opportunity and a supply‑side limitation.",
+    "source": "W11",
+    "quote": "Microsoft said in April that its AI business had reached a $37 billion annual revenue run rate, up 123% from a year earlier."
+   },
+   {
+    "text": "Microsoft’s FY 2026 cloud revenue surged 41%, with total Microsoft Cloud revenue reaching $214.4 billion, confirming the cloud segment’s central role in the company’s long‑term earnings power.",
+    "source": "W5",
+    "quote": "Azure and other cloud services revenue increased 41%."
+   },
+   {
+    "text": "In 2026 Microsoft acquired AI‑focused startups Osmos, Fintool and 42Layers, targeting autonomous‑agent data‑engineering and broader enterprise‑AI capabilities, signaling a strategic push to own more of the AI stack.",
+    "source": "W12",
+    "quote": "Osmos brings autonomous agents that automate end-to-end data engineering, from intake and validation to transformation and pipeline generation."
+   },
+   {
+    "text": "Microsoft’s capital spending on cloud capacity ($45.2 billion in Q3 2026) lagged behind Google’s $51.4 billion, suggesting a race to catch up in infrastructure investment that could affect future service availability.",
+    "source": "W4",
+    "quote": "Microsoft, which remained ahead of Google Cloud in market share, spent $45.2 billion on capex in the same three-month period, the company’s EVP and CFO Amy Hood said during a Wednesday earnings call."
    }
   ],
-  "summary": "In the past year Microsoft’s Azure platform has slipped slightly in market share, now holding roughly one‑fifth of the global cloud market and facing aggressive competition from AWS. At the same time, regulators in the EU, UK and the US are probing Microsoft’s cloud licensing practices, prompting a €20 million settlement and pending investigations slated to conclude by late 2026. The company is counter‑balancing these pressures with heavy capex, a strategic acquisition of AI data‑engineering firm Osmos, and regional leadership appointments to grow its cloud footprint in the Middle East."
+  "summary": "Over the past year Microsoft’s Azure business has seen its market share erode relative to AWS, while regulatory scrutiny in Europe and the UK targets its licensing practices. At the same time, AI revenue is exploding, with a $37 billion run rate, but capacity constraints and a heavy capex race with rivals could limit growth. Strategic acquisitions of AI startups such as Osmos, Fintool and 42Layers aim to deepen Microsoft’s control over the emerging agentic‑AI stack, positioning the firm for long‑term competitive advantage despite short‑term pressures."
  },
  "claims": {
   "kept": [
    {
-    "text": "Microsoft sells operating systems, server applications, productivity software, cloud services, devices and gaming content to both enterprise and consumer customers, earning revenue through licensing, subscriptions, hardware sales and advertising.",
-    "source": "F3",
-    "quote": "Our products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games. We also design and sell devices, including PCs, tablets, gaming and entertainment consoles, other intelligent devices, and related accessories."
+    "text": "The company generates most of its revenue from subscription‑based cloud services (Azure, Microsoft 365) and OEM licensing, with recent growth driven by the Microsoft Cloud.",
+    "source": "F18",
+    "quote": "Revenue increased $50.1 billion or 18% driven by growth in Microsoft Cloud. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud."
    },
    {
-    "text": "The company reaches customers via direct sales to large enterprises and public‑sector organizations and indirect sales through a broad network of partners and OEMs, offering flexible volume‑purchasing programs.",
+    "text": "Sales are made via direct enterprise teams and an extensive indirect partner network, including OEM licensing and online marketplaces.",
     "source": "F2",
-    "quote": "Distribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses."
+    "quote": "Distribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses. Indirect sales activities serve customers through a broad network of partners... OEMs license and preinstall certain Microsoft software on devices that are sold to end customers."
    },
    {
-    "text": "Microsoft’s cloud business enjoys economies of scale in datacenters that lower cost per unit, improve utilization and reduce application‑maintenance labor, giving it a cost advantage over smaller rivals.",
+    "text": "Microsoft’s cloud platform leverages economies of scale in its datacenters, lowering unit costs and improving resource utilization.",
     "source": "F3",
-    "quote": "Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi‑tenancy locations that lower application maintenance labor costs."
+    "quote": "Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi-tenancy locations that lower application maintenance labor costs."
    },
    {
-    "text": "The firm protects a broad portfolio of patents, copyrights, trademarks and trade secrets and actively enforces them, creating a durable intellectual‑property moat.",
+    "text": "It protects a broad portfolio of patents, copyrights, trademarks and trade secrets, actively enforcing them worldwide.",
     "source": "F7",
-    "quote": "We protect our intellectual property investments in a variety of ways. We work actively in the U.S. and internationally to ensure the enforcement of copyright, patent, trademark, trade secret, and other protections that apply to our software and hardware products..."
+    "quote": "We protect our intellectual property investments in a variety of ways. We work actively in the U.S. and internationally to ensure the enforcement of copyright, patent, trademark, trade secret, and other protections that apply to our software and hardware products, services, business plans, and branding."
    },
    {
-    "text": "Enterprise customers rely on integrated Microsoft products (Windows, Office, Azure) and long‑term contracts, creating high switching costs and strong customer lock‑in.",
-    "source": "F1",
-    "quote": "Our server products provide customers with advantages in performance, total costs of ownership, and productivity by delivering superior applications, development tools, compatibility with a broad base of hardware and software applications, security, and manageability."
+    "text": "Most products are developed internally, giving Microsoft product differentiation and control that create switching costs for customers and developers.",
+    "source": "F6",
+    "quote": "We develop most of our products and services internally which allows us to maintain competitive advantages that come from product differentiation and closer technical control over our products and services."
    },
    {
-    "text": "Microsoft continues strategic acquisitions, such as the 2023 purchase of Activision Blizzard and ongoing partnerships with OpenAI, to expand its product portfolio and AI capabilities.",
-    "source": "F19",
-    "quote": "For example, in October 2023 we completed our acquisition of Activision Blizzard, Inc. Additionally, we have a long‑term strategic partnership with OpenAI."
+    "text": "The board declared $27.0 billion in dividends for FY2026, underscoring a commitment to return cash to shareholders.",
+    "source": "F14",
+    "quote": "Dividends During fiscal years 2026 and 2025, our Board of Directors declared dividends totaling $27.0 billion and $24.7 billion, respectively."
    },
    {
-    "text": "Cybersecurity vulnerabilities, including those introduced by AI‑generated code or supply‑chain components, could lead to data breaches, service disruptions and higher costs.",
+    "text": "Cash, cash equivalents and short‑term investments were $64.5 billion as of September 30 2026, providing ample liquidity for operations and investments.",
+    "source": "F16",
+    "quote": "Cash, cash equivalents, and short-term investments totaled $64.5 billion and $76.8 billion as of September 30, 2026 and June 30, 2026, respectively."
+   },
+   {
+    "text": "Operating expenses rose $4.9 billion, reflecting ongoing investment in AI talent, cloud compute capacity and research and development.",
+    "source": "F18",
+    "quote": "Operating expenses increased $4.9 billion or 7% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio..."
+   },
+   {
+    "text": "AI model flaws or harmful content could expose Microsoft to reputational, legal or competitive damage.",
+    "source": "F9",
+    "quote": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability... Our AI models and the methodologies used to train them may be flawed... Content generated by AI systems may be offensive, illegal, inaccurate, or otherwise harmful."
+   },
+   {
+    "text": "Vulnerabilities in AI‑generated code or open‑source components may increase the risk of cyber‑attacks on Microsoft’s products.",
     "source": "F10",
     "quote": "Our products are highly complex and weaknesses may exist in our development processes. For example, code generated by AI could include errors, deficiencies, or vulnerabilities that increase our exposure to cyberattacks."
    },
    {
-    "text": "EU and UK regulators are intensifying scrutiny of Microsoft’s cloud licensing, with the European Commission planning to wrap up its investigation by November 2026.",
-    "source": "W6",
-    "quote": "The European Commission aims to conclude the market investigations on AWS and Azure by November 2026."
+    "text": "Insufficient datacenter capacity or component shortages could limit the company’s ability to meet demand for cloud and hardware offerings.",
+    "source": "F12",
+    "quote": "inadequate datacenter capacity to support the delivery and continued development of our products and services. Component shortages, excess or obsolete inventory, or price reductions resulting in inventory adjustments have and may increase our cost of revenue."
    },
    {
-    "text": "Microsoft settled the CISPE cloud‑licensing complaint by paying €20 million and revising its terms to let European providers run its software at equal prices.",
-    "source": "W7",
-    "quote": "[...] Additionally, the CISPE consortium of European cloud providers reached an agreement with Microsoft in mid-2025; the cloud giant agreed to pay €20 million ($23.7 million today) to smaller cloud providers excluded from offering Microsoft services under a hosted model, and to update its software licensing terms to allow European providers to run Microsoft software on their own platforms at prices equal to Microsoft’s."
+    "text": "Security breaches could disrupt services, delay product development and compromise confidential information.",
+    "source": "F13",
+    "quote": "Breaches of our facilities, network, or data security can disrupt the security of our systems and business applications, impair our ability to provide services to our customers... result in product development delays, compromise confidential or technical business information..."
    },
    {
-    "text": "Microsoft acquired Osmos, an agentic AI data‑engineering platform, to strengthen AI‑driven data workflows in its Fabric ecosystem.",
-    "source": "W13",
-    "quote": "# Microsoft announces acquisition of Osmos to accelerate autonomous data engineering in Fabric\nToday, Microsoft is announcing the acquisition of Osmos, an agentic AI data engineering platform designed to help simplify complex and time-consuming data workflows."
+    "text": "Azure’s share of the global cloud‑infrastructure market slipped to roughly one‑fifth, trailing AWS’s dominant lead, indicating heightened competitive pressure on Microsoft’s core growth engine.",
+    "source": "W1",
+    "quote": "Microsoft held 19%, down from 20%."
    },
    {
-    "text": "The company reported $45.2 billion of capital expenditures in the September quarter, underscoring continued heavy investment in Azure and AI infrastructure.",
-    "source": "W2",
-    "quote": "Microsoft, which remained ahead of Google Cloud in market share, spent $45.2 billion on capex in the same three-month period, the company’s EVP and CFO Amy Hood said during a Wednesday earnings call."
+    "text": "Microsoft settled the EU‑CISPE cloud‑licensing complaint for about €20 million and faces a UK Competition and Markets Authority probe into licensing practices that may be steering customers toward Azure, exposing the firm to antitrust risk.",
+    "source": "W3",
+    "quote": "Microsoft settled the CISPE cloud licensing complaint for approximately €20 million, but AWS, Google, and Alibaba remain excluded from any remedy."
    }
   ],
   "rejected": [
    {
-    "text": "Microsoft’s primary growth drivers are its cloud platform (Azure, Microsoft 365) and subscription‑based services, which provide recurring revenue and high operating margins.",
-    "source": "F22",
-    "quote": "We generate revenue by offering a wide range of cloud‑based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices.",
-    "problem": "numbers not in the source: 365"
+    "text": "Microsoft offers operating systems, server and business applications, development tools, video games, and devices such as PCs, tablets, and consoles to both enterprise and consumer customers.",
+    "source": "F1",
+    "quote": "Our products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games. We also design and sell devices, including PCs, tablets, gaming and entertainment consoles, other intelligent devices, and related accessories.",
+    "problem": "the quote is not in the passage"
    },
    {
-    "text": "Microsoft’s platforms (Azure, Microsoft 365, LinkedIn, GitHub) generate network effects, where more users and developers increase ecosystem value and make switching costly.",
-    "source": "F5",
-    "quote": "LinkedIn connects the world’s professionals to make them more productive and successful and transforms the way companies hire, market, sell, and learn. In addition to LinkedIn’s free services, LinkedIn offers monetized solutions designed to offer AI‑enabled insights and productivity.",
-    "problem": "numbers not in the source: 365"
-   },
-   {
-    "text": "Microsoft repurchased 36 million shares for $16.7 billion in FY2026 and 6 million shares for $2.9 billion in Q3 2026, showing active capital return via buybacks.",
+    "text": "In FY2026 Microsoft repurchased 36 million shares for $16.7 billion, continuing a $60 billion share‑repurchase program.",
     "source": "F14",
-    "quote": "During fiscal years 2026 and 2025, we repurchased 36 million shares and 31 million shares of our common stock for $16.7 billion and $13.0 billion, respectively... For the three months ended September 30 2026 ... we repurchased 6 million shares ... for $2.9 billion.",
-    "problem": "the quote is not in the passage"
+    "quote": "During fiscal years 2026 and 2025, we repurchased 36 million shares and 31 million shares of our common stock for $16.7 billion and $13.0 billion, respectively, through our share repurchase program.",
+    "problem": "numbers not in the source: 60"
    },
    {
-    "text": "The Board declared $27.0 billion in dividends in FY2026 and $7.3 billion in the September 2026 quarter, indicating a consistent dividend policy.",
-    "source": "F14",
-    "quote": "Dividends During fiscal years 2026 and 2025, our Board of Directors declared dividends totaling $27.0 billion and $24.7 billion, respectively.",
-    "problem": "numbers not in the source: 7.3"
-   },
-   {
-    "text": "AI development and deployment may expose Microsoft to reputational, competitive, legal and regulatory liabilities if models are flawed or generate harmful content.",
-    "source": "F9",
-    "quote": "Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability... Our AI models and the methodologies used to train them may be flawed.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Supply‑chain constraints and inadequate datacenter capacity could limit Microsoft’s ability to meet demand for cloud services and hardware, hurting revenue.",
-    "source": "F12",
-    "quote": "inadequate datacenter capacity to support the delivery and continued development of our products and services... Component shortages, excess or obsolete inventory, or price reductions... could adversely affect our business, operations, financial condition, and results of operations.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Azure's global cloud infrastructure share fell to 19% in Q3 2026, indicating a modest decline relative to competitors.",
-    "source": "W1",
-    "quote": "Azure reached 19% of global cloud infrastructure share in Q3 2026, down from 20% a year earlier.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Synergy Research Group estimates Azure held 21% of the market in Q1 2026, still behind AWS's 28% share.",
-    "source": "W4",
-    "quote": "According to estimates from Synergy Research Group, Amazon’s market share ... amounted to 28 percent in the first quarter of 2026, ahead of Microsoft's Azure platform at 21 percent.",
+    "text": "In Q1 2026 Azure held only 21% of the worldwide cloud‑infrastructure market, while Amazon captured 28%, underscoring a widening gap with the market leader.",
+    "source": "W2",
+    "quote": "According to estimates from Synergy Research Group, Amazon’s market share in the worldwide cloud infrastructure market amounted to 28 percent in the first quarter of 2026, ahead of Microsoft's Azure platform at 21 percent and Google Cloud at 14 percent.",
     "problem": "numbers not in the source: 1"
    },
    {
-    "text": "Microsoft named Ayman AlGhamdi President of Microsoft Arabia to lead the launch of a new Saudi Arabia cloud region, expanding its Middle‑East presence.",
-    "source": "W10",
-    "quote": "Microsoft appoints Ayman AlGhamdi as President, Microsoft Arabia, effective July 5, 2026, to lead the launch of its Saudi Arabia cloud region.",
-    "problem": "the quote is not in the passage"
+    "text": "The company’s AI business now runs at a $37 billion annual revenue rate, up 123% year‑over‑year, and management expects Azure capacity to remain constrained through 2026, highlighting both a high‑margin growth opportunity and a supply‑side limitation.",
+    "source": "W11",
+    "quote": "Microsoft said in April that its AI business had reached a $37 billion annual revenue run rate, up 123% from a year earlier.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "Microsoft’s FY 2026 cloud revenue surged 41%, with total Microsoft Cloud revenue reaching $214.4 billion, confirming the cloud segment’s central role in the company’s long‑term earnings power.",
+    "source": "W5",
+    "quote": "Azure and other cloud services revenue increased 41%.",
+    "problem": "numbers not in the source: 2026, 214.4"
+   },
+   {
+    "text": "In 2026 Microsoft acquired AI‑focused startups Osmos, Fintool and 42Layers, targeting autonomous‑agent data‑engineering and broader enterprise‑AI capabilities, signaling a strategic push to own more of the AI stack.",
+    "source": "W12",
+    "quote": "Osmos brings autonomous agents that automate end-to-end data engineering, from intake and validation to transformation and pipeline generation.",
+    "problem": "numbers not in the source: 2026, 42"
+   },
+   {
+    "text": "Microsoft’s capital spending on cloud capacity ($45.2 billion in Q3 2026) lagged behind Google’s $51.4 billion, suggesting a race to catch up in infrastructure investment that could affect future service availability.",
+    "source": "W4",
+    "quote": "Microsoft, which remained ahead of Google Cloud in market share, spent $45.2 billion on capex in the same three-month period, the company’s EVP and CFO Amy Hood said during a Wednesday earnings call.",
+    "problem": "numbers not in the source: 2026, 3, 51.4"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Microsoft delivers world‑class profitability and capital efficiency, posting a 10‑year average return on equity of 36.9% and never recording a net loss, demonstrating consistent high returns on equity.",
+   "argument": "The market price is within 2% of the base‑case intrinsic value, indicating the stock is priced very close to its estimated worth and leaves little downside.",
    "sources": [
-    "M1",
-    "M4"
+    "V1",
+    "V3",
+    "V4"
    ]
   },
   {
-   "argument": "The firm generates massive free cash flow, with $67.0 billion of owner earnings, a debt load repayable in just 0.6 years, debt‑to‑equity of 0.1x and interest coverage of 50.9x, providing a very safe balance sheet.",
+   "argument": "Microsoft has delivered an average 10‑year ROE of 36.9%, never falling below 19.4% and achieving ROE ≥15% in every year, far exceeding the 15% threshold for high‑quality businesses.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3"
+   ]
+  },
+  {
+   "argument": "A 10‑year average operating margin of 39.5% and a maximum one‑year margin contraction of only 0.3% demonstrate durable pricing power and predictable earnings.",
+   "sources": [
+    "M8",
+    "M9"
+   ]
+  },
+  {
+   "argument": "Owner earnings of $67.0 billion, a debt‑to‑owner‑earnings ratio of 0.6 years, debt/equity of 0.1x, and interest coverage of 50.9x, combined with $64.5 billion of cash, give Microsoft a rock‑solid balance sheet and ample capacity for share repurchases and dividends.",
    "sources": [
     "M11",
     "M15",
     "M16",
-    "M17"
+    "M17",
+    "F16"
    ]
   },
   {
-   "argument": "Microsoft’s moat is exceptionally wide and durable, built on massive datacenter economies of scale, a broad IP portfolio, and high switching costs from integrated enterprise suites that lock in customers.",
+   "argument": "Microsoft’s wide moat stems from cloud datacenter economies of scale, internally developed products that create high switching costs, and a protected IP portfolio, while subscription‑based cloud revenue is growing rapidly (e.g., $50.1 billion, 18% increase) and AI investments position it for future growth.",
    "sources": [
     "F3",
-    "F3",
+    "F6",
     "F7",
-    "F1"
-   ]
-  },
-  {
-   "argument": "Growth is driven by strong revenue and earnings expansion (14.7% revenue growth, 21.8% net income growth) and continued strategic investments, including $45.2 billion of capex in a quarter and acquisitions such as Activision Blizzard and Osmos to boost AI and cloud capabilities.",
-   "sources": [
-    "M10",
-    "M5",
-    "M12",
-    "W2",
-    "F19",
-    "W13"
+    "F18"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "The intrinsic‑value analysis shows a negative margin of safety (‑2.1% base, ‑173.3% prudent), meaning the market price exceeds the estimated true value and fails the required 25% safety buffer.",
+   "argument": "The market price exceeds intrinsic value, giving a negative margin of safety of -2.1% in the base case and -173.3% in the prudent case, well below the 25% safety threshold required for a buy.",
    "sources": [
     "V4",
     "V5"
    ]
   },
   {
-   "argument": "Owner‑earnings yield is only 2.1%, far below Warren Buffett’s 10% benchmark for attractive investments.",
+   "argument": "Owner earnings yield is only 2.1%, far short of Warren Buffett’s 10% benchmark, indicating the stock is not generating sufficient cash return relative to its price.",
    "sources": [
     "M18"
    ]
   },
   {
-   "argument": "Current valuation multiples are high – price‑to‑earnings 25.5× and price‑to‑book 7.7× – indicating the stock may be over‑priced relative to earnings and book value.",
+   "argument": "Azure’s market share slipped to 19%, down from 20%, lagging behind AWS and signaling erosion of Microsoft’s core cloud growth engine.",
    "sources": [
-    "M19",
-    "M20"
+    "W1"
    ]
   },
   {
-   "argument": "Azure’s market‑share slip and intensifying EU/UK regulatory scrutiny, including a €20 million settlement and pending investigations, threaten Microsoft’s cloud moat and could impose costly compliance burdens.",
+   "argument": "Regulatory scrutiny in Europe and the UK, including a €20 million EU settlement and a UK Competition and Markets Authority probe, creates antitrust risk that could limit licensing flexibility and impose fines.",
    "sources": [
-    "W6",
-    "W7"
+    "W3"
    ]
   },
   {
-   "argument": "Cybersecurity vulnerabilities, especially those arising from AI‑generated code, expose Microsoft to data‑breach risks and reputational damage that could erode its competitive advantage.",
+   "argument": "AI model flaws, potential cyber‑attack vulnerabilities, and insufficient datacenter capacity pose reputational, security, and operational threats that could undermine Microsoft’s moat and growth trajectory.",
    "sources": [
-    "F10"
+    "F9",
+    "F10",
+    "F12",
+    "F13"
    ]
   }
  ],
@@ -755,8 +761,8 @@
     "filed": "2026-07-29",
     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
    },
-   "F5": {
-    "text": "MSFT 10-K Business (SEC filing, 2026-07-29)\n[Under: Commitment to Sustainability > OPERATING SEGMENTS > Productivity and Business Processes] Microsoft 365 Consumer is designed to increase personal productivity and creativity through a range of products and services. Growth depends on our ability to reach new users, add value to our core product set with new features including AI tools, and continue to expand our product and service offerings into new markets. Microsoft 365 Consumer cloud revenue and Office Consumer products revenue is mainly affected by the percentage of customers that buy Office with their new devices and the continued shift from Office licensed on-premises to Microsoft 365 Consumer subscriptions. Microsoft 365 Consumer cloud revenue is also affected by the demand for communication and storage through Outlook.com and OneDrive, which is largely driven by subscriptions and advertising. LinkedIn LinkedIn connects the world’s professionals to make them more productive and successful and transforms the way companies hire, market, sell, and learn. In addition to LinkedIn’s free services, LinkedIn offers monetized solutions designed to offer AI-enabled insights and productivity: Talent Solutions, Marketing Solutions, Premium Subscriptions, and Sales Solutions. Growth will depend on our ability to increase LinkedIn member engagement on the platform and our ability to continue offering insight and AI-enabled services that provide value for our members and customers. LinkedIn revenue is mainly affected by demand from enterprises and professionals for subscriptions to Talent Solutions, Sales Solutions, and Premium Subscriptions offerings, as well as member engagement and the quality of the sponsored content delivered to those members to drive Marketing Solutions. Dynamics Products and Cloud Services",
+   "F6": {
+    "text": "MSFT 10-K Business (SEC filing, 2026-07-29)\n[Under: OPERATIONS > RESEARCH AND DEVELOPMENT > Product and Service Development] We develop most of our products and services internally which allows us to maintain competitive advantages that come from product differentiation and closer technical control over our products and services. It also gives us the freedom to decide which modifications and enhancements are most important and when they should be implemented. We strive to obtain information as early as possible about changing usage patterns and hardware advances that may affect software and hardware design. Before releasing new software platforms, and as we make significant modifications to existing platforms, we provide application vendors with a range of resources and guidelines for development, training, and testing. We plan to continue to make significant investments in a broad range of product research and development activities, including AI-based products and services. We will coordinate our research and development across operating segments and leverage the results across the company, as appropriate. This includes continuing to support fundamental research, which provides us with a unique perspective on future trends and contributes to our innovation. Intellectual Property",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-07-29",
@@ -790,6 +796,13 @@
     "filed": "2026-07-29",
     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
    },
+   "F13": {
+    "text": "MSFT 10-K Risk factors (SEC filing, 2026-07-29)\n[Under: RISKS RELATING TO THE EVOLUTION OF OUR BUSINESS > CYBERSECURITY, DATA PRIVACY, AND PLATFORM ABUSE RISKS > Security of our information technology] about the incident to our customers, partners, suppliers, regulators, and the public. Breaches of our facilities, network, or data security can disrupt the security of our systems and business applications, impair our ability to provide services to our customers and protect the privacy of their data, result in product development delays, compromise confidential or technical business information, result in theft or misuse of our intellectual property or other assets, subject us to ransomware attacks, require us to allocate more resources to improve technologies or remediate the impacts of attacks, or otherwise adversely affect our business. In addition, actions taken to remediate an incident could result in outages, data losses, and disruptions of our services.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-07-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+   },
    "F14": {
     "text": "MSFT 10-K MD&A (SEC filing, 2026-07-29)\n[Under: Material Cash Requirements and Other Obligations > Contractual Obligations > Share Repurchases] During fiscal years 2026 and 2025, we repurchased 36 million shares and 31 million shares of our common stock for $16.7 billion and $13.0 billion, respectively, through our share repurchase program. All repurchases were made using cash resources. As of June 30, 2026, $40.6 billion remained of our $60 billion share repurchase program. Refer to Note 15 – Stockholders’ Equity of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K). Dividends During fiscal years 2026 and 2025, our Board of Directors declared dividends totaling $27.0 billion and $24.7 billion, respectively. We intend to continue returning capital to shareholders in the form of dividends, subject to declaration by our Board of Directors. Refer to Note 15 – Stockholders’ Equity of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K). Other Planned Uses of Capital",
     "form": "10-K",
@@ -797,15 +810,15 @@
     "filed": "2026-07-29",
     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
    },
-   "F19": {
-    "text": "MSFT 10-K Risk factors (SEC filing, 2026-07-29)\n[Under: Competition among platform-based ecosystems > Business model competition > RISKS RELATING TO THE EVOLUTION OF OUR BUSINESS] Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business. We expect to continue making acquisitions and entering into joint ventures and strategic alliances as part of our long-term business strategy. For example, in October 2023 we completed our acquisition of Activision Blizzard, Inc. Additionally, we have a long-term strategic partnership with OpenAI. Acquisitions and other transactions and arrangements involve significant challenges and risks, including that they do not advance our business strategy, that we get an unsatisfactory return on our investment, that they raise new compliance-related obligations and challenges, that we have difficulty integrating and retaining new employees, business systems, and technology, that they distract management from our other businesses, or that announced transactions may not be completed. If an arrangement fails to adequately anticipate changing circumstances and interests of a party, it may result in early termination or renegotiation of the arrangement. We also have limited ability to control or influence third parties with whom we have arrangements, which may impact our ability to realize the anticipated benefits. The success of these transactions and arrangements depend in part on our ability to leverage them to enhance our existing products and services or develop compelling new ones, as well as the acquired companies’ ability to meet our policies and processes in areas such as data governance, privacy, digital safety, responsible AI, and cybersecurity. It may take longer than expected to realize the full economic benefits from these transactions and arrangements, such as increased revenue or",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-07-29",
-    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+   "F16": {
+    "text": "MSFT 10-Q MD&A (SEC filing, 2026-10-28)\n[Under: Uncertain Tax Positions > NON-GAAP FINANCIAL MEASURES > LIQUIDITY AND CAPITAL RESOURCES] We expect existing cash, cash equivalents, short-term investments, cash flows from operations, and access to capital markets to continue to be sufficient to fund our operating activities and cash commitments for investing and financing activities, such as dividends, share repurchases, debt maturities, and material capital expenditures, for at least the next 12 months and thereafter for the foreseeable future. Cash, Cash Equivalents, and Investments Cash, cash equivalents, and short-term investments totaled $64.5 billion and $76.8 billion as of September 30, 2026 and June 30, 2026, respectively. Equity and other investments were $37.8 billion and $36.3 billion as of September 30, 2026 and June 30, 2026, respectively. Our short-term investments are primarily intended to facilitate liquidity and capital preservation. They consist predominantly of highly liquid investment-grade fixed-income securities, diversified among industries and individual issuers. The investments are predominantly U.S. dollar-denominated securities, but also include foreign currency-denominated securities to diversify risk. Our fixed-income investments are exposed to interest rate risk and credit risk. The credit risk and average maturity of our fixed-income portfolio are managed to achieve economic returns that correlate to certain fixed-income indices. The settlement risk related to these investments is insignificant given that the short-term investments held are primarily highly liquid investment-grade fixed-income securities. Valuation",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
    },
-   "F22": {
-    "text": "MSFT 10-K MD&A (SEC filing, 2026-07-29)\n[Under: OVERVIEW] We generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes. Highlights from fiscal year 2026 compared with fiscal year 2025 included: •Microsoft Cloud revenue increased 27% to $214.4 billion. •Commercial remaining performance obligation increased 84% to $678 billion. •Microsoft 365 Commercial cloud revenue increased 17%. •Microsoft 365 Consumer cloud revenue increased 28%. •LinkedIn revenue increased 11%. •Dynamics 365 revenue increased 18%. •Azure and other cloud services revenue increased 41%. •Windows OEM and Devices revenue decreased slightly. •XBOX content and services revenue decreased 5%. •Search advertising (formerly Search and news advertising) revenue excluding traffic acquisition costs increased 12%. Industry Trends and Opportunities Our industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an opportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft, we push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address the changing demands of customers and users, industry trends, and competitive forces.",
+   "F18": {
+    "text": "MSFT 10-K MD&A (SEC filing, 2026-07-29)\n[Under: Productivity and Business Processes and Intelligent Cloud > More Personal Computing > SUMMARY RESULTS OF OPERATIONS] Revenue increased $50.1 billion or 18% driven by growth in Microsoft Cloud. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue decreased driven by XBOX (formerly Gaming), offset in part by growth in Search advertising. Cost of revenue increased $18.5 billion or 21% driven by growth in Microsoft Cloud. Gross margin increased $31.6 billion or 16% with growth across each of our segments. •Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud. •Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud. Operating expenses increased $4.9 billion or 7% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio, impairment and other related expenses in our XBOX business, investments in commercial sales, and higher Copilot advertising expenses. Operating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud. Revenue and operating income both included a favorable foreign currency impact of 2%.",
     "form": "10-K",
     "section": "MD&A",
     "filed": "2026-07-29",
@@ -819,34 +832,34 @@
     "published": "Sat, 14 Nov 2026 22:12:01 GMT"
    },
    "W2": {
-    "title": "Google outspends Microsoft in race to expand cloud capacity | Channel Dive",
-    "url": "https://www.channeldive.com/news/google-outspends-microsoft-in-race-to-expand-cloud-capacity/873319",
-    "published": "Fri, 30 Oct 2026 11:01:54 GMT"
-   },
-   "W4": {
     "title": "Chart: Big Three Hold Dominant Lead in Accelerating Cloud Market | Statista",
     "url": "https://www.statista.com/chart/18819/worldwide-market-share-of-leading-cloud-infrastructure-service-providers",
     "published": "Tue, 05 May 2026 00:00:00 GMT"
    },
-   "W6": {
-    "title": "Amazon and Microsoft finally face EU anti-competitive cloud probe – EUobserver",
-    "url": "https://euobserver.com/215316/amazon-and-microsoft-finally-face-eu-anti-competitive-cloud-probe",
-    "published": "Thu, 07 May 2026 10:10:38 GMT"
+   "W3": {
+    "title": "Microsoft Regulatory Roundup 2025",
+    "url": "https://samexpert.com/microsoft-regulatory-roundup-2025",
+    "published": "Wed, 21 Jan 2026 07:00:00 GMT"
    },
-   "W7": {
-    "title": "FTC digs deeper into Microsoft’s bundling and licensing practices | CIO",
-    "url": "https://www.cio.com/article/4132371/ftc-digs-deeper-into-microsofts-bundling-and-licensing-practices.html",
-    "published": "Sat, 14 Feb 2026 00:18:59 GMT"
+   "W4": {
+    "title": "Google outspends Microsoft in race to expand cloud capacity | Channel Dive",
+    "url": "https://www.channeldive.com/news/google-outspends-microsoft-in-race-to-expand-cloud-capacity/873319",
+    "published": "Fri, 30 Oct 2026 11:01:54 GMT"
    },
-   "W10": {
-    "title": "Microsoft appoints Ayman AlGhamdi as President, Microsoft Arabia - Source EMEA",
-    "url": "https://news.microsoft.com/source/emea/2026/07/microsoft-appoints-ayman-alghamdi-as-president-microsoft-arabia",
-    "published": "Sun, 05 Jul 2026 09:20:11 GMT"
+   "W5": {
+    "title": "Form 10-K for Microsoft Corp filed 07/29/2026",
+    "url": "https://microsoft.gcs-web.com/static-files/8a9beeed-0e9e-48e6-b4fb-593d558e2693",
+    "published": "Wed, 29 Jul 2026 00:00:00 GMT"
    },
-   "W13": {
-    "title": "Microsoft announces acquisition of Osmos to accelerate autonomous data engineering in Fabric - The Official Microsoft Blog",
-    "url": "https://blogs.microsoft.com/blog/2026/01/05/microsoft-announces-acquisition-of-osmos-to-accelerate-autonomous-data-engineering-in-fabric",
-    "published": "Mon, 05 Jan 2026 17:00:01 GMT"
+   "W11": {
+    "title": "Microsoft earnings preview: AI spending, cloud margins, and why the stock keeps falling – GeekWire",
+    "url": "https://www.geekwire.com/2026/microsoft-earnings-preview-record-ai-spending-and-a-stock-near-a-one-year-low",
+    "published": "Mon, 27 Jul 2026 17:28:36 GMT"
+   },
+   "W12": {
+    "title": "Microsoft just quietly kicked off Big Tech’s 2026 buying spree. The Osmos (Acquired by Microsoft) acquisition isn't about adding another AI feature. It's a signal of where the next phase of… | Manlio Carrelli",
+    "url": "https://www.linkedin.com/posts/mcarrelli_microsoft-just-quietly-kicked-off-big-tech-activity-7415081623790133248-H_nY",
+    "published": "date unknown"
    }
   }
  },
@@ -858,7 +871,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.32,
+   "seconds": 0.34,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -868,44 +881,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 12.65,
-   "tool_calls": 5,
-   "input_tokens": 28386,
-   "output_tokens": 3666
+   "seconds": 13.58,
+   "tool_calls": 4,
+   "input_tokens": 19644,
+   "output_tokens": 3992
   },
   {
    "step": "researcher",
-   "seconds": 26.89,
+   "seconds": 27.92,
    "tool_calls": 5,
-   "input_tokens": 21598,
-   "output_tokens": 1142
+   "input_tokens": 19264,
+   "output_tokens": 1216
   },
   {
    "step": "check",
-   "seconds": 0.01,
-   "claims_kept": 11,
-   "claims_rejected": 9
+   "seconds": 0.0,
+   "claims_kept": 14,
+   "claims_rejected": 7
   },
   {
    "step": "bear",
-   "seconds": 1.75,
-   "input_tokens": 2383,
-   "output_tokens": 799
+   "seconds": 1.33,
+   "input_tokens": 2470,
+   "output_tokens": 738
   },
   {
    "step": "bull",
-   "seconds": 1.7,
-   "input_tokens": 2383,
-   "output_tokens": 1098
+   "seconds": 2.43,
+   "input_tokens": 2470,
+   "output_tokens": 1334
   },
   {
    "step": "judge",
-   "seconds": 1.83,
-   "points_kept": 9,
+   "seconds": 2.05,
+   "points_kept": 10,
    "points_rejected": 0,
    "verdict_problems": 0,
-   "input_tokens": 3092,
-   "output_tokens": 1079
+   "input_tokens": 3244,
+   "output_tokens": 1176
   }
  ]
 }

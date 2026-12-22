@@ -1,7 +1,7 @@
 {
  "ticker": "MRK",
  "company": "Merck",
- "finished_at": "2026-12-22T17:09:11+00:00",
+ "finished_at": "2026-12-22T17:22:36+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
@@ -17,41 +17,37 @@
  "verdict": {
   "rating": "wait",
   "quality": "good",
-  "summary": "Merck is a high‑quality, cash‑generating business with strong ROE, consistent owner‑earnings growth and disciplined capital allocation, but the current price leaves only a 7.2% margin of safety and a modest earnings yield, falling short of Buffett’s buy thresholds.",
+  "summary": "Merck is a solid, good‑quality business with strong profitability, high ROE and a wide moat, but its current price leaves only a 7.2% margin of safety and upcoming patent expirations add risk. Consequently the committee recommends waiting for a better entry point.",
   "reasons": [
    {
-    "argument": "The company delivers exceptional profitability and capital efficiency, with a 10‑year average ROE of 25.6% and owner‑earnings growth of 9.0% per year, all ten years positive.",
+    "argument": "Merck generates strong, consistent cash flow and high returns on equity, with a 10‑year average ROE of 25.6% and owner earnings growing 9% annually.",
     "sources": [
      "M1",
      "M3",
-     "M5",
+     "M11",
+     "M13",
      "M14",
-     "M13"
-    ]
-   },
-   {
-    "argument": "Management returns capital to shareholders and maintains a low‑to‑moderate debt load that can be repaid in 3.5 years of owner earnings, with strong interest coverage.",
-    "sources": [
-     "F11",
-     "M6",
      "M15",
      "M17"
     ]
    },
    {
-    "argument": "The market price is only 7.2% below the base‑scenario intrinsic value, providing a margin of safety far below the 25% Buffett requires for a buy.",
+    "argument": "The company enjoys a wide moat from its global brand, diversified product portfolio and extensive patent protection, though upcoming biosimilar competition and patent expirations threaten future cash flows.",
     "sources": [
-     "V1",
-     "V3",
-     "V4"
+     "F1",
+     "F10",
+     "F9",
+     "F6",
+     "F7",
+     "W1",
+     "W2"
     ]
    },
    {
-    "argument": "Owner‑earnings yield is just 3.9% and debt‑to‑equity is 0.9x, while operating margin once fell by 24.6 points, indicating lower return and higher financial risk than Buffett prefers.",
+    "argument": "At current prices the intrinsic valuation provides only a 7.2% margin of safety (and negative in a prudent scenario), well below Buffett’s 25% threshold, making the stock overvalued today.",
     "sources": [
-     "M18",
-     "M16",
-     "M9"
+     "V4",
+     "V5"
     ]
    }
   ],
@@ -429,305 +425,274 @@
  "quality": {
   "business": [
    {
-    "text": "Merck is a global health care company that delivers prescription medicines, biologic therapies, vaccines and animal health products.",
+    "text": "Merck is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products.",
     "source": "F1",
     "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products."
    },
    {
-    "text": "Its human pharmaceutical products are sold mainly to drug wholesalers, retailers, hospitals, government agencies and managed health care providers.",
+    "text": "It sells human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers.",
     "source": "F1",
     "quote": "The Company sells these human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers such as health maintenance organizations, pharmacy benefit managers and other institutions."
    },
    {
-    "text": "Keytruda, a leading anti‑PD‑1 oncology therapy, is one of Merck’s flagship products.",
-    "source": "F5",
-    "quote": "Oncology Keytruda (pembrolizumab) is an anti-PD-1 (programmed death receptor-1) therapy available for intravenous administration that has been approved as monotherapy for the treatment of certain patients with cervical cancer, classical Hodgkin lymphoma (cHL), cutaneous squamous cell carcinoma, esophageal or gastroesophageal junction (GEJ) carcinoma, head and neck squamous cell carcinoma (HNSCC), hepatocellular carcinoma (HCC), melanoma, Merkel cell carcinoma, microsatellite instability-high (MSI-H) or mismatch repair deficient (dMMR) solid tumors (including MSI-H/dMMR colorectal cancer and endometrial carcinoma), non-small cell lung cancer (NSCLC), primary mediastinal large B-cell lymphoma (PMBCL), tumor mutational burden-high (TMB-H) solid tumors, and urothelial cancer including non-muscle invasive bladder cancer."
-   },
-   {
-    "text": "The Animal Health segment markets veterinary pharmaceuticals and vaccines to veterinarians, distributors, animal producers, farmers and pet owners.",
+    "text": "The Animal Health segment markets veterinary pharmaceutical and vaccine products, as well as health management solutions, to veterinarians, distributors, animal producers, farmers and pet owners.",
     "source": "F1",
-    "quote": "The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, as well as health management solutions and services, for the prevention, treatment and control of disease in all major livestock and companion animal species. The Company also offers an extensive suite of digitally connected identification, traceability and monitoring products. The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners."
+    "quote": "The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, ... The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners."
    }
   ],
   "moat": "wide",
   "moat_claims": [
    {
-    "text": "Patents are essential to Merck’s ability to market its human health and animal health products, providing market exclusivity.",
+    "text": "Patents covering its products are material to marketing, providing market exclusivity that is important for successful sales.",
     "source": "F10",
     "quote": "Patent protection is considered, in the aggregate, to be of material importance to the Company’s marketing of human health and animal health products in the U.S. and in most major foreign markets."
    },
    {
-    "text": "Keytruda’s extensive approvals across multiple cancer indications demonstrate a strong brand and pricing power.",
-    "source": "F5",
-    "quote": "Oncology Keytruda (pembrolizumab) is an anti-PD-1 (programmed death receptor-1) therapy ... approved as monotherapy for the treatment of certain patients with ... melanoma, ... non-small cell lung cancer (NSCLC) ..."
+    "text": "The company faces increasing competition from lower‑cost generic and biosimilar products, but its patent rights vary in strength and duration, offering protection in many markets.",
+    "source": "F6",
+    "quote": "In general, the Company faces increasing competition from lower-cost generic and biosimilar products. The patent rights that protect its products are of varying strengths and durations."
    },
    {
-    "text": "Patents are expected to face biosimilar competition as early as December 2028, showing that exclusivity is time‑limited.",
-    "source": "F8",
-    "quote": "expects these patents to be the subject of litigation and, thus, biosimilar competition could begin in December 2028 when the primary compound patent expires."
-   },
-   {
-    "text": "Merck maintains a broad pipeline of Phase 3 oncology programs, creating future product options and reducing reliance on any single drug.",
-    "source": "F4",
-    "quote": "Merck has numerous Phase 3 oncology programs within these pillars."
+    "text": "Merck’s global brand as a health‑care innovator adds a durable competitive advantage.",
+    "source": "F1",
+    "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions..."
    }
   ],
   "management": [
    {
-    "text": "In 2025 Merck returned $13.3 billion to shareholders, including $8.2 billion in dividends and $5.1 billion in share repurchases.",
+    "text": "In 2025 the company returned $13.3 billion to shareholders, comprising $8.2 billion in dividends and $5.1 billion in share repurchases.",
     "source": "F11",
     "quote": "During 2025, the Company returned $13.3 billion to shareholders through dividends of $8.2 billion and share repurchases of $5.1 billion."
    },
    {
-    "text": "The quarterly dividend was raised to $0.85 per share in November 2025 and has been maintained at that level in 2026.",
+    "text": "The Board authorized a $10 billion share repurchase program, of which $5.1 billion (≈59 million shares) were bought back in 2025 and $1.3 billion in 2024.",
+    "source": "F12",
+    "quote": "In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. In 2025, the Company purchased $5.1 billion (approximately 59 million shares) of its common stock... The Company purchased $1.3 billion of its common stock during 2024 under an authorized share repurchase program."
+   },
+   {
+    "text": "The quarterly dividend was increased to $0.85 per share in November 2025 and paid in early 2026.",
     "source": "F11",
     "quote": "In November 2025, Merck’s Board of Directors approved an increase to the Company’s quarterly dividend, raising it to $0.85 per share from $0.81 per share on the Company’s outstanding common stock."
-   },
-   {
-    "text": "Merck has a $6.0 billion credit facility and a $10 billion open‑ended share repurchase program, with $5.7 billion remaining as of June 2026.",
-    "source": "F14",
-    "quote": "The Company has a $6.0 billion credit facility that matures in May 2031. ... As of June 30, 2026, the Company’s remaining share repurchase authorization was $5.7 billion."
-   },
-   {
-    "text": "The company is using a $6.0 billion term loan to fund the $6.7 billion cash consideration for the acquisition of Terns, planning to repay with long‑term debt.",
-    "source": "F13",
-    "quote": "In April 2026, Merck entered into a delayed draw term loan credit agreement ... up to $6.0 billion ... which will be used to fund a portion of the approximately $6.7 billion cash consideration for the acquisition of Terns."
    }
   ],
   "risks": [
    {
-    "text": "Increasing competition from lower‑cost generic and biosimilar products, and the possibility that patents may not prevent their emergence, can hurt results.",
-    "source": "F6",
-    "quote": "In general, the Company faces increasing competition from lower-cost generic and biosimilar products. The patent rights that protect its products are of varying strengths and durations."
-   },
-   {
-    "text": "Keytruda, Januvia, Janumet and Bridion are slated to lose market exclusivity between 2026 and 2029, which could cause a significant decline in sales.",
+    "text": "Loss of patent protection typically leads to a rapid decline in sales as generic or biosimilar versions become available, with Keytruda expected to face biosimilar competition between 2028 and 2029.",
     "source": "F9",
-    "quote": "Bridion will lose market exclusivity in the U.S. in July 2026 ... Januvia and Janumet will lose market exclusivity in the U.S. in May 2026 ... The Company expects that sales of Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029."
+    "quote": "Loss of patent protection for one of the Company’s products typically leads to a significant and rapid loss of sales... Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029."
    },
    {
-    "text": "Patent litigation is costly and unpredictable and may deprive Merck of market exclusivity for its products.",
+    "text": "Patent disputes are costly and unpredictable and may deprive the company of market exclusivity for a patented product.",
     "source": "F7",
     "quote": "Patent litigation and other challenges to the Company’s patents are costly and unpredictable and may deprive the Company of market exclusivity for a patented product."
+   },
+   {
+    "text": "Political pressure in the U.S. and EU to reduce prescription‑drug spending encourages legislation that promotes generic and biosimilar use, adversely affecting cash flows.",
+    "source": "F6",
+    "quote": "In the U.S. and the EU, political pressure to reduce spending on prescription drugs has led to legislation and other measures that encourage the use of generic and biosimilar products."
    }
   ],
   "predictability": "medium",
-  "summary": "Merck operates as a diversified global health‑care company, selling prescription medicines, vaccines and animal health products to wholesalers, hospitals, government agencies and veterinarians. Its competitive advantage stems from strong patent protection, a leading oncology brand (Keytruda) and a deep pipeline of Phase 3 programs, though exclusivity is time‑limited and faces biosimilar pressure. Management has demonstrated disciplined capital allocation through sizable dividend payouts, share repurchases, a robust credit facility and strategic acquisitions. The primary uncertainties are the timing of patent expirations, potential generic competition, and the cost and outcome of ongoing patent litigation, which make earnings predictability only moderate."
+  "summary": "Merck is a diversified global health‑care company that sells prescription medicines, vaccines and animal‑health products to wholesalers, hospitals, governments and veterinarians. Its moat is wide, built on a strong brand, a broad portfolio and a suite of patents that grant market exclusivity, though generic and biosimilar pressure erodes that advantage over time. Management returns cash through sizable dividends and share buybacks while investing heavily in R&D and capital projects. The primary long‑term risks are upcoming patent expirations, biosimilar competition and regulatory pricing pressures, making earnings predictability only moderate."
  },
  "news": {
   "findings": [
    {
-    "text": "The FDA granted priority review for Keytruda + Padcev in muscle‑invasive bladder cancer, which could broaden Keytruda’s use regardless of cisplatin eligibility.",
+    "text": "Merck agreed to acquire Rapid Micro Biosystems to add automated microbial quality‑control testing to its pharma manufacturing portfolio.",
     "source": "W1",
-    "quote": "If approved, these indications would expand the use of KEYTRUDA and KEYTRUDA QLEX, each in combination with Padcev, as the first perioperative treatments for patients with MIBC regardless of cisplatin eligibility."
+    "quote": "Merck has agreed to acquire Rapid Micro Biosystems, a maker of instruments, consumables, software, and services that automate microbial quality-control testing in pharmaceutical manufacturing."
    },
    {
-    "text": "Merck’s 2027 guidance calls for modest revenue growth, reflecting expected peak sales of Keytruda and headwinds from generic competition.",
-    "source": "W3",
-    "quote": "As we look forward to 2027, we recently noted an expectation for modest revenue growth."
+    "text": "Merck announced a $6.70 billion acquisition of Terns Pharmaceuticals in March 2026 to strengthen its pipeline.",
+    "source": "W2",
+    "quote": "Terns Pharmaceuticals, Inc. (2026-03-01): 6.70B USD"
    },
    {
-    "text": "The company frames 2027 as a year of continued investment in its pipeline and new product launches to drive long‑term growth.",
-    "source": "W4",
-    "quote": "For 2027, we see it as another year of investment, as we invest behind our expansive pipeline and our new product launches to drive long-term growth."
+    "text": "Keytruda’s subcutaneous version, Qlex, generated $1.42 billion in sales in the first nine months of 2026 and is targeted for 30‑40% U.S. adoption by end‑2027.",
+    "source": "W5",
+    "quote": "The subcutaneous formulation of Keytruda, known as Keytruda Qlex, offers an important growth opportunity, while recording $1.42 billion in sales during the first nine months of 2026."
    },
    {
-    "text": "Merck won two PTAB post‑grant review cases, invalidating Halozyme patents that targeted its subcutaneous Keytruda formulation.",
-    "source": "W11",
-    "quote": "In two post‑grant review decisions handed out Wednesday, the U.S. Patent Trial and Appeal Board (PTAB) sided with Merck, ruling that claims in a pair of Halozyme patents related to Merck’s Keytruda Qlex are invalid."
+    "text": "The FDA has accepted the first biosimilar application for Keytruda (FYB206), which could be approved as early as Q3 2027, signaling upcoming competition.",
+    "source": "W7",
+    "quote": "In October, the FDA accepted the first publicly announced application for a Keytruda copycat dubbed FYB206, which it could approve as early as the third quarter of 2027."
    },
    {
-    "text": "A Dutch court issued a preliminary injunction blocking Merck from manufacturing and selling subcutaneous Keytruda in eight European markets.",
-    "source": "W12",
-    "quote": "ordered Merck's central European Market Authorization Holder ... to refrain from manufacturing ... Keytruda SC in multiple European markets."
+    "text": "A Phase 3 trial showed that adding intismeran to Keytruda improved two‑year recurrence‑free survival to 82.2% versus 70.0% for Keytruda alone.",
+    "source": "W6",
+    "quote": "In the ITT population, the two-year RFS rate was 82.2% (95% CI, 79.3%–84.8%) for intismeran plus KEYTRUDA compared to 70.0% (95% CI, 65.0%–74.5%) for KEYTRUDA alone."
    }
   ],
-  "summary": "Merck is expanding its flagship oncology franchise, Keytruda, with FDA‑priority‑review for a peri‑operative bladder cancer combo, while simultaneously defending the subcutaneous formulation against patent challenges in Europe and the U.S. The company’s 2027 outlook signals modest top‑line growth, offset by generic erosion, but underscores continued investment in its pipeline and new product launches to sustain long‑term value."
+  "summary": "In the past year Merck has accelerated its portfolio expansion through two major acquisitions—Rapid Micro Biosystems for quality‑control automation and Terns Pharmaceuticals for a $6.7 billion pipeline boost. Keytruda remains the growth engine, with its subcutaneous Qlex formulation delivering $1.42 billion in sales and new combination data showing strong efficacy, but the drug faces an imminent biosimilar wave as the FDA reviews the first copycat application for approval in 2027. These moves deepen Merck's manufacturing services and pipeline while setting up a near‑term challenge to protect its flagship immunotherapy revenue beyond the 2028 patent cliff."
  },
  "claims": {
   "kept": [
    {
-    "text": "Merck is a global health care company that delivers prescription medicines, biologic therapies, vaccines and animal health products.",
+    "text": "Merck is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products.",
     "source": "F1",
     "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products."
    },
    {
-    "text": "Its human pharmaceutical products are sold mainly to drug wholesalers, retailers, hospitals, government agencies and managed health care providers.",
+    "text": "It sells human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers.",
     "source": "F1",
     "quote": "The Company sells these human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers such as health maintenance organizations, pharmacy benefit managers and other institutions."
    },
    {
-    "text": "Keytruda, a leading anti‑PD‑1 oncology therapy, is one of Merck’s flagship products.",
-    "source": "F5",
-    "quote": "Oncology Keytruda (pembrolizumab) is an anti-PD-1 (programmed death receptor-1) therapy available for intravenous administration that has been approved as monotherapy for the treatment of certain patients with cervical cancer, classical Hodgkin lymphoma (cHL), cutaneous squamous cell carcinoma, esophageal or gastroesophageal junction (GEJ) carcinoma, head and neck squamous cell carcinoma (HNSCC), hepatocellular carcinoma (HCC), melanoma, Merkel cell carcinoma, microsatellite instability-high (MSI-H) or mismatch repair deficient (dMMR) solid tumors (including MSI-H/dMMR colorectal cancer and endometrial carcinoma), non-small cell lung cancer (NSCLC), primary mediastinal large B-cell lymphoma (PMBCL), tumor mutational burden-high (TMB-H) solid tumors, and urothelial cancer including non-muscle invasive bladder cancer."
-   },
-   {
-    "text": "The Animal Health segment markets veterinary pharmaceuticals and vaccines to veterinarians, distributors, animal producers, farmers and pet owners.",
+    "text": "The Animal Health segment markets veterinary pharmaceutical and vaccine products, as well as health management solutions, to veterinarians, distributors, animal producers, farmers and pet owners.",
     "source": "F1",
-    "quote": "The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, as well as health management solutions and services, for the prevention, treatment and control of disease in all major livestock and companion animal species. The Company also offers an extensive suite of digitally connected identification, traceability and monitoring products. The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners."
+    "quote": "The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, ... The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners."
    },
    {
-    "text": "Patents are essential to Merck’s ability to market its human health and animal health products, providing market exclusivity.",
+    "text": "Patents covering its products are material to marketing, providing market exclusivity that is important for successful sales.",
     "source": "F10",
     "quote": "Patent protection is considered, in the aggregate, to be of material importance to the Company’s marketing of human health and animal health products in the U.S. and in most major foreign markets."
    },
    {
-    "text": "Patents are expected to face biosimilar competition as early as December 2028, showing that exclusivity is time‑limited.",
-    "source": "F8",
-    "quote": "expects these patents to be the subject of litigation and, thus, biosimilar competition could begin in December 2028 when the primary compound patent expires."
-   },
-   {
-    "text": "Merck maintains a broad pipeline of Phase 3 oncology programs, creating future product options and reducing reliance on any single drug.",
-    "source": "F4",
-    "quote": "Merck has numerous Phase 3 oncology programs within these pillars."
-   },
-   {
-    "text": "In 2025 Merck returned $13.3 billion to shareholders, including $8.2 billion in dividends and $5.1 billion in share repurchases.",
-    "source": "F11",
-    "quote": "During 2025, the Company returned $13.3 billion to shareholders through dividends of $8.2 billion and share repurchases of $5.1 billion."
-   },
-   {
-    "text": "Increasing competition from lower‑cost generic and biosimilar products, and the possibility that patents may not prevent their emergence, can hurt results.",
+    "text": "The company faces increasing competition from lower‑cost generic and biosimilar products, but its patent rights vary in strength and duration, offering protection in many markets.",
     "source": "F6",
     "quote": "In general, the Company faces increasing competition from lower-cost generic and biosimilar products. The patent rights that protect its products are of varying strengths and durations."
    },
    {
-    "text": "Patent litigation is costly and unpredictable and may deprive Merck of market exclusivity for its products.",
+    "text": "Merck’s global brand as a health‑care innovator adds a durable competitive advantage.",
+    "source": "F1",
+    "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions..."
+   },
+   {
+    "text": "In 2025 the company returned $13.3 billion to shareholders, comprising $8.2 billion in dividends and $5.1 billion in share repurchases.",
+    "source": "F11",
+    "quote": "During 2025, the Company returned $13.3 billion to shareholders through dividends of $8.2 billion and share repurchases of $5.1 billion."
+   },
+   {
+    "text": "Loss of patent protection typically leads to a rapid decline in sales as generic or biosimilar versions become available, with Keytruda expected to face biosimilar competition between 2028 and 2029.",
+    "source": "F9",
+    "quote": "Loss of patent protection for one of the Company’s products typically leads to a significant and rapid loss of sales... Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029."
+   },
+   {
+    "text": "Patent disputes are costly and unpredictable and may deprive the company of market exclusivity for a patented product.",
     "source": "F7",
     "quote": "Patent litigation and other challenges to the Company’s patents are costly and unpredictable and may deprive the Company of market exclusivity for a patented product."
    },
    {
-    "text": "The FDA granted priority review for Keytruda + Padcev in muscle‑invasive bladder cancer, which could broaden Keytruda’s use regardless of cisplatin eligibility.",
+    "text": "Political pressure in the U.S. and EU to reduce prescription‑drug spending encourages legislation that promotes generic and biosimilar use, adversely affecting cash flows.",
+    "source": "F6",
+    "quote": "In the U.S. and the EU, political pressure to reduce spending on prescription drugs has led to legislation and other measures that encourage the use of generic and biosimilar products."
+   },
+   {
+    "text": "Merck agreed to acquire Rapid Micro Biosystems to add automated microbial quality‑control testing to its pharma manufacturing portfolio.",
     "source": "W1",
-    "quote": "If approved, these indications would expand the use of KEYTRUDA and KEYTRUDA QLEX, each in combination with Padcev, as the first perioperative treatments for patients with MIBC regardless of cisplatin eligibility."
+    "quote": "Merck has agreed to acquire Rapid Micro Biosystems, a maker of instruments, consumables, software, and services that automate microbial quality-control testing in pharmaceutical manufacturing."
    },
    {
-    "text": "Merck’s 2027 guidance calls for modest revenue growth, reflecting expected peak sales of Keytruda and headwinds from generic competition.",
-    "source": "W3",
-    "quote": "As we look forward to 2027, we recently noted an expectation for modest revenue growth."
+    "text": "Merck announced a $6.70 billion acquisition of Terns Pharmaceuticals in March 2026 to strengthen its pipeline.",
+    "source": "W2",
+    "quote": "Terns Pharmaceuticals, Inc. (2026-03-01): 6.70B USD"
    },
    {
-    "text": "The company frames 2027 as a year of continued investment in its pipeline and new product launches to drive long‑term growth.",
-    "source": "W4",
-    "quote": "For 2027, “we see it as another year of investment, as we invest behind our expansive pipeline and our new product launches to drive long-term growth,” Merck’s CFO Caroline Litchfield said on the company’s third-quarter earnings call Thursday."
-   },
-   {
-    "text": "Merck won two PTAB post‑grant review cases, invalidating Halozyme patents that targeted its subcutaneous Keytruda formulation.",
-    "source": "W11",
-    "quote": "In two post‑grant review decisions handed out Wednesday, the U.S. Patent Trial and Appeal Board (PTAB) sided with Merck, ruling that claims in a pair of Halozyme patents related to Merck’s Keytruda Qlex are invalid."
+    "text": "A Phase 3 trial showed that adding intismeran to Keytruda improved two‑year recurrence‑free survival to 82.2% versus 70.0% for Keytruda alone.",
+    "source": "W6",
+    "quote": "In the ITT population, the two-year RFS rate was 82.2% (95% CI, 79.3%–84.8%) for intismeran plus KEYTRUDA compared to 70.0% (95% CI, 65.0%–74.5%) for KEYTRUDA alone."
    }
   ],
   "rejected": [
    {
-    "text": "Keytruda’s extensive approvals across multiple cancer indications demonstrate a strong brand and pricing power.",
-    "source": "F5",
-    "quote": "Oncology Keytruda (pembrolizumab) is an anti-PD-1 (programmed death receptor-1) therapy ... approved as monotherapy for the treatment of certain patients with ... melanoma, ... non-small cell lung cancer (NSCLC) ...",
+    "text": "The Board authorized a $10 billion share repurchase program, of which $5.1 billion (≈59 million shares) were bought back in 2025 and $1.3 billion in 2024.",
+    "source": "F12",
+    "quote": "In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. In 2025, the Company purchased $5.1 billion (approximately 59 million shares) of its common stock... The Company purchased $1.3 billion of its common stock during 2024 under an authorized share repurchase program.",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "The quarterly dividend was raised to $0.85 per share in November 2025 and has been maintained at that level in 2026.",
+    "text": "The quarterly dividend was increased to $0.85 per share in November 2025 and paid in early 2026.",
     "source": "F11",
     "quote": "In November 2025, Merck’s Board of Directors approved an increase to the Company’s quarterly dividend, raising it to $0.85 per share from $0.81 per share on the Company’s outstanding common stock.",
     "problem": "numbers not in the source: 2026"
    },
    {
-    "text": "Merck has a $6.0 billion credit facility and a $10 billion open‑ended share repurchase program, with $5.7 billion remaining as of June 2026.",
-    "source": "F14",
-    "quote": "The Company has a $6.0 billion credit facility that matures in May 2031. ... As of June 30, 2026, the Company’s remaining share repurchase authorization was $5.7 billion.",
-    "problem": "the quote is not in the passage"
+    "text": "Keytruda’s subcutaneous version, Qlex, generated $1.42 billion in sales in the first nine months of 2026 and is targeted for 30‑40% U.S. adoption by end‑2027.",
+    "source": "W5",
+    "quote": "The subcutaneous formulation of Keytruda, known as Keytruda Qlex, offers an important growth opportunity, while recording $1.42 billion in sales during the first nine months of 2026.",
+    "problem": "numbers not in the source: 2027, 30, 40"
    },
    {
-    "text": "The company is using a $6.0 billion term loan to fund the $6.7 billion cash consideration for the acquisition of Terns, planning to repay with long‑term debt.",
-    "source": "F13",
-    "quote": "In April 2026, Merck entered into a delayed draw term loan credit agreement ... up to $6.0 billion ... which will be used to fund a portion of the approximately $6.7 billion cash consideration for the acquisition of Terns.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Keytruda, Januvia, Janumet and Bridion are slated to lose market exclusivity between 2026 and 2029, which could cause a significant decline in sales.",
-    "source": "F9",
-    "quote": "Bridion will lose market exclusivity in the U.S. in July 2026 ... Januvia and Janumet will lose market exclusivity in the U.S. in May 2026 ... The Company expects that sales of Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "A Dutch court issued a preliminary injunction blocking Merck from manufacturing and selling subcutaneous Keytruda in eight European markets.",
-    "source": "W12",
-    "quote": "ordered Merck's central European Market Authorization Holder ... to refrain from manufacturing ... Keytruda SC in multiple European markets.",
-    "problem": "the quote is not in the passage"
+    "text": "The FDA has accepted the first biosimilar application for Keytruda (FYB206), which could be approved as early as Q3 2027, signaling upcoming competition.",
+    "source": "W7",
+    "quote": "In October, the FDA accepted the first publicly announced application for a Keytruda copycat dubbed FYB206, which it could approve as early as the third quarter of 2027.",
+    "problem": "numbers not in the source: 3"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Merck delivers exceptional profitability and capital efficiency, with a 10‑year average ROE of 25.6% (well above the 15% benchmark) and 7 of the last 10 years posting ROE ≥15%, while owner earnings have grown at a 9.0% annual rate and have been positive every year.",
+   "argument": "Merck delivers exceptional profitability, with a 10‑year average ROE of 25.6% and 7 of the last 10 years above 15%, far exceeding the 15% benchmark for quality businesses.",
    "sources": [
     "M1",
-    "M3",
-    "M5",
+    "M3"
+   ]
+  },
+  {
+   "argument": "The company has generated positive owner earnings every year for a decade, growing at a 9.0% annual rate, and its debt is modest—only 3.5 years of owner earnings to repay and an interest coverage of 15.5×—providing a strong, cash‑rich balance sheet.",
+   "sources": [
+    "M11",
+    "M13",
     "M14",
-    "M13"
-   ]
-  },
-  {
-   "argument": "The company’s moat is anchored by its flagship oncology drug Keytruda and a deep Phase 3 pipeline, supported by strong patent protection; recent FDA priority review for a new Keytruda indication and a PTAB win defending its subcutaneous formulation further extend its competitive advantage.",
-   "sources": [
-    "F5",
-    "F4",
-    "F10",
-    "W1",
-    "W11"
-   ]
-  },
-  {
-   "argument": "Management has demonstrated disciplined capital allocation, returning $13.3 billion to shareholders in 2025 (including $8.2 billion in dividends and $5.1 billion in buybacks) and consistently reducing share count by 1.2% per year, while maintaining a debt load that can be repaid in 3.5 years of owner earnings and an interest coverage of 15.5×.",
-   "sources": [
-    "F11",
-    "M6",
     "M15",
     "M17"
    ]
   },
   {
-   "argument": "The market price is close to the intrinsic valuation: the current market value of $338.1 billion is only 7.2% below the base‑scenario intrinsic value of $364.3 billion, suggesting limited downside and a reasonable entry point for a high‑quality, cash‑generating business.",
+   "argument": "Management returns capital aggressively, delivering $13.3 billion to shareholders in 2025 via dividends and buybacks while the share count has been shrinking by 1.2% per year, indicating no dilution and disciplined capital allocation.",
    "sources": [
-    "V1",
-    "V3",
-    "V4"
+    "F11",
+    "M6"
+   ]
+  },
+  {
+   "argument": "Merck’s wide moat stems from its global brand, extensive patent portfolio, and diversified product mix across human medicines, vaccines and animal health, reinforced by recent strategic acquisitions of Rapid Micro Biosystems and Terns Pharmaceuticals that expand its manufacturing capabilities and pipeline.",
+   "sources": [
+    "F1",
+    "F10",
+    "W1",
+    "W2"
+   ]
+  },
+  {
+   "argument": "Keytruda remains a powerful growth driver, with the recent Phase 3 trial of intismeran plus Keytruda showing a two‑year recurrence‑free survival of 82.2% versus 70.0% for Keytruda alone, underscoring the drug’s clinical strength and potential to sustain revenue despite upcoming biosimilar competition.",
+   "sources": [
+    "W6"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "The market price leaves only a 7.2% margin of safety in the base case and a -52.5% margin in the prudent case, far short of the 25% minimum Buffett requires, indicating the stock is overvalued.",
+   "argument": "The intrinsic valuation shows only a 7.2% margin of safety in the base case and a -52.5% margin in the prudent case, far below the 25% minimum, indicating the market price is not sufficiently discounted.",
    "sources": [
     "V4",
     "V5"
    ]
   },
   {
-   "argument": "Merck’s owner‑earnings yield is just 3.9%, well below Buffett’s 10% benchmark, while its debt‑to‑equity ratio of 0.9x exceeds the preferred 0.8x, suggesting insufficient return and higher financial risk.",
+   "argument": "Merck faces imminent loss of exclusivity on its flagship immunotherapy Keytruda, with biosimilar competition expected between 2028 and 2029, and generic pressure across its portfolio, threatening its wide moat and future cash flows.",
    "sources": [
-    "M18",
+    "F9",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "argument": "The owner‑earnings yield is only 3.9% over three years, well under Warren Buffett’s 10% benchmark, suggesting the stock’s cash‑flow return relative to price is weak.",
+   "sources": [
+    "M18"
+   ]
+  },
+  {
+   "argument": "The company’s debt‑to‑equity ratio of 0.9x exceeds the preferred ceiling of 0.8x, adding financial risk and limiting flexibility for future investments or buybacks.",
+   "sources": [
     "M16"
    ]
   },
   {
-   "argument": "The company’s operating margin once fell by 24.6 percentage points in a single year, far above the acceptable 5‑point swing, showing earnings are less predictable than a moat‑protected business should be.",
+   "argument": "Operating margin has shown extreme volatility, with a single‑year drop of 24.6 points, far above the acceptable 5‑point swing, indicating earnings predictability is only moderate and could erode investor confidence.",
    "sources": [
     "M9"
-   ]
-  },
-  {
-   "argument": "Key patents are set to face biosimilar competition as early as December 2028 and ongoing patent litigation is costly and unpredictable, threatening the durability of Merck’s competitive advantage.",
-   "sources": [
-    "F8",
-    "F7",
-    "F6"
-   ]
-  },
-  {
-   "argument": "Merck’s lowest return on equity in the past decade was only 0.9%, well below the 10% floor, indicating the firm can struggle to generate shareholder returns during downturns.",
-   "sources": [
-    "M2"
    ]
   }
  ],
@@ -736,20 +701,6 @@
   "filings": {
    "F1": {
     "text": "MRK 10-K Business (SEC filing, 2026-02-24)\nItem 1.Business. Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products. The Company’s operations are principally managed on a product basis and include two operating segments, Pharmaceutical and Animal Health, both of which are reportable segments. The Pharmaceutical segment includes human health pharmaceutical and vaccine products. Human health pharmaceutical products consist of therapeutic and preventive agents, generally sold by prescription, for the treatment of human disorders. The Company sells these human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers such as health maintenance organizations, pharmacy benefit managers and other institutions. Human health vaccine products consist of preventive pediatric, adolescent and adult vaccines. The Company sells these human health vaccines primarily to physicians, wholesalers, distributors and government entities. The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, as well as health management solutions and services, for the prevention, treatment and control of disease in all major livestock and companion animal species. The Company also offers an extensive suite of digitally connected identification, traceability and monitoring products. The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners.",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-02-24",
-    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
-   },
-   "F4": {
-    "text": "MRK 10-K Business (SEC filing, 2026-02-24)\n[Under: China > Other Markets > Research and Development Update] Keytruda and Keytruda Qlex are under review by the FDA in combination with Gilead Sciences Inc.’s sacituzumab govitecan (Trodelvy) for the first-line treatment of certain patients with unresectable locally advanced or metastatic TNBC whose tumors express PD‑L1. The FDA set PDUFA dates in the second half of 2026 for these applications. The supplemental BLAs are based on data from the Phase 3 KEYNOTE-D19 trial. MK-6482, Welireg (belzutifan), Merck’s first-in-class oral hypoxia-inducible factor-2 alpha (HIF-2α) inhibitor, in combination with Keytruda or Keytruda Qlex is under priority review by the FDA for the adjuvant treatment of certain patients with clear cell RCC following nephrectomy. The FDA set a PDUFA date of June 19, 2026. The applications for Welireg, Keytruda and Keytruda Qlex are based on data from the Phase 3 LITESPARK-022 trial. Welireg, in combination with MK-7902, Lenvima (lenvatinib), an orally available multiple receptor TKI, is under review by the FDA for the treatment of certain patients with advanced RCC following previous treatment with a PD-1 or PD-L1 inhibitor. The FDA set a PDUFA date of October 4, 2026. The application is based on data from the Phase 3 LITESPARK-011 trial. Lenvima is being developed as part of a collaboration with Eisai Co., Ltd. The Company is diversifying its oncology portfolio and executing on its strategy which is broadly based on three strategic pillars: immuno-oncology, precision molecular targeting and tissue targeting. Merck has numerous Phase 3 oncology programs within these pillars. Immuno-oncology",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-02-24",
-    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
-   },
-   "F5": {
-    "text": "MRK 10-K Business (SEC filing, 2026-02-24)\n[Under: Product Sales > Pharmaceutical] The Pharmaceutical segment includes human health pharmaceutical and vaccine products. Human health pharmaceutical products consist of therapeutic and preventive agents, generally sold by prescription, for the treatment of human disorders. Human health vaccine products consist of preventive pediatric, adolescent and adult vaccines. Certain of the products within the Company’s franchises are as follows: Oncology Keytruda (pembrolizumab) is an anti-PD-1 (programmed death receptor-1) therapy available for intravenous administration that has been approved as monotherapy for the treatment of certain patients with cervical cancer, classical Hodgkin lymphoma (cHL), cutaneous squamous cell carcinoma, esophageal or gastroesophageal junction (GEJ) carcinoma, head and neck squamous cell carcinoma (HNSCC), hepatocellular carcinoma (HCC), melanoma, Merkel cell carcinoma, microsatellite instability-high (MSI-H) or mismatch repair deficient (dMMR) solid tumors (including MSI-H/dMMR colorectal cancer and endometrial carcinoma), non-small cell lung cancer (NSCLC), primary mediastinal large B-cell lymphoma (PMBCL), tumor mutational burden-high (TMB-H) solid tumors, and urothelial cancer including non-muscle invasive bladder cancer. Keytruda is also approved as monotherapy for the adjuvant treatment of certain patients with melanoma, and for certain patients with renal cell carcinoma (RCC) post-surgery. Keytruda is approved for adjuvant treatment following resection and platinum-based chemotherapy for certain patients with NSCLC.",
     "form": "10-K",
     "section": "Business",
     "filed": "2026-02-24",
@@ -764,13 +715,6 @@
    },
    "F7": {
     "text": "MRK 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Summary Risk Factors > Risk Factors > Risks Related to the Company’s Business] Even if the Company succeeds in obtaining patents covering its products, third parties or government authorities may challenge or seek to invalidate or circumvent its patents and patent applications. It is important for the Company’s business to successfully assert and defend the patent rights that provide market exclusivity for its products. The Company is often involved in patent disputes relating to challenges to its patents or claims by third parties of infringement against the Company. The Company asserts and defends its patents both within and outside the U.S., including by filing claims of infringement against other parties. See Item 8. “Financial Statements and Supplementary Data,” Note 10. “Contingencies and Environmental Liabilities” below. In particular, manufacturers of generic or biosimilar pharmaceutical products from time to time file abbreviated NDAs or BLAs with the FDA seeking to market generic/biosimilar forms of the Company’s products prior to the expiration of relevant patents owned or licensed by the Company. The Company normally responds by asserting one or more of its patents with a lawsuit alleging patent infringement. Patent litigation and other challenges to the Company’s patents are costly and unpredictable and may deprive the Company of market exclusivity for a patented product or, in some cases, third-party patents may prevent the Company from marketing and selling a product in a particular geographic area.",
-    "form": "10-K",
-    "section": "Risk factors",
-    "filed": "2026-02-24",
-    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
-   },
-   "F8": {
-    "text": "MRK 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Summary Risk Factors > Risk Factors > Risks Related to the Company’s Business] expects these patents to be the subject of litigation and, thus, biosimilar competition could begin in December 2028 when the primary compound patent expires. The Company also expects to lose market exclusivity in Europe for Keytruda in 2031 following compound patent expiration. There may, however, be attempts by one or more companies to challenge the patent or launch a biosimilar product despite the patent in some European jurisdictions following the expiration of data exclusivity in Europe in July 2026.",
     "form": "10-K",
     "section": "Risk factors",
     "filed": "2026-02-24",
@@ -797,46 +741,39 @@
     "filed": "2026-02-24",
     "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
    },
-   "F13": {
-    "text": "MRK 10-Q MD&A (SEC filing, 2026-05-04)\n[Under: Certain Other Items > Research and Development Update > Analysis of Liquidity and Capital Resources] In April 2026, Merck entered into a delayed draw term loan credit agreement (Credit Agreement) pursuant to which the lenders have committed (subject to satisfaction of certain conditions set forth in the Credit Agreement) to provide Merck with financing under a 364-day term loan facility in an aggregate amount not to exceed $6.0 billion. Borrowings under the Credit Agreement will bear interest at an annual rate of the SOFR rate plus 0.50% from the date loans are borrowed (Funding Date) to the date that is 180 days from the Funding Date, and then the SOFR rate plus 0.75% thereafter. The Company has given required notice to the lenders of its intention to draw down the $6.0 billion of funds under the facility, which will be used to fund a portion of the approximately $6.7 billion cash consideration for the acquisition of Terns. The Company intends to use the proceeds from a long-term debt financing to repay borrowings under the Credit Agreement. Dividends paid to stockholders were $2.1 billion in both the first three months of 2026 and 2025. In November 2025, Merck’s Board of Directors declared a quarterly dividend of $0.85 per share on the Company’s outstanding common stock for the first quarter of 2026 that was paid in January 2026. In January 2026, Merck’s Board of Directors declared a quarterly dividend of $0.85 per share on the Company’s outstanding common stock for the second quarter of 2026 that was paid in April 2026.",
-    "form": "10-Q",
+   "F12": {
+    "text": "MRK 10-K MD&A (SEC filing, 2026-02-24)\n[Under: Acquired In-Process Research and Development > Capital Expenditures > Analysis of Liquidity and Capital Resources] Effective as of November 3, 2009, the Company executed a full and unconditional guarantee of the then existing debt of its subsidiary Merck Sharp & Dohme Corp. (MSD, now Merck Sharp & Dohme LLC) and MSD executed a full and unconditional guarantee of the then existing debt of the Company (excluding commercial paper), including for payments of principal and interest. These guarantees do not extend to debt issued subsequent to that date. In November 2025, Merck’s Board of Directors increased the quarterly dividend, declaring a quarterly dividend of $0.85 per share on the Company’s outstanding common stock for the first quarter of 2026 that was paid in January 2026. In January 2026, the Board of Directors declared a quarterly dividend of $0.85 per share on the Company’s outstanding common stock for the second quarter of 2026 payable in April 2026. In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. The treasury stock purchase authorization has no time limit and will be made over time in open-market transactions, block transactions on or off an exchange, or in privately negotiated transactions. In 2025, the Company purchased $5.1 billion (approximately 59 million shares) of its common stock for its treasury under this and a previously authorized share repurchase program. As of December 31, 2025, the Company’s remaining share repurchase authorization was $7.3 billion. The Company purchased $1.3 billion of its common stock during 2024 under an authorized share repurchase program.",
+    "form": "10-K",
     "section": "MD&A",
-    "filed": "2026-05-04",
-    "url": "https://www.sec.gov/Archives/edgar/data/310158/000162828026029802/mrk-20260331.htm"
-   },
-   "F14": {
-    "text": "MRK 10-Q MD&A (SEC filing, 2026-08-07)\n[Under: Certain Other Items > Research and Development Update > Analysis of Liquidity and Capital Resources] In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. The treasury stock purchase authorization has no time limit and will be made over time in open-market transactions, block transactions on or off an exchange, or in privately negotiated transactions. During the first six months of 2026, the Company purchased $1.6 billion (14 million shares) of its common stock for its treasury under this program. The Company expects to repurchase approximately $3.0 billion of treasury shares under this program during 2026. As of June 30, 2026, the Company’s remaining share repurchase authorization was $5.7 billion. The Company has a $6.0 billion credit facility that matures in May 2031. The facility provides backup liquidity for the Company’s commercial paper borrowing facility and is to be used for general corporate purposes. The Company has not drawn funding from this facility. Critical Accounting Estimates",
-    "form": "10-Q",
-    "section": "MD&A",
-    "filed": "2026-08-07",
-    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000212/mrk-20260630.htm"
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
    }
   },
   "web": {
    "W1": {
-    "title": "FDA Grants Priority Review for KEYTRUDA® (pembrolizumab) and KEYTRUDA QLEX™ (pembrolizumab and berahyaluronidase alfa-pmph), Each with Padcev® (enfortumab vedotin-ejfv), for Cisplatin-Eligible Patients with Muscle-Invasive Bladder Cancer - Merck.com",
-    "url": "https://www.merck.com/news/fda-grants-priority-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-with-padcev-enfortumab-vedotin-ejfv-for-cisplati",
-    "published": "Mon, 20 Apr 2026 00:00:00 GMT"
+    "title": "Merck Acquires Rapid Micro Biosystems for Pharma QC Automation • CHEManager is the market-leading medium for the management of the chemical and pharmaceutical industry",
+    "url": "https://chemanager-online.com/en/news/merck-acquires-rapid-micro-biosystems-for-pharma-qc-automation",
+    "published": "Tue, 17 Nov 2026 00:00:00 GMT"
    },
-   "W3": {
-    "title": "MRK.N - Q3 2026 Merck & Co Inc Earnings Call",
-    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/10/MRK-USQ_Transcript_2026-10-29.pdf",
-    "published": "Thu, 29 Oct 2026 19:00:00 GMT"
+   "W2": {
+    "title": "Merck",
+    "url": "https://tavily.com/knowledge/company/g9RNsH0WaL1k",
+    "published": "date unknown"
    },
-   "W4": {
-    "title": "For Merck, 2027 is ‘another year of investment’",
-    "url": "https://www.fiercepharma.com/pharma/merck-outlines-2027-another-year-investment-despite-recent-clinical-wins",
-    "published": "Thu, 29 Oct 2026 15:23:22 GMT"
+   "W5": {
+    "title": "Merck's Keytruda Drives its 2026 Revenue Surge: What's Ahead?",
+    "url": "https://finance.yahoo.com/healthcare/articles/mercks-keytruda-drives-2026-revenue-141800615.html",
+    "published": "Wed, 09 Dec 2026 14:18:00 GMT"
    },
-   "W11": {
-    "title": "Merck scores US, German wins over Halozyme in Keytruda Qlex patent fight | Fierce Pharma",
-    "url": "https://www.fiercepharma.com/pharma/merck-scores-us-german-wins-over-halozyme-keytruda-qlex-patent-fight",
-    "published": "Fri, 20 Nov 2026 19:07:30 GMT"
+   "W6": {
+    "title": "Merck and Moderna Will Present Results From Landmark Phase 3 INTerpath-001 Trial for Intismeran Autogene Plus KEYTRUDA® (pembrolizumab) at ESMO 2026 Presidential Symposium - Merck.com",
+    "url": "https://www.merck.com/news/merck-and-moderna-will-present-results-from-landmark-phase-3-interpath-001-trial-for-intismeran-autogene-plus-keytruda-pembrolizumab-at-esmo-2026-presidential-symposium",
+    "published": "Thu, 22 Oct 2026 00:00:00 GMT"
    },
-   "W12": {
-    "title": "Halozyme Therapeutics, Inc. - Halozyme Wins Injunction Stopping Manufacture and Sale of Merck's Keytruda SC in Multiple European Markets",
-    "url": "https://ir.halozyme.com/news/news-details/2026/Halozyme-Wins-Injunction-Stopping-Manufacture-and-Sale-of-Mercks-Keytruda-SC-in-Multiple-European-Markets/default.aspx",
-    "published": "Wed, 07 Oct 2026 07:30:00 GMT"
+   "W7": {
+    "title": "Keytruda biosimilars are coming — but they face an uphill battle | BioPharma Dive",
+    "url": "https://www.biopharmadive.com/news/keytruda-biosimilars-fda-pbm-market-share-drug/873424",
+    "published": "Mon, 02 Nov 2026 09:34:00 GMT"
    }
   }
  },
@@ -848,7 +785,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.33,
+   "seconds": 0.34,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -858,44 +795,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 21.65,
+   "seconds": 10.31,
    "tool_calls": 4,
-   "input_tokens": 19814,
-   "output_tokens": 4711
+   "input_tokens": 20053,
+   "output_tokens": 3283
   },
   {
    "step": "researcher",
-   "seconds": 28.14,
+   "seconds": 30.67,
    "tool_calls": 5,
-   "input_tokens": 15612,
-   "output_tokens": 1166
+   "input_tokens": 14900,
+   "output_tokens": 928
   },
   {
    "step": "check",
-   "seconds": 0.01,
-   "claims_kept": 14,
-   "claims_rejected": 6
+   "seconds": 0.0,
+   "claims_kept": 13,
+   "claims_rejected": 4
   },
   {
    "step": "bear",
-   "seconds": 1.58,
-   "input_tokens": 2584,
-   "output_tokens": 1074
+   "seconds": 1.43,
+   "input_tokens": 2382,
+   "output_tokens": 954
   },
   {
    "step": "bull",
-   "seconds": 2.1,
-   "input_tokens": 2584,
-   "output_tokens": 1005
+   "seconds": 2.25,
+   "input_tokens": 2382,
+   "output_tokens": 1399
   },
   {
    "step": "judge",
-   "seconds": 1.63,
-   "points_kept": 9,
+   "seconds": 1.94,
+   "points_kept": 10,
    "points_rejected": 0,
    "verdict_problems": 0,
-   "input_tokens": 3414,
-   "output_tokens": 768
+   "input_tokens": 3200,
+   "output_tokens": 1009
   }
  ]
 }

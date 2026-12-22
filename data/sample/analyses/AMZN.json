@@ -1,7 +1,7 @@
 {
  "ticker": "AMZN",
  "company": "Amazon",
- "finished_at": "2026-12-22T16:28:00+00:00",
+ "finished_at": "2026-12-22T17:14:52+00:00",
  "models": {
   "large": "openai/gpt-oss-120b"
  },
@@ -17,37 +17,40 @@
  "verdict": {
   "rating": "wait",
   "quality": "good",
-  "summary": "Amazon has a durable moat, strong ROE, low debt and solid cash flow, but its current price is far above intrinsic value, yielding a –85.7% margin of safety and a 0.8% owner‑earnings yield. These valuation gaps make the stock unattractive at today’s price, so a Buffett‑style investor should wait for a better entry point.",
+  "summary": "Amazon has a wide moat and strong financial metrics, but its current market price is far above intrinsic value, giving a large negative margin of safety and a very low owner‑earnings yield. While the balance sheet is solid, the overvaluation and modest cash generation make it unsuitable at today’s price for a long‑term Buffett‑style hold. Therefore the recommendation is to wait for a better entry point.",
   "reasons": [
    {
-    "argument": "Amazon delivers strong profitability and financial strength, with a 10‑year average ROE of 19.4%, seven years ≥15% ROE, a 31.0% return on retained earnings, low debt (0.2× equity) and ample interest coverage.",
+    "argument": "Amazon’s diversified ecosystem creates a durable moat, reflected in high 10‑year average ROE of 19.4% and strong revenue and net‑income growth.",
     "sources": [
+     "F1",
+     "F5",
      "M1",
      "M3",
-     "M7",
+     "M5",
+     "M10",
+     "M7"
+    ]
+   },
+   {
+    "argument": "The company’s balance sheet is strong, with debt‑to‑equity of 0.2×, debt repayable in 2.8 years of owner earnings, and interest coverage of 35.2×.",
+    "sources": [
      "M16",
+     "M15",
      "M17"
     ]
    },
    {
-    "argument": "The company possesses a wide, durable moat built on the Prime subscription ecosystem, the massive marketplace network effects, and AWS’s differentiated cloud platform protected by extensive IP.",
+    "argument": "The stock is dramatically overvalued: market value of $2,939.3 bn exceeds the base intrinsic value of $1,582.4 bn, giving a margin of safety of –85.7%, and the owner‑earnings yield is only 0.8% versus Buffett’s 10% benchmark.",
     "sources": [
-     "F1",
-     "F4",
-     "F13"
-    ]
-   },
-   {
-    "argument": "However, the stock trades at a very low owner‑earnings yield of 0.8% and high valuation multiples (37.8× P/E, 7.2× P/B), resulting in a –85.7% margin of safety, which makes the price unattractive today.",
-    "sources": [
+     "V3",
+     "V1",
+     "V4",
      "M18",
-     "M19",
-     "M20",
-     "V4"
+     "M19"
     ]
    }
   ],
-  "would_change_mind": "If the margin of safety turned positive, indicating the market price fell below intrinsic value, the rating would shift to buy."
+  "would_change_mind": "If the market price fell enough to produce a margin of safety of at least 25% (i.e., market value below intrinsic value), the rating would shift to buy."
  },
  "fundamentals": {
   "kind": "standard",
@@ -421,305 +424,334 @@
  "quality": {
   "business": [
    {
-    "text": "Amazon sells a vast assortment of consumer products and its own electronic devices through online and physical stores, and also creates media content.",
+    "text": "Amazon sells a vast assortment of consumer products through online and physical stores, emphasizing selection, low price, and convenience.",
     "source": "F1",
-    "quote": "We serve consumers through our online and physical stores ... we also manufacture and sell electronic devices, including Kindle, Fire tablet, Fire TV, Echo, Ring, Blink, and eero, and we develop and produce media content."
+    "quote": "We serve consumers through our online and physical stores and focus on selection, price, and convenience."
    },
    {
-    "text": "Revenue comes from product sales, third‑party seller fees, Prime subscriptions, advertising, and Amazon Web Services cloud services.",
+    "text": "It generates revenue from third‑party sellers by charging fixed fees, percentages of sales, per‑unit activity fees, and interest.",
+    "source": "F1",
+    "quote": "We earn fixed fees, a percentage of sales, per-unit activity fees, interest, or some combination thereof, for our seller programs."
+   },
+   {
+    "text": "Through Amazon Web Services, it provides on‑demand cloud computing, storage, AI/ML, and related technology services to developers and enterprises.",
     "source": "F5",
-    "quote": "We serve developers and enterprises ... through AWS ... Advertisers We provide advertising services ... Sellers ... we earn fixed fees, a percentage of sales, per‑unit activity fees, interest, or some combination thereof."
+    "quote": "We serve developers and enterprises of all sizes, including start-ups, government agencies, and academic institutions, through AWS, which offers a broad set of on-demand technology services, including compute, storage, database, analytics, artificial intelligence and machine learning, and other services."
    },
    {
-    "text": "Amazon Prime provides fast free shipping and access to streaming media, creating a recurring subscription revenue stream.",
-    "source": "F1",
-    "quote": "In addition, we offer subscription services such as Amazon Prime, a membership program that includes fast, free shipping on tens of millions of items, access to award‑winning movies and series, live sports, and other benefits."
+    "text": "Advertising services are sold to sellers, vendors, publishers, and content creators via sponsored ads, display, and video formats.",
+    "source": "F5",
+    "quote": "We provide advertising services to sellers, vendors, publishers, authors, and others, through programs such as sponsored ads, display, and video advertising."
    }
   ],
   "moat": "wide",
   "moat_claims": [
    {
-    "text": "Amazon’s scale and brand deliver unmatched selection, low prices, and fast fulfillment, which are hard for competitors to replicate.",
-    "source": "F4",
-    "quote": "competitive factors in our retail businesses include selection, price, and convenience, including fast and reliable fulfillment."
-   },
-   {
-    "text": "The marketplace platform creates network effects: sellers are drawn to Amazon’s huge buyer base, and buyers benefit from a deep assortment of sellers.",
+    "text": "Amazon’s marketplace creates strong network effects by enabling millions of sellers to reach a massive consumer base.",
     "source": "F1",
     "quote": "We offer programs that enable sellers to grow their businesses, sell their products in our stores, and fulfill orders using our services."
    },
    {
-    "text": "AWS’s differentiated cloud platform is protected by extensive intellectual‑property assets, reinforcing its competitive edge.",
-    "source": "F13",
-    "quote": "We regard our trademarks, service marks, copyrights, patents, domain names, trade secrets, proprietary technologies ... as critical to our success."
+    "text": "Its brand is globally recognized and associated with low prices, fast delivery, and a broad selection.",
+    "source": "F4",
+    "quote": "Some of our current and potential competitors have greater resources, longer histories, more customers, and greater brand recognition, particularly with our newly‑launched products and services."
    },
    {
-    "text": "Prime membership locks customers into Amazon by bundling free shipping with streaming and other benefits, raising switching costs.",
+    "text": "AWS benefits from economies of scale and a deep technology infrastructure that is difficult for rivals to replicate.",
+    "source": "F5",
+    "quote": "We serve developers and enterprises of all sizes... through AWS, which offers a broad set of on-demand technology services..."
+   },
+   {
+    "text": "The integrated ecosystem of Prime membership, devices, and fulfillment logistics reinforces customer lock‑in.",
     "source": "F1",
-    "quote": "In addition, we offer subscription services such as Amazon Prime ... fast, free shipping ... access to award‑winning movies and series."
+    "quote": "Customers access our offerings through our websites, mobile apps, Alexa, devices, streaming, and physically visiting our stores."
    }
   ],
   "management": [
    {
-    "text": "Amazon continuously invests in its fulfillment network and technology, including AI and new product development.",
-    "source": "F15",
-    "quote": "The increase in fulfillment costs ... is primarily due to increased sales and investments in our fulfillment network ... Technology and infrastructure costs include payroll ... research and development of new and existing products and services."
+    "text": "Amazon invests heavily in capital expenditures to expand technology infrastructure and fulfillment capacity.",
+    "source": "F21",
+    "quote": "Cash capital expenditures were $77.7 billion, and $128.3 billion in 2024 and 2025, which primarily reflect investments in technology infrastructure (the majority of which is to support AWS business growth) and in additional capacity to support our fulfillment network."
    },
    {
-    "text": "Guidance assumes no additional acquisitions, restructurings, or share repurchases during the forecast period.",
+    "text": "The company has committed billions to strategic AI investments, including convertible notes in Anthropic and equity in OpenAI.",
+    "source": "F22",
+    "quote": "We invested $28.7 billion in OpenAI’s Series C Preferred Stock for the six months ended June 30 2026, including $13.7 billion invested in Q2 2026."
+   },
+   {
+    "text": "Guidance assumes no additional acquisitions, restructurings, or legal settlements, indicating a disciplined capital allocation approach.",
     "source": "F14",
     "quote": "This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded."
    }
   ],
   "risks": [
    {
-    "text": "Reliance on a limited set of semiconductor suppliers could hinder AI and cloud product development.",
+    "text": "Reliance on a limited group of semiconductor suppliers creates supply‑chain vulnerability for AI and cloud products.",
     "source": "F7",
-    "quote": "We rely on a limited group of suppliers for semiconductor products ... Constraints on the availability of these products could adversely affect our ability to develop and operate artificial intelligence technologies."
+    "quote": "We rely on a limited group of suppliers for semiconductor products... Constraints on the availability of these products could adversely affect our ability to develop and operate artificial intelligence technologies, products, or services."
    },
    {
-    "text": "Ongoing regulatory investigations into competition and data privacy could result in substantial fines or operational changes.",
+    "text": "Ongoing regulatory investigations into competition and consumer‑protection practices could result in fines, operational changes, or increased compliance costs.",
     "source": "F9",
-    "quote": "We face a number of open investigations ... aspects of Amazon’s operation ... may result in substantial costs, expose us to ... penalties."
+    "quote": "We face a number of open investigations based on claims that aspects of our operations infringe competition‑related or consumer protection rules or regulations... Unfavorable regulations, laws, decisions, or interpretations... could cause us to incur substantial costs."
    },
    {
-    "text": "Geopolitical and regulatory risks in China and India could force Amazon to alter or cease operations in those markets.",
-    "source": "F8",
-    "quote": "Violations ... could result in fines ... Our Chinese and Indian businesses ... may be unable to continue to operate if ... regulatory ... changes."
-   },
-   {
-    "text": "Intense competition across retail, cloud, advertising and logistics could pressure margins and market share.",
+    "text": "Intense competition across retail, cloud, advertising, and logistics sectors may pressure pricing and require continual investment.",
     "source": "F10",
-    "quote": "Our businesses are rapidly evolving and intensely competitive ... competitors may secure better terms ... adopt more aggressive pricing."
+    "quote": "Our businesses are rapidly evolving and intensely competitive, and we have many competitors across geographies... They may secure better terms from vendors, adopt more aggressive pricing, and devote more resources to technology, infrastructure, fulfillment, and marketing."
+   },
+   {
+    "text": "Geopolitical and regulatory constraints in markets such as India and China could limit Amazon’s ability to operate or expand.",
+    "source": "F8",
+    "quote": "In India, the government restricts the ownership or control of Indian companies by foreign entities involved in online multi‑brand retail trading activities... could impact these structures and activities."
    }
   ],
   "predictability": "medium",
-  "summary": "Amazon operates a massive, multi‑segment business that sells consumer goods, runs a global marketplace, offers Prime subscriptions, and provides high‑margin cloud services through AWS. Its moat is wide, built on scale, brand strength, network effects, and protected IP, especially in the cloud and subscription arenas. Management is focused on expanding fulfillment capacity and technology while avoiding new acquisitions or share buybacks in the near term. However, the company faces notable risks from supplier concentration, regulatory scrutiny, international geopolitical challenges, and fierce competition, which make earnings ten years out somewhat uncertain."
+  "summary": "Amazon operates a diversified business that sells consumer goods, provides a massive third‑party marketplace, delivers cloud services via AWS, and monetizes advertising and Prime subscriptions. Its wide moat stems from strong network effects, a globally trusted brand, and scale advantages in logistics and cloud infrastructure. Management continues to allocate capital toward expanding fulfillment and technology capacity while making sizable strategic AI investments, though it does not currently pursue share buybacks or dividends. The primary long‑term risks are supplier concentration, regulatory scrutiny, fierce competition, and geopolitical constraints, which introduce uncertainty into future earnings."
  },
  "news": {
   "findings": [
    {
-    "text": "AWS remains the clear leader in cloud infrastructure with 28% global market share, but faces growing competition from Microsoft (21%) and Google (14%).",
+    "text": "AWS still leads the global cloud infrastructure market with a 28% share in Q1 2026, outpacing Azure and Google Cloud.",
     "source": "W1",
-    "quote": "AWS is the worldwide cloud market-share leader, currently owning 28 percent share of the global cloud infrastructure services market as of first-quarter 2026."
+    "quote": "According to estimates from Synergy Research Group, Amazon’s market share in the worldwide cloud infrastructure market amounted to 28 percent in the first quarter of 2026, ahead of Microsoft's Azure platform at 21 percent and Google Cloud at 14 percent."
    },
    {
-    "text": "The FTC and 22 state attorneys general sued Amazon in August 2026 alleging it secretly added a hidden surcharge to its search‑advertising auctions, potentially extracting over $20 billion from advertisers.",
-    "source": "W6",
-    "quote": "On August 31, 2026, the Federal Trade Commission and 22 state attorneys general sued Amazon ... The government alleges Amazon quietly stopped doing that, layered a hidden surcharge on top of the auction result, and charged winners with their own maximum bid."
+    "text": "The FTC and 22 state attorneys general sued Amazon in August 2026, alleging it secretly inflated prices in its online search advertising auctions.",
+    "source": "W5",
+    "quote": "On August 31, 2026, the Federal Trade Commission and 22 state attorneys general sued Amazon in the U.S. District Court for the Western District of Washington."
    },
    {
-    "text": "Amazon continues to fund the FTC’s 2025 Prime‑enrollment settlement, having paid more than $845 million in redress by September 2026 and expanding the payment cap to $200 per consumer.",
-    "source": "W7",
-    "quote": "As of September 2026, Amazon has issued more than $845 million in redress payments to consumers."
+    "text": "Amazon agreed to acquire AI startup Decart for about $7.5 billion, adding its technology and talent to strengthen AWS generative‑AI capabilities.",
+    "source": "W11",
+    "quote": "Amazon is scooping up much of the technology and talent behind artificial intelligence startup Decart, marking the latest reverse acquihire deal by a major tech company."
    },
    {
-    "text": "Amazon announced a $11.6 billion acquisition of Globalstar in April 2026, signaling a major push into satellite communications and supporting its upcoming Leo broadband service.",
-    "source": "W8",
+    "text": "Amazon lifted its 2026 capital‑expenditure outlook to $200 billion, more than double its prior operating income, to fund AI chips and data‑center expansion.",
+    "source": "W19",
+    "quote": "For 2026, Amazon raised its capital expenditure forecast to $200 billion."
+   },
+   {
+    "text": "In April 2026 Amazon completed an $11.6 billion acquisition of Globalstar, expanding its satellite communications and low‑Earth‑orbit capabilities.",
+    "source": "W13",
     "quote": "Globalstar, Inc. (2026-04-01): 11.60B USD"
    },
    {
-    "text": "Management disclosed a $200 billion capital‑expenditure plan for 2026, including a $15 billion annualized run‑rate for its AI‑focused cloud business, underscoring heavy investment in infrastructure and AI services.",
-    "source": "W11",
-    "quote": "For Amazon, investors' biggest worry right now is its plan to shell out $200 billion in capital expenditures this year ... Jassy disclosed that its AI cloud business had a $15 billion annualized run rate in the first quarter of 2026."
-   },
-   {
-    "text": "Amazon is cutting roughly 16,000 jobs worldwide in early 2026 as part of a cost‑reduction drive while still hiring in strategic AI and logistics areas.",
-    "source": "W14",
-    "quote": "The reductions we are implementing today will impact approximately 16,000 roles across Amazon."
+    "text": "Andy Jassy’s succession is being handled as a multi‑year, internally coordinated transition, indicating leadership stability.",
+    "source": "W18",
+    "quote": "He described Amazon's succession as a carefully coordinated process planned over several years, unlike Nvidia's sudden leadership upheaval."
    }
   ],
-  "summary": "In the past year Amazon has reinforced its dominance in cloud computing but faces tighter competition and a major antitrust lawsuit over its ad‑auction practices. Heavy spending on AI, satellite broadband (via the Globalstar deal), and a $200 billion capex plan signals long‑term growth ambitions, while ongoing FTC settlements and a 16,000‑person workforce reduction highlight regulatory and cost pressures that could affect profitability over the next decade."
+  "summary": "Over the past year Amazon has kept AWS as the clear cloud leader, faced a major antitrust lawsuit over its ad auction practices, and accelerated its AI push with a $7.5 billion Decart acquisition and a $200 billion cap‑ex plan. It also expanded into satellite communications by buying Globalstar and continues a stable leadership transition plan under Andy Jassy, all of which shape its competitive position for the next decade."
  },
  "claims": {
   "kept": [
    {
-    "text": "Amazon Prime provides fast free shipping and access to streaming media, creating a recurring subscription revenue stream.",
+    "text": "Amazon sells a vast assortment of consumer products through online and physical stores, emphasizing selection, low price, and convenience.",
     "source": "F1",
-    "quote": "In addition, we offer subscription services such as Amazon Prime, a membership program that includes fast, free shipping on tens of millions of items, access to award‑winning movies and series, live sports, and other benefits."
+    "quote": "We serve consumers through our online and physical stores and focus on selection, price, and convenience."
    },
    {
-    "text": "Amazon’s scale and brand deliver unmatched selection, low prices, and fast fulfillment, which are hard for competitors to replicate.",
-    "source": "F4",
-    "quote": "competitive factors in our retail businesses include selection, price, and convenience, including fast and reliable fulfillment."
+    "text": "It generates revenue from third‑party sellers by charging fixed fees, percentages of sales, per‑unit activity fees, and interest.",
+    "source": "F1",
+    "quote": "We earn fixed fees, a percentage of sales, per-unit activity fees, interest, or some combination thereof, for our seller programs."
    },
    {
-    "text": "The marketplace platform creates network effects: sellers are drawn to Amazon’s huge buyer base, and buyers benefit from a deep assortment of sellers.",
+    "text": "Through Amazon Web Services, it provides on‑demand cloud computing, storage, AI/ML, and related technology services to developers and enterprises.",
+    "source": "F5",
+    "quote": "We serve developers and enterprises of all sizes, including start-ups, government agencies, and academic institutions, through AWS, which offers a broad set of on-demand technology services, including compute, storage, database, analytics, artificial intelligence and machine learning, and other services."
+   },
+   {
+    "text": "Advertising services are sold to sellers, vendors, publishers, and content creators via sponsored ads, display, and video formats.",
+    "source": "F5",
+    "quote": "We provide advertising services to sellers, vendors, publishers, authors, and others, through programs such as sponsored ads, display, and video advertising."
+   },
+   {
+    "text": "Amazon’s marketplace creates strong network effects by enabling millions of sellers to reach a massive consumer base.",
     "source": "F1",
     "quote": "We offer programs that enable sellers to grow their businesses, sell their products in our stores, and fulfill orders using our services."
    },
    {
-    "text": "AWS’s differentiated cloud platform is protected by extensive intellectual‑property assets, reinforcing its competitive edge.",
-    "source": "F13",
-    "quote": "Intellectual Property We regard our trademarks, service marks, copyrights, patents, domain names, trade dress, trade secrets, proprietary technologies, and similar intellectual property as critical to our success, and we rely on trademark, copyright, and patent law, trade-secret protection, and confidentiality and/or license agreements with our employees, customers, partners, and others to protect our proprietary rights."
+    "text": "AWS benefits from economies of scale and a deep technology infrastructure that is difficult for rivals to replicate.",
+    "source": "F5",
+    "quote": "We serve developers and enterprises of all sizes... through AWS, which offers a broad set of on-demand technology services..."
    },
    {
-    "text": "Prime membership locks customers into Amazon by bundling free shipping with streaming and other benefits, raising switching costs.",
+    "text": "The integrated ecosystem of Prime membership, devices, and fulfillment logistics reinforces customer lock‑in.",
     "source": "F1",
-    "quote": "In addition, we offer subscription services such as Amazon Prime, a membership program that includes fast, free shipping on tens of millions of items, access to award-winning movies and series, live sports, and other benefits."
+    "quote": "Customers access our offerings through our websites, mobile apps, Alexa, devices, streaming, and physically visiting our stores."
    },
    {
-    "text": "Guidance assumes no additional acquisitions, restructurings, or share repurchases during the forecast period.",
+    "text": "Amazon invests heavily in capital expenditures to expand technology infrastructure and fulfillment capacity.",
+    "source": "F21",
+    "quote": "Cash capital expenditures were $77.7 billion, and $128.3 billion in 2024 and 2025, which primarily reflect investments in technology infrastructure (the majority of which is to support AWS business growth) and in additional capacity to support our fulfillment network."
+   },
+   {
+    "text": "The company has committed billions to strategic AI investments, including convertible notes in Anthropic and equity in OpenAI.",
+    "source": "F22",
+    "quote": "We invested $28.7 billion in OpenAI’s Series C Preferred Stock for the six months ended June 30, 2026, including $13.7 billion invested in Q2 2026."
+   },
+   {
+    "text": "Guidance assumes no additional acquisitions, restructurings, or legal settlements, indicating a disciplined capital allocation approach.",
     "source": "F14",
     "quote": "This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded."
+   },
+   {
+    "text": "Reliance on a limited group of semiconductor suppliers creates supply‑chain vulnerability for AI and cloud products.",
+    "source": "F7",
+    "quote": "We rely on a limited group of suppliers for semiconductor products... Constraints on the availability of these products could adversely affect our ability to develop and operate artificial intelligence technologies, products, or services."
+   },
+   {
+    "text": "Ongoing regulatory investigations into competition and consumer‑protection practices could result in fines, operational changes, or increased compliance costs.",
+    "source": "F9",
+    "quote": "We face a number of open investigations based on claims that aspects of our operations infringe competition‑related or consumer protection rules or regulations... Unfavorable regulations, laws, decisions, or interpretations... could cause us to incur substantial costs."
+   },
+   {
+    "text": "Intense competition across retail, cloud, advertising, and logistics sectors may pressure pricing and require continual investment.",
+    "source": "F10",
+    "quote": "Our businesses are rapidly evolving and intensely competitive, and we have many competitors across geographies... They may secure better terms from vendors, adopt more aggressive pricing, and devote more resources to technology, infrastructure, fulfillment, and marketing."
+   },
+   {
+    "text": "Geopolitical and regulatory constraints in markets such as India and China could limit Amazon’s ability to operate or expand.",
+    "source": "F8",
+    "quote": "In India, the government restricts the ownership or control of Indian companies by foreign entities involved in online multi‑brand retail trading activities... could impact these structures and activities."
+   },
+   {
+    "text": "The FTC and 22 state attorneys general sued Amazon in August 2026, alleging it secretly inflated prices in its online search advertising auctions.",
+    "source": "W5",
+    "quote": "On August 31, 2026, the Federal Trade Commission and 22 state attorneys general sued Amazon in the U.S. District Court for the Western District of Washington."
+   },
+   {
+    "text": "Amazon lifted its 2026 capital‑expenditure outlook to $200 billion, more than double its prior operating income, to fund AI chips and data‑center expansion.",
+    "source": "W19",
+    "quote": "For 2026, Amazon raised its capital expenditure forecast to $200 billion."
+   },
+   {
+    "text": "Andy Jassy’s succession is being handled as a multi‑year, internally coordinated transition, indicating leadership stability.",
+    "source": "W18",
+    "quote": "He described Amazon's succession as a carefully coordinated process planned over several years, unlike Nvidia's sudden leadership upheaval."
    }
   ],
   "rejected": [
    {
-    "text": "Amazon sells a vast assortment of consumer products and its own electronic devices through online and physical stores, and also creates media content.",
-    "source": "F1",
-    "quote": "We serve consumers through our online and physical stores ... we also manufacture and sell electronic devices, including Kindle, Fire tablet, Fire TV, Echo, Ring, Blink, and eero, and we develop and produce media content.",
+    "text": "Its brand is globally recognized and associated with low prices, fast delivery, and a broad selection.",
+    "source": "F4",
+    "quote": "Some of our current and potential competitors have greater resources, longer histories, more customers, and greater brand recognition, particularly with our newly‑launched products and services.",
     "problem": "the quote is not in the passage"
    },
    {
-    "text": "Revenue comes from product sales, third‑party seller fees, Prime subscriptions, advertising, and Amazon Web Services cloud services.",
-    "source": "F5",
-    "quote": "We serve developers and enterprises ... through AWS ... Advertisers We provide advertising services ... Sellers ... we earn fixed fees, a percentage of sales, per‑unit activity fees, interest, or some combination thereof.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Amazon continuously invests in its fulfillment network and technology, including AI and new product development.",
-    "source": "F15",
-    "quote": "The increase in fulfillment costs ... is primarily due to increased sales and investments in our fulfillment network ... Technology and infrastructure costs include payroll ... research and development of new and existing products and services.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Reliance on a limited set of semiconductor suppliers could hinder AI and cloud product development.",
-    "source": "F7",
-    "quote": "We rely on a limited group of suppliers for semiconductor products ... Constraints on the availability of these products could adversely affect our ability to develop and operate artificial intelligence technologies.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Ongoing regulatory investigations into competition and data privacy could result in substantial fines or operational changes.",
-    "source": "F9",
-    "quote": "We face a number of open investigations ... aspects of Amazon’s operation ... may result in substantial costs, expose us to ... penalties.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Geopolitical and regulatory risks in China and India could force Amazon to alter or cease operations in those markets.",
-    "source": "F8",
-    "quote": "Violations ... could result in fines ... Our Chinese and Indian businesses ... may be unable to continue to operate if ... regulatory ... changes.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Intense competition across retail, cloud, advertising and logistics could pressure margins and market share.",
-    "source": "F10",
-    "quote": "Our businesses are rapidly evolving and intensely competitive ... competitors may secure better terms ... adopt more aggressive pricing.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "AWS remains the clear leader in cloud infrastructure with 28% global market share, but faces growing competition from Microsoft (21%) and Google (14%).",
+    "text": "AWS still leads the global cloud infrastructure market with a 28% share in Q1 2026, outpacing Azure and Google Cloud.",
     "source": "W1",
-    "quote": "AWS is the worldwide cloud market-share leader, currently owning 28 percent share of the global cloud infrastructure services market as of first-quarter 2026.",
-    "problem": "numbers not in the source: 14, 21"
+    "quote": "According to estimates from Synergy Research Group, Amazon’s market share in the worldwide cloud infrastructure market amounted to 28 percent in the first quarter of 2026, ahead of Microsoft's Azure platform at 21 percent and Google Cloud at 14 percent.",
+    "problem": "numbers not in the source: 1"
    },
    {
-    "text": "The FTC and 22 state attorneys general sued Amazon in August 2026 alleging it secretly added a hidden surcharge to its search‑advertising auctions, potentially extracting over $20 billion from advertisers.",
-    "source": "W6",
-    "quote": "On August 31, 2026, the Federal Trade Commission and 22 state attorneys general sued Amazon ... The government alleges Amazon quietly stopped doing that, layered a hidden surcharge on top of the auction result, and charged winners with their own maximum bid.",
-    "problem": "the quote is not in the passage"
+    "text": "Amazon agreed to acquire AI startup Decart for about $7.5 billion, adding its technology and talent to strengthen AWS generative‑AI capabilities.",
+    "source": "W11",
+    "quote": "Amazon is scooping up much of the technology and talent behind artificial intelligence startup Decart, marking the latest reverse acquihire deal by a major tech company.",
+    "problem": "numbers not in the source: 7.5"
    },
    {
-    "text": "Amazon continues to fund the FTC’s 2025 Prime‑enrollment settlement, having paid more than $845 million in redress by September 2026 and expanding the payment cap to $200 per consumer.",
-    "source": "W7",
-    "quote": "As of September 2026, Amazon has issued more than $845 million in redress payments to consumers.",
-    "problem": "numbers not in the source: 200, 2025"
-   },
-   {
-    "text": "Amazon announced a $11.6 billion acquisition of Globalstar in April 2026, signaling a major push into satellite communications and supporting its upcoming Leo broadband service.",
-    "source": "W8",
+    "text": "In April 2026 Amazon completed an $11.6 billion acquisition of Globalstar, expanding its satellite communications and low‑Earth‑orbit capabilities.",
+    "source": "W13",
     "quote": "Globalstar, Inc. (2026-04-01): 11.60B USD",
     "problem": "numbers not in the source: 11.6"
-   },
-   {
-    "text": "Management disclosed a $200 billion capital‑expenditure plan for 2026, including a $15 billion annualized run‑rate for its AI‑focused cloud business, underscoring heavy investment in infrastructure and AI services.",
-    "source": "W11",
-    "quote": "For Amazon, investors' biggest worry right now is its plan to shell out $200 billion in capital expenditures this year ... Jassy disclosed that its AI cloud business had a $15 billion annualized run rate in the first quarter of 2026.",
-    "problem": "the quote is not in the passage"
-   },
-   {
-    "text": "Amazon is cutting roughly 16,000 jobs worldwide in early 2026 as part of a cost‑reduction drive while still hiring in strategic AI and logistics areas.",
-    "source": "W14",
-    "quote": "The reductions we are implementing today will impact approximately 16,000 roles across Amazon.",
-    "problem": "numbers not in the source: 2026"
    }
   ]
  },
  "bull": [
   {
-   "argument": "Amazon delivers a high quality business with an average 10‑year return on equity of 19.4%, seven of the last ten years posting ROE of 15% or more, and a return on retained earnings of 31.0%, while its debt load is modest at 0.2× equity and only 2.8 years of owner earnings needed to repay debt, supported by an interest coverage of 35.2×.",
+   "argument": "Amazon’s wide moat stems from powerful network effects across its consumer marketplace, Prime ecosystem, and AWS cloud platform, creating a self‑reinforcing cycle that is hard for competitors to replicate.",
+   "sources": [
+    "F1",
+    "F5"
+   ]
+  },
+  {
+   "argument": "Over the past decade Amazon has delivered superior financial returns: 10‑year average ROE of 19.4% (M1), 7 of 10 years with ROE ≥ 15% (M3), net income growth of 40.5% (M5) and revenue growth of 20.3% (M10), while each retained dollar has earned 31.0% (M7).",
    "sources": [
     "M1",
     "M3",
-    "M7",
-    "M15",
-    "M16",
-    "M17"
-   ]
-  },
-  {
-   "argument": "The company’s growth engine is strong: net income has risen at a 40.5% annual rate, revenue has grown 20.3% per year, owner earnings have increased 11.4% annually, and capex exceeds depreciation by a factor of 2.0×, indicating aggressive reinvestment in future capacity.",
-   "sources": [
     "M5",
     "M10",
+    "M7"
+   ]
+  },
+  {
+   "argument": "The balance sheet is ultra‑strong – debt‑to‑equity is only 0.2× (M16), debt can be repaid in 2.8 years of owner earnings (M15), interest coverage stands at 35.2× (M17), and owner earnings are growing at 11.4% annually (M14) with $7.7 bn generated in the latest year (M11).",
+   "sources": [
+    "M16",
+    "M15",
+    "M17",
     "M14",
-    "M12"
+    "M11"
    ]
   },
   {
-   "argument": "Amazon’s moat is wide and durable, anchored by the Prime subscription that locks customers with free shipping and streaming benefits, a massive marketplace that creates network effects for sellers and buyers, and AWS’s differentiated cloud platform protected by extensive intellectual‑property assets.",
+   "argument": "Management is aggressively reinvesting cash to lock in future growth: 2026 capex outlook lifted to $200 bn to fund AI chips and data‑center expansion (W19), $28.7 bn invested in OpenAI (F22), and a multi‑year, internally coordinated CEO succession plan ensures leadership stability (W18), all while adhering to a disciplined no‑acquisition policy (F14).",
    "sources": [
-    "F1",
-    "F4",
-    "F13"
-   ]
-  },
-  {
-   "argument": "Management is disciplined, focusing on organic expansion of fulfillment and technology without relying on acquisitions or share repurchases, which preserves cash flow for growth initiatives and reduces execution risk.",
-   "sources": [
+    "W19",
+    "F22",
+    "W18",
     "F14"
    ]
   }
  ],
  "bear": [
   {
-   "argument": "Owner‑earnings yield is only 0.8%, well below Warren Buffett’s 10% benchmark, indicating the stock generates very little cash return relative to its price.",
+   "argument": "Amazon’s current market price vastly exceeds its intrinsic value, giving a massive negative margin of safety and indicating the stock is dramatically over‑priced.",
    "sources": [
-    "M18"
+    "V3",
+    "V1",
+    "V4",
+    "V5"
    ]
   },
   {
-   "argument": "Share dilution (share count up 1.3% per year) and earnings volatility—one year of net loss, a lowest ROE of –1.9%, and only 8 of the last 10 years with positive owner earnings—show inconsistent profitability.",
+   "argument": "The owner‑earnings yield of only 0.8% is far below Buffett’s 10% benchmark, while the price‑to‑earnings multiple of 37.8× shows investors are paying an extreme premium for modest cash generation.",
    "sources": [
-    "M2",
-    "M4",
-    "M6",
-    "M13"
-   ]
-  },
-  {
-   "argument": "Valuation multiples are stretched: price‑to‑earnings is 37.8× and price‑to‑book is 7.2×, suggesting the market expects growth that may be unrealistic.",
-   "sources": [
+    "M18",
     "M19",
     "M20"
    ]
   },
   {
-   "argument": "The company’s moat faces pressure from intense competition and regulatory scrutiny, which could erode its long‑term advantage.",
+   "argument": "Share dilution of 1.3% per year and only eight years of positive owner earnings (with one net‑loss year) erode shareholder value and fail the buy‑back discipline expected of a Buffett‑style investment.",
    "sources": [
-    "F4"
+    "M6",
+    "M13",
+    "M4"
+   ]
+  },
+  {
+   "argument": "Regulatory scrutiny—including the 2026 FTC antitrust lawsuit—combined with supplier concentration in semiconductors and fierce competition across retail, cloud, and advertising, threatens the durability of Amazon’s moat.",
+   "sources": [
+    "F7",
+    "F9",
+    "F10",
+    "W5"
+   ]
+  },
+  {
+   "argument": "The company’s capital‑intensive growth plan—$200 billion capex forecast and a 2.0× capex‑over‑depreciation ratio—may strain cash flow, especially given owner earnings of only $7.7 billion, limiting financial flexibility.",
+   "sources": [
+    "M11",
+    "M12",
+    "W19",
+    "F21"
    ]
   }
  ],
  "rejected_points": [
   {
-   "side": "bear",
-   "argument": "The market price of $2,939.3 billion far exceeds the intrinsic value of $1,582.4 billion, yielding a margin of safety of –85.7% (base) and –586.8% (prudent), which fails the minimum 25% safety rule.",
+   "side": "bull",
+   "argument": "Although the discounted‑owner‑earnings model shows a market premium (V4 –85.7% margin of safety), the intrinsic base value of $1,582.4 bn (V1) likely understates Amazon’s growth potential and cash‑flow generation, making the current price of $2,939.3 bn (V3) a reasonable premium for a business that can sustain 20%+ revenue growth and high ROE.",
    "sources": [
-    "V4",
-    "V5"
+    "V1",
+    "V3",
+    "V4"
    ],
-   "problem": "numbers not in the cited facts: 1582.4, 2939.3"
+   "problem": "numbers not in the cited facts: 20"
   }
  ],
  "sources": {
@@ -773,13 +805,6 @@
     "filed": "2026-02-05",
     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
    },
-   "F13": {
-    "text": "AMZN 10-K Business (SEC filing, 2026-02-05)\n[Under: Content Creators > Advertisers > Competition] Intellectual Property We regard our trademarks, service marks, copyrights, patents, domain names, trade dress, trade secrets, proprietary technologies, and similar intellectual property as critical to our success, and we rely on trademark, copyright, and patent law, trade-secret protection, and confidentiality and/or license agreements with our employees, customers, partners, and others to protect our proprietary rights. We have registered, or applied for the registration of, a number of U.S. and international domain names, trademarks, service marks, and copyrights. Additionally, we have filed U.S. and international patent applications covering certain of our proprietary technology. Seasonality Our business is affected by seasonality, which historically has resulted in higher sales volume during our fourth quarter, which ends December 31. Human Capital Our employees are critical to our mission of being Earth’s most customer-centric company. As of December 31, 2025, we employed approximately 1,576,000 full-time and part-time employees. Additionally, we use independent contractors and temporary personnel to supplement our workforce. Competition for qualified personnel is intense, particularly for software engineers, computer scientists, and other technical staff (including for artificial intelligence and machine learning technologies), and constrained labor markets have increased competition for personnel across other parts of our business.",
-    "form": "10-K",
-    "section": "Business",
-    "filed": "2026-02-05",
-    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
-   },
    "F14": {
     "text": "AMZN 10-K MD&A (SEC filing, 2026-02-05)\n[Under: Free Cash Flow > Effect of Foreign Exchange Rates > Guidance] First Quarter 2026 Guidance •Net sales are expected to be between $173.5 billion and $178.5 billion, or to grow between 11% and 15% compared with first quarter 2025. This guidance anticipates a favorable impact of approximately 180 basis points from foreign exchange rates. •Operating income is expected to be between $16.5 billion and $21.5 billion, compared with $18.4 billion in first quarter 2025. This guidance includes approximately $1 billion of higher year-over-year Amazon Leo costs as we scale in 2026, as well as investment in quick commerce and even sharper prices in our international stores business. •This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.",
     "form": "10-K",
@@ -787,8 +812,15 @@
     "filed": "2026-02-05",
     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
    },
-   "F15": {
-    "text": "AMZN 10-Q MD&A (SEC filing, 2026-07-30)\n[Under: Operating Expenses > Cost of Sales > Fulfillment] The increase in fulfillment costs in Q2 2026 and for the six months ended June 30, 2026, compared to the comparable prior year periods, is primarily due to increased sales and investments in our fulfillment network, partially offset by operational efficiencies. Changes in foreign exchange rates did not significantly impact fulfillment costs for Q2 2026, but increased fulfillment costs by $523 million for the six months ended June 30, 2026. We seek to expand our fulfillment network to accommodate a greater selection and in-stock inventory levels and to meet anticipated shipment volumes from sales of our own products as well as sales by third parties for which we provide the fulfillment services. We regularly evaluate our facility requirements. Technology and Infrastructure Technology and infrastructure costs include payroll and related expenses for employees involved in the research and development of new and existing products and services, development, design, and maintenance of our stores, curation and display of products and services made available in our online stores, and infrastructure costs. Infrastructure costs include servers, networking equipment, and data center related depreciation and amortization, rent, utilities, and other expenses necessary to support AWS and other Amazon businesses. Collectively, these costs reflect the investments we make in order to offer a wide variety of products and services to our customers, including expenditures related to initiatives to build and deploy innovative and efficient software and electronic devices and the development of a satellite network for global broadband service and autonomous vehicles for ride-hailing services.",
+   "F21": {
+    "text": "AMZN 10-K MD&A (SEC filing, 2026-02-05)\n[Under: Inventories > Income Taxes > Liquidity and Capital Resources] Cash provided by (used in) investing activities corresponds with cash capital expenditures, including leasehold improvements, incentives received from property and equipment vendors, proceeds from asset sales, cash outlays for acquisitions, investments in other companies and intellectual property rights, and purchases, sales, and maturities of marketable securities. Cash provided by (used in) investing activities was $(94.3) billion and $(142.5) billion in 2024 and 2025, with the variability caused primarily by purchases, sales, and maturities of marketable securities and cash capital expenditures. Cash capital expenditures were $77.7 billion, and $128.3 billion in 2024 and 2025, which primarily reflect investments in technology infrastructure (the majority of which is to support AWS business growth) and in additional capacity to support our fulfillment network, both of which we expect to increase in 2026. We made cash payments, net of acquired cash, related to acquisition and other investment activity of $7.1 billion and $3.8 billion in 2024 and 2025, which primarily reflect investments in convertible notes from Anthropic, PBC (“Anthropic”), including $2.7 billion we invested in 2025.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+   },
+   "F22": {
+    "text": "AMZN 10-Q MD&A (SEC filing, 2026-07-30)\n[Under: Inventories > Income Taxes > Liquidity and Capital Resources] Cash provided by (used in) investing activities corresponds with cash capital expenditures, including leasehold improvements, incentives received from property and equipment vendors, proceeds from asset sales, cash outlays for acquisitions, investments in other companies and intellectual property rights, and purchases, sales, and maturities of marketable securities. Cash provided by (used in) investing activities was $(39.4) billion and $(79.2) billion for Q2 2025 and Q2 2026, and $(69.2) billion and $(143.5) billion for the six months ended June 30, 2025 and 2026, with the variability caused primarily by purchases, sales, and maturities of marketable securities and cash capital expenditures. Cash capital expenditures were $31.4 billion and $53.1 billion during Q2 2025 and Q2 2026, and $55.6 billion and $96.3 billion for the six months ended June 30, 2025 and 2026, which primarily reflect investments in technology infrastructure (the majority of which is to support AWS business growth) and in additional capacity to support our fulfillment network, both of which we expect to increase in 2026. We made cash payments, net of acquired cash, related to acquisition and other investment activity of $1.7 billion and $24.4 billion during Q2 2025 and Q2 2026, and $1.7 billion and $39.8 billion for the six months ended June 30, 2025 and 2026. In Q2 2025, we invested $1.3 billion in convertible notes from Anthropic. We invested $28.7 billion in OpenAI’s Series C Preferred Stock for the six months ended June 30, 2026, including $13.7 billion invested in Q2 2026. Subsequent to June 30, 2026, we",
     "form": "10-Q",
     "section": "MD&A",
     "filed": "2026-07-30",
@@ -797,34 +829,34 @@
   },
   "web": {
    "W1": {
-    "title": "Top 10 AWS News Stories Of 2026 So Far: OpenAI, Layoffs And AI Innovation",
-    "url": "https://www.crn.com/news/cloud/2026/top-10-aws-news-stories-of-2026-openai-layoffs-and-ai-innovation",
-    "published": "Wed, 01 Jul 2026 00:00:00 GMT"
+    "title": "Chart: Big Three Hold Dominant Lead in Accelerating Cloud Market | Statista",
+    "url": "https://www.statista.com/chart/18819/worldwide-market-share-of-leading-cloud-infrastructure-service-providers",
+    "published": "Tue, 05 May 2026 00:00:00 GMT"
    },
-   "W6": {
+   "W5": {
     "title": "FTC and State AGs Sue Amazon Claiming Secretly Inflated Prices in Search Advertising Auctions — The Antitrust Attorney Blog — November 11, 2026",
     "url": "https://www.theantitrustattorney.com/ftc-and-state-ags-sue-amazon-claiming-secretly-inflated-prices-in-search-advertising-auctions",
     "published": "Thu, 12 Nov 2026 05:14:33 GMT"
    },
-   "W7": {
-    "title": "FTC Announces Additional Payments to Consumers Stemming from FTC’s Amazon Prime Settlement | Federal Trade Commission",
-    "url": "https://www.ftc.gov/news-events/news/press-releases/2026/09/ftc-announces-additional-payments-consumers-stemming-ftcs-amazon-prime-settlement",
-    "published": "Thu, 17 Sep 2026 14:25:28 GMT"
+   "W11": {
+    "title": "Amazon-Decart AI software deal",
+    "url": "https://www.cnbc.com/2026/11/23/amazon-decarts-ai-acquisition.html",
+    "published": "Mon, 23 Nov 2026 18:23:55 GMT"
    },
-   "W8": {
+   "W13": {
     "title": "Amazon",
     "url": "https://tavily.com/knowledge/company/K3Dv448R4Obk",
     "published": "date unknown"
    },
-   "W11": {
-    "title": "Andy Jassy makes it clear giving up on Amazon's stock would be an expensive mistake - CNBC",
-    "url": "https://www.cnbc.com/2026/04/09/andy-jassy-makes-it-clear-giving-up-on-amazons-stock-would-be-an-expensive-mistake.html",
-    "published": "Thu, 09 Apr 2026 17:21:47 GMT"
+   "W18": {
+    "title": "Jeff Bezos Warns Outsider CEO Replacing Jensen Huang Faces ‘Vanishingly Small Chance of Succeeding’ at Nvidia: ‘Too Complicated’",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jeff-bezos-warns-outsider-ceo-020318354.html",
+    "published": "Wed, 18 Nov 2026 02:03:18 GMT"
    },
-   "W14": {
-    "title": "Amazon to reduce global workforce by 16,000 roles - FashionUnited",
-    "url": "https://fashionunited.in/news/business/amazon-to-reduce-global-workforce-by-16-000-roles/2026012853004",
-    "published": "Wed, 28 Jan 2026 12:45:32 GMT"
+   "W19": {
+    "title": "Andy Jassy Just Said Something Big: Here's What It Means for Amazon's Stock | The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/05/12/andy-jassy-just-said-something-big-heres-what-it-m",
+    "published": "Tue, 12 May 2026 10:21:00 GMT"
    }
   }
  },
@@ -836,7 +868,7 @@
   },
   {
    "step": "fundamentals",
-   "seconds": 0.29,
+   "seconds": 0.33,
    "metrics": 20,
    "allowed": [
     "wait",
@@ -846,44 +878,44 @@
   },
   {
    "step": "analyst",
-   "seconds": 13.34,
-   "tool_calls": 7,
-   "input_tokens": 49725,
-   "output_tokens": 3981
+   "seconds": 14.76,
+   "tool_calls": 8,
+   "input_tokens": 66599,
+   "output_tokens": 4792
   },
   {
    "step": "researcher",
-   "seconds": 28.86,
-   "tool_calls": 4,
-   "input_tokens": 16298,
-   "output_tokens": 2734
+   "seconds": 30.73,
+   "tool_calls": 5,
+   "input_tokens": 22670,
+   "output_tokens": 2455
   },
   {
    "step": "check",
-   "seconds": 0.01,
-   "claims_kept": 6,
-   "claims_rejected": 13
+   "seconds": 0.0,
+   "claims_kept": 17,
+   "claims_rejected": 4
   },
   {
    "step": "bear",
-   "seconds": 1.87,
-   "input_tokens": 1746,
-   "output_tokens": 1158
+   "seconds": 1.94,
+   "input_tokens": 2468,
+   "output_tokens": 1123
   },
   {
    "step": "bull",
-   "seconds": 1.91,
-   "input_tokens": 1746,
-   "output_tokens": 964
+   "seconds": 2.86,
+   "input_tokens": 2468,
+   "output_tokens": 1896
   },
   {
    "step": "judge",
-   "seconds": 1.57,
-   "points_kept": 8,
+   "seconds": 1.64,
+   "points_kept": 9,
    "points_rejected": 1,
    "verdict_problems": 0,
-   "input_tokens": 2453,
-   "output_tokens": 1096
+   "input_tokens": 3337,
+   "output_tokens": 1137
   }
  ]
 }
