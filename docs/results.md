@@ -1,6 +1,6 @@
 # Results in detail
 
-Back to the [README](../README.md). Contents: [forecasts](#1-forecasts-phase-b-december-2026) · [retrieval](#2-retrieval-measured-on-its-own) · [reading earnings releases](#3-reading-earnings-releases-december-2026) · [limitations](#4-limitations)
+Back to the [README](../README.md). Contents: [forecasts](#1-forecasts-phase-b-december-2026) · [retrieval](#2-retrieval-measured-on-its-own) · [reading earnings releases](#3-reading-earnings-releases-december-2026) · [explaining earnings](#4-explaining-earnings-december-2026) · [limitations](#5-limitations)
 
 ## 1. Forecasts (phase B, December 2026)
 
@@ -65,7 +65,30 @@ Before spending LLM calls, each strategy is scored on the news it returns: NDCG@
 
 *Reproduce with `scripts/pipeline/download_earnings_sources.py` and `scripts/evaluation/eval_extraction.py --name v1` (~120 LLM calls, a few cents).*
 
-## 4. Limitations
+## 4. Explaining earnings (December 2026)
+
+**What it does.** For one earnings release, `gpt-oss-20b` writes up to three reasons for the change in revenue and in net income, each with a quote. Code checks that quotes and numbers exist in the source; `gpt-oss-120b` judges whether the claim matches it in period, scope and direction.
+
+**Protocol.** Prompts and rules were tuned on 5 companies, then frozen and committed before running on the other 15. The planned measure is a random sample of 50 claims; all 83 were added afterwards. A claim is correct if the source says or clearly implies it, for this quarter, in the right direction, naming the segment when it is about one.
+
+| 95% intervals in brackets | Sample of 50 (planned) | All 83 |
+|---|---|---|
+| Correct before the judge | 27/50, 54% (40–67) | 49/83, 59% (48–69) |
+| Wrong claims the judge rejects | 17/23, 74% (54–87) | 23/34, 68% (51–81) |
+| Correct claims the judge rejects | 4/27, 15% (6–32) | 10/49, 20% (11–34) |
+| **Correct after the judge** | **23/29, 79% (62–90)** | **39/50, 78% (65–87)** |
+
+**Reading it honestly**
+
+- **The labels are weak evidence.** The plan asked for hand labels. They were assigned instead by an AI that helped build the system and had already seen the judge's verdicts. The rule for keeping the judge required hand labels, so it has not been verified.
+- **The intervals are optimistic:** they treat claims as independent, but claims about the same company share sources and errors.
+- **Lower than on the tuning companies,** where 17 of the 18 accepted claims were correct.
+- **One error dominates:** about 20 of the 34 wrong claims explain the quarter with a sentence about the full year or nine months.
+- **Two companies end with no explanation** after the judge: Apple (rightly, all claims were about the year) and Berkshire Hathaway (three correct claims rejected).
+
+Next: a check of the period in code, then a new test on a different quarter.
+
+## 5. Limitations
 
 - **Few independent dates:** a year of full news history gives 7 non-overlapping 30-day windows; the 21-date run overlaps and is corrected, not independent.
 - **20 mega-caps only:** the most efficiently priced stocks; a ranking signal needs a wider universe to be measured precisely.
