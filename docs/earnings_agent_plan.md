@@ -1,7 +1,7 @@
 # Piano: scheda verificata dei risultati trimestrali
 
 Scritto il 2026-12-21, **prima** di scrivere codice. Le modifiche successive si
-annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; in corso la prova sulle 15 società mai viste (sezione 9).
+annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; fatta la prova sulle 15 società mai viste (risultato nella sezione 10).
 
 ## 1. Cosa fa
 
@@ -209,3 +209,34 @@ discutono tra loro, nuove società oltre alle 20.
 - **Il giudice si tiene** se trova almeno 6 errori su 10 e boccia al massimo 2 frasi buone su 10.
 - **Si riporta comunque:** frasi buone prima e dopo il giudice, con intervalli di confidenza;
   quante frasi sono state tolte; le schede rimaste senza spiegazione.
+
+## 10. Risultato sulle società mai viste (2026-12-22)
+
+83 frasi, tutte le 15 schede con almeno una spiegazione prima del giudice. Tra parentesi
+l'intervallo di confidenza al 95% (Wilson; tratta le frasi come indipendenti, quindi è ottimista).
+
+| | Campione di 50 (previsto) | Tutte le 83 (aggiunto dopo) |
+|---|---|---|
+| Frasi buone prima del giudice | 27/50, 54% (40-67) | 49/83, 59% (48-69) |
+| Errori trovati dal giudice | 17/23, 74% (54-87) | 23/34, 68% (51-81) |
+| Frasi buone bocciate | 4/27, 15% (6-32) | 10/49, 20% (11-34) |
+| **Frasi buone dopo il giudice** | **23/29, 79% (62-90)** | **39/50, 78% (65-87)** |
+
+**Scostamenti dal piano, da dichiarare sempre insieme ai numeri:**
+
+- Le etichette dovevano essere a mano, di Simone. Le ha date invece un'AI (Claude), che ha anche
+  aiutato a scrivere il sistema e **aveva già visto i giudizi del giudice**. Non sono cieche.
+- La regola per tenere il giudice chiedeva etichette a mano, quindi **non è verificata**. Con le
+  etichette dell'AI le soglie sono rispettate sul campione; su tutte le 83 le frasi buone bocciate
+  sono 20,4%, appena oltre il limite del 20%.
+
+**Cosa si è visto:**
+
+- Rispetto alle 5 società di messa a punto il risultato scende (dopo il giudice: 17/18 contro 39/50).
+- Circa 20 errori su 34 hanno la stessa causa: la fonte parla dell'anno o dei nove mesi, non del
+  trimestre (AAPL, JPM, PEP, V, META, UNH). Il giudice ne lascia passare 9.
+- Due società restano senza spiegazioni dopo il giudice: AAPL (giusto, erano tutte sull'anno)
+  e BRK-B (3 frasi buone bocciate).
+
+**Da qui in poi** queste 15 società non sono più "mai viste". Una modifica al sistema va
+provata su un trimestre diverso.
