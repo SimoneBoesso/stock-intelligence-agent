@@ -109,7 +109,7 @@ scripts/forward/          log forecasts, resolve them, report, backfill missed d
 scripts/evaluation/       evaluations on past dates
 scripts/tools/            demo, earnings brief, figures, sample data
 tests/                    point-in-time, features, labels, data pipeline, forward test, evaluation, data-quality checks
-dashboard/                Streamlit demo on the sample data
+dashboard/                Streamlit demo on the sample data: the briefs and the forecasts
 deploy/systemd/           daily forward-test timer
 docs/                     results, how it works, extraction protocol, figures
 data/sample/              small committed sample used by the demo

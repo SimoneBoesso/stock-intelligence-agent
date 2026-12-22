@@ -45,7 +45,9 @@ SEC filings ─► hybrid search ─► LLM writes the reasons, each with a quot
                                   └─► LLM judge checks period, scope and meaning
 ```
 
-The LLM reads and writes, code does the arithmetic. **Main error found, now checked in code:** explaining the quarter with a sentence about the full year. It caused about 20 of the 34 errors of the first test; in the second, one of the 7 that got through.
+[![The brief of Microsoft in the demo, with a source open](docs/figures/dashboard.png)](https://stock-intelligence-agent.streamlit.app)
+
+The LLM reads and writes, code does the arithmetic. The demo shows 20 briefs, with the rejected reasons and the known errors too. **Main error found, now checked in code:** explaining the quarter with a sentence about the full year. It caused about 20 of the 34 errors of the first test; in the second, one of the 7 that got through.
 
 ## The forecast
 
@@ -68,8 +70,6 @@ python scripts/tools/demo.py          # one forecast, step by step, on sample da
 streamlit run dashboard/app.py        # the dashboard
 pytest -q
 ```
-
-![Dashboard: one forecast explained](docs/figures/dashboard.png)
 
 ## Stack
 

@@ -26,9 +26,26 @@ def test_almost_every_cited_source_is_in_the_sample():
     assert sum(found) / len(found) > 0.95
 
 
-def test_app_runs_without_errors():
+def test_briefs_agree_with_the_reported_result():
+    claims = [c for b in data.load_briefs().values() for c in b["claims"]]
+    shown = [c for c in claims if c["accepted"]]
+    assert (len(claims), len(shown)) == (102, 56)  # docs/results.md, section 4
+    assert round(data.share_correct(claims), 2) == 0.74 and data.share_correct(shown) == 49 / 56
+    assert all(data.split_quote(c["source"]["text"], c["quote"].strip(" .;,"))[1] for c in shown)
+
+
+def test_brief_page_runs_for_every_company():
     testing = pytest.importorskip("streamlit.testing.v1")
     app = testing.AppTest.from_file(str(APP), default_timeout=60).run()
+    for ticker in data.load_briefs():
+        app.selectbox[0].set_value(ticker).run()
+        assert not app.exception, ticker
+
+
+def test_forecast_page_runs_without_errors():
+    testing = pytest.importorskip("streamlit.testing.v1")
+    app = testing.AppTest.from_file(str(APP), default_timeout=60).run()
+    app.switch_page("forecast_page.py").run()
     assert not app.exception
     for status in ("Open", "All"):
         app.selectbox[2].select(status).run()
