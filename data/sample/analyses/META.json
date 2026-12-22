@@ -1,0 +1,923 @@
+{
+ "ticker": "META",
+ "company": "Meta Platforms",
+ "finished_at": "2026-12-22T17:15:23+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety 12%, below the 25% required; 13 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Meta has a wide advertising moat, strong ROE and low leverage, but its current price offers only a 12% margin of safety and a low owner‑earnings yield, and earnings predictability is threatened by margin volatility and regulatory competition.",
+  "reasons": [
+   {
+    "argument": "The business enjoys a durable, wide moat built on massive user networks, multi‑app data, AI‑enhanced targeting and strong brand, delivering 10‑year average ROE of 25.9% and return on retained earnings of 16.6%.",
+    "sources": [
+     "M1",
+     "M2",
+     "M7",
+     "F3",
+     "F1",
+     "F4",
+     "F5"
+    ]
+   },
+   {
+    "argument": "Capital allocation is disciplined with large share‑repurchases, a dividend, low debt (0.3× equity) and strong interest coverage, providing shareholder upside and safety.",
+    "sources": [
+     "F12",
+     "F11",
+     "M16",
+     "M15",
+     "M17"
+    ]
+   },
+   {
+    "argument": "The stock’s valuation lacks a sufficient margin of safety (12%) and its owner‑earnings yield is only 2.6%, far below Buffett’s 10% benchmark, making the price too high for a buy.",
+    "sources": [
+     "V4",
+     "M18"
+    ]
+   },
+   {
+    "argument": "Earnings predictability is compromised by a 14.8‑point swing in operating margin, aggressive competition, and mounting regulatory and antitrust risks.",
+    "sources": [
+     "M9",
+     "F7",
+     "W1",
+     "W4",
+     "W5"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25%, the rating would move to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Services-Computer Programming, Data Processing, Etc.",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.259447055875426,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.17260195290063182,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.18876632276144512,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.014103311183364942,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.16565150408761445,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.39394499700021546,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.1482362893369057,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.24662292291417232,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 46109000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 3.743607649333906,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.18310114437219127,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 1.2217207744941039,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.27040687156778354,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 71.48154506437768,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.025657490835955643,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 30.997280809575393,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 8.626439531700948,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 2129276478017.217,
+   "prudent": 848147280343.9174,
+   "market_cap": 1874033603185.309,
+   "margin_base": 0.1198730542825468,
+   "margin_prudent": -1.2095615308999195,
+   "assumptions": {
+    "start_owner_earnings_base": 77649666666.66667,
+    "start_owner_earnings_prudent": 48083000000.0,
+    "past_growth": 0.21407477008576103,
+    "growth_source": "owner earnings",
+    "growth_base": 0.12,
+    "growth_prudent": 0.06,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 27638000000.0,
+    "net_income": 10217000000.0,
+    "operating_income": 12427000000.0,
+    "eps_diluted": 3.49,
+    "shares_diluted": 2925000000.0,
+    "operating_cash_flow": 16108000000.0,
+    "capex": 4491000000.0,
+    "depreciation": 2342000000.0,
+    "dividends": null,
+    "buybacks": 0.0,
+    "interest_expense": 10000000.0,
+    "equity": 59194000000.0,
+    "total_assets": 64961000000.0,
+    "debt": null,
+    "cash": 8903000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 40653000000.0,
+    "net_income": 15934000000.0,
+    "operating_income": 20203000000.0,
+    "eps_diluted": 5.39,
+    "shares_diluted": 2956000000.0,
+    "operating_cash_flow": 24216000000.0,
+    "capex": 6733000000.0,
+    "depreciation": 3025000000.0,
+    "dividends": null,
+    "buybacks": 1976000000.0,
+    "interest_expense": 6000000.0,
+    "equity": 74347000000.0,
+    "total_assets": 84524000000.0,
+    "debt": null,
+    "cash": 8079000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 55838000000.0,
+    "net_income": 22112000000.0,
+    "operating_income": 24913000000.0,
+    "eps_diluted": 7.57,
+    "shares_diluted": 2921000000.0,
+    "operating_cash_flow": 29274000000.0,
+    "capex": 13915000000.0,
+    "depreciation": 4315000000.0,
+    "dividends": null,
+    "buybacks": 12879000000.0,
+    "interest_expense": 9000000.0,
+    "equity": 84127000000.0,
+    "total_assets": 97334000000.0,
+    "debt": null,
+    "cash": 10019000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 70697000000.0,
+    "net_income": 18485000000.0,
+    "operating_income": 23986000000.0,
+    "eps_diluted": 6.43,
+    "shares_diluted": 2876000000.0,
+    "operating_cash_flow": 36314000000.0,
+    "capex": 15102000000.0,
+    "depreciation": 5741000000.0,
+    "dividends": null,
+    "buybacks": 4202000000.0,
+    "interest_expense": 20000000.0,
+    "equity": 101054000000.0,
+    "total_assets": 133376000000.0,
+    "debt": null,
+    "cash": 19079000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 85965000000.0,
+    "net_income": 29146000000.0,
+    "operating_income": 32671000000.0,
+    "eps_diluted": 10.09,
+    "shares_diluted": 2888000000.0,
+    "operating_cash_flow": 38747000000.0,
+    "capex": 15163000000.0,
+    "depreciation": 6862000000.0,
+    "dividends": null,
+    "buybacks": 6272000000.0,
+    "interest_expense": null,
+    "equity": 128290000000.0,
+    "total_assets": 159316000000.0,
+    "debt": null,
+    "cash": 17576000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 117929000000.0,
+    "net_income": 39370000000.0,
+    "operating_income": 46753000000.0,
+    "eps_diluted": 13.77,
+    "shares_diluted": 2859000000.0,
+    "operating_cash_flow": 57683000000.0,
+    "capex": 18690000000.0,
+    "depreciation": 7967000000.0,
+    "dividends": null,
+    "buybacks": 44537000000.0,
+    "interest_expense": 23000000.0,
+    "equity": 124879000000.0,
+    "total_assets": 165987000000.0,
+    "debt": 0.0,
+    "cash": 16601000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 116609000000.0,
+    "net_income": 23200000000.0,
+    "operating_income": 28944000000.0,
+    "eps_diluted": 8.59,
+    "shares_diluted": 2702000000.0,
+    "operating_cash_flow": 50475000000.0,
+    "capex": 31186000000.0,
+    "depreciation": 8686000000.0,
+    "dividends": 0.0,
+    "buybacks": 27956000000.0,
+    "interest_expense": 185000000.0,
+    "equity": 125713000000.0,
+    "total_assets": 185727000000.0,
+    "debt": 9923000000.0,
+    "cash": 14681000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 134902000000.0,
+    "net_income": 39098000000.0,
+    "operating_income": 46751000000.0,
+    "eps_diluted": 14.87,
+    "shares_diluted": 2629000000.0,
+    "operating_cash_flow": 71113000000.0,
+    "capex": 27045000000.0,
+    "depreciation": 11178000000.0,
+    "dividends": 0.0,
+    "buybacks": 19774000000.0,
+    "interest_expense": 446000000.0,
+    "equity": 153168000000.0,
+    "total_assets": 229623000000.0,
+    "debt": 18385000000.0,
+    "cash": 41862000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 164501000000.0,
+    "net_income": 62360000000.0,
+    "operating_income": 69380000000.0,
+    "eps_diluted": 23.86,
+    "shares_diluted": 2614000000.0,
+    "operating_cash_flow": 91328000000.0,
+    "capex": 37256000000.0,
+    "depreciation": 15498000000.0,
+    "dividends": 5072000000.0,
+    "buybacks": 30125000000.0,
+    "interest_expense": 715000000.0,
+    "equity": 182637000000.0,
+    "total_assets": 276054000000.0,
+    "debt": 28826000000.0,
+    "cash": 43889000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 200966000000.0,
+    "net_income": 60458000000.0,
+    "operating_income": 83276000000.0,
+    "eps_diluted": 23.49,
+    "shares_diluted": 2574000000.0,
+    "operating_cash_flow": 115800000000.0,
+    "capex": 69691000000.0,
+    "depreciation": 18616000000.0,
+    "dividends": 5324000000.0,
+    "buybacks": 26248000000.0,
+    "interest_expense": 1165000000.0,
+    "equity": 217243000000.0,
+    "total_assets": 366021000000.0,
+    "debt": 58744000000.0,
+    "cash": 35873000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Meta derives almost all of its revenue from selling advertising placements on its Family of Apps to marketers.",
+    "source": "F3",
+    "quote": "we generate substantially all of our revenue from selling advertising placements on our family of apps to marketers."
+   },
+   {
+    "text": "The Reality Labs segment generates revenue from consumer hardware, software, and content such as Meta Quest and AI glasses.",
+    "source": "F3",
+    "quote": "RL generates revenue from sales of consumer hardware products, software, and content."
+   },
+   {
+    "text": "Meta reaches advertisers through a self‑service ad platform, a global sales force, agencies and resellers.",
+    "source": "F1",
+    "quote": "The majority of our marketers use our self‑service ad platform to launch and manage their advertising campaigns. We also have a global sales force... We work directly with these advertisers, as well as through advertising agencies and resellers."
+   },
+   {
+    "text": "Its products enable people to connect and share across mobile devices, PCs, VR headsets and AI glasses, creating an ecosystem.",
+    "source": "F5",
+    "quote": "Our products enable people to connect and share through mobile devices, personal computers, virtual reality (VR) headsets, and AI glasses."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "Meta’s user communities grow organically, creating strong network effects that attract more users and advertisers.",
+    "source": "F5",
+    "quote": "Historically, our communities have generally grown organically with people inviting their friends to connect with them..."
+   },
+   {
+    "text": "Advertisers rely on Meta’s extensive data and multi‑app reach, making it costly to switch to competing platforms.",
+    "source": "F1",
+    "quote": "The majority of our marketers use our self‑service ad platform to launch and manage their advertising campaigns... We work directly with these advertisers, as well as through advertising agencies and resellers."
+   },
+   {
+    "text": "The company’s strong brand and mission to build the future of human connection underpin an ecosystem spanning social, messaging, VR and AI that is difficult for rivals to replicate.",
+    "source": "F5",
+    "quote": "Our mission is to build the future of human connection and the technology that makes it possible."
+   },
+   {
+    "text": "Significant AI investments enhance ad targeting, delivery and measurement, giving Meta a cost and performance advantage over many competitors.",
+    "source": "F4",
+    "quote": "We are making significant investments in AI initiatives... to enhance our advertising tools and improve our ad delivery, targeting, and measurement capabilities."
+   }
+  ],
+  "management": [
+   {
+    "text": "The board maintains an ongoing share‑repurchase program with $25.03 billion authorized and repurchased $26.26 billion of stock in 2025.",
+    "source": "F12",
+    "quote": "Our board of directors has authorized a share repurchase program... In 2025, we repurchased and subsequently retired 40 million shares of our Class A common stock for an aggregate amount of $26.26 billion. As of December 31, 2025, $25.03 billion remained available..."
+   },
+   {
+    "text": "Meta pays a quarterly cash dividend; $1.35 billion was paid in the first quarter of 2026 and the company intends to continue the dividend.",
+    "source": "F11",
+    "quote": "Total dividends and dividend equivalents paid were $1.35 billion during the three months ended March 31, 2026. ... we currently intend to continue to pay a quarterly cash dividend and dividend equivalents on our outstanding common stock."
+   },
+   {
+    "text": "As of December 31, 2025, the company had $59 billion of senior unsecured notes outstanding, providing financing for its investments.",
+    "source": "F12",
+    "quote": "As of December 31, 2025, we had outstanding long‑term debt in the form of senior unsecured notes for an aggregate principal amount of $59.0 billion..."
+   },
+   {
+    "text": "Meta plans capital expenditures of roughly $125 billion to $145 billion in 2026 to fund AI initiatives and core operations.",
+    "source": "F14",
+    "quote": "We anticipate making capital expenditures of approximately $125 billion to $145 billion in 2026 to support our AI efforts and core business."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Inability to scale technical infrastructure (network capacity, computing power) could reduce user engagement and ad revenue.",
+    "source": "F6",
+    "quote": "If our products or services are unavailable... our ability to serve ads may be disrupted, any of which could adversely affect our business and financial performance."
+   },
+   {
+    "text": "Competitive actions by Apple, Google and others that limit ad targeting and measurement could erode Meta’s advertising revenue.",
+    "source": "F7",
+    "quote": "Apple has released changes to iOS that limit our ability... to target and measure ads effectively."
+   },
+   {
+    "text": "AI competition and potential patent barriers may hinder Meta’s ability to develop and deploy its AI features.",
+    "source": "F9",
+    "quote": "We face significant competition from other companies that are developing their own AI features and technologies... other parties may have (or in the future may obtain) patents or other proprietary rights that would prevent, limit, or interfere with our ability to make, use, or sell our own AI features."
+   },
+   {
+    "text": "Regulatory scrutiny and content‑related incidents could damage user trust, lead to fines and increase compliance costs.",
+    "source": "F10",
+    "quote": "Consequences of any of the foregoing developments include negative effects on user trust and engagement, harm to our reputation and brands... could subject us to monetary penalties and damages."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Meta’s core business is advertising on its Family of Apps, which supplies the bulk of its revenue, while its Reality Labs segment adds hardware and content sales. The company benefits from a wide moat built on massive, organically growing user communities, multi‑app data and targeting that create strong network effects and switching costs, and a powerful brand and AI‑driven ecosystem that are hard for rivals to duplicate. Management returns capital through a large share‑repurchase program and a quarterly dividend, while financing growth with substantial debt and planning $125‑$145 billion of capex for AI and core operations. However, the business faces medium‑predictability risks from infrastructure scaling, aggressive competition (especially from Apple and Google), AI patent challenges, and regulatory or content‑related liabilities that could affect user engagement and ad revenue."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "TikTok shifted a large portion of its advertising budget to YouTube after Meta refused to place ads on its platform, highlighting competitive pressure on Meta's ad network.",
+    "source": "W1",
+    "quote": "Meta refused to place advertisements, and TikTok is shifting its advertising budget to YouTube."
+   },
+   {
+    "text": "Meta is projected to become the world’s largest digital advertising company in 2026, overtaking Google with $243.5 billion in ad revenue versus Google’s $239.5 billion.",
+    "source": "W8",
+    "quote": "Meta will surpass Google in global digital ad revenue for the first time in 2026, with $243.5 billion to Google’s $239.5 billion."
+   },
+   {
+    "text": "The Federal Trade Commission has filed an appeal to revive its antitrust lawsuit against Meta, keeping the case alive through the D.C. Circuit.",
+    "source": "W4",
+    "quote": "The Federal Trade Commission is pushing an appellate court to revive a lawsuit claiming that Meta Platforms violated antitrust law."
+   },
+   {
+    "text": "A coalition of 29 state attorneys general filed an amicus brief supporting the FTC’s antitrust case against Meta, showing broad political opposition.",
+    "source": "W5",
+    "quote": "Nevada Attorney General Aaron D. Ford announced he has joined a bipartisan coalition of 29 attorneys general in filing an amicus brief opposing a district court’s ruling in favor of Meta."
+   },
+   {
+    "text": "Meta commands roughly 70 % of the social‑media advertising market, underscoring its dominant revenue position but also concentration risk.",
+    "source": "W9",
+    "quote": "Meta alone, thanks to Facebook and Instagram, takes 70 percent of the total social ad pie."
+   }
+  ],
+  "summary": "In the past year Meta has faced competitive headwinds as TikTok redirected ad spend to rivals after Meta blocked placements, yet the company remains on track to overtake Google as the top global ad seller and still captures about 70 % of social‑media ad revenue. At the same time, a revived FTC antitrust appeal and a multi‑state coalition backing the regulator create significant legal risk that could affect Meta’s long‑term profitability despite its strong advertising momentum."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Meta derives almost all of its revenue from selling advertising placements on its Family of Apps to marketers.",
+    "source": "F3",
+    "quote": "we generate substantially all of our revenue from selling advertising placements on our family of apps to marketers."
+   },
+   {
+    "text": "The Reality Labs segment generates revenue from consumer hardware, software, and content such as Meta Quest and AI glasses.",
+    "source": "F3",
+    "quote": "RL generates revenue from sales of consumer hardware products, software, and content."
+   },
+   {
+    "text": "Meta reaches advertisers through a self‑service ad platform, a global sales force, agencies and resellers.",
+    "source": "F1",
+    "quote": "The majority of our marketers use our self‑service ad platform to launch and manage their advertising campaigns. We also have a global sales force... We work directly with these advertisers, as well as through advertising agencies and resellers."
+   },
+   {
+    "text": "Its products enable people to connect and share across mobile devices, PCs, VR headsets and AI glasses, creating an ecosystem.",
+    "source": "F5",
+    "quote": "Our products enable people to connect and share through mobile devices, personal computers, virtual reality (VR) headsets, and AI glasses."
+   },
+   {
+    "text": "Advertisers rely on Meta’s extensive data and multi‑app reach, making it costly to switch to competing platforms.",
+    "source": "F1",
+    "quote": "The majority of our marketers use our self‑service ad platform to launch and manage their advertising campaigns... We work directly with these advertisers, as well as through advertising agencies and resellers."
+   },
+   {
+    "text": "The company’s strong brand and mission to build the future of human connection underpin an ecosystem spanning social, messaging, VR and AI that is difficult for rivals to replicate.",
+    "source": "F5",
+    "quote": "Our mission is to build the future of human connection and the technology that makes it possible."
+   },
+   {
+    "text": "Significant AI investments enhance ad targeting, delivery and measurement, giving Meta a cost and performance advantage over many competitors.",
+    "source": "F4",
+    "quote": "Across all of these efforts, we are making significant investments in AI initiatives, including generative AI and superintelligence, to, among other things, recommend relevant content across our products through our AI-powered discovery engine, enhance our advertising tools and improve our ad delivery, targeting, and measurement capabilities, and to develop new products as well as new features for existing products."
+   },
+   {
+    "text": "The board maintains an ongoing share‑repurchase program with $25.03 billion authorized and repurchased $26.26 billion of stock in 2025.",
+    "source": "F12",
+    "quote": "Our board of directors has authorized a share repurchase program... In 2025, we repurchased and subsequently retired 40 million shares of our Class A common stock for an aggregate amount of $26.26 billion. As of December 31, 2025, $25.03 billion remained available..."
+   },
+   {
+    "text": "Meta pays a quarterly cash dividend; $1.35 billion was paid in the first quarter of 2026 and the company intends to continue the dividend.",
+    "source": "F11",
+    "quote": "Total dividends and dividend equivalents paid were $1.35 billion during the three months ended March 31, 2026. ... we currently intend to continue to pay a quarterly cash dividend and dividend equivalents on our outstanding common stock."
+   },
+   {
+    "text": "Meta plans capital expenditures of roughly $125 billion to $145 billion in 2026 to fund AI initiatives and core operations.",
+    "source": "F14",
+    "quote": "We anticipate making capital expenditures of approximately $125 billion to $145 billion in 2026 to support our AI efforts and core business."
+   },
+   {
+    "text": "Inability to scale technical infrastructure (network capacity, computing power) could reduce user engagement and ad revenue.",
+    "source": "F6",
+    "quote": "If our products or services are unavailable... our ability to serve ads may be disrupted, any of which could adversely affect our business and financial performance."
+   },
+   {
+    "text": "Competitive actions by Apple, Google and others that limit ad targeting and measurement could erode Meta’s advertising revenue.",
+    "source": "F7",
+    "quote": "Apple has released changes to iOS that limit our ability... to target and measure ads effectively."
+   },
+   {
+    "text": "AI competition and potential patent barriers may hinder Meta’s ability to develop and deploy its AI features.",
+    "source": "F9",
+    "quote": "We face significant competition from other companies that are developing their own AI features and technologies... other parties may have (or in the future may obtain) patents or other proprietary rights that would prevent, limit, or interfere with our ability to make, use, or sell our own AI features."
+   },
+   {
+    "text": "Regulatory scrutiny and content‑related incidents could damage user trust, lead to fines and increase compliance costs.",
+    "source": "F10",
+    "quote": "Consequences of any of the foregoing developments include negative effects on user trust and engagement, harm to our reputation and brands... could subject us to monetary penalties and damages."
+   },
+   {
+    "text": "TikTok shifted a large portion of its advertising budget to YouTube after Meta refused to place ads on its platform, highlighting competitive pressure on Meta's ad network.",
+    "source": "W1",
+    "quote": "Meta refused to place advertisements, and TikTok is shifting its advertising budget to YouTube."
+   },
+   {
+    "text": "Meta is projected to become the world’s largest digital advertising company in 2026, overtaking Google with $243.5 billion in ad revenue versus Google’s $239.5 billion.",
+    "source": "W8",
+    "quote": "Meta will surpass Google in global digital ad revenue for the first time in 2026, with $243.5 billion to Google’s $239.5 billion."
+   },
+   {
+    "text": "The Federal Trade Commission has filed an appeal to revive its antitrust lawsuit against Meta, keeping the case alive through the D.C. Circuit.",
+    "source": "W4",
+    "quote": "The Federal Trade Commission is pushing an appellate court to revive a lawsuit claiming that Meta Platforms violated antitrust law."
+   },
+   {
+    "text": "A coalition of 29 state attorneys general filed an amicus brief supporting the FTC’s antitrust case against Meta, showing broad political opposition.",
+    "source": "W5",
+    "quote": "Nevada Attorney General Aaron D. Ford announced he has joined a bipartisan coalition of 29 attorneys general in filing an amicus brief opposing a district court’s ruling in favor of Meta."
+   },
+   {
+    "text": "Meta commands roughly 70 % of the social‑media advertising market, underscoring its dominant revenue position but also concentration risk.",
+    "source": "W9",
+    "quote": "Meta alone, thanks to Facebook and Instagram, takes 70 percent of the total social ad pie."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Meta’s user communities grow organically, creating strong network effects that attract more users and advertisers.",
+    "source": "F5",
+    "quote": "Historically, our communities have generally grown organically with people inviting their friends to connect with them...",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "As of December 31, 2025, the company had $59 billion of senior unsecured notes outstanding, providing financing for its investments.",
+    "source": "F12",
+    "quote": "As of December 31, 2025, we had outstanding long‑term debt in the form of senior unsecured notes for an aggregate principal amount of $59.0 billion...",
+    "problem": "numbers not in the source: 59"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Meta delivers world‑class profitability, with a 10‑year average ROE of 25.9% and never below 17.3%, and a 10‑year return on retained earnings of 16.6%, far exceeding Buffett’s 15% benchmark.",
+   "sources": [
+    "M1",
+    "M2",
+    "M7"
+   ]
+  },
+  {
+   "argument": "The business grows at a rapid pace: revenue has risen 24.7% per year, net income 18.9% per year, and owner earnings 18.3% per year, delivering $46.1 billion of owner earnings in the latest year.",
+   "sources": [
+    "M10",
+    "M5",
+    "M14",
+    "M11"
+   ]
+  },
+  {
+   "argument": "Meta’s advertising moat is wide and durable, built on massive, organically growing user communities, multi‑app data, AI‑enhanced targeting and a brand that creates high switching costs; advertisers rely on its self‑service platform and global sales force.",
+   "sources": [
+    "F3",
+    "F1",
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "argument": "Capital allocation is disciplined: a $26.26 billion share‑repurchase in 2025, an ongoing dividend of $1.35 billion, low leverage (debt/equity 0.3x, debt/owner earnings 1.2 years) and strong interest coverage of 71.5x, giving shareholders upside and safety.",
+   "sources": [
+    "F12",
+    "F11",
+    "M16",
+    "M15",
+    "M17"
+   ]
+  },
+  {
+   "argument": "Meta is on track to become the world’s largest digital ad seller in 2026 with $243.5 billion of ad revenue and commands roughly 70 % of the social‑media ad market, underscoring its dominant revenue position.",
+   "sources": [
+    "W8",
+    "W9"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "Owner earnings yield is just 2.6% over three years, well under Buffett’s 10% benchmark, meaning the stock’s cash return relative to price is weak.",
+   "sources": [
+    "M18"
+   ]
+  },
+  {
+   "argument": "Meta faces mounting competitive and regulatory headwinds: Apple’s iOS changes limit ad targeting (F7), TikTok is diverting ad spend (W1), the FTC antitrust appeal (W4) and a coalition of 29 state AGs (W5) increase legal risk, and its 70% share of social‑media ad revenue creates concentration risk (W9).",
+   "sources": [
+    "F7",
+    "W1",
+    "W4",
+    "W5",
+    "W9"
+   ]
+  },
+  {
+   "argument": "Operating margin has shown large volatility, with a 14.8‑point drop in a single year, far exceeding the acceptable 5‑point swing, raising concerns about earnings predictability.",
+   "sources": [
+    "M9"
+   ]
+  },
+  {
+   "argument": "Planned AI and core‑business capital expenditures of $125‑$145 billion in 2026 (F14) dwarf the latest owner earnings of $46.1 billion (M11) and already require 3.7× capex over depreciation (M12), potentially eroding free cash flow and pressuring returns.",
+   "sources": [
+    "F14",
+    "M11",
+    "M12"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "The intrinsic value calculations show a margin of safety of only 12% in the base case and a negative 121% in the prudent case, far below the 25% minimum, indicating the market price of $1,874.0 billion is too high.",
+   "sources": [
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 1874.0"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "META 10-K Business (SEC filing, 2026-01-29)\n[Under: Competition > Technology > Sales and Operations] The majority of our marketers use our self-service ad platform to launch and manage their advertising campaigns. We also have a global sales force that is focused on attracting and retaining advertisers and providing support to them throughout the stages of the marketing cycle from pre-purchase decision-making to real-time optimizations to post-campaign analytics. We work directly with these advertisers, as well as through advertising agencies and resellers. We operate offices in more than 90 cities around the globe, the majority of which have a sales presence. We also invest in and rely on self-service tools to provide direct customer support to our users and partners. For our RL products, our sales efforts utilize third-party sales channels such as retailers, resellers, and distribution partners, and our direct-to-consumer channel, Meta.com, and several Meta stores. These efforts are focused on driving consumer and enterprise sales and adoption of our Meta Quest portfolio of products and AI glasses. 8 Marketing Historically, our communities have generally grown organically with people inviting their friends to connect with them, supported by internal efforts to stimulate awareness and interest. In addition, we have invested and will continue to invest in marketing our products and services to grow our brand and help build community around the world. Intellectual Property",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F3": {
+    "text": "META 10-K Business (SEC filing, 2026-01-29)\n[Under: Overview > Family of Apps Products > Reality Labs Products] In general, our Reality Labs efforts include shorter-term projects developing specific products and services to go to market, as well as longer-term research and development projects. All of these investments are part of our long-term initiative to help build the next computing platform. In 2026, we expect to spend approximately 70% of our Reality Labs operating expenses on our wearables initiatives, and the remaining 30% on our VR and Horizon initiatives. We apply significant judgment in estimating this expense breakdown as there are certain shared costs across product lines, and our expectations are subject to change, including as the next computing platform and our business strategies evolve. In particular, we regularly evaluate our product roadmaps and make significant changes as our understanding of the technological challenges and market landscape and our product ideas and designs evolve. Revenue and Investments We report financial results for two segments: Family of Apps (FoA) and Reality Labs (RL). Currently, we generate substantially all of our revenue from selling advertising placements on our family of apps to marketers, which is reflected in FoA. Ads on our platform enable marketers to reach people across a range of marketing objectives, such as generating leads or driving awareness. Marketers purchase ads that can appear in multiple places including on Facebook, Instagram, Messenger, Threads, and WhatsApp, as well as third-party applications and websites. RL generates revenue from sales of consumer hardware products, software, and content.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F4": {
+    "text": "META 10-K Business (SEC filing, 2026-01-29)\n[Under: Revenue and Investments > Competition > Technology] We make significant investments in technology both to improve our existing products and services and to develop new ones, as well as for our marketers and developers. We are also investing in protecting the security, privacy, and integrity of our platform by investing in both people and technology to strengthen our systems against abuse. Across all of these efforts, we are making significant investments in AI initiatives, including generative AI and superintelligence, to, among other things, recommend relevant content across our products through our AI-powered discovery engine, enhance our advertising tools and improve our ad delivery, targeting, and measurement capabilities, and to develop new products as well as new features for existing products. We have a history of open-sourcing in AI, including releasing our Llama foundation models as well as other models and tools, and continue to believe in the power of open source innovation. By sharing these resources, we aim to accelerate AI research, improve our products, and foster innovation across the tech community. We have not released everything we have developed historically and expect to continue training a combination of open and closed models going forward. Sales and Operations",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F5": {
+    "text": "META 10-K Business (SEC filing, 2026-01-29)\nItem 1.Business Overview Our mission is to build the future of human connection and the technology that makes it possible. Our products enable people to connect and share through mobile devices, personal computers, virtual reality (VR) headsets, and AI glasses. We are innovating in artificial intelligence (AI) technologies to build transformative experiences and capabilities across our Family of Apps and new platforms, and to advance our vision to deliver personal superintelligence for everyone. We build technology that helps people connect and share, find and build communities, and grow businesses. We also help people discover and learn about what is going on in the world around them, enable people to share their experiences, ideas, photos, videos, and other content with audiences ranging from their closest family members and friends to the public at large, and stay connected everywhere by accessing our products. Meta is moving our offerings beyond 2D screens toward immersive experiences like augmented and virtual reality to help build the next computing platform. Our vision does not center on any single product, but rather an entire ecosystem of experiences, devices, and new technologies powered by AI. While the metaverse is in the very early stages of its development, we believe it will become the next computing platform and the future of social interaction.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F6": {
+    "text": "META 10-K Risk factors (SEC filing, 2026-01-29)\n[Under: Risks Related to Ownership of Our Class A Common Stock > Risks Related to Our Product Offerings > Risks Related to Our Business Operations and Financial Results] that could be harmful to our business. If our products or services are unavailable when users attempt to access them, or if they do not load as quickly as expected, users may not use our products or services as often in the future, or at all, and our ability to serve ads may be disrupted, any of which could adversely affect our business and financial performance. We have experienced such issues to varying degrees from time to time. In addition, as the amount and types of information shared on our products continue to grow and evolve, as the usage patterns of our global community continue to evolve, and as our internal operational demands continue to grow, especially with the deployment of AI technologies, we will need an increasing amount of technical infrastructure, including network capacity, computing power, and related energy requirements, to continue to satisfy our needs. Although we are making significant investments in our technical infrastructure, it is possible that we may fail to continue to effectively scale and grow our technical infrastructure to accommodate these increased demands or achieve our business objectives, which may adversely affect our user engagement and advertising revenue. In addition, our business may be subject to interruptions, delays, or failures resulting from earthquakes, adverse weather conditions, other natural disasters, power loss, terrorism, geopolitical conflict, other physical security threats, cyber-attacks, or other catastrophic events and crises. Global climate change could result in certain types of natural disasters occurring more frequently or with more intense effects.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F7": {
+    "text": "META 10-K Risk factors (SEC filing, 2026-01-29)\n[Under: Risks Related to Ownership of Our Class A Common Stock > Risks Related to Our Product Offerings > Risks Related to Our Business Operations and Financial Results] Our competitors may develop products, features, or services that are similar to ours or that achieve greater acceptance, may undertake more far-reaching and successful product development efforts or marketing campaigns, or may adopt more aggressive pricing policies. Some competitors may gain a competitive advantage against us in areas where we operate, including: by making acquisitions; by limiting our ability to deliver, target, or measure the effectiveness of ads; by imposing fees or other charges related to our applications or our delivery of ads; by making access to our products more difficult or impossible; by making it more difficult to communicate with our users; by limiting the ability of our devices or products to interoperate with their popular platforms or products; or by integrating competing platforms, applications, or features into products they control such as mobile device operating systems, search engines, browsers, or e-commerce platforms. For example, each of Apple and Google have integrated competitive products with iOS and Android, respectively. In addition, Apple has released changes to iOS that limit our ability, and the ability of others in the digital advertising industry, to target and measure ads effectively. As a result, our competitors may, and in some cases will, acquire and engage users or generate advertising or other revenue at the expense of our own efforts, which would negatively affect our business and financial results. In addition, from time to time, we may take actions in response to competitive threats, but we cannot assure you that these actions will be",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F9": {
+    "text": "META 10-K Risk factors (SEC filing, 2026-01-29)\n[Under: Risks Related to Data, Security, Platform Integrity, and Intellectual Property > Risks Related to Ownership of Our Class A Common Stock > Risks Related to Our Product Offerings] Further, we face significant competition from other companies that are developing their own AI features and technologies, including competition from AI features and technologies that may be similar or superior to our technologies or more cost-effective to develop and deploy, or that otherwise achieve more timely or successful market acceptance. Given the long history of development in the AI sector, other parties may have (or in the future may obtain) patents or other proprietary rights that would prevent, limit, or interfere with our ability to make, use, or sell our own AI features. Our AI initiatives also depend on our access to data to effectively train our models, which is subject to risks related to the availability or costs of data, regulatory or other legal developments, or other factors, as well as our ability to attract and retain specialized personnel in a limited and competitive talent market. Further, our ability to continue to develop and effectively deploy AI technologies is dependent on access to specific third-party equipment, technology, and other technical and physical infrastructure, such as processing hardware, network capacity, models, computing power, and related energy requirements, as to which we cannot control the availability or pricing, especially in a highly competitive environment.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F10": {
+    "text": "META 10-K Risk factors (SEC filing, 2026-01-29)\n[Under: Risks Related to Our Business Operations and Financial Results > Risks Related to Government Regulation and Enforcement > Risks Related to Data, Security, Platform Integrity, and Intellectual Property] Such incidents and activities include the use of user data or our systems in a manner inconsistent with our terms, contracts or policies, the existence of hacked, false or undesirable user accounts, election interference, improper advertising practices, activities that threaten people's safety or well-being on- or offline (such as acts of violence, terrorism, improper promotion or distribution of pharmaceuticals and illicit drugs, human exploitation, child exploitation, and illegal gaming), instances of spamming, surveillance, scraping, data harvesting, unsecured datasets, or spreading misinformation, or other fraudulent or otherwise illegal activity. From time to time we are unsuccessful in our efforts to enforce our policies or otherwise prevent or remediate any such incidents. We may also be subject to increased risk as a result of the use of AI technologies in connection with such incidents and activities, or changes to our content policies and enforcement efforts from time to time. Consequences of any of the foregoing developments include negative effects on user trust and engagement, harm to our reputation and brands, changes to our business practices in a manner adverse to our business, and adverse effects on our business and financial results. Such developments have subjected, and may in the future subject, us to additional litigation and regulatory inquiries, which could subject us to monetary penalties and damages, divert management's time and attention, and lead to enhanced regulatory oversight.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F11": {
+    "text": "META 10-Q MD&A (SEC filing, 2026-04-29)\n[Under: Cash Used in Financing Activities > Material Cash Requirements > Leases and Contractual Commitments] In connection with certain contractual restrictions under a multi-year purchase agreement, we reclassified $5.00 billion of money market funds as restricted cash equivalents as of March 31, 2026. These funds are restricted from general corporate use and are expected to be released upon satisfying the underlying purchase obligations. For additional information regarding restricted cash equivalents, see Note 4 — Financial Instruments. Long-term Debt As of March 31, 2026, we had outstanding long-term debt in the form of senior unsecured notes for an aggregate principal amount of $59.00 billion, which mature from 2027 through 2065. Short-term and long-term future interest payments obligations as of March 31, 2026 were $2.98 billion and $56.27 billion, respectively. Capital Return Program Share Repurchase Our board of directors has authorized a share repurchase program of our Class A common stock, which commenced in January 2017 and does not have an expiration date. We did not repurchase any shares of Class A common stock during the three months ended March 31, 2026. As of March 31, 2026, $25.03 billion remained available and authorized for repurchases. Our share repurchase program may be suspended, delayed, discontinued, or accelerated at any time. Dividend Total dividends and dividend equivalents paid were $1.35 billion during the three months ended March 31, 2026. Subject to legally available funds and future declaration by our board of directors, we currently intend to continue to pay a quarterly cash dividend and dividend equivalents on our outstanding common stock. Taxes",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-04-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm"
+   },
+   "F12": {
+    "text": "META 10-K MD&A (SEC filing, 2026-01-29)\n[Under: Material Cash Requirements > Leases and Contractual Commitments > Long-term Debt] As of December 31, 2025, we had outstanding long-term debt in the form of senior unsecured notes for an aggregate principal amount of $59.0 billion, which mature from 2027 through 2064. Short-term and long-term future interest payments obligations as of December 31, 2025 were $2.98 billion and $56.74 billion, respectively. Capital Return Program Share Repurchase Our board of directors has authorized a share repurchase program of our Class A common stock, which commenced in January 2017 and does not have an expiration date. In 2025, we repurchased and subsequently retired 40 million shares of our Class A common stock for an aggregate amount of $26.26 billion. As of December 31, 2025, $25.03 billion remained available and authorized for repurchases. The timing and actual number of shares repurchased under the repurchase program depend on a variety of factors, including price, general business and market conditions, and other investment opportunities. Shares may be repurchased through open market purchases or privately negotiated transactions, including through the use of trading plans intended to qualify under Rule 10b5-1 under the Securities Exchange Act of 1934, as amended. Our share repurchase program may be suspended, delayed, discontinued, or accelerated at any time. Dividend",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+   },
+   "F14": {
+    "text": "META 10-Q MD&A (SEC filing, 2026-04-29)\n[Under: Liquidity and Capital Resources > Cash Provided by Operating Activities > Cash Used in Investing Activities] We anticipate making capital expenditures of approximately $125 billion to $145 billion in 2026 to support our AI efforts and core business. Cash Used in Financing Activities Cash used in financing activities during the three months ended March 31, 2026 primarily consisted of $4.42 billion of taxes paid related to net share settlement of RSUs, and $1.35 billion of payments of dividends and dividend equivalents. The decrease in cash used in financing activities during the three months ended March 31, 2026, compared to the same period in 2025, was mostly due to a decrease in share repurchases. Material Cash Requirements We currently anticipate that our available funds and cash flow from operations and financing activities will be sufficient to meet our operational cash needs and fund our cash commitments for investing and financing activities, including investments in infrastructure and AI initiatives, as well as any return of capital to stockholders over the next 12 months and thereafter for the foreseeable future. We have increased investments in infrastructure and AI initiatives and expect to continue to do so. From time to time we may also seek to raise additional capital through debt, equity, or other financing arrangements. We continuously evaluate our liquidity and capital resources, including our access to external capital, to ensure we can finance our future capital requirements. Leases and Contractual Commitments",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-04-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Meta Rejects Ad Placement: TikTok Shifts Advertising Budget to YouTube",
+    "url": "https://eu.36kr.com/en/p/4035623483954825",
+    "published": "Wed, 21 Oct 2026 00:00:00 GMT"
+   },
+   "W4": {
+    "title": "FTC Presses To Revive Antitrust Case Against Meta 10/06/2026",
+    "url": "https://www.mediapost.com/publications/article/418520/ftc-presses-to-revive-antitrust-case-against-meta.html",
+    "published": "Tue, 06 Oct 2026 00:00:00 GMT"
+   },
+   "W5": {
+    "title": "06/04/2026 - Attorney General Ford Files Brief in Meta Antitrust Case",
+    "url": "https://ag.nv.gov/News/PR/2026/Attorney_General_Ford_Files_Brief_in_Meta_Antitrust_Case",
+    "published": "Mon, 02 Nov 2026 22:11:52 GMT"
+   },
+   "W8": {
+    "title": "Meta is about to overtake Google as the world’s biggest advertising company",
+    "url": "https://thenextweb.com/news/meta-surpass-google-digital-ad-revenue-emarketer-2026",
+    "published": "Thu, 28 May 2026 12:22:33 GMT"
+   },
+   "W9": {
+    "title": "Meta Rules Social Media Ad Revenue: 70 Percent for Facebook, Instagram",
+    "url": "https://www.hollywoodreporter.com/business/business-news/meta-social-media-ad-revenue-70-percent-facebook-instagram-1236563625",
+    "published": "Tue, 14 Apr 2026 16:12:57 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.29,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 13.1,
+   "tool_calls": 3,
+   "input_tokens": 13101,
+   "output_tokens": 3585
+  },
+  {
+   "step": "researcher",
+   "seconds": 27.04,
+   "tool_calls": 5,
+   "input_tokens": 22405,
+   "output_tokens": 1040
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 19,
+   "claims_rejected": 2
+  },
+  {
+   "step": "bear",
+   "seconds": 1.93,
+   "input_tokens": 2778,
+   "output_tokens": 1065
+  },
+  {
+   "step": "bull",
+   "seconds": 2.34,
+   "input_tokens": 2778,
+   "output_tokens": 1356
+  },
+  {
+   "step": "judge",
+   "seconds": 1.64,
+   "points_kept": 9,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 3620,
+   "output_tokens": 1060
+  }
+ ]
+}

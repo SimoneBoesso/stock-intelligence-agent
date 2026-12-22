@@ -1,0 +1,880 @@
+{
+ "ticker": "JNJ",
+ "company": "Johnson & Johnson",
+ "finished_at": "2026-12-22T17:19:22+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -150%, below the 25% required; 11 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Johnson & Johnson has a strong, wide moat with high ROE, low leverage and consistent cash generation, indicating a good quality business. However, the stock trades far above its intrinsic value, with a –149.8% margin of safety, low earnings yield and litigation risk, so the recommendation is to wait for a better price.",
+  "reasons": [
+   {
+    "argument": "The company delivers strong profitability and capital efficiency: average ROE 25.8%, nine of ten years above 15%, zero net loss years, low debt (Debt/Equity 0.5x) and high interest coverage 33.6x, indicating a durable competitive advantage.",
+    "sources": [
+     "M1",
+     "M3",
+     "M4",
+     "M15",
+     "M16",
+     "M17",
+     "F1",
+     "F3",
+     "F4",
+     "F5",
+     "F7"
+    ]
+   },
+   {
+    "argument": "The market valuation is dramatically above intrinsic value: market value $614.5 billion versus base intrinsic $246.0 billion, giving a margin of safety of –149.8%, far short of the required 25% upside.",
+    "sources": [
+     "V1",
+     "V3",
+     "V4"
+    ]
+   },
+   {
+    "argument": "Owner‑earnings yield is only 3.1% and P/E is 22.9×, well below Buffett’s 10% earnings‑yield benchmark, indicating the stock is priced for low returns.",
+    "sources": [
+     "M18",
+     "M19"
+    ]
+   },
+   {
+    "argument": "Significant litigation risk from talc lawsuits and operating‑margin volatility (largest drop 6.5 points) add uncertainty to future earnings.",
+    "sources": [
+     "W2",
+     "M9"
+    ]
+   }
+  ],
+  "would_change_mind": "If the margin of safety became positive (e.g., market price fell to or below intrinsic value) the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Pharmaceutical Preparations",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.257913010491315,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.01991147053868186,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 9.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.1259492885475788,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.015216697970351856,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.1073481116584565,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": false
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.233440236459801,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.06514860157141528,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.03047842885071317,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 19698000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 0.6440090630414501,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.015612839824760805,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 2.1512078632241987,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.5081673697635632,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 33.55406797116375,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.03134863178501607,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 22.924412229387404,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 7.535391266022025,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 245976124386.91345,
+   "prudent": 232524464190.38702,
+   "market_cap": 614465945396.5,
+   "margin_base": -1.49807149750015,
+   "margin_prudent": -1.6425862222109493,
+   "assumptions": {
+    "start_owner_earnings_base": 19262666666.666668,
+    "start_owner_earnings_prudent": 19262666666.666668,
+    "past_growth": 0.015612839824760805,
+    "growth_source": "owner earnings",
+    "growth_base": 0.015612839824760805,
+    "growth_prudent": 0.007806419912380402,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2017-01-01",
+    "revenue": 71890000000.0,
+    "net_income": 16540000000.0,
+    "operating_income": 19803000000.0,
+    "eps_diluted": 5.93,
+    "shares_diluted": 2788900000.0,
+    "operating_cash_flow": 18767000000.0,
+    "capex": 3226000000.0,
+    "depreciation": 3754000000.0,
+    "dividends": null,
+    "buybacks": 8979000000.0,
+    "interest_expense": 726000000.0,
+    "equity": 70418000000.0,
+    "total_assets": 141208000000.0,
+    "debt": 22442000000.0,
+    "cash": 18972000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 76450000000.0,
+    "net_income": 1300000000.0,
+    "operating_income": 17673000000.0,
+    "eps_diluted": 0.47,
+    "shares_diluted": 2745300000.0,
+    "operating_cash_flow": 21056000000.0,
+    "capex": 3279000000.0,
+    "depreciation": 5642000000.0,
+    "dividends": null,
+    "buybacks": 6358000000.0,
+    "interest_expense": 934000000.0,
+    "equity": 60160000000.0,
+    "total_assets": 157303000000.0,
+    "debt": 30675000000.0,
+    "cash": 17824000000.0
+   },
+   {
+    "year_end": "2018-12-30",
+    "revenue": 81581000000.0,
+    "net_income": 15297000000.0,
+    "operating_income": 17999000000.0,
+    "eps_diluted": 5.61,
+    "shares_diluted": 2728700000.0,
+    "operating_cash_flow": 22201000000.0,
+    "capex": 3670000000.0,
+    "depreciation": 6929000000.0,
+    "dividends": null,
+    "buybacks": 5868000000.0,
+    "interest_expense": 1005000000.0,
+    "equity": 59752000000.0,
+    "total_assets": 152954000000.0,
+    "debt": 27684000000.0,
+    "cash": 18107000000.0
+   },
+   {
+    "year_end": "2019-12-29",
+    "revenue": 82059000000.0,
+    "net_income": 15119000000.0,
+    "operating_income": 17328000000.0,
+    "eps_diluted": 5.63,
+    "shares_diluted": 2684300000.0,
+    "operating_cash_flow": 23416000000.0,
+    "capex": 3498000000.0,
+    "depreciation": 7009000000.0,
+    "dividends": null,
+    "buybacks": 6746000000.0,
+    "interest_expense": 318000000.0,
+    "equity": 59471000000.0,
+    "total_assets": 157728000000.0,
+    "debt": 26494000000.0,
+    "cash": 17305000000.0
+   },
+   {
+    "year_end": "2021-01-03",
+    "revenue": 82584000000.0,
+    "net_income": 14714000000.0,
+    "operating_income": 16497000000.0,
+    "eps_diluted": 5.51,
+    "shares_diluted": 2670700000.0,
+    "operating_cash_flow": 23536000000.0,
+    "capex": 3347000000.0,
+    "depreciation": 7231000000.0,
+    "dividends": null,
+    "buybacks": 3221000000.0,
+    "interest_expense": 201000000.0,
+    "equity": 63278000000.0,
+    "total_assets": 174894000000.0,
+    "debt": 34434000000.0,
+    "cash": 13985000000.0
+   },
+   {
+    "year_end": "2022-01-02",
+    "revenue": 78740000000.0,
+    "net_income": 20878000000.0,
+    "operating_income": 19178000000.0,
+    "eps_diluted": 7.81,
+    "shares_diluted": 2674000000.0,
+    "operating_cash_flow": 23410000000.0,
+    "capex": 3652000000.0,
+    "depreciation": 7390000000.0,
+    "dividends": null,
+    "buybacks": 3456000000.0,
+    "interest_expense": 183000000.0,
+    "equity": 74023000000.0,
+    "total_assets": 182018000000.0,
+    "debt": 32116000000.0,
+    "cash": 14487000000.0
+   },
+   {
+    "year_end": "2023-01-01",
+    "revenue": 79990000000.0,
+    "net_income": 17941000000.0,
+    "operating_income": 19359000000.0,
+    "eps_diluted": 6.73,
+    "shares_diluted": 2663900000.0,
+    "operating_cash_flow": 21194000000.0,
+    "capex": 4009000000.0,
+    "depreciation": 6970000000.0,
+    "dividends": null,
+    "buybacks": 6035000000.0,
+    "interest_expense": 276000000.0,
+    "equity": 76804000000.0,
+    "total_assets": 187378000000.0,
+    "debt": 28437000000.0,
+    "cash": 12889000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 85159000000.0,
+    "net_income": 35153000000.0,
+    "operating_income": 15062000000.0,
+    "eps_diluted": 13.72,
+    "shares_diluted": 2560400000.0,
+    "operating_cash_flow": 22791000000.0,
+    "capex": 4543000000.0,
+    "depreciation": 7486000000.0,
+    "dividends": null,
+    "buybacks": 5054000000.0,
+    "interest_expense": 772000000.0,
+    "equity": 68774000000.0,
+    "total_assets": 167558000000.0,
+    "debt": 27350000000.0,
+    "cash": 21859000000.0
+   },
+   {
+    "year_end": "2024-12-29",
+    "revenue": 88821000000.0,
+    "net_income": 14066000000.0,
+    "operating_income": 16687000000.0,
+    "eps_diluted": 5.79,
+    "shares_diluted": 2429400000.0,
+    "operating_cash_flow": 24266000000.0,
+    "capex": 4424000000.0,
+    "depreciation": 7339000000.0,
+    "dividends": null,
+    "buybacks": 2432000000.0,
+    "interest_expense": 755000000.0,
+    "equity": 71490000000.0,
+    "total_assets": 180104000000.0,
+    "debt": 32400000000.0,
+    "cash": 24105000000.0
+   },
+   {
+    "year_end": "2025-12-28",
+    "revenue": 94193000000.0,
+    "net_income": 26804000000.0,
+    "operating_income": 32581000000.0,
+    "eps_diluted": 11.03,
+    "shares_diluted": 2429400000.0,
+    "operating_cash_flow": 24530000000.0,
+    "capex": 4832000000.0,
+    "depreciation": 7503000000.0,
+    "dividends": null,
+    "buybacks": 5953000000.0,
+    "interest_expense": 971000000.0,
+    "equity": 81544000000.0,
+    "total_assets": 199210000000.0,
+    "debt": 41438000000.0,
+    "cash": 19709000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Johnson & Johnson operates as a holding company with two segments—Innovative Medicine and MedTech—selling a broad range of healthcare products worldwide.",
+    "source": "F1",
+    "quote": "The Company is organized into two business segments: Innovative Medicine and MedTech."
+   },
+   {
+    "text": "The MedTech segment manufactures products for cardiovascular, orthopaedics, surgery and vision that are used by physicians, hospitals and eye‑care professionals.",
+    "source": "F4",
+    "quote": "The MedTech segment develops and manufactures a broad portfolio of products used in cardiovascular, orthopaedics, surgery, and vision supporting physicians, hospitals, eye care professionals and healthcare systems."
+   },
+   {
+    "text": "The Innovative Medicine segment focuses on oncology, immunology, neuroscience and other therapeutic areas, distributing its medicines through retailers, wholesalers, hospitals and healthcare professionals.",
+    "source": "F5",
+    "quote": "Medicines in this segment are distributed directly to retailers, wholesalers, distributors, hospitals and healthcare professionals for prescription use."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "Johnson & Johnson secures extensive patent protection for its products and processes worldwide.",
+    "source": "F7",
+    "quote": "They own, or are licensed under, a significant number of patents in the U.S. and other countries relating to their products, product uses, formulations and manufacturing processes."
+   },
+   {
+    "text": "Protecting intellectual property is a core component of its competitive strategy, requiring substantial R&D investment.",
+    "source": "F6",
+    "quote": "The development of new and innovative products, as well as protecting the underlying intellectual property of the Company’s product portfolio, is important to the Company's success in all areas of its business."
+   },
+   {
+    "text": "The company’s global footprint—operating in virtually all countries—provides a distribution network and brand reach that competitors find hard to replicate.",
+    "source": "F3",
+    "quote": "The Company conducts business in virtually all countries of the world with the primary focus on products related to human health and well-being."
+   }
+  ],
+  "management": [
+   {
+    "text": "Johnson & Johnson has increased its dividend for 63 consecutive years, demonstrating a commitment to returning cash to shareholders.",
+    "source": "F14",
+    "quote": "The Company increased its dividend in 2025 for the 63rd consecutive year."
+   },
+   {
+    "text": "The company repurchased approximately $6.0 billion of common stock in the most recent fiscal year.",
+    "source": "F17",
+    "quote": "(Dollars in billions) $(12.4) dividends to shareholders (6.0) repurchase of common stock"
+   },
+   {
+    "text": "It funded the $14.5 billion acquisition of Intra‑Cellular Therapies, Inc. primarily through new debt issuance.",
+    "source": "F14",
+    "quote": "The net proceeds from this offering were used to fund the Intra-Cellular Therapies, Inc. acquisition for approximately $14.5 billion which closed on April 2, 2025"
+   }
+  ],
+  "risks": [
+   {
+    "text": "Ongoing talc‑related lawsuits expose the company to potentially large, unpredictable settlements or judgments.",
+    "source": "F10",
+    "quote": "the Company is a defendant in numerous lawsuits arising out of the use of body powders containing talc... could be required to pay significant amounts... could have a material adverse effect on the Company’s results of operations and cash flows."
+   },
+   {
+    "text": "Delays or failures in developing new products or losing patent exclusivity could erode revenue and market share.",
+    "source": "F12",
+    "quote": "Significant challenges or delays in the Company’s innovation, development and implementation of new products... could have an adverse impact on the Company’s long-term success."
+   },
+   {
+    "text": "Reliance on third‑party manufacturers for raw materials and components creates supply‑chain risk that could lead to lost sales.",
+    "source": "F13",
+    "quote": "The Company relies on third parties to manufacture and supply certain of our raw materials, component parts and products... could result in lost sales and have an adverse effect on our business."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Johnson & Johnson is a diversified health‑care holding company that sells prescription medicines and medical devices worldwide through its Innovative Medicine and MedTech segments. Its moat is wide, built on extensive patent portfolios, a global distribution network, and a strong brand that together create high barriers to entry. Management has demonstrated disciplined capital allocation with consistent dividend growth, sizable share repurchases, and strategic acquisitions funded by manageable debt levels. However, the business faces material risks from litigation, product‑development uncertainty, and supply‑chain dependencies, which temper the predictability of future earnings."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "J&J is pursuing a $5.5 billion settlement to resolve ovarian‑cancer talc lawsuits, while multiple billion‑dollar verdicts have been handed down, underscoring ongoing liability risk.",
+    "source": "W2",
+    "quote": "August 2026: Johnson & Johnson agreed to a $5.5 billion settlement to resolve ovarian cancer claims."
+   },
+   {
+    "text": "Recent juries have awarded J&J tens of millions in damages, such as a $40 million verdict in December 2025, adding to the cumulative $2 billion mesothelioma losses reported in 2025.",
+    "source": "W4",
+    "quote": "In December 2025, a California jury ordered J&J to pay $40 million to two women who developed cancer after using the company’s baby powder."
+   },
+   {
+    "text": "J&J announced a deal to acquire Ollin Biosciences for up to $3.3 billion, adding a late‑stage bispecific antibody platform for vision‑threatening eye diseases.",
+    "source": "W6",
+    "quote": "Johnson & Johnson to acquire Ollin Biosciences in deal worth up to $3.3 billion"
+   },
+   {
+    "text": "J&J’s oral IL‑23 inhibitor icotrokinra was filed with the FDA in July 2025 for plaque psoriasis, positioning it to challenge existing psoriasis leaders and generate multi‑billion‑dollar sales.",
+    "source": "W8",
+    "quote": "icotrokinra ... was submitted for FDA approval in plaque psoriasis in July 2025 and for European approval in September."
+   },
+   {
+    "text": "In Q2 2026 J&J reported $25.3 billion of revenue and $5.5 billion of net income, indicating continued cash‑flow generation despite litigation pressures.",
+    "source": "W5",
+    "quote": "Q2 2026: revenue 25.31B · net income 5.53B"
+   }
+  ],
+  "summary": "Johnson & Johnson continues to grapple with massive talc litigation, highlighted by a $5.5 billion settlement proposal and multiple multi‑million dollar verdicts, which could affect cash flow for years. At the same time, the company is expanding its growth engine through a $3.3 billion acquisition of Ollin Biosciences and the FDA filing of its oral psoriasis drug icotrokinra, while delivering $25.3 billion of revenue and $5.5 billion of net income in Q2 2026, indicating resilient earnings despite legal headwinds."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Johnson & Johnson operates as a holding company with two segments—Innovative Medicine and MedTech—selling a broad range of healthcare products worldwide.",
+    "source": "F1",
+    "quote": "The Company is organized into two business segments: Innovative Medicine and MedTech."
+   },
+   {
+    "text": "The MedTech segment manufactures products for cardiovascular, orthopaedics, surgery and vision that are used by physicians, hospitals and eye‑care professionals.",
+    "source": "F4",
+    "quote": "The MedTech segment develops and manufactures a broad portfolio of products used in cardiovascular, orthopaedics, surgery, and vision supporting physicians, hospitals, eye care professionals and healthcare systems."
+   },
+   {
+    "text": "The Innovative Medicine segment focuses on oncology, immunology, neuroscience and other therapeutic areas, distributing its medicines through retailers, wholesalers, hospitals and healthcare professionals.",
+    "source": "F5",
+    "quote": "Medicines in this segment are distributed directly to retailers, wholesalers, distributors, hospitals and healthcare professionals for prescription use."
+   },
+   {
+    "text": "Johnson & Johnson secures extensive patent protection for its products and processes worldwide.",
+    "source": "F7",
+    "quote": "They own, or are licensed under, a significant number of patents in the U.S. and other countries relating to their products, product uses, formulations and manufacturing processes."
+   },
+   {
+    "text": "Protecting intellectual property is a core component of its competitive strategy, requiring substantial R&D investment.",
+    "source": "F6",
+    "quote": "The development of new and innovative products, as well as protecting the underlying intellectual property of the Company’s product portfolio, is important to the Company's success in all areas of its business."
+   },
+   {
+    "text": "The company’s global footprint—operating in virtually all countries—provides a distribution network and brand reach that competitors find hard to replicate.",
+    "source": "F3",
+    "quote": "The Company conducts business in virtually all countries of the world with the primary focus on products related to human health and well-being."
+   },
+   {
+    "text": "Johnson & Johnson has increased its dividend for 63 consecutive years, demonstrating a commitment to returning cash to shareholders.",
+    "source": "F14",
+    "quote": "The Company increased its dividend in 2025 for the 63rd consecutive year."
+   },
+   {
+    "text": "The company repurchased approximately $6.0 billion of common stock in the most recent fiscal year.",
+    "source": "F17",
+    "quote": "(Dollars in billions) $(12.4) dividends to shareholders (6.0) repurchase of common stock"
+   },
+   {
+    "text": "It funded the $14.5 billion acquisition of Intra‑Cellular Therapies, Inc. primarily through new debt issuance.",
+    "source": "F14",
+    "quote": "The net proceeds from this offering were used to fund the Intra-Cellular Therapies, Inc. acquisition for approximately $14.5 billion which closed on April 2, 2025"
+   },
+   {
+    "text": "Delays or failures in developing new products or losing patent exclusivity could erode revenue and market share.",
+    "source": "F12",
+    "quote": "Significant challenges or delays in the Company’s innovation, development and implementation of new products... could have an adverse impact on the Company’s long-term success."
+   },
+   {
+    "text": "Reliance on third‑party manufacturers for raw materials and components creates supply‑chain risk that could lead to lost sales.",
+    "source": "F13",
+    "quote": "The Company relies on third parties to manufacture and supply certain of our raw materials, component parts and products... could result in lost sales and have an adverse effect on our business."
+   },
+   {
+    "text": "J&J is pursuing a $5.5 billion settlement to resolve ovarian‑cancer talc lawsuits, while multiple billion‑dollar verdicts have been handed down, underscoring ongoing liability risk.",
+    "source": "W2",
+    "quote": "August 2026: Johnson & Johnson agreed to a $5.5 billion settlement to resolve ovarian cancer claims."
+   },
+   {
+    "text": "J&J announced a deal to acquire Ollin Biosciences for up to $3.3 billion, adding a late‑stage bispecific antibody platform for vision‑threatening eye diseases.",
+    "source": "W6",
+    "quote": "Johnson & Johnson to acquire Ollin Biosciences in deal worth up to $3.3 billion"
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Ongoing talc‑related lawsuits expose the company to potentially large, unpredictable settlements or judgments.",
+    "source": "F10",
+    "quote": "the Company is a defendant in numerous lawsuits arising out of the use of body powders containing talc... could be required to pay significant amounts... could have a material adverse effect on the Company’s results of operations and cash flows.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Recent juries have awarded J&J tens of millions in damages, such as a $40 million verdict in December 2025, adding to the cumulative $2 billion mesothelioma losses reported in 2025.",
+    "source": "W4",
+    "quote": "In December 2025, a California jury ordered J&J to pay $40 million to two women who developed cancer after using the company’s baby powder.",
+    "problem": "numbers not in the source: 2"
+   },
+   {
+    "text": "J&J’s oral IL‑23 inhibitor icotrokinra was filed with the FDA in July 2025 for plaque psoriasis, positioning it to challenge existing psoriasis leaders and generate multi‑billion‑dollar sales.",
+    "source": "W8",
+    "quote": "icotrokinra ... was submitted for FDA approval in plaque psoriasis in July 2025 and for European approval in September.",
+    "problem": "numbers not in the source: 23"
+   },
+   {
+    "text": "In Q2 2026 J&J reported $25.3 billion of revenue and $5.5 billion of net income, indicating continued cash‑flow generation despite litigation pressures.",
+    "source": "W5",
+    "quote": "Q2 2026: revenue 25.31B · net income 5.53B",
+    "problem": "numbers not in the source: 25.3"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Johnson & Johnson has delivered exceptional profitability, with an average ROE of 25.8% and nine of the last ten years above 15%, zero net loss years, and strong net‑income growth, while maintaining low leverage and ample interest coverage.",
+   "sources": [
+    "M1",
+    "M3",
+    "M4",
+    "M5",
+    "M13",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "The company enjoys a wide, durable moat built on extensive patent portfolios, a global distribution network, and a diversified health‑care franchise spanning Innovative Medicine and MedTech, creating high barriers to entry.",
+   "sources": [
+    "F1",
+    "F3",
+    "F4",
+    "F5",
+    "F7"
+   ]
+  },
+  {
+   "argument": "Management has shown disciplined capital allocation through 63 consecutive dividend increases, $6.0 billion of share repurchases, a declining share count, and prudent use of debt for strategic acquisitions, all supported by strong cash flow.",
+   "sources": [
+    "F14",
+    "F17",
+    "M6",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "Recent catalysts such as the $3.3 billion Ollin Biosciences acquisition and a $5.5 billion talc‑settlement reduce litigation uncertainty while expanding the pipeline, and owner earnings of $19.7 billion demonstrate robust cash generation.",
+   "sources": [
+    "W6",
+    "W2",
+    "M11"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The market price is dramatically above intrinsic value – the whole company is valued at $614.5 billion versus a base‑case intrinsic value of $246.0 billion, yielding a margin of safety of –149.8%, far short of the required 25% upside for a buy.",
+   "sources": [
+    "V1",
+    "V3",
+    "V4"
+   ]
+  },
+  {
+   "argument": "Ongoing talc litigation poses a material cash‑flow drain, with a $5.5 billion settlement proposal and multiple billion‑dollar verdicts that could erode earnings for years.",
+   "sources": [
+    "W2"
+   ]
+  },
+  {
+   "argument": "Owner‑earnings yield is only 3.1% (3‑year average) and price‑to‑earnings sits at 22.9×, both well below Buffett’s 10% earnings‑yield benchmark and indicating the stock is priced for low returns.",
+   "sources": [
+    "M18",
+    "M19"
+   ]
+  },
+  {
+   "argument": "Operating margin has shown excessive volatility – the largest annual drop was 6.5 percentage points, exceeding the 5‑point threshold for predictability and signaling earnings instability.",
+   "sources": [
+    "M9"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "The wide moat is under pressure: heavy reliance on patents can be eroded by expirations, while debt‑financed acquisitions (e.g., $14.5 billion Intra‑Cellular Therapies deal) increase leverage and may dilute the competitive advantage of the Innovative Medicine and MedTech segments.",
+   "sources": [
+    "F7",
+    "F14"
+   ],
+   "problem": "numbers not in the cited facts: 14.5"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "JNJ 10-K Business (SEC filing, 2026-02-11)\nItem 1. Business General Johnson & Johnson and its subsidiaries (the Company) have approximately 138,200 employees worldwide engaged in the research and development, manufacture and sale of a broad range of products in the healthcare field. Johnson & Johnson is a holding company, with operating companies conducting business in virtually all countries of the world. The Company’s primary focus is products related to human health and well-being. Johnson & Johnson was incorporated in the State of New Jersey in 1887. The Chief Operating Decision Maker (CODM) is the Company's Chief Executive Officer (Principal Executive Officer). The Executive Committee is Johnson & Johnson’s senior leadership team responsible for setting the strategy and priorities of the Company and driving accountability at all levels. Within the strategic parameters provided by the Executive Committee, senior management groups at U.S. and international operating companies are each responsible for their own strategic plans and the day-to-day operations of those companies. Segments of business The Company is organized into two business segments: Innovative Medicine and MedTech. Additional information required by this item is incorporated herein by reference to the narrative and tabular descriptions of segments and operating results under: Item 7. Management’s discussion and analysis of results of operations and financial condition of this Report; and Note 17 Segments of business and geographic areas of the notes to consolidated financial statements included in Item 8 of this Report. Innovative Medicine",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F3": {
+    "text": "JNJ 10-K Business (SEC filing, 2026-02-11)\n[Under: Segments of business > Innovative Medicine > MedTech] In October 2025, the Company announced its intention to separate its Orthopaedics business. The Company intends to explore multiple paths to effect the planned separation with a targeted completion within 18 to 24 months after the initial announcement. Geographic areas The Company conducts business in virtually all countries of the world with the primary focus on products related to human health and well-being. The products made and sold in the international business include many of those described above under Segments of Business – Innovative Medicine and MedTech. However, the principal markets, products and methods of distribution in the international business vary with the country and the culture. The products sold in the international business include those developed in the U.S. and by subsidiaries abroad. 2 Investments and activities in some countries outside the U.S. are subject to higher risks than comparable U.S. activities because the investment and commercial climate may be influenced by financial instability in international economies, restrictive economic policies and political and legal system uncertainties. Raw materials Raw materials essential to the Company's business are generally readily available from multiple sources. Where there are exceptions, the temporary unavailability of those raw materials would not likely have a material adverse effect on the financial results of the Company. Patents",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F4": {
+    "text": "JNJ 10-K Business (SEC filing, 2026-02-11)\n[Under: Segments of business > Innovative Medicine > MedTech] The MedTech segment develops and manufactures a broad portfolio of products used in cardiovascular, orthopaedics, surgery, and vision supporting physicians, hospitals, eye care professionals and healthcare systems across a wide range of acute and elective procedures. These products are designed to address disease states where procedural intervention plays a central role in treatment and patient outcomes. The Cardiovascular portfolio includes electrophysiology products used to diagnose and treat heart rhythm disorders, mechanical circulatory support technologies (Abiomed) used in patients with cardiogenic shock or those undergoing a high-risk percutaneous coronary intervention (PCI), circulatory restoration products (Shockwave) for the treatment of calcified coronary artery disease (CAD) and peripheral artery disease (PAD), and neurovascular care that treats stroke and other conditions. These offerings are primarily delivered through minimally invasive, catheter based approaches and are used by interventional cardiologists, electrophysiologists and neurointerventional specialists. The Orthopaedics portfolio includes products and enabling technologies that support joint reconstruction, trauma, spine, sports-related injuries, and others. The Surgery portfolio includes a range of surgical products and enabling technologies for use across open, laparoscopic and robotic surgical procedures. This portfolio includes instrumentation, energy devices, stapling systems, wound closure, biosurgery products, and digital and robotic technologies designed to support procedural consistency and efficiency across multiple surgical specialties. The Surgery portfolio also includes solutions that focus on breast aesthetics and reconstruction (Mentor). These products are used in hospitals and surgical centers worldwide and are supported by ongoing development of surgical techniques and clinical evidence. The Vision portfolio includes contact lenses marketed under the",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F5": {
+    "text": "JNJ 10-K Business (SEC filing, 2026-02-11)\n[Under: General > Segments of business > Innovative Medicine] The Innovative Medicine segment is focused on the following therapeutic areas: Oncology (e.g., prostate cancer, hematologic malignancies, lung cancer and bladder cancer), Immunology (e.g., rheumatoid arthritis, psoriatic arthritis, inflammatory bowel disease and psoriasis), Neuroscience (e.g., mood disorders, neurodegenerative disorders and schizophrenia), Pulmonary Hypertension (e.g., Pulmonary Arterial Hypertension), Infectious Diseases (e.g., HIV/AIDS) and Cardiovascular and Metabolism (e.g., thrombosis, diabetes and macular degeneration). Medicines in this segment are distributed directly to retailers, wholesalers, distributors, hospitals and healthcare professionals for prescription use. Key products in the Innovative Medicine segment include: CARVYKTI (ciltacabtagene autoleucel), a chimeric antigen receptor (CAR)-T-cell therapy for the treatment of patients with relapsed/refractory multiple myeloma; DARZALEX (daratumumab), a treatment for multiple myeloma; DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), a treatment for multiple myeloma and light chain (AL) Amyloidosis; ERLEADA (apalutamide), a next-generation androgen receptor inhibitor for the treatment of patients with prostate cancer; IMBRUVICA (ibrutinib), a treatment for certain B-cell malignancies, or blood cancers and chronic graft versus host disease; RYBREVANT (amivantamab), a fully-human bispecific antibody for adults with EGFR-mutated non-small cell lung cancer and LAZCLUZE (lazertinib), an oral, brain-penetrant EGFR tyrosine kinase inhibitor for non-small cell lung cancer; RYBREVANT FASPRO (amivantamab and hyaluronidase-lpuj), a subcutaneous therapy for patients with non-small cell lung cancer; TALVEY (talquetamab-tgvs) a bispecific antibody for adults with relapsed or refractory multiple myeloma who have received at least four prior lines of therapy; TECVAYLI (teclistamab-cqyv), a bispecific antibody for adults with relapsed or refractory multiple myeloma who have received at least four prior lines of therapy; ZYTIGA",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F6": {
+    "text": "JNJ 10-K Business (SEC filing, 2026-02-11)\n[Under: Trademarks > Seasonality > Competition] In all of their product lines, the Company's subsidiaries compete with companies both locally and globally. Competition exists in all product lines without regard to the number and size of the competing companies involved. Competition in research, both internally and externally sourced, involving the development and the improvement of new and existing products and processes, is particularly significant. The development of new and innovative products, as well as protecting the underlying intellectual property of the Company’s product portfolio, is important to the Company's success in all areas of its business. The competitive environment requires substantial investments in continuing research. Environment The Company is subject to a variety of environmental laws and regulations in the United States and other jurisdictions. The Company believes that its operations comply in all material respects with applicable environmental laws and regulations. The Company’s compliance with these requirements is not expected to have a material effect upon its capital expenditures, cash flows, earnings or competitive position. Regulation",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F7": {
+    "text": "JNJ 10-K Business (SEC filing, 2026-02-11)\n[Under: Geographic areas > Raw materials > Patents] The Company's subsidiaries have made a practice of obtaining patent protection on their products and processes where possible. They own, or are licensed under, a significant number of patents in the U.S. and other countries relating to their products, product uses, formulations and manufacturing processes. The Company’s subsidiaries face patent challenges from third parties, including challenges seeking to manufacture and market generic and biosimilar versions of the Company's key pharmaceutical products prior to expiration of the applicable patents covering those products. Significant legal proceedings and claims involving the Company's patent and other intellectual property are described in Note 19 Legal proceedings—Intellectual property of the Notes to Consolidated Financial Statements included in Item 8 of this Report. Sales of the Company’s largest product, collectively DARZALEX (daratumumab) and DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), accounted for approximately 15.0% of the Company's total revenues for fiscal 2025. Genmab A/S owns two patent families related to DARZALEX, and Janssen Biotech, Inc. (a wholly-owned subsidiary of the Company) has an exclusive license to those patent families. Royalty rate ranges from 12% to 20% of total DARZALEX net sales. For the fiscal 2025 and 2024, royalty amounts to Genmab were approximately $2.4 billion and $2.0 billion, respectively. The two patent families both expire in the United States in 2029, and in Europe, compound/use patent protection in select countries extends to 2031/2032. Janssen Biotech, Inc. owns separate patent portfolios related to DARZALEX FASPRO and DARZALEX IV.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F10": {
+    "text": "JNJ 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: Item 1A. Risk factors > Risks related to our business, industry and operations > Risks related to government regulation and legal proceedings] In the ordinary course of business, Johnson & Johnson and its subsidiaries are subject to numerous claims and lawsuits involving various issues such as product liability, patent disputes and claims that their product sales, marketing and pricing practices violate various antitrust, unfair trade practices and/or consumer protection laws. The Company’s more significant legal proceedings are described in Note 19 Legal proceedings under Notes to the Consolidated Financial Statements included in Item 8 of this Report. Litigation, in general, and securities, derivative action, class action and multi-district litigation, in particular, can be expensive and disruptive. Some of these matters may include thousands of plaintiffs, may involve parties seeking large and/or indeterminate amounts, including punitive or exemplary damages, and may remain unresolved for several years. For example, the Company is a defendant in numerous lawsuits arising out of the use of body powders containing talc, primarily JOHNSON’S Baby Powder. While the Company believes it has substantial defenses in these matters, it is not feasible to predict the ultimate outcome of litigation. The Company has been and could in the future be required to pay significant amounts as a result of settlements or judgments in these matters, potentially in excess of accruals, including matters where the Company could be held jointly and severally liable among other defendants. The resolution of, or increase in accruals for, one or more of these matters in any reporting period could have a material adverse effect on the Company’s results of operations and cash flows for that period.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F12": {
+    "text": "JNJ 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: Risks related to government regulation and legal proceedings > Risks related to our intellectual property > Risks related to product development, regulatory approval and commercialization] Significant challenges or delays in the Company’s innovation, development and implementation of new products, technologies and indications could have an adverse impact on the Company’s long-term success. The Company’s continued growth and success depends on its ability to innovate and develop new and differentiated products and services that address the evolving healthcare needs of patients, providers and consumers. Development of successful products and technologies is also necessary to offset revenue losses when the Company’s existing products lose market share due to various factors such as competition and loss of patent exclusivity. New products introduced within the past five years accounted for approximately 25% of 2025 sales. The Company cannot be certain when or whether it will be able to develop, license or otherwise acquire companies, products and technologies, whether particular product candidates will be granted regulatory approval, and, if approved, whether the products will be commercially successful.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F13": {
+    "text": "JNJ 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: Item 1A. Risk factors > Risks related to our business, industry and operations] The Company relies on third parties to manufacture and supply certain of our raw materials, component parts and products. We depend on these third-party manufacturers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. However, we cannot guarantee that these third-party manufacturers will be able to meet our near-term or long-term manufacturing requirements, which could result in lost sales and have an adverse effect on our business. 2025 Annual Report 9",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F14": {
+    "text": "JNJ 10-K MD&A (SEC filing, 2026-02-11)\n[Under: Liquidity and capital resources > Liquidity & cash flows > Financing and market risk] Total borrowings at the end of 2025 and 2024 were $47.9 billion and $36.6 billion, respectively. The increase in the borrowings was primarily due to the issuance of new debt in the fiscal first quarter of 2025. The Company issued senior unsecured notes for approximately $9.2 billion. The net proceeds from this offering were used to fund the Intra-Cellular Therapies, Inc. acquisition for approximately $14.5 billion which closed on April 2, 2025, and for general corporate purposes. In 2025, net debt (cash and current marketable securities, net of debt) was $27.8 billion compared to net debt of $12.1 billion in 2024. Total debt represented 37.0% of total capital (shareholders’ equity and total debt) in 2025 and 34.0% of total capital in 2024. Shareholders’ equity per share at the end of 2025 was $33.86 compared to $29.70 at year-end 2024. A summary of borrowings can be found in Note 7 to the Consolidated Financial Statements. Dividends The Company increased its dividend in 2025 for the 63rd consecutive year. Cash dividends paid were $5.14 per share in 2025 and $4.91 per share in 2024. On January 2, 2026, the Board of Directors declared a regular cash dividend of $1.30 per share, payable on March 10, 2026 to shareholders of record as of February 24, 2026. Other information Critical accounting policies and estimates",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   },
+   "F17": {
+    "text": "JNJ 10-K MD&A (SEC filing, 2026-02-11)\n[Under: Income before tax by segment > Liquidity and capital resources > Liquidity & cash flows] (Dollars in billions) $(12.4) dividends to shareholders (6.0) repurchase of common stock 9.6 net proceeds from short and long-term debt 3.4 proceeds from stock options exercised/employee withholding tax on stock awards, net (0.2) credit support agreements activity, net 0.1 other and rounding $(5.5) Net cash used for financing activities",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"
+   }
+  },
+  "web": {
+   "W2": {
+    "title": "Talcum Powder Lawsuit | 2026 Update & Settlements",
+    "url": "https://www.mesotheliomahope.com/legal/talcum-powder-lawsuit",
+    "published": "Tue, 01 Dec 2026 15:00:00 GMT"
+   },
+   "W4": {
+    "title": "Johnson & Johnson Talcum Powder Lawsuit [December 2026]",
+    "url": "https://www.drugwatch.com/talcum-powder/lawsuits",
+    "published": "Thu, 10 Dec 2026 00:00:00 GMT"
+   },
+   "W5": {
+    "title": "Johnson & Johnson",
+    "url": "https://tavily.com/knowledge/company/sQkDIMe3qXwJ",
+    "published": "date unknown"
+   },
+   "W6": {
+    "title": "Johnson & Johnson to acquire Ollin Biosciences in deal worth up to $3.3 billion | Eye Care Network - Ophthalmology Times",
+    "url": "https://www.ophthalmologytimes.com/view/johnson-johnson-to-acquire-ollin-biosciences-in-deal-worth-up-to-3-3-billion",
+    "published": "Tue, 17 Nov 2026 11:00:00 GMT"
+   },
+   "W8": {
+    "title": "Top 10 most anticipated drug launches of 2026",
+    "url": "https://www.fiercepharma.com/marketing/top-10-most-anticipated-drug-launches-2026",
+    "published": "Mon, 02 Feb 2026 08:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.32,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 12.46,
+   "tool_calls": 4,
+   "input_tokens": 19940,
+   "output_tokens": 4059
+  },
+  {
+   "step": "researcher",
+   "seconds": 24.44,
+   "tool_calls": 5,
+   "input_tokens": 22138,
+   "output_tokens": 864
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 13,
+   "claims_rejected": 4
+  },
+  {
+   "step": "bear",
+   "seconds": 1.94,
+   "input_tokens": 2206,
+   "output_tokens": 994
+  },
+  {
+   "step": "bull",
+   "seconds": 2.23,
+   "input_tokens": 2206,
+   "output_tokens": 1389
+  },
+  {
+   "step": "judge",
+   "seconds": 1.96,
+   "points_kept": 8,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 2926,
+   "output_tokens": 1402
+  }
+ ]
+}

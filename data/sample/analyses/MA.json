@@ -1,0 +1,930 @@
+{
+ "ticker": "MA",
+ "company": "Mastercard",
+ "finished_at": "2026-12-22T17:20:27+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -48%, below the 25% required; 12 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Mastercard has a wide moat, exceptional ROE and cash generation, but its current market price is far above intrinsic value, its leverage is high, and earnings margins have shown notable volatility, making the stock overvalued at present.",
+  "reasons": [
+   {
+    "argument": "The company delivers extraordinary profitability with a 10‑year average ROE of 134.3% and never below 70.4%, meeting Buffett’s return criteria.",
+    "sources": [
+     "M1",
+     "M2",
+     "M3"
+    ]
+   },
+   {
+    "argument": "Owner earnings are massive ($17.2 bn) and growing at 15.5% annually, supported by a 47.0% average operating margin and a 26.2× interest coverage, indicating durable earnings power.",
+    "sources": [
+     "M11",
+     "M14",
+     "M8",
+     "M17"
+    ]
+   },
+   {
+    "argument": "Leverage is high; debt‑to‑equity is 2.4×, well above the preferred maximum, raising financial risk if earnings falter.",
+    "sources": [
+     "M16"
+    ]
+   },
+   {
+    "argument": "The market price is dramatically above intrinsic value, yielding a negative margin of safety of –47.8% (base) and –129.7% (prudent), far short of the required 25% safety margin.",
+    "sources": [
+     "V4",
+     "V5",
+     "V3",
+     "V1",
+     "V2"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to provide a margin of safety of at least 25%, the rating would move to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Services-Business Services, NEC",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 1.3426637796336571,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.7038834951456311,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.15975358195789435,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.021426544658158853,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.165282969375041,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.4704060381000053,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.1963248074778659,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.13161755306002787,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 17159000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 0.42782152230971127,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.1553127043916982,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 1.2711380415099596,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 2.3589246477963033,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": false
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 26.173130193905816,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.024676470319985596,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 38.87291739316067,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 75.20354498395099,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 393719032981.95575,
+   "prudent": 253264119359.81464,
+   "market_cap": 581849827540.8289,
+   "margin_base": -0.47783007373051034,
+   "margin_prudent": -1.2974033156042508,
+   "assumptions": {
+    "start_owner_earnings_base": 14358000000.0,
+    "start_owner_earnings_prudent": 14358000000.0,
+    "past_growth": 0.1553127043916982,
+    "growth_source": "owner earnings",
+    "growth_base": 0.12,
+    "growth_prudent": 0.06,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 10776000000.0,
+    "net_income": 4059000000.0,
+    "operating_income": 5761000000.0,
+    "eps_diluted": 3.69,
+    "shares_diluted": 1101000000.0,
+    "operating_cash_flow": 4637000000.0,
+    "capex": 215000000.0,
+    "depreciation": 373000000.0,
+    "dividends": 837000000.0,
+    "buybacks": 3511000000.0,
+    "interest_expense": 95000000.0,
+    "equity": 5656000000.0,
+    "total_assets": 18675000000.0,
+    "debt": 5180000000.0,
+    "cash": 6721000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 12497000000.0,
+    "net_income": 3915000000.0,
+    "operating_income": 6622000000.0,
+    "eps_diluted": 3.65,
+    "shares_diluted": 1072000000.0,
+    "operating_cash_flow": 5664000000.0,
+    "capex": 300000000.0,
+    "depreciation": 436000000.0,
+    "dividends": 942000000.0,
+    "buybacks": 3762000000.0,
+    "interest_expense": 154000000.0,
+    "equity": 5468000000.0,
+    "total_assets": 21329000000.0,
+    "debt": 5424000000.0,
+    "cash": 5933000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 21831000000.0,
+    "net_income": 5859000000.0,
+    "operating_income": 7282000000.0,
+    "eps_diluted": 5.6,
+    "shares_diluted": 1047000000.0,
+    "operating_cash_flow": 6223000000.0,
+    "capex": 330000000.0,
+    "depreciation": 459000000.0,
+    "dividends": 1044000000.0,
+    "buybacks": 4933000000.0,
+    "interest_expense": 186000000.0,
+    "equity": 5395000000.0,
+    "total_assets": 24860000000.0,
+    "debt": 5834000000.0,
+    "cash": 6682000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 24980000000.0,
+    "net_income": 8118000000.0,
+    "operating_income": 9664000000.0,
+    "eps_diluted": 7.94,
+    "shares_diluted": 1022000000.0,
+    "operating_cash_flow": 8183000000.0,
+    "capex": 422000000.0,
+    "depreciation": 522000000.0,
+    "dividends": 1345000000.0,
+    "buybacks": 6497000000.0,
+    "interest_expense": 224000000.0,
+    "equity": 5893000000.0,
+    "total_assets": 29236000000.0,
+    "debt": 8527000000.0,
+    "cash": 6988000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 23616000000.0,
+    "net_income": 6411000000.0,
+    "operating_income": 8081000000.0,
+    "eps_diluted": 6.37,
+    "shares_diluted": 1006000000.0,
+    "operating_cash_flow": 7224000000.0,
+    "capex": 339000000.0,
+    "depreciation": 580000000.0,
+    "dividends": 1605000000.0,
+    "buybacks": 4473000000.0,
+    "interest_expense": 380000000.0,
+    "equity": 6391000000.0,
+    "total_assets": 33584000000.0,
+    "debt": 12023000000.0,
+    "cash": 10113000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 29845000000.0,
+    "net_income": 8687000000.0,
+    "operating_income": 10082000000.0,
+    "eps_diluted": 8.76,
+    "shares_diluted": 992000000.0,
+    "operating_cash_flow": 9463000000.0,
+    "capex": 407000000.0,
+    "depreciation": 726000000.0,
+    "dividends": 1741000000.0,
+    "buybacks": 5904000000.0,
+    "interest_expense": 431000000.0,
+    "equity": 7312000000.0,
+    "total_assets": 37669000000.0,
+    "debt": 13109000000.0,
+    "cash": 7421000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 22237000000.0,
+    "net_income": 9930000000.0,
+    "operating_income": 12264000000.0,
+    "eps_diluted": 10.22,
+    "shares_diluted": 971000000.0,
+    "operating_cash_flow": 11195000000.0,
+    "capex": 442000000.0,
+    "depreciation": 750000000.0,
+    "dividends": 1903000000.0,
+    "buybacks": 8753000000.0,
+    "interest_expense": 471000000.0,
+    "equity": 6298000000.0,
+    "total_assets": 38724000000.0,
+    "debt": 13749000000.0,
+    "cash": 7008000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 25098000000.0,
+    "net_income": 11195000000.0,
+    "operating_income": 14008000000.0,
+    "eps_diluted": 11.83,
+    "shares_diluted": 946000000.0,
+    "operating_cash_flow": 11980000000.0,
+    "capex": 371000000.0,
+    "depreciation": 799000000.0,
+    "dividends": 2158000000.0,
+    "buybacks": 9032000000.0,
+    "interest_expense": 575000000.0,
+    "equity": 6929000000.0,
+    "total_assets": 42448000000.0,
+    "debt": 14344000000.0,
+    "cash": 8588000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 28167000000.0,
+    "net_income": 12874000000.0,
+    "operating_income": 15582000000.0,
+    "eps_diluted": 13.89,
+    "shares_diluted": 927000000.0,
+    "operating_cash_flow": 14780000000.0,
+    "capex": 474000000.0,
+    "depreciation": 897000000.0,
+    "dividends": 2448000000.0,
+    "buybacks": 10954000000.0,
+    "interest_expense": 646000000.0,
+    "equity": 6485000000.0,
+    "total_assets": 48081000000.0,
+    "debt": 17476000000.0,
+    "cash": 8442000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 32791000000.0,
+    "net_income": 14968000000.0,
+    "operating_income": 18897000000.0,
+    "eps_diluted": 16.52,
+    "shares_diluted": 906000000.0,
+    "operating_cash_flow": 17648000000.0,
+    "capex": 489000000.0,
+    "depreciation": 1143000000.0,
+    "dividends": 2756000000.0,
+    "buybacks": 11727000000.0,
+    "interest_expense": 722000000.0,
+    "equity": 7737000000.0,
+    "total_assets": 54157000000.0,
+    "debt": 18251000000.0,
+    "cash": 10566000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Mastercard provides a global payments network that authorizes, clears and settles electronic transactions for consumers, merchants, financial institutions, governments and digital partners.",
+    "source": "F1",
+    "quote": "We connect consumers, financial institutions, merchants, governments, digital partners, businesses and other organizations worldwide by enabling electronic payments and making those payment transactions secure, simple, smart and accessible."
+   },
+   {
+    "text": "It earns revenue by charging fees to issuers and acquirers based on gross domestic volume and by selling value‑added services such as security, processing, data insights and digital authentication.",
+    "source": "F4",
+    "quote": "Revenue is primarily generated from charging fees to our customers based on GDV (which includes both domestic and cross-border volume) on the cards that carry our brands and for providing switching and other network-related services."
+   },
+   {
+    "text": "Mastercard does not issue cards or extend credit; it sells network access and related services to its customers, who manage the account‑holder relationships.",
+    "source": "F3",
+    "quote": "We do not issue cards, extend credit, determine or receive revenue from interest rates or other fees charged to account holders by issuers (the account holders’ financial institutions), nor do we establish the rates charged by acquirers in connection with merchants’ acceptance of our products."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "Mastercard operates a proprietary global payments network that links issuers and acquirers in over 220 countries, creating strong network effects where each additional participant adds value.",
+    "source": "F3",
+    "quote": "Our payment network links issuers and acquirers around the globe to facilitate the switching of transactions, permitting account holders to use our products at hundreds of millions of acceptance locations and digital access points worldwide."
+   },
+   {
+    "text": "Its well‑known brands (Mastercard®, Maestro®, Cirrus®) provide a trusted identity that differentiates its services and supports customer loyalty.",
+    "source": "F1",
+    "quote": "We provide a wide range of payment solutions and services using our family of well‑known and trusted brands, including our primary brand Mastercard®, as well as our Maestro® and Cirrus® brands."
+   },
+   {
+    "text": "Switching services are essential infrastructure; customers face high integration costs to replace the network, creating significant switching costs.",
+    "source": "F3",
+    "quote": "We do not issue cards, extend credit, determine or receive revenue from interest rates or other fees charged to account holders by issuers... nor do we establish the rates charged by acquirers in connection with merchants’ acceptance of our products."
+   },
+   {
+    "text": "The franchise model and data‑driven value‑added services reinforce its competitive advantage beyond pure transaction processing.",
+    "source": "F22",
+    "quote": "Our payment network helps us scale our services and solutions, and those services and solutions help us differentiate our payments solutions."
+   }
+  ],
+  "management": [
+   {
+    "text": "The company pays a quarterly cash dividend, increasing from $2.28 per share in 2023 to $3.04 per share in 2025, and intends to continue paying dividends subject to board discretion.",
+    "source": "F11",
+    "quote": "The following table summarizes the annual total and per share dividends paid in the years reflected: For the Years Ended December 31, 2025 2024 2023 (in millions, except per share data) Cash dividend, per share $ 3.04 $2.64 $2.28"
+   },
+   {
+    "text": "Mastercard authorized share repurchases of up to $14 billion in 2025 and repurchased $11.727 billion of stock that year at an average price of $555.78 per share.",
+    "source": "F12",
+    "quote": "In December 2025 and 2024, our Board of Directors approved programs authorizing us to repurchase shares of our Class A common stock up to $14.0 billion and $12.0 billion, respectively."
+   },
+   {
+    "text": "Total debt stood at $19.0 billion at year‑end 2025, backed by a commercial paper program and an $8 billion revolving credit facility, with no borrowings outstanding at that date.",
+    "source": "F15",
+    "quote": "Our total debt outstanding at December 31, 2025 was $19.0 billion, with the earliest maturity of $750 million of principal occurring in November 2026."
+   },
+   {
+    "text": "Acquisitions added a 13 percentage‑point increase to depreciation and amortization in 2025, reflecting ongoing investment in strategic assets.",
+    "source": "F18",
+    "quote": "Depreciation and amortization expenses increased 27%, or 26% on a currency-neutral basis, in 2025 versus the prior year, which included a 13 percentage point increase from Acquisitions."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Regulatory and legal actions on interchange fees could force fee reductions or lower transaction volumes, hurting revenue.",
+    "source": "F6",
+    "quote": "Increased activity with respect to interchange rates could have an adverse impact on our business."
+   },
+   {
+    "text": "Brand invisibility due to reliance on partners may dilute consumer awareness and weaken the value of the Mastercard brand.",
+    "source": "F7",
+    "quote": "Lack of visibility of our brand in our products and services, or in the products and services of our partners who use our technology, may materially and adversely affect our business."
+   },
+   {
+    "text": "Large merchants can drive litigation and regulatory pressure over merchant fees, increasing costs and compressing margins.",
+    "source": "F9",
+    "quote": "Some large merchants have supported the legal, regulatory and legislative challenges to interchange fees that Mastercard has been defending."
+   },
+   {
+    "text": "Data‑localization rules and foreign‑ownership restrictions in certain jurisdictions could force technology transfer or limit market access.",
+    "source": "F10",
+    "quote": "Some jurisdictions have implemented, or may implement, foreign ownership restrictions, which could potentially have the effect of forcing or inducing the transfer of our technology and proprietary information as a condition of access to their markets."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Mastercard is a technology‑driven payments network that connects a wide array of participants and monetizes that connectivity through transaction fees and a suite of value‑added services. Its strong brand, global network effects and high switching costs give it a wide moat, though competitive and regulatory pressures remain. Management has consistently returned capital via dividends and share buybacks while maintaining a solid balance sheet, but regulatory risk and potential brand dilution introduce uncertainty about future earnings stability."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Mastercard agreed to buy fintech BVNK for up to $1.8 billion to add stablecoin and on‑chain payment capabilities.",
+    "source": "W6",
+    "quote": "Mastercard today announced a definitive agreement to acquire BVNK, a leader in stablecoin infrastructure, for up to $1.8 billion, including $300 million in contingent payments."
+   },
+   {
+    "text": "The Consumer Financial Protection Bureau is reopening its rulemaking on credit‑card late fees, a move that could affect Mastercard’s fee structure.",
+    "source": "W5",
+    "quote": "The CFPB has been examining credit card late fees for several years."
+   },
+   {
+    "text": "A U.S. district judge approved a $38 billion settlement that ends a decades‑long antitrust suit accusing Visa and Mastercard of excessive swipe fees.",
+    "source": "W7",
+    "quote": "A U.S. district judge approved a $38 billion settlement between Visa and Mastercard and merchants who accused credit card duopoly of charging excessive swipe fees."
+   },
+   {
+    "text": "Mastercard is expanding its market reach, highlighted by a new business‑focused card partnership with Canada’s BMO, while reporting 16.4% revenue growth to $32.8 billion in FY 2025.",
+    "source": "W1",
+    "quote": "It continues to expand its reach, recently partnering with BMO (NYSE:BMO) to launch a business-focused card in Canada."
+   },
+   {
+    "text": "Despite growth, Mastercard’s annual revenue of $32.8 billion remains below Visa’s $40 billion, indicating a still‑significant competitive gap.",
+    "source": "W3",
+    "quote": "Annual revenue: 32.79B USD"
+   },
+   {
+    "text": "Visa’s larger revenue underscores the competitive pressure Mastercard faces in the global payments market.",
+    "source": "W4",
+    "quote": "Annual revenue: 40.00B USD"
+   }
+  ],
+  "summary": "In the past year Mastercard has pursued a major digital‑assets acquisition, faced renewed regulatory scrutiny over credit‑card fees, and resolved a long‑running antitrust settlement. At the same time it is expanding its merchant partnerships and posting strong revenue growth, though it still trails Visa in overall size."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Mastercard provides a global payments network that authorizes, clears and settles electronic transactions for consumers, merchants, financial institutions, governments and digital partners.",
+    "source": "F1",
+    "quote": "We connect consumers, financial institutions, merchants, governments, digital partners, businesses and other organizations worldwide by enabling electronic payments and making those payment transactions secure, simple, smart and accessible."
+   },
+   {
+    "text": "It earns revenue by charging fees to issuers and acquirers based on gross domestic volume and by selling value‑added services such as security, processing, data insights and digital authentication.",
+    "source": "F4",
+    "quote": "Revenue is primarily generated from charging fees to our customers based on GDV (which includes both domestic and cross-border volume) on the cards that carry our brands and for providing switching and other network-related services."
+   },
+   {
+    "text": "Mastercard does not issue cards or extend credit; it sells network access and related services to its customers, who manage the account‑holder relationships.",
+    "source": "F3",
+    "quote": "We do not issue cards, extend credit, determine or receive revenue from interest rates or other fees charged to account holders by issuers, nor do we establish the rates charged by acquirers in connection with merchants’ acceptance of our products."
+   },
+   {
+    "text": "Its well‑known brands (Mastercard®, Maestro®, Cirrus®) provide a trusted identity that differentiates its services and supports customer loyalty.",
+    "source": "F1",
+    "quote": "We make payments easier and more efficient by providing a wide range of payment solutions and services using our family of well-known and trusted brands, including our primary brand Mastercard®, as well as our Maestro® and Cirrus® brands."
+   },
+   {
+    "text": "Switching services are essential infrastructure; customers face high integration costs to replace the network, creating significant switching costs.",
+    "source": "F3",
+    "quote": "We do not issue cards, extend credit, determine or receive revenue from interest rates or other fees charged to account holders by issuers... nor do we establish the rates charged by acquirers in connection with merchants’ acceptance of our products."
+   },
+   {
+    "text": "The franchise model and data‑driven value‑added services reinforce its competitive advantage beyond pure transaction processing.",
+    "source": "F22",
+    "quote": "Our payment network helps us scale our services and solutions, and those services and solutions help us differentiate our payments solutions."
+   },
+   {
+    "text": "The company pays a quarterly cash dividend, increasing from $2.28 per share in 2023 to $3.04 per share in 2025, and intends to continue paying dividends subject to board discretion.",
+    "source": "F11",
+    "quote": "The following table summarizes the annual total and per share dividends paid in the years reflected: For the Years Ended December 31, 2025 2024 2023 (in millions, except per share data) Cash dividend, per share $ 3.04 $2.64 $2.28"
+   },
+   {
+    "text": "Acquisitions added a 13 percentage‑point increase to depreciation and amortization in 2025, reflecting ongoing investment in strategic assets.",
+    "source": "F18",
+    "quote": "Depreciation and amortization expenses increased 27%, or 26% on a currency-neutral basis, in 2025 versus the prior year, which included a 13 percentage point increase from Acquisitions."
+   },
+   {
+    "text": "Regulatory and legal actions on interchange fees could force fee reductions or lower transaction volumes, hurting revenue.",
+    "source": "F6",
+    "quote": "Increased activity with respect to interchange rates could have an adverse impact on our business."
+   },
+   {
+    "text": "Brand invisibility due to reliance on partners may dilute consumer awareness and weaken the value of the Mastercard brand.",
+    "source": "F7",
+    "quote": "Lack of visibility of our brand in our products and services, or in the products and services of our partners who use our technology, may materially and adversely affect our business."
+   },
+   {
+    "text": "Large merchants can drive litigation and regulatory pressure over merchant fees, increasing costs and compressing margins.",
+    "source": "F9",
+    "quote": "Some large merchants have supported the legal, regulatory and legislative challenges to interchange fees that Mastercard has been defending."
+   },
+   {
+    "text": "Data‑localization rules and foreign‑ownership restrictions in certain jurisdictions could force technology transfer or limit market access.",
+    "source": "F10",
+    "quote": "Some jurisdictions have implemented, or may implement, foreign ownership restrictions, which could potentially have the effect of forcing or inducing the transfer of our technology and proprietary information as a condition of access to their markets."
+   },
+   {
+    "text": "Mastercard agreed to buy fintech BVNK for up to $1.8 billion to add stablecoin and on‑chain payment capabilities.",
+    "source": "W6",
+    "quote": "Mastercard today announced a definitive agreement to acquire BVNK, a leader in stablecoin infrastructure, for up to $1.8 billion, including $300 million in contingent payments."
+   },
+   {
+    "text": "The Consumer Financial Protection Bureau is reopening its rulemaking on credit‑card late fees, a move that could affect Mastercard’s fee structure.",
+    "source": "W5",
+    "quote": "The CFPB has been examining credit card late fees for several years."
+   },
+   {
+    "text": "A U.S. district judge approved a $38 billion settlement that ends a decades‑long antitrust suit accusing Visa and Mastercard of excessive swipe fees.",
+    "source": "W7",
+    "quote": "A U.S. district judge approved a $38 billion settlement between Visa and Mastercard and merchants who accused credit card duopoly of charging excessive swipe fees."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Mastercard operates a proprietary global payments network that links issuers and acquirers in over 220 countries, creating strong network effects where each additional participant adds value.",
+    "source": "F3",
+    "quote": "Our payment network links issuers and acquirers around the globe to facilitate the switching of transactions, permitting account holders to use our products at hundreds of millions of acceptance locations and digital access points worldwide.",
+    "problem": "numbers not in the source: 220"
+   },
+   {
+    "text": "Mastercard authorized share repurchases of up to $14 billion in 2025 and repurchased $11.727 billion of stock that year at an average price of $555.78 per share.",
+    "source": "F12",
+    "quote": "In December 2025 and 2024, our Board of Directors approved programs authorizing us to repurchase shares of our Class A common stock up to $14.0 billion and $12.0 billion, respectively.",
+    "problem": "numbers not in the source: 11.727, 14, 555.78"
+   },
+   {
+    "text": "Total debt stood at $19.0 billion at year‑end 2025, backed by a commercial paper program and an $8 billion revolving credit facility, with no borrowings outstanding at that date.",
+    "source": "F15",
+    "quote": "Our total debt outstanding at December 31, 2025 was $19.0 billion, with the earliest maturity of $750 million of principal occurring in November 2026.",
+    "problem": "numbers not in the source: 8"
+   },
+   {
+    "text": "Mastercard is expanding its market reach, highlighted by a new business‑focused card partnership with Canada’s BMO, while reporting 16.4% revenue growth to $32.8 billion in FY 2025.",
+    "source": "W1",
+    "quote": "It continues to expand its reach, recently partnering with BMO (NYSE:BMO) to launch a business-focused card in Canada.",
+    "problem": "numbers not in the source: 16.4, 2025, 32.8"
+   },
+   {
+    "text": "Despite growth, Mastercard’s annual revenue of $32.8 billion remains below Visa’s $40 billion, indicating a still‑significant competitive gap.",
+    "source": "W3",
+    "quote": "Annual revenue: 32.79B USD",
+    "problem": "the quote is too short"
+   },
+   {
+    "text": "Visa’s larger revenue underscores the competitive pressure Mastercard faces in the global payments market.",
+    "source": "W4",
+    "quote": "Annual revenue: 40.00B USD",
+    "problem": "the quote is too short"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Mastercard delivers extraordinary profitability, with a 10‑year average ROE of 134.3% and never dropping below 70.4%, and it posted ROE ≥15% in every year of the decade.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3"
+   ]
+  },
+  {
+   "argument": "The business generates massive cash, delivering owner earnings of $17.2 billion, growing at 15.5% annually, while maintaining a 47.0% average operating margin and a 26.2× interest coverage, underscoring durable earnings power.",
+   "sources": [
+    "M11",
+    "M14",
+    "M8",
+    "M17"
+   ]
+  },
+  {
+   "argument": "Capital efficiency is evident: share count has been shrinking by 2.1% per year, dividends have risen from $2.28 to $3.04 per share, and owner earnings have been positive every year, returning cash to shareholders without dilution.",
+   "sources": [
+    "M6",
+    "M13",
+    "F11"
+   ]
+  },
+  {
+   "argument": "Mastercard’s wide moat stems from its global network effects, high switching costs, and data‑driven value‑added services, reinforced by trusted brands and a franchise model that makes its switching platform essential infrastructure.",
+   "sources": [
+    "F1",
+    "F3",
+    "F22"
+   ]
+  },
+  {
+   "argument": "Growth remains robust: revenue has risen 13.2% per year over the past decade and the recent $1.8 billion acquisition of BVNK adds stablecoin and on‑chain capabilities, positioning Mastercard in emerging digital‑payments markets.",
+   "sources": [
+    "M10",
+    "W6"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The market price is dramatically above intrinsic value, giving a negative margin of safety of -47.8% in the base case and -129.7% in the prudent case, far short of the required 25% safety margin.",
+   "sources": [
+    "V4",
+    "V5",
+    "V3",
+    "V1",
+    "V2"
+   ]
+  },
+  {
+   "argument": "Valuation multiples are extreme: price‑to‑earnings is 38.9× and price‑to‑book is 75.2×, while the owner‑earnings yield is only 2.5%, well below Buffett’s 10% benchmark.",
+   "sources": [
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "Leverage is high; debt‑to‑equity stands at 2.4×, far above the preferred maximum of 0.8×, exposing the company to financial risk if earnings falter.",
+   "sources": [
+    "M16"
+   ]
+  },
+  {
+   "argument": "Operating margin has shown sharp volatility, with the largest one‑year drop of 19.6 percentage points, far exceeding the acceptable 5‑point swing and indicating unpredictable profitability.",
+   "sources": [
+    "M9",
+    "M8"
+   ]
+  },
+  {
+   "argument": "Regulatory and legal pressures threaten the moat: ongoing interchange‑fee scrutiny (F6), litigation from large merchants (F9), renewed CFPB rulemaking on credit‑card late fees (W5), and a $38 billion antitrust settlement (W7) could force fee cuts and compress margins.",
+   "sources": [
+    "F6",
+    "F9",
+    "W5",
+    "W7"
+   ]
+  }
+ ],
+ "rejected_points": [],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "MA 10-K Business (SEC filing, 2026-02-11)\nItem 1. Business Overview Mastercard is a technology company in the global payments industry. We connect consumers, financial institutions, merchants, governments, digital partners, businesses and other organizations worldwide by enabling electronic payments and making those payment transactions secure, simple, smart and accessible. We make payments easier and more efficient by providing a wide range of payment solutions and services using our family of well-known and trusted brands, including our primary brand Mastercard®, as well as our Maestro® and Cirrus® brands. We operate a payments network that provides choice and flexibility for consumers, merchants and our customers. Through our unique and proprietary global payments network, we switch (authorize, clear and settle) payment transactions. We have additional payments capabilities that include automated clearing house (“ACH”) transactions (both batch and real-time account-based payments). Using these capabilities, we offer consumer and commercial payment products, capture new payment flows and provide services and solutions. These services and solutions include, among others, security solutions, consumer acquisition and engagement services, business and market insights, digital and authentication, processing and gateway and other solutions, all of which draw on our principled and responsible use of secure data. Our capabilities strengthen, reinforce and complement each other and are fundamentally interdependent. For our global payments network, our franchise model sets the standards and ground-rules that balance value and risk across (and allow for interoperability among) all stakeholders. We employ a multi-layered approach to help protect the global payments ecosystem in which we operate.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F3": {
+    "text": "MA 10-K Business (SEC filing, 2026-02-11)\n[Under: Our Business > Our Payments Capabilities > Payment Network] Our payment network links issuers and acquirers around the globe to facilitate the switching of transactions, permitting account holders to use our products at hundreds of millions of acceptance locations and digital access points worldwide. This network facilitates an efficient and secure means for making and receiving payments, a convenient, quick and secure payment method for consumers to access their funds and a channel for the delivery of value-added data insights to our customers. We enable transactions for our customers through our payment network in more than 150 currencies and in more than 220 countries and territories. Payment Network Transactions. Our payment network supports what is often referred to as a “four-party” payments network and includes the following participants: account holder (a person or entity who holds a card or uses another device enabled for payment), issuer (the account holder’s financial institution), merchant and acquirer (the merchant’s financial institution). We do not issue cards, extend credit, determine or receive revenue from interest rates or other fees charged to account holders by issuers, nor do we establish the rates charged by acquirers in connection with merchants’ acceptance of our products. In most cases, account holder relationships belong to, and are managed by, our customers. The following graphic depicts a typical transaction on our payment network and our role in that transaction, which includes services and other solutions and payments ecosystem security:",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F4": {
+    "text": "MA 10-K Business (SEC filing, 2026-02-11)\n[Under: How We Help Consumers, Businesses and Governments > PART I > ITEM 1. BUSINESS] •supporting their efforts to disburse public funds seamlessly, digitize revenue collections and simplify procurement at a lower cost •providing aggregated and anonymized data insights to help assess and tailor their policies •enabling their efforts to digitize and modernize their public infrastructure while reducing costs, delivering more seamless services and improving citizen satisfaction •empowering them to deliver effective emergency response in times of need (as well as drive financial inclusion) through combined welfare and disbursement programs •offering cybersecurity solutions that help them safeguard their platforms, digital transactions and ecosystem against fraudulent activity Revenue Sources Mastercard is a payments network service provider that generates revenue from a wide range of payments solutions we provide to our customers. We classify our net revenues, which include the impact of rebates and incentives, from contracts with customers into two categories: (i) payment network and (ii) value-added services and solutions. Within our payment network, revenue is primarily generated from charging fees to our customers based on GDV (which includes both domestic and cross-border volume) on the cards that carry our brands and for providing switching and other network-related services. Within our value-added services and solutions, we generate revenue primarily related to the following: •Security solutions •Processing and gateway •Consumer acquisition and engagement services •Other solutions (including ACH batch and real-time account-based payments and solutions, bill payments, cross-border services and open finance) •Business and market insights •Digital and authentication solutions",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F6": {
+    "text": "MA 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: Item 1A. Risk factors > Legal and Regulatory > Payments Industry Regulation] MASTERCARD 2025 FORM 10-K 27 PART I ITEM 1A. RISK FACTORS changes, which could negatively impact us. Moreover, failure to comply with the laws and regulations to which we are subject could result in fines, sanctions, civil damages or other penalties, which could materially and adversely affect our overall business and results of operations, as well as have an impact on our brand and reputation. Increased activity with respect to interchange rates could have an adverse impact on our business. Interchange rates are a significant component of the costs that merchants pay in connection with the acceptance of products associated with our payment network. Although we do not earn revenues from interchange, interchange rates can impact the volume of transactions we see on our payment products. If interchange rates are too high, merchants may stop accepting our products or route transactions away from our network. If interchange rates are too low, issuers may stop promoting our products and services, eliminate or reduce loyalty rewards programs or other account holder benefits (e.g., free checking or low interest rates on balances), or charge fees to account holders (e.g., annual fees or late payment fees). Governments and merchant groups in a number of countries have implemented or are seeking interchange rate reductions through legislation, regulation and litigation. See “Business - Government Regulation” in Part I, Item 1 and Note 19 (Legal and Regulatory Proceedings) to the consolidated financial statements included in Part II, Item 8 for more details.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F7": {
+    "text": "MA 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: PART I > ITEM 1A. RISK FACTORS > Brand, Reputational Impact and Environmental, Social and Governance] •We are headquartered in the U.S. As such, a negative perception of the U.S. could impact the perception of our company, which could adversely affect our business. Any of the above issues could have a material and adverse effect on our overall business. 38 MASTERCARD 2025 FORM 10-K PART I ITEM 1A. RISK FACTORS Lack of visibility of our brand in our products and services, or in the products and services of our partners who use our technology, may materially and adversely affect our business. As more players enter the global payments ecosystem, the layers between our brand and consumers and merchants increase. We often partner with other consumer brands on payment solutions, including large digital companies and other technology companies who are our customers and use our networks to build their own acceptance brands. In some cases, our brand may not be featured in the payment solution or may be secondary to other brands. Additionally, as part of our relationships with some issuers, our payment brand is only included on the back of the card. As a result, our brand may either be invisible to consumers or may not be the primary brand with which consumers associate the payment experience. This brand invisibility, or any consumer confusion as to our role in the consumer payment experience, could decrease the value of our brand, which could adversely affect our business.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F9": {
+    "text": "MA 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: Stakeholder Relationships > PART I > ITEM 1A. RISK FACTORS] Merchants are important constituents in our payments system. We rely on both our relationships with them, as well as their relationships with our issuer and acquirer customers, to continue to expand the acceptance of our products and services. We also work with merchants to help them enable new sales channels, create better purchase experiences, improve efficiencies, increase revenues and fight fraud. In the retail industry, we believe a set of larger merchants with increasingly global scope and influence are having a significant impact on all participants in the global payments industry, including Mastercard. Some large merchants have supported the legal, regulatory and legislative challenges to interchange fees that Mastercard has been defending, including the U.S. merchant litigations. Some merchants are increasingly asking regulators to review and potentially regulate our own network fees, in addition to interchange. See “Risk Factors – Payments Industry Regulation” in this Part I, Item 1A. The continued focus of merchants on the costs of accepting various forms of payment (including digital) may lead to additional litigation and regulatory proceedings. 36 MASTERCARD 2025 FORM 10-K PART I ITEM 1A. RISK FACTORS",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F10": {
+    "text": "MA 10-K Risk factors (SEC filing, 2026-02-11)\n[Under: Preferential or Protective Government Actions > PART I > ITEM 1A. RISK FACTORS] Such developments prevent us from utilizing our global switching capabilities for domestic or regional customers. In addition, to the extent a jurisdiction determines us not to be in compliance with regulatory requirements (including those related to data localization), we have been, and may again in the future be, subject to resource and time pressures in order to come back into compliance. Our inability to effect change in, or work with, these jurisdictions could adversely affect our ability to maintain or increase our revenues and extend our global brand. Additionally, some jurisdictions have implemented, or may implement, foreign ownership restrictions, which could potentially have the effect of forcing or inducing the transfer of our technology and proprietary information as a condition of access to their markets. Such restrictions could adversely impact our ability to compete in these markets. Privacy, Data, AI and Information Security Regulation and enforcement of privacy, data, AI, information security and the digital economy could increase our costs and lead to legal claims and fines, as well as negatively impact our growth and reputation.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F11": {
+    "text": "MA 10-K MD&A (SEC filing, 2026-02-11)\n[Under: PART II > Cash Flows > Debt and Credit Availability] See Note 13 (Debt) to the consolidated financial statements included in Part II, Item 8 for further discussion on our debt, the Commercial Paper Program and the Credit Facility. Dividends and Share Repurchases We have historically paid quarterly dividends on our outstanding Class A common stock and Class B common stock. Subject to legally available funds, we intend to continue to pay a quarterly cash dividend. The declaration and payment of future dividends is at the sole discretion of our Board of Directors after taking into account various factors, including our financial condition, operating results, available cash and current and anticipated cash needs. MASTERCARD 2025 FORM 10-K 60 PART II ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS The following table summarizes the annual total and per share dividends paid in the years reflected: For the Years Ended December 31, 2025 2024 2023 (in millions, except per share data) Cash dividend, per share $ 3.04 $2.64 $2.28 Cash dividends paid $ 2,756 $2,448 $2,158 The following table summarizes the dividends declared by our Board of Directors on our outstanding Class A common stock and Class B common stock, payable in 2026: Date of Declaration Amount Payable per Share Record Date Date Payable Aggregate Amount (in millions) December 9, 2025 $0.87 January 9, 2026 February 9, 2026 $777 February 10, 2026 $0.87 April 9, 2026 May 8, 2026 $776 1 1Represents the estimated aggregate amount of dividends to be paid.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F12": {
+    "text": "MA 10-K MD&A (SEC filing, 2026-02-11)\n[Under: Debt and Credit Availability > Dividends and Share Repurchases > PART II] Repurchased shares of our common stock are considered treasury stock. In December 2025 and 2024, our Board of Directors approved programs authorizing us to repurchase shares of our Class A common stock up to $14.0 billion and $12.0 billion, respectively. The program approved in 2025 will become effective after the completion of the program approved in 2024. The timing and actual number of additional shares repurchased will depend on a variety of factors, including cash requirements to meet the operating needs of the business, legal requirements, as well as the share price and economic and market conditions. The following table summarizes our share repurchase authorizations and repurchase activity of our Class A common stock for the year ended December 31, 2025, unless otherwise noted: (in millions, except per share data) Remaining authorization at December 31, 2024 $15,188 Dollar-value of shares repurchased in 2025 $11,727 Remaining authorization at December 31, 2025 $17,461 Shares repurchased in 2025 21.1 Average price paid per share in 2025 $555.78 Dollar-value of shares repurchased January 1, 2026 through February 6, 2026 $1,147 Note: Table may not sum due to rounding. See Note 14 (Stockholders' Equity) to the consolidated financial statements included in Part II, Item 8 for further discussion. Critical Accounting Estimates",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F15": {
+    "text": "MA 10-K MD&A (SEC filing, 2026-02-11)\n[Under: PART II > Cash Flows > Debt and Credit Availability] In February 2025, we issued $300 million principal amount of Floating Rate Notes due March 2028, $450 million principal amount of 4.550% notes due March 2028 and $500 million principal amount of 4.950% notes due March 2032 (collectively, the “2025 USD Notes”). The net proceeds from the issuance of the 2025 USD Notes, after deducting the original issue discount, underwriting discount and offering expenses, were $1.242 billion. In March 2025, $750 million of principal related to the 2019 USD Notes matured and was paid. Our total debt outstanding at December 31, 2025 was $19.0 billion, with the earliest maturity of $750 million of principal occurring in November 2026. As of December 31, 2025, we have a commercial paper program (the “Commercial Paper Program”), under which we are authorized to issue up to $8 billion in outstanding notes, with maturities up to 397 days from the date of issuance. In conjunction with the Commercial Paper Program, we have a committed unsecured $8 billion revolving credit facility (the “Credit Facility”) that was amended and extended in 2025 and now expires in November 2030. Borrowings under the Commercial Paper Program and the Credit Facility are to be used to provide liquidity for general corporate purposes, including providing liquidity in the event of one or more settlement failures by our customers. In addition, we may borrow and repay amounts under these facilities for business continuity purposes. We had no borrowings outstanding under the Commercial Paper Program or the Credit Facility at December 31, 2025.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F18": {
+    "text": "MA 10-K MD&A (SEC filing, 2026-02-11)\n[Under: PART II > Advertising and Marketing > Depreciation and Amortization] Depreciation and amortization expenses increased 27%, or 26% on a currency-neutral basis, in 2025 versus the prior year, which included a 13 percentage point increase from Acquisitions. The remaining increase was primarily due to higher capitalized software amortization, which is in line with the increase in capitalized software driven by the continued growth of our business. Provision for Litigation In 2025, we recorded charges of $504 million, primarily as a result of a change in estimate related to the claims of merchants who opted out of the U.S. merchant class litigation, a legal provision associated with the U.S. liability shift litigation and a legal provision associated with the ATM non-discrimination rule surcharge complaints. In 2024, we recorded charges of $680 million, primarily as a result of a legal provision associated with the U.K. consumer class action settlement, settlements with a number of U.K. merchants and a change in estimate related to the claims of merchants who opted out of the U.S. merchant class litigation. In 2023, we recorded charges of $539 million, primarily as a result of changes in the estimate related to the claims of merchants who opted out of the U.S. merchant class litigation and settlements with a number of U.K. and Pan-European merchants. See Note 19 (Legal and Regulatory Proceedings) to the consolidated financial statements included in Part II, Item 8 for further discussion. MASTERCARD 2025 FORM 10-K 58 PART II ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS Other Income (Expense)",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   },
+   "F22": {
+    "text": "MA 10-K Business (SEC filing, 2026-02-11)\n[Under: Our Strategic Priorities > PART I > ITEM 1. BUSINESS] •Our payment network helps us scale our services and solutions, and those services and solutions help us differentiate our payments solutions •We grow in payments, which allows us to switch more transactions and bring more transaction data onto the network •We use that data to create insightful services and solutions that can, in turn, help us win new and renewed customer deals and drive greater payments volume growth Enabling Our Success These priorities are supported by six enablers: People. Our success is driven by the skills, experience, integrity and mindset of our people. We attract, develop and retain top talent to deliver on Mastercard’s strategic priorities and to grow high-performing leaders. Our winning culture is guided by the “Mastercard Way”, which outlines the behaviors we expect from employees to deliver for our customers and one another. We foster an environment where everyone has the opportunity to succeed, delivering positive impact for the business and for communities across the globe. Brand. Our brands serve as a differentiator for our business, representing our values and enabling us to accelerate growth in new areas.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "American Express vs. Mastercard: Which Stock Is a Better Buy for 2027? | Nasdaq",
+    "url": "https://www.nasdaq.com/articles/american-express-vs-mastercard-which-stock-better-buy-2027",
+    "published": "Thu, 17 Dec 2026 17:00:00 GMT"
+   },
+   "W3": {
+    "title": "Mastercard",
+    "url": "https://tavily.com/knowledge/company/MeMYHsuZKx57",
+    "published": "date unknown"
+   },
+   "W4": {
+    "title": "Visa",
+    "url": "https://tavily.com/knowledge/company/jeInIzt0x47J",
+    "published": "date unknown"
+   },
+   "W5": {
+    "title": "CFPB Signals It May Revisit Credit Card Late Fee Regulation | Consumer Finance Monitor",
+    "url": "https://www.consumerfinancemonitor.com/2026/07/08/cfpb-signals-it-may-revisit-credit-card-late-fee-regulation",
+    "published": "Wed, 08 Jul 2026 16:23:01 GMT"
+   },
+   "W6": {
+    "title": "Mastercard Incorporated - Mastercard to Acquire BVNK to Connect On-Chain Payments and Fiat Rails",
+    "url": "https://investor.mastercard.com/investor-news/investor-news-details/2026/Mastercard-to-Acquire-BVNK-to-Connect-On-Chain-Payments-and-Fiat-Rails/default.aspx",
+    "published": "Tue, 17 Mar 2026 00:00:00 GMT"
+   },
+   "W7": {
+    "title": "The Corner Newsletter: Our Next Revolution Conference on Capitol Hill & Europe’s New Rules to Support Publishers in AI Era (June 16, 2026) — Open Markets Institute",
+    "url": "https://www.openmarketsinstitute.org/publications/the-corner-newsletter-our-next-revolution-conference-on-capitol-hill-europes-new-rules-to-support-publishers-in-ai-era",
+    "published": "Tue, 16 Jun 2026 14:56:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.32,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 12.67,
+   "tool_calls": 5,
+   "input_tokens": 31315,
+   "output_tokens": 3473
+  },
+  {
+   "step": "researcher",
+   "seconds": 27.72,
+   "tool_calls": 5,
+   "input_tokens": 14531,
+   "output_tokens": 680
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 15,
+   "claims_rejected": 6
+  },
+  {
+   "step": "bear",
+   "seconds": 1.94,
+   "input_tokens": 2385,
+   "output_tokens": 1040
+  },
+  {
+   "step": "bull",
+   "seconds": 1.99,
+   "input_tokens": 2385,
+   "output_tokens": 1037
+  },
+  {
+   "step": "judge",
+   "seconds": 1.69,
+   "points_kept": 10,
+   "points_rejected": 0,
+   "verdict_problems": 0,
+   "input_tokens": 3211,
+   "output_tokens": 865
+  }
+ ]
+}

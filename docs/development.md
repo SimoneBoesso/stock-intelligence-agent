@@ -1,72 +1,48 @@
 # How to run it
 
-Back to the [README](../README.md).
+Back to the [README](../README.md). The project is being rebuilt: see [buffett_plan.md](buffett_plan.md).
 
-## Demo and tests (no API keys)
+## Tests (no API keys)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-streamlit run dashboard/app.py
 pytest -q
 ```
 
-The demo reads [`data/sample/briefs.json`](../data/sample/README.md): 20 briefs already written.
-
-## Write a new brief
+## Data
 
 ```bash
-cp .env.example .env          # GROQ_API_KEY, SEC_USER_AGENT
-python scripts/pipeline/download_filings.py             # text of 8-K, 10-Q and 10-K
-python scripts/pipeline/download_earnings_sources.py    # full press releases and XBRL figures
-python scripts/tools/earnings_brief.py --ticker MSFT    # about 8 LLM calls
+cp .env.example .env                              # GROQ_API_KEY, SEC_USER_AGENT
+python scripts/pipeline/update_data.py           # latest 10-K and 10-Qs, XBRL, prices, passage vectors
 ```
 
-Data stays under `data/`, not committed. Downloads are incremental: run them again for new filings.
+Then `python scripts/tools/fundamentals.py --tickers MSFT` prints the metrics and the intrinsic value,
+and `python scripts/analyze.py --ticker MSFT --no-update` runs the agents (about a minute; needs GROQ_API_KEY and
+TAVILY_API_KEY) and saves `data/processed/analyses/MSFT.json`.
+
+Data stays under `data/`, not committed. Only what is missing or older than a day is downloaded;
+the dashboard calls the same function (`data/ensure.py`) for the company you pick.
 
 For development without API limits, use a local model with [Ollama](https://ollama.com):
-
-```bash
-ollama pull qwen2.5:7b-instruct
-LLM_PROVIDER=ollama python scripts/tools/earnings_brief.py --ticker MSFT
-```
-
-## Repeat the evaluations
-
-```bash
-python scripts/evaluation/eval_extraction.py --name v1                                # figures against XBRL
-python scripts/evaluation/eval_briefs.py --name q2 --quarters-back 1 --from-run v1    # reasons
-```
-
-`eval_briefs.py` scores the reasons if the folder of the run has a `labels.csv`.
-
-## Where to start reading
-
-All under `src/stock_intelligence/`, in the order of a brief:
-
-1. `brief/write.py`: the steps, one after the other
-2. `extraction/earnings.py`: the LLM reads the figures
-3. `brief/card.py`: code checks them and computes the changes
-4. `brief/passages.py`, `brief/ranking.py`: the documents of the quarter and the hybrid search
-5. `brief/explain.py`, `brief/period.py`: the LLM writes the reasons, code checks quotes, numbers and period
-6. `brief/judge.py`: a second LLM checks the meaning
-7. `llm/call.py`: how the model is called and forced to answer in JSON
+`ollama pull qwen2.5:7b-instruct`, then `LLM_PROVIDER=ollama`.
 
 ## Repository layout
 
 ```
 src/stock_intelligence/   the logic
-  brief/                  the brief: figures, search, reasons, checks, judge
-  extraction/             figures from the earnings release
-  data/                   SEC filings and XBRL: download and parsing
-  llm/                    LLM client
+  data/                   SEC filings, XBRL, prices: download, parsing, ensure_data
+  fundamentals/           Buffett's metrics, sectors, intrinsic value (code only, no LLM)
+  agents/                 analyst (RAG), researcher (web), bull, bear, judge; ReAct sub-graph; source checks
+  orchestrator/           the LangGraph graph, rules on the rating, dossier, JSON result
+  rag/                    chunking, hybrid search (embeddings + BM25, RRF), search_filings tool, checks on quotes
+  llm/                    chat models (Groq, Ollama)
   evaluation/             confidence intervals
   config.py               paths, constants, logging
-scripts/pipeline/         downloads from the SEC
-scripts/tools/            write one brief, build the sample
-scripts/evaluation/       the two evaluations
-dashboard/                Streamlit demo on the sample
-data/sample/              the 20 briefs of the demo
-docs/                     results, protocols, figures
+scripts/pipeline/         data update, ticker → SEC id map
+scripts/analyze.py        one full analysis from the command line
+scripts/tools/            fundamentals.py: metrics and value of one or all companies
+dashboard/                Streamlit app
+docs/                     plan
 tests/
 ```

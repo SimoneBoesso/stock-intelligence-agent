@@ -5,7 +5,7 @@ from __future__ import annotations
 import requests
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
-ALLOWED_FORMS = {"10-K", "10-Q", "8-K"}
+ALLOWED_FORMS = {"10-K", "10-Q"}
 
 
 def fetch_submissions(cik: str, user_agent: str | None) -> str:
@@ -28,23 +28,22 @@ def fetch_ticker_ciks(tickers: list[str], user_agent: str) -> dict[str, str]:
 
 
 def filing_rows(ticker: str, submissions: dict) -> list[dict]:
-    """Rows of the filings table: recent 10-K, 10-Q and 8-K.
+    """Rows of the filings table: recent 10-K and 10-Q (not amendments).
 
     ``accepted_at`` is the moment the SEC accepted the filing (UTC): the time from
-    which it is public. ``items`` lists the 8-K items.
+    which it is public.
     """
     recent = submissions["filings"]["recent"]
     cik = f"{int(submissions['cik']):010d}"
     n = len(recent["form"])
     accepted = recent.get("acceptanceDateTime", [None] * n)
-    items = recent.get("items", [""] * n)
     columns = zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent["primaryDocument"],
-                  accepted, items)
+                  accepted)
     return [
         {"ticker": ticker, "cik": cik, "form": form, "filed_at": filed_at,
          "accession_number": accession_number, "primary_document": primary_document,
-         "accepted_at": accepted_at, "items": item_list or ""}
-        for form, filed_at, accession_number, primary_document, accepted_at, item_list in columns
+         "accepted_at": accepted_at}
+        for form, filed_at, accession_number, primary_document, accepted_at in columns
         if form in ALLOWED_FORMS
     ]
 

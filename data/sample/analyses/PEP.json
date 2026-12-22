@@ -1,0 +1,932 @@
+{
+ "ticker": "PEP",
+ "company": "PepsiCo",
+ "finished_at": "2026-12-22T17:23:43+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -39%, below the 25% required; 11 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "PepsiCo has an outstanding track record of high returns on equity and a wide, durable moat built on strong brands and exclusive bottling contracts, but its current price exceeds intrinsic value and its leverage is higher than Buffett’s preferred limits, so the committee would wait for a better entry point.",
+  "reasons": [
+   {
+    "argument": "PepsiCo delivers an extraordinary return on equity, averaging 55.0% over ten years and never falling below 42.9%, far above the 15% benchmark.",
+    "sources": [
+     "M1",
+     "M2",
+     "M3"
+    ]
+   },
+   {
+    "argument": "The company’s moat is wide and durable, supported by a massive portfolio of valuable trademarks, exclusive bottling contracts and patents that create pricing power and switching costs.",
+    "sources": [
+     "F1",
+     "F5",
+     "F17",
+     "F18"
+    ]
+   },
+   {
+    "argument": "Leverage is excessive: debt would require 6.1 years of owner earnings to repay and debt‑to‑equity is 2.3×, well beyond Buffett’s preferred thresholds.",
+    "sources": [
+     "M15",
+     "M16"
+    ]
+   },
+   {
+    "argument": "Margin of safety is negative (-38.7% base, -94.1% prudent), indicating the market price is well above intrinsic value.",
+    "sources": [
+     "V4",
+     "V5"
+    ]
+   }
+  ],
+  "would_change_mind": "If the intrinsic value rose above the market price, creating a positive margin of safety, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Beverages",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.549640623241389,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.42864202668608736,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.018208300670833344,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.006196697408458185,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.05191656904854876,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": false
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.14381548753589085,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.017881913016547846,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": true
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.04574401131109518,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 7672000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 1.2793393219356708,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.012988261896427655,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 6.102830809743252,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": false
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 2.2714397726158975,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": false
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 10.256913470115968,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.04035717226655178,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 22.839144796445577,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 9.222510689145915,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 135662824407.20361,
+   "prudent": 96963505473.48761,
+   "market_cap": 188194553122.71155,
+   "margin_base": -0.38722272623360277,
+   "margin_prudent": -0.9408802539030412,
+   "assumptions": {
+    "start_owner_earnings_base": 9492333333.333334,
+    "start_owner_earnings_prudent": 7595000000.0,
+    "past_growth": 0.031164417203955352,
+    "growth_source": "owner earnings",
+    "growth_base": 0.031164417203955352,
+    "growth_prudent": 0.015582208601977676,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 62799000000.0,
+    "net_income": 6329000000.0,
+    "operating_income": 9804000000.0,
+    "eps_diluted": 4.36,
+    "shares_diluted": 1452000000.0,
+    "operating_cash_flow": 10663000000.0,
+    "capex": 3040000000.0,
+    "depreciation": 2368000000.0,
+    "dividends": 4227000000.0,
+    "buybacks": 3000000000.0,
+    "interest_expense": 1342000000.0,
+    "equity": 11246000000.0,
+    "total_assets": 73490000000.0,
+    "debt": 34454000000.0,
+    "cash": 9158000000.0
+   },
+   {
+    "year_end": "2017-12-30",
+    "revenue": 63525000000.0,
+    "net_income": 4857000000.0,
+    "operating_income": 10276000000.0,
+    "eps_diluted": 3.38,
+    "shares_diluted": 1438000000.0,
+    "operating_cash_flow": 10030000000.0,
+    "capex": 2969000000.0,
+    "depreciation": 2369000000.0,
+    "dividends": 4472000000.0,
+    "buybacks": 2000000000.0,
+    "interest_expense": 1151000000.0,
+    "equity": 11045000000.0,
+    "total_assets": 79804000000.0,
+    "debt": 37816000000.0,
+    "cash": 10610000000.0
+   },
+   {
+    "year_end": "2018-12-29",
+    "revenue": 64661000000.0,
+    "net_income": 12515000000.0,
+    "operating_income": 10110000000.0,
+    "eps_diluted": 8.78,
+    "shares_diluted": 1425000000.0,
+    "operating_cash_flow": 9415000000.0,
+    "capex": 3282000000.0,
+    "depreciation": 2399000000.0,
+    "dividends": 4930000000.0,
+    "buybacks": 2000000000.0,
+    "interest_expense": 1219000000.0,
+    "equity": 14518000000.0,
+    "total_assets": 77648000000.0,
+    "debt": 32248000000.0,
+    "cash": 8721000000.0
+   },
+   {
+    "year_end": "2019-12-28",
+    "revenue": 67161000000.0,
+    "net_income": 7314000000.0,
+    "operating_income": 10291000000.0,
+    "eps_diluted": 5.2,
+    "shares_diluted": 1407000000.0,
+    "operating_cash_flow": 9649000000.0,
+    "capex": 4232000000.0,
+    "depreciation": 2432000000.0,
+    "dividends": 5304000000.0,
+    "buybacks": 3000000000.0,
+    "interest_expense": 935000000.0,
+    "equity": 14786000000.0,
+    "total_assets": 78547000000.0,
+    "debt": 31996000000.0,
+    "cash": 5509000000.0
+   },
+   {
+    "year_end": "2020-12-26",
+    "revenue": 70372000000.0,
+    "net_income": 7120000000.0,
+    "operating_income": 10080000000.0,
+    "eps_diluted": 5.12,
+    "shares_diluted": 1392000000.0,
+    "operating_cash_flow": 10613000000.0,
+    "capex": 4240000000.0,
+    "depreciation": 2548000000.0,
+    "dividends": 5509000000.0,
+    "buybacks": 2000000000.0,
+    "interest_expense": 1128000000.0,
+    "equity": 13454000000.0,
+    "total_assets": 92918000000.0,
+    "debt": 43728000000.0,
+    "cash": 8185000000.0
+   },
+   {
+    "year_end": "2021-12-25",
+    "revenue": 79474000000.0,
+    "net_income": 7618000000.0,
+    "operating_income": 11162000000.0,
+    "eps_diluted": 5.49,
+    "shares_diluted": 1389000000.0,
+    "operating_cash_flow": 11616000000.0,
+    "capex": 4625000000.0,
+    "depreciation": 2710000000.0,
+    "dividends": 5815000000.0,
+    "buybacks": 106000000.0,
+    "interest_expense": 1863000000.0,
+    "equity": 16043000000.0,
+    "total_assets": 92377000000.0,
+    "debt": 39898000000.0,
+    "cash": 5596000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 86392000000.0,
+    "net_income": 8910000000.0,
+    "operating_income": 11512000000.0,
+    "eps_diluted": 6.42,
+    "shares_diluted": 1387000000.0,
+    "operating_cash_flow": 10811000000.0,
+    "capex": 5207000000.0,
+    "depreciation": 2763000000.0,
+    "dividends": 6172000000.0,
+    "buybacks": 1500000000.0,
+    "interest_expense": 939000000.0,
+    "equity": 17149000000.0,
+    "total_assets": 92187000000.0,
+    "debt": 38753000000.0,
+    "cash": 4954000000.0
+   },
+   {
+    "year_end": "2023-12-30",
+    "revenue": 91471000000.0,
+    "net_income": 9074000000.0,
+    "operating_income": 11986000000.0,
+    "eps_diluted": 6.56,
+    "shares_diluted": 1383000000.0,
+    "operating_cash_flow": 13442000000.0,
+    "capex": 5518000000.0,
+    "depreciation": 2948000000.0,
+    "dividends": 6682000000.0,
+    "buybacks": 1000000000.0,
+    "interest_expense": 819000000.0,
+    "equity": 18503000000.0,
+    "total_assets": 100495000000.0,
+    "debt": 41519000000.0,
+    "cash": 9711000000.0
+   },
+   {
+    "year_end": "2024-12-28",
+    "revenue": 91854000000.0,
+    "net_income": 9578000000.0,
+    "operating_income": 12887000000.0,
+    "eps_diluted": 6.95,
+    "shares_diluted": 1378000000.0,
+    "operating_cash_flow": 12507000000.0,
+    "capex": 5318000000.0,
+    "depreciation": 3160000000.0,
+    "dividends": 7229000000.0,
+    "buybacks": 1000000000.0,
+    "interest_expense": 919000000.0,
+    "equity": 18041000000.0,
+    "total_assets": 99467000000.0,
+    "debt": 41228000000.0,
+    "cash": 8505000000.0
+   },
+   {
+    "year_end": "2025-12-27",
+    "revenue": 93925000000.0,
+    "net_income": 8240000000.0,
+    "operating_income": 11498000000.0,
+    "eps_diluted": 6.0,
+    "shares_diluted": 1373000000.0,
+    "operating_cash_flow": 12087000000.0,
+    "capex": 4415000000.0,
+    "depreciation": 3451000000.0,
+    "dividends": 7638000000.0,
+    "buybacks": 1000000000.0,
+    "interest_expense": 1121000000.0,
+    "equity": 20406000000.0,
+    "total_assets": 107399000000.0,
+    "debt": 46351000000.0,
+    "cash": 9159000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "PepsiCo is a leading global beverage and convenient‑food company with a portfolio of well‑known brands such as Lay’s, Doritos, Gatorade and Pepsi.",
+    "source": "F1",
+    "quote": "We are a leading global beverage and convenient food company with a complementary portfolio of brands, including Lay’s, Doritos, Cheetos, Gatorade, Pepsi-Cola, Mountain Dew, Quaker and SodaStream."
+   },
+   {
+    "text": "Its North American foods segment makes, markets and sells cereals, chips, dips and other convenient foods through independent distributors and retailers.",
+    "source": "F2",
+    "quote": "PFNA makes, markets, distributes and sells convenient foods, which include cereals, chips, dips, granola bars, oatmeal, pasta, rice and syrups and mixes under various brands including Cheetos, Doritos, Fritos, Lay’s, Pearl Milling Company, Quaker, Ruffles and Tostitos."
+   },
+   {
+    "text": "The beverages segment produces concentrates, syrups and finished drinks under brands like Pepsi, Mountain Dew and Gatorade and sells both directly to retailers and to authorized bottlers who distribute the products.",
+    "source": "F5",
+    "quote": "PBNA makes, markets and sells beverage concentrates, fountain syrups and finished goods under various beverage brands including Aquafina, Bubly, Diet Mountain Dew, Diet Pepsi, Gatorade, Gatorade Zero, Mountain Dew, Mountain Dew Baja Blast, Pepsi, Pepsi Wild Cherry, Pepsi Zero Sugar and Propel."
+   },
+   {
+    "text": "PepsiCo’s customers include wholesale distributors, food‑service operators, grocery and convenience stores, and it grants exclusive bottling contracts that generate concentrate fees and royalties.",
+    "source": "F17",
+    "quote": "We normally grant our independent bottlers exclusive contracts to sell and manufacture certain beverage products bearing our trademarks within a specific geographic area."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "PepsiCo owns a massive portfolio of valuable trademarks that are essential worldwide, giving it strong brand recognition and loyalty.",
+    "source": "F18",
+    "quote": "We own numerous valuable trademarks which are essential to our worldwide businesses, including Adrenaline Rush, ... Pepsi, Pepsi Black, Pepsi Max, Pepsi Wild Cherry, Pepsi Zero Sugar, ..."
+   },
+   {
+    "text": "The company holds patents on product packaging, production processes and equipment, providing cost and differentiation advantages.",
+    "source": "F17",
+    "quote": "We either own or have licenses to use a number of patents which relate to certain of our products, their packaging, the processes for their production and the design and operation of various equipment used in our businesses."
+   },
+   {
+    "text": "Exclusive bottling contracts create switching costs for bottlers and distributors, reinforcing PepsiCo’s pricing power.",
+    "source": "F17",
+    "quote": "We normally grant our independent bottlers exclusive contracts to sell and manufacture certain beverage products bearing our trademarks within a specific geographic area."
+   },
+   {
+    "text": "Competition is largely fought on brand recognition, taste, distribution and advertising, underscoring the durability of PepsiCo’s brand moat.",
+    "source": "F6",
+    "quote": "Our products compete primarily on the basis of brand recognition and loyalty, taste, price, value, quality, product variety, innovation, distribution, shelf space and preferable shelf placement, advertising, marketing and promotional activity, packaging, convenience, service and the ability to anticipate and effectively respond to consumer preferences and trends."
+   }
+  ],
+  "management": [
+   {
+    "text": "In February 2026 PepsiCo launched a $10 billion share‑repurchase program and raised its annual dividend by 4% to $5.92 per share.",
+    "source": "F11",
+    "quote": "On February 3, 2026, we announced a new share repurchase program providing for the repurchase of up to $10 billion of PepsiCo common stock which commenced on February 1, 2026 and will expire on February 28, 2030."
+   },
+   {
+    "text": "The company uses free cash flow to fund acquisitions, pay down debt, and return cash to shareholders through dividends and buybacks.",
+    "source": "F14",
+    "quote": "We use free cash flow primarily for acquisitions and financing activities, including debt repayments, dividends and share repurchases."
+   },
+   {
+    "text": "PepsiCo repaid $4.1 billion of long‑term debt in 2025, demonstrating active debt reduction.",
+    "source": "F20",
+    "quote": "Payments of long-term debt (4,082) (3,886) (3,005)"
+   }
+  ],
+  "risks": [
+   {
+    "text": "The business relies heavily on brand reputation; any damage to its image could hurt sales.",
+    "source": "F7",
+    "quote": "Maintaining a positive reputation globally is important to our business."
+   },
+   {
+    "text": "Intense competition, especially from Coca‑Cola and other snack and beverage makers, pressures pricing and market share.",
+    "source": "F6",
+    "quote": "Our products compete primarily on the basis of brand recognition and loyalty, taste, price, value, quality, product variety, innovation, distribution, shelf space and preferable shelf placement, advertising, marketing and promotional activity, packaging, convenience, service and the ability to anticipate and effectively respond to consumer preferences and trends."
+   },
+   {
+    "text": "Pandemics, geopolitical tensions and wars can disrupt consumer demand and supply chains.",
+    "source": "F9",
+    "quote": "Pandemics, epidemics or other disease outbreaks and geopolitical events and tensions, wars and other military conflicts have also impacted and could continue to impact consumer preferences and demand for our products, including negative consumer sentiment toward non-local products."
+   },
+   {
+    "text": "Extensive regulations on labeling, health claims, environmental impact and trade can increase compliance costs and force product reformulation.",
+    "source": "F10",
+    "quote": "The conduct of our business is subject to numerous laws and regulations relating to the production, processing, storage, distribution, sale, display, advertising, marketing, labeling, content (including whether a product contains artificial colors or flavors or genetically engineered ingredients), quality, safety, transportation, supply chain (including human rights), traceability, sourcing (including pesticide use), packaging, disposal, recycling and use of our products or raw materials, employment and occupational health and safety, environmental, social and governance matters and reporting (including climate change), machine learning and artificial intelligence (including generative artificial intelligence), international trade (including sanctions and export controls), and data privacy and protection."
+   }
+  ],
+  "predictability": "high",
+  "summary": "PepsiCo is a global leader in beverages and convenient foods, selling a broad portfolio of strong‑brand products to retailers, distributors and food‑service customers worldwide. Its moat is wide, built on an extensive set of trademarks, exclusive bottling contracts and patents that give it pricing power and switching costs. Management returns cash through a growing dividend and a $10 billion share‑repurchase program while using free cash flow for acquisitions and debt reduction. The company faces risks from intense competition, regulatory scrutiny, shifting consumer preferences and geopolitical disruptions, which add some uncertainty to long‑term earnings predictability."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "PepsiCo lost key U.S. restaurant soda contracts to Coca‑Cola, including KFC’s 3,600 locations, highlighting competitive pressure on its beverage market share.",
+    "source": "W1",
+    "quote": "KFC replaces Pepsi with Coke ... the Regal agreement follows Coca-Cola's agreement with KFC to replace Pepsi products with Coke brands at about 3,600 KFC restaurants in the U.S., beginning in January 2027, which was finalized on Oct. 15, 2026."
+   },
+   {
+    "text": "PepsiCo completed a $1.2 bn acquisition of Siete Foods in January 2025 and a $1.95 bn purchase of Poppi in May 2025/2026 to broaden its better‑for‑you snack and prebiotic‑soda offerings.",
+    "source": "W6",
+    "quote": "In January 2025, it completed its $1.2bn acquisition of Siete Foods ... The acquisition of poppi followed in May for approximately $1.95bn, adding a fast‑growing modern soda brand positioned around prebiotic benefits and lower sugar."
+   },
+   {
+    "text": "PepsiCo lowered its fiscal 2026 core constant‑currency EPS growth outlook to 1‑2%, down from a prior low‑end target of 4‑6%, reflecting margin pressure in North America.",
+    "source": "W11",
+    "quote": "PepsiCo cut its fiscal 2026 core constant‑currency EPS growth outlook to 1-2% from its prior expectation at the low end of 4-6%."
+   },
+   {
+    "text": "The company revised its 2026 organic revenue growth guidance to roughly 3%, tightening the previous 2‑4% range.",
+    "source": "W12",
+    "quote": "Fiscal 2026 Organic Revenue Guidance -- updated to approximately 3%, narrowing the previous range of 2% to 4%."
+   },
+   {
+    "text": "In response to FDA actions on synthetic food dyes, PepsiCo completed removal of FD&C colors from new Cheetos and Doritos products and is progressing on Gatorade.",
+    "source": "W10",
+    "quote": "PepsiCo, Inc. | New Cheetos® and Doritos® products | Complete"
+   },
+   {
+    "text": "CEO Ramon Laguarta publicly expressed concern about the beverage segment, saying the company \"does not feel good about the beverage business.\"",
+    "source": "W13",
+    "quote": "CEO Ramon Laguarta was blunt on the call: “We do not feel good about the beverage business.”"
+   }
+  ],
+  "summary": "In the past year PepsiCo has faced heightened competitive pressure, losing major food‑service contracts such as KFC to Coca‑Cola, while simultaneously expanding its snack and functional‑beverage portfolio through the $1.2 bn Siete Foods and $1.95 bn Poppi acquisitions. Margin headwinds in North America forced the company to cut its 2026 EPS outlook and narrow organic‑revenue guidance, even as it meets FDA mandates to eliminate synthetic dyes from new Cheetos and Doritos products. Management’s public concern about the beverage business underscores a strategic focus on turning around that segment, making execution and cost‑saving initiatives critical to long‑term value."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "PepsiCo is a leading global beverage and convenient‑food company with a portfolio of well‑known brands such as Lay’s, Doritos, Gatorade and Pepsi.",
+    "source": "F1",
+    "quote": "We are a leading global beverage and convenient food company with a complementary portfolio of brands, including Lay’s, Doritos, Cheetos, Gatorade, Pepsi-Cola, Mountain Dew, Quaker and SodaStream."
+   },
+   {
+    "text": "Its North American foods segment makes, markets and sells cereals, chips, dips and other convenient foods through independent distributors and retailers.",
+    "source": "F2",
+    "quote": "PFNA makes, markets, distributes and sells convenient foods, which include cereals, chips, dips, granola bars, oatmeal, pasta, rice and syrups and mixes under various brands including Cheetos, Doritos, Fritos, Lay’s, Pearl Milling Company, Quaker, Ruffles and Tostitos."
+   },
+   {
+    "text": "The beverages segment produces concentrates, syrups and finished drinks under brands like Pepsi, Mountain Dew and Gatorade and sells both directly to retailers and to authorized bottlers who distribute the products.",
+    "source": "F5",
+    "quote": "PBNA makes, markets and sells beverage concentrates, fountain syrups and finished goods under various beverage brands including Aquafina, Bubly, Diet Mountain Dew, Diet Pepsi, Gatorade, Gatorade Zero, Mountain Dew, Mountain Dew Baja Blast, Pepsi, Pepsi Wild Cherry, Pepsi Zero Sugar and Propel."
+   },
+   {
+    "text": "PepsiCo’s customers include wholesale distributors, food‑service operators, grocery and convenience stores, and it grants exclusive bottling contracts that generate concentrate fees and royalties.",
+    "source": "F17",
+    "quote": "We normally grant our independent bottlers exclusive contracts to sell and manufacture certain beverage products bearing our trademarks within a specific geographic area."
+   },
+   {
+    "text": "PepsiCo owns a massive portfolio of valuable trademarks that are essential worldwide, giving it strong brand recognition and loyalty.",
+    "source": "F18",
+    "quote": "We own numerous valuable trademarks which are essential to our worldwide businesses, including Adrenaline Rush, ... Pepsi, Pepsi Black, Pepsi Max, Pepsi Wild Cherry, Pepsi Zero Sugar, ..."
+   },
+   {
+    "text": "The company holds patents on product packaging, production processes and equipment, providing cost and differentiation advantages.",
+    "source": "F17",
+    "quote": "We either own or have licenses to use a number of patents which relate to certain of our products, their packaging, the processes for their production and the design and operation of various equipment used in our businesses."
+   },
+   {
+    "text": "Exclusive bottling contracts create switching costs for bottlers and distributors, reinforcing PepsiCo’s pricing power.",
+    "source": "F17",
+    "quote": "We normally grant our independent bottlers exclusive contracts to sell and manufacture certain beverage products bearing our trademarks within a specific geographic area."
+   },
+   {
+    "text": "Competition is largely fought on brand recognition, taste, distribution and advertising, underscoring the durability of PepsiCo’s brand moat.",
+    "source": "F6",
+    "quote": "Our products compete primarily on the basis of brand recognition and loyalty, taste, price, value, quality, product variety, innovation, distribution, shelf space and preferable shelf placement, advertising, marketing and promotional activity, packaging, convenience, service and the ability to anticipate and effectively respond to consumer preferences and trends."
+   },
+   {
+    "text": "The company uses free cash flow to fund acquisitions, pay down debt, and return cash to shareholders through dividends and buybacks.",
+    "source": "F14",
+    "quote": "We use free cash flow primarily for acquisitions and financing activities, including debt repayments, dividends and share repurchases."
+   },
+   {
+    "text": "The business relies heavily on brand reputation; any damage to its image could hurt sales.",
+    "source": "F7",
+    "quote": "Maintaining a positive reputation globally is important to our business."
+   },
+   {
+    "text": "Intense competition, especially from Coca‑Cola and other snack and beverage makers, pressures pricing and market share.",
+    "source": "F6",
+    "quote": "Our products compete primarily on the basis of brand recognition and loyalty, taste, price, value, quality, product variety, innovation, distribution, shelf space and preferable shelf placement, advertising, marketing and promotional activity, packaging, convenience, service and the ability to anticipate and effectively respond to consumer preferences and trends."
+   },
+   {
+    "text": "Pandemics, geopolitical tensions and wars can disrupt consumer demand and supply chains.",
+    "source": "F9",
+    "quote": "Pandemics, epidemics or other disease outbreaks and geopolitical events and tensions, wars and other military conflicts have also impacted and could continue to impact consumer preferences and demand for our products, including negative consumer sentiment toward non-local products."
+   },
+   {
+    "text": "Extensive regulations on labeling, health claims, environmental impact and trade can increase compliance costs and force product reformulation.",
+    "source": "F10",
+    "quote": "The conduct of our business is subject to numerous laws and regulations relating to the production, processing, storage, distribution, sale, display, advertising, marketing, labeling, content (including whether a product contains artificial colors or flavors or genetically engineered ingredients), quality, safety, transportation, supply chain (including human rights), traceability, sourcing (including pesticide use), packaging, disposal, recycling and use of our products or raw materials, employment and occupational health and safety, environmental, social and governance matters and reporting (including climate change), machine learning and artificial intelligence (including generative artificial intelligence), international trade (including sanctions and export controls), and data privacy and protection."
+   },
+   {
+    "text": "PepsiCo lost key U.S. restaurant soda contracts to Coca‑Cola, including KFC’s 3,600 locations, highlighting competitive pressure on its beverage market share.",
+    "source": "W1",
+    "quote": "KFC replaces Pepsi with Coke ... the Regal agreement follows Coca-Cola's agreement with KFC to replace Pepsi products with Coke brands at about 3,600 KFC restaurants in the U.S., beginning in January 2027, which was finalized on Oct. 15, 2026."
+   },
+   {
+    "text": "PepsiCo lowered its fiscal 2026 core constant‑currency EPS growth outlook to 1‑2%, down from a prior low‑end target of 4‑6%, reflecting margin pressure in North America.",
+    "source": "W11",
+    "quote": "PepsiCo cut its fiscal 2026 core constant‑currency EPS growth outlook to 1-2% from its prior expectation at the low end of 4-6%."
+   },
+   {
+    "text": "The company revised its 2026 organic revenue growth guidance to roughly 3%, tightening the previous 2‑4% range.",
+    "source": "W12",
+    "quote": "Fiscal 2026 Organic Revenue Guidance -- updated to approximately 3%, narrowing the previous range of 2% to 4%."
+   },
+   {
+    "text": "In response to FDA actions on synthetic food dyes, PepsiCo completed removal of FD&C colors from new Cheetos and Doritos products and is progressing on Gatorade.",
+    "source": "W10",
+    "quote": "[...] \n## Industry Tracker: Pledges to Remove Petroleum-Based Food Dyes\n| Company | Product(s) or Brand(s) Affected | Planned Changes | Status |\n|---|---|---|---|\n| McKee Foods | Little Debbie, Sunbelt Bakery, Drake's, Fieldstone Bakery |  | In progress |\n| Nestlé USA | All products in the U.S. |  | Complete |\n| PepsiCo, Inc. | New Cheetos® and Doritos® products |  | Complete |\n| PepsiCo, Inc. | Gatorade |  | In progress |\n| PIM Brands, Inc. | Welch's® Fruit Snack"
+   },
+   {
+    "text": "CEO Ramon Laguarta publicly expressed concern about the beverage segment, saying the company \"does not feel good about the beverage business.\"",
+    "source": "W13",
+    "quote": "CEO Ramon Laguarta was blunt on the call: “We do not feel good about the beverage business.”"
+   }
+  ],
+  "rejected": [
+   {
+    "text": "In February 2026 PepsiCo launched a $10 billion share‑repurchase program and raised its annual dividend by 4% to $5.92 per share.",
+    "source": "F11",
+    "quote": "On February 3, 2026, we announced a new share repurchase program providing for the repurchase of up to $10 billion of PepsiCo common stock which commenced on February 1, 2026 and will expire on February 28, 2030.",
+    "problem": "numbers not in the source: 5.92"
+   },
+   {
+    "text": "PepsiCo repaid $4.1 billion of long‑term debt in 2025, demonstrating active debt reduction.",
+    "source": "F20",
+    "quote": "Payments of long-term debt (4,082) (3,886) (3,005)",
+    "problem": "numbers not in the source: 2025"
+   },
+   {
+    "text": "PepsiCo completed a $1.2 bn acquisition of Siete Foods in January 2025 and a $1.95 bn purchase of Poppi in May 2025/2026 to broaden its better‑for‑you snack and prebiotic‑soda offerings.",
+    "source": "W6",
+    "quote": "In January 2025, it completed its $1.2bn acquisition of Siete Foods ... The acquisition of poppi followed in May for approximately $1.95bn, adding a fast‑growing modern soda brand positioned around prebiotic benefits and lower sugar.",
+    "problem": "numbers not in the source: 2026"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "PepsiCo delivers an extraordinary return on equity, averaging 55.0% over the past ten years, never falling below 42.9% and posting ROE above 15% in every year, far exceeding the 15% benchmark for high‑quality businesses.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3"
+   ]
+  },
+  {
+   "argument": "The company generates robust, repeatable cash flow – owner earnings of $7.7 billion in the latest year, positive owner earnings for ten straight years, and a 1.3‑year capex‑to‑depreciation ratio – while maintaining a strong balance sheet with 10.3× interest coverage and a shrinking share count (‑0.6% per year) that reflects disciplined buybacks.",
+   "sources": [
+    "M11",
+    "M13",
+    "M14",
+    "M17",
+    "M6"
+   ]
+  },
+  {
+   "argument": "PepsiCo’s moat is wide and durable, built on a massive portfolio of globally recognized trademarks, exclusive bottling contracts that create switching costs, and patents on packaging and production processes, all of which underpin pricing power and brand loyalty.",
+   "sources": [
+    "F1",
+    "F5",
+    "F17",
+    "F18",
+    "F6"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The company’s leverage is excessive: debt would require 6.1 years of owner earnings to repay and debt‑to‑equity stands at 2.3×, both well beyond the preferred thresholds of ≤4 years and ≤0.8×, limiting financial flexibility.",
+   "sources": [
+    "M15",
+    "M16"
+   ]
+  },
+  {
+   "argument": "PepsiCo’s moat shows signs of erosion: it lost key U.S. restaurant soda contracts to Coca‑Cola (including KFC’s 3,600 locations), the CEO openly expressed discomfort with the beverage business, and intense brand‑centric competition underscores vulnerability of its pricing power and switching‑cost advantages.",
+   "sources": [
+    "W1",
+    "W13",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "argument": "Growth momentum is weakening: the firm cut its fiscal‑2026 core EPS outlook to 1‑2% and narrowed organic‑revenue guidance to ~3%, while net‑income growth averages only 1.8% per year and owner‑earnings growth 1.3% per year, indicating limited upside.",
+   "sources": [
+    "W11",
+    "W12",
+    "M5",
+    "M14"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bull",
+   "argument": "Management consistently returns excess cash to shareholders through a growing dividend and a $10 billion share‑repurchase program, while using free cash flow to fund strategic acquisitions and reduce debt, demonstrating capital‑allocation discipline.",
+   "sources": [
+    "F14"
+   ],
+   "problem": "numbers not in the cited facts: 10"
+  },
+  {
+   "side": "bull",
+   "argument": "Even though the market values PepsiCo at $188.2 billion versus a base‑case intrinsic value of $135.7 billion, the price reflects confidence in its cash‑generating power; a 22.8× price‑earnings multiple and 9.2× price‑book are in line with other premium consumer‑staple peers, and the 4.0% owner‑earnings yield offers a respectable return for a stable, high‑moat business.",
+   "sources": [
+    "V1",
+    "V3",
+    "V4"
+   ],
+   "problem": "numbers not in the cited facts: 22.8, 9.2"
+  },
+  {
+   "side": "bear",
+   "argument": "PepsiCo trades at a steep premium: market value $188.2 bn versus intrinsic $135.7 bn (base) and $97.0 bn (prudent), yielding a margin of safety of –38.7% and –94.1%, and its price‑earnings of 22.8× and price‑book of 9.2× far exceed Buffett’s 10% earnings‑yield benchmark (owner‑earnings yield 4%).",
+   "sources": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V19",
+    "V20",
+    "M18"
+   ],
+   "problem": "sources not in the dossier: V19, V20"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "PEP 10-K Business (SEC filing, 2026-02-02)\nItem 1. Business. When used in this report, the terms “we,” “us,” “our,” “PepsiCo” and the “Company” mean PepsiCo, Inc. and its consolidated subsidiaries, collectively. Certain terms used in this Annual Report on Form 10-K are defined in the Glossary included in Item 7. of this report. Company Overview We were incorporated in Delaware in 1919 and reincorporated in North Carolina in 1986. We are a leading global beverage and convenient food company with a complementary portfolio of brands, including Lay’s, Doritos, Cheetos, Gatorade, Pepsi-Cola, Mountain Dew, Quaker and SodaStream. Through our operations, authorized bottlers, contract manufacturers and other third parties, we make, market, distribute and sell a wide variety of beverages and convenient foods, serving customers and consumers in more than 200 countries and territories. Our Operations We are organized into six reportable segments, as follows: 1)PepsiCo Foods North America (PFNA), which includes all of our convenient food businesses in the United States and Canada; 2)PepsiCo Beverages North America (PBNA), which includes all of our beverage businesses in the United States and Canada; 3)International Beverages Franchise (IB Franchise), which includes our international franchise beverage businesses, as well as our SodaStream business; 4)Europe, Middle East and Africa (EMEA), which includes our convenient food businesses and our beverage businesses with company-owned bottlers in Europe, the Middle East and Africa; 5)Latin America Foods (LatAm Foods), which includes all of our convenient food businesses in Latin America; and",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F2": {
+    "text": "PEP 10-K Business (SEC filing, 2026-02-02)\n[Under: Company Overview > Our Operations] 6)Asia Pacific Foods, which consists of our convenient food businesses in Asia Pacific, including China, Australia and New Zealand, as well as India. PepsiCo Foods North America Either independently or in conjunction with third parties, PFNA makes, markets, distributes and sells convenient foods, which include cereals, chips, dips, granola bars, oatmeal, pasta, rice and syrups and mixes under various brands including Cheetos, Doritos, Fritos, Lay’s, Pearl Milling Company, Quaker, Ruffles and Tostitos. PFNA’s products are sold to independent distributors and retailers. In December 2024, we acquired the Strauss Group’s 50% ownership in Sabra Dipping Company, LLC (Sabra) and Sabra became a wholly-owned subsidiary. Sabra makes, markets, distributes and sells Sabra refrigerated dips and spreads. PepsiCo Beverages North America",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F5": {
+    "text": "PEP 10-K Business (SEC filing, 2026-02-02)\n[Under: Our Operations > PepsiCo Foods North America > PepsiCo Beverages North America] Either independently or in conjunction with third parties, PBNA makes, markets and sells beverage concentrates, fountain syrups and finished goods under various beverage brands including Aquafina, Bubly, Diet Mountain Dew, Diet Pepsi, Gatorade, Gatorade Zero, Mountain Dew, Mountain Dew Baja Blast, Pepsi, Pepsi Wild Cherry, Pepsi Zero Sugar and Propel. PBNA operates its own bottling plants and distribution facilities and sells branded finished goods directly to independent distributors and retailers. PBNA also sells concentrate and finished goods for our brands to authorized and independent bottlers, who in turn sell our branded finished goods to independent distributors and retailers in certain markets. PBNA also, either independently or in conjunction with third parties, makes, markets, distributes and sells ready-to-drink tea and coffee products through joint ventures with Unilever (under the Lipton brand name) and Starbucks, respectively. Further, PBNA manufactures and distributes certain brands licensed from Keurig Dr Pepper Inc., including Crush, Dr Pepper and Schweppes, and certain juice brands licensed from Dole Food Company, Inc. and Ocean Spray Cranberries, Inc. PBNA also distributes, in certain channels, brands owned by Celsius Holdings, Inc. (Celsius), including Celsius, Alani Nu and Rockstar. In the United States, PBNA acts as the exclusive distributor for small-format and foodservice customers with chilled direct-store-delivery (DSD) for the portfolio of brands owned by Tropicana Beverages Group (TBG). International Beverages Franchise",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F6": {
+    "text": "PEP 10-K Risk factors (SEC filing, 2026-02-02)\n[Under: Business Risks] Our products compete against products of international beverage and convenient food companies that, like us, operate in multiple geographies, as well as regional, local and private label and economy brand manufacturers and other competitors, including smaller companies developing and selling micro brands directly to consumers through e-commerce platforms or through retailers focused on locally sourced products. In many countries in which our products are sold, including the United States, The Coca-Cola Company is our primary beverage competitor. Our products compete primarily on the basis of brand recognition and loyalty, taste, price, value, quality, product variety, innovation, distribution, shelf space and preferable shelf placement, advertising, marketing and promotional activity, packaging, convenience, service and the ability to anticipate and effectively respond to consumer preferences and trends. Our business can be adversely affected if our strategy is not effective, if we fail to achieve the commercial and financial priorities announced during 2025 to improve our marketplace competitiveness and financial performance, including in our North American businesses, if we are unable to effectively promote or develop our existing products or introduce and effectively market new products (including in response to increased consumer demand for products with certain attributes, functional benefits, ingredients or nutrition profiles), if we are unable to effectively digitalize our operations and adopt new technologies, including artificial intelligence and data analytics to develop new commercial insights and improve operating efficiencies, if we are unable to continuously strengthen and evolve our capabilities in digital marketing, if our competitors spend more aggressively or effectively",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F7": {
+    "text": "PEP 10-K Risk factors (SEC filing, 2026-02-02)\n[Under: Business Risks] Maintaining a positive reputation globally is important to our business. Our reputation or brand image has in the past been, and could in the future be, adversely impacted by a variety of factors, including: any failure by us, our business partners, or other actors in our supply chain to maintain high ethical, business and environmental, social and governance practices, including with respect to human rights, child labor, workforce policies and initiatives, workplace conditions and employee health and safety; any failure, or perceived failure, to achieve or make sufficient progress toward our environmental, social and governance goals, or any revisions of or negative perception toward such goals, including with respect to the nutrition profile of our products, packaging, water use, our impact on the environment and our workforce policies and initiatives; any difficulties executing our strategic initiatives; any failure to address health or other concerns about our products, products we distribute, certain brands licensed to and distributed to third parties (including alcoholic beverages), or particular ingredients or substances in our products, including concerns or perceptions regarding whether certain of our products are “ultra-processed,” contain certain ingredients or substances or otherwise contribute to obesity and other health conditions or an increase in public health costs; our research and development efforts; any product quality or safety issues, including the recall of any of our products; any failure to comply with laws and regulations; consumer perception of our advertising campaigns, sponsorship arrangements, marketing programs, use of social media and our response to political and",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F9": {
+    "text": "PEP 10-K Risk factors (SEC filing, 2026-02-02)\n[Under: Business Risks] Pandemics, epidemics or other disease outbreaks and geopolitical events and tensions, wars and other military conflicts have also impacted and could continue to impact consumer preferences and demand for our products, including negative consumer sentiment toward non-local products. Consumer preferences are also influenced by perception of our brand image or the brand images of our products, the success of our advertising and marketing campaigns, our ability to engage with our consumers in the manner they prefer, including through the use of digital media or assets, and the perception of our use of social media and our response to political and social issues, geopolitical events and tensions, wars and other military conflicts or catastrophic events. These and other factors have reduced and could continue to reduce consumers’ willingness to purchase certain of our products, including as a result of public boycotts. Any inability on our part to anticipate or react to changes in consumer preferences and trends, or make the right strategic investments to do so, including investments in artificial intelligence and data analytics to understand consumer trends, can lead to reduced demand for our products, lead to inventory write-offs or erode our competitive and financial position, thereby adversely affecting our business. In addition, our business operations, including our supply chain, are subject to disruption by geopolitical events and tensions, wars and other military conflicts, natural disasters, pandemics, epidemics or other events beyond",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F10": {
+    "text": "PEP 10-K Risk factors (SEC filing, 2026-02-02)\n[Under: Business Risks > Financial Risks > Legal, Tax and Regulatory Risks] The conduct of our business is subject to numerous laws and regulations relating to the production, processing, storage, distribution, sale, display, advertising, marketing, labeling, content (including whether a product contains artificial colors or flavors or genetically engineered ingredients), quality, safety, transportation, supply chain (including human rights), traceability, sourcing (including pesticide use), packaging, disposal, recycling and use of our products or raw materials, employment and occupational health and safety, environmental, social and governance matters and reporting (including climate change), machine learning and artificial intelligence (including generative artificial intelligence), international trade (including sanctions and export controls), and data privacy and protection. In addition, in many jurisdictions, compliance with competition and antitrust laws is of special importance to us due to our competitive position, as is compliance with anti-corruption laws. The imposition of new laws or regulatory requirements (including sanctions), changes in laws or regulatory requirements or changing interpretations or uncertainty regarding the interpretation thereof (including as a result of executive orders), changes in the enforcement priorities of regulators, and differing or competing regulations and standards across the markets where our products or raw materials are made, manufactured, distributed or sold, have in the past resulted in and could continue to result in higher compliance costs, capital expenditures and higher production costs, or make it necessary for us to reformulate certain of our products or otherwise make changes to our operations, resulting in adverse effects on our business. For example, increasing governmental and societal attention to environmental, social and governance matters has resulted",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F11": {
+    "text": "PEP 10-Q MD&A (SEC filing, 2026-07-08)\n[Under: Operating Activities > Investing Activities > Financing Activities] We annually review our capital structure with our Board of Directors, including our dividend policy and share repurchase activity. On February 3, 2026, we announced a new share repurchase program providing for the repurchase of up to $10 billion of PepsiCo common stock which commenced on February 1, 2026 and will expire on February 28, 2030. In addition, on February 3, 2026, we announced a 4% increase in our annualized dividend to $5.92 per share from $5.69 per share, effective with the dividend paid in June 2026. We expect to return a total of approximately $8.9 billion to shareholders in 2026, comprising dividends of approximately $7.9 billion and share repurchases of approximately $1.0 billion. 45 Free Cash Flow The table below reconciles net cash provided by operating activities, as reflected on our cash flow statement, to our free cash flow. Free cash flow is a non-GAAP financial measure. For further information on free cash flow, see “Non-GAAP Measures.” 24 Weeks Ended 6/13/2026 6/14/2025 Net cash provided by operating activities, GAAP measure $ 2,365 $ 996 Capital spending (1,266) (1,507) Sales of property, plant and equipment 71 169 Free cash flow, non-GAAP measure $ 1,170 $ (342)",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-07-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000035/pep-20260613.htm"
+   },
+   "F14": {
+    "text": "PEP 10-Q MD&A (SEC filing, 2026-04-15)\n[Under: Investing Activities > Financing Activities > Free Cash Flow] We use free cash flow primarily for acquisitions and financing activities, including debt repayments, dividends and share repurchases. We expect to continue to return free cash flow to our shareholders primarily through dividends and share repurchases while maintaining Tier 1 commercial paper access, which we believe will facilitate appropriate financial flexibility and ready access to global capital and credit markets at favorable interest rates. See “Our Business Risks” included in this Form 10-Q, as well as “Item 1A. Risk Factors” and “Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations – Our Business Risks,” included in our 2025 Form 10-K, for certain factors that may impact our credit ratings or our operating cash flows.",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000017/pep-20260321.htm"
+   },
+   "F17": {
+    "text": "PEP 10-K Business (SEC filing, 2026-02-02)\n[Under: E-commerce > Ingredients and Other Supplies > Our Brands and Intellectual Property Rights] 5 of many of our trademarks in such contexts as convenient food joint ventures and beverage bottling appointments. In addition, we license the use of our trademarks on merchandise that is sold at retail, which enhances brand awareness. We either own or have licenses to use a number of patents which relate to certain of our products, their packaging, the processes for their production and the design and operation of various equipment used in our businesses. Some of these patents are licensed to others. Seasonality Our businesses are affected by seasonal variations. Our beverage and convenient food sales are generally highest in the third quarter due to seasonal and holiday-related patterns and generally lowest in the first quarter. However, taken as a whole, seasonality has not had a material impact on our consolidated financial results. Our Customers Our customers include wholesale and other distributors, foodservice customers, grocery stores, drug stores, convenience stores, discount/dollar stores, mass merchandisers, membership stores, hard discounters, e-commerce retailers and authorized independent bottlers, among others. We normally grant our independent bottlers exclusive contracts to sell and manufacture certain beverage products bearing our trademarks within a specific geographic area. These arrangements provide us with the right to charge our independent bottlers for concentrate, finished goods and Aquafina royalties and specify the manufacturing process required for product quality. We also grant distribution rights to our independent bottlers for certain beverage products bearing our trademarks for specified geographic areas.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F18": {
+    "text": "PEP 10-K Business (SEC filing, 2026-02-02)\n[Under: E-commerce > Ingredients and Other Supplies > Our Brands and Intellectual Property Rights] We own numerous valuable trademarks which are essential to our worldwide businesses, including Adrenaline Rush, Agusha, Amp Energy, Aquafina, Aquafina Flavorsplash, Aqua Minerale, Arto Lifewtr, Baja Blast, BaiCaoWei, Bare, Bokomo, Bubly, Cap’n Crunch, Ceres, Cheetos, Chester’s, Chipsy, Chokis, Chudo, Cracker Jack, Crunchy, Diet Mountain Dew, Diet Mug, Diet Pepsi, Diet 7UP (outside the United States), Domik v Derevne, Doritos, Duyvis, Elma Chips, Emperador, Evolve, Fast Twitch, Frito-Lay, Fritos, Fruktovy Sad, Futurelife, G2, Gamesa, Gatorade, Gatorade Fit, Gatorade Zero, Gatorlyte, Grandma’s, H2oh!, Hard MTN Dew, Health Warrior, Imunele, J7, Kas, Kurkure, Lay’s, Life, Lifewtr, Liquifruit, Lubimy, Manzanita Sol, Marias Gamesa, Matutano, Mirinda, Miss Vickie’s, Moirs, Mother’s, Mountain Dew, Mountain Dew Code Red, Mountain Dew Game Fuel, Mountain Dew Kickstart, Mountain Dew Zero Sugar, Mug, Munchies, Muscle Milk, Near East, Obela, Off the Eaten Path, Paso de los Toros, Pasta Roni, Pearl Milling Company, Pepsi, Pepsi Black, Pepsi Max, Pepsi Wild Cherry, Pepsi Zero Sugar, PopCorners, Poppi, Pronutro, Propel, Quaker, Quaker Chewy, Quaker Simply Granola, Rice-A-Roni, Rockstar (outside the United States and Canada), Rold Gold, Ruffles, Sabra, Sabritas, Safari, Sakata, Saladitas Gamesa, San Carlos, Sandora, Santitas, Sasko, 7UP (outside the United States), 7UP Free (outside the United States), Siete, Simba, Smartfood, Smith’s, Snack a Jacks, SoBe, SodaStream, Sonric’s, Spekko, Stacy’s, Starry, Starry Zero Sugar, Sting Energy, Stubborn Soda, SunChips, Toddy, Toddynho, Tostitos, Vesely Molochnik, Walkers, Weetbix, White Star, Ya and Yachak. We also hold long-term licenses to use valuable trademarks in connection with our products in certain markets, including Ocean Spray. We",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   },
+   "F20": {
+    "text": "PEP 10-K MD&A (SEC filing, 2026-02-02)\n[Under: Consolidated Statement of Comprehensive Income > Consolidated Statement of Cash Flows > PepsiCo, Inc. and Subsidiaries] (Continued on following page) 59 Consolidated Statement of Cash Flows (continued) PepsiCo, Inc. and Subsidiaries Fiscal years ended December 27, 2025, December 28, 2024 and December 30, 2023 (in millions) 2025 2024 2023 Financing Activities Proceeds from issuances of long-term debt $ 8,189 $ 4,042 $ 5,482 Payments of long-term debt (4,082) (3,886) (3,005) Short-term borrowings, by original maturity: More than three months - proceeds 6,391 5,786 5,428 More than three months - payments (7,920) (5,639) (3,106) Three months or less, net 1,170 392 (29) Cash dividends paid (7,638) (7,229) (6,682) Share repurchases (1,000) (1,000) (1,000) Proceeds from exercises of stock options 97 166 116 Withholding tax payments on restricted stock units (RSUs) and performance stock units (PSUs) converted (113) (135) (140) Other financing (73) (53) (73) Net Cash Used for Financing Activities (4,979) (7,556) (3,009) Effect of exchange rate changes on cash and cash equivalents and restricted cash 422 (687) (277) Net Increase/(Decrease) in Cash and Cash Equivalents and Restricted Cash 651 (1,208) 4,661 Cash and Cash Equivalents and Restricted Cash, Beginning of Year 8,553 9,761 5,100 Cash and Cash Equivalents and Restricted Cash, End of Year $ 9,204 $ 8,553 $ 9,761 See accompanying notes to the consolidated financial statements. 60 Consolidated Balance Sheet PepsiCo, Inc. and Subsidiaries December 27, 2025 and December 28, 2024 (in millions except per share amounts)",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Pepsi keeps disappearing from your favorite restaurants",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/pepsi-losing-soda-war-against-000000516.html",
+    "published": "Mon, 07 Dec 2026 00:00:00 GMT"
+   },
+   "W6": {
+    "title": "PepsiCo cuts SKUs and bets on protein snacks in major 2026 strategy reset",
+    "url": "https://www.bakeryandsnacks.com/Article/2026/03/24/pepsico-cuts-skus-and-bets-on-protein-snacks-in-major-2026-strategy-reset",
+    "published": "Tue, 24 Mar 2026 00:00:00 GMT"
+   },
+   "W10": {
+    "title": "Tracking Food Industry Pledges to Remove Petroleum Based Food Dyes | FDA",
+    "url": "https://www.fda.gov/food/color-additives-information-consumers/tracking-food-industry-pledges-remove-petroleum-based-food-dyes",
+    "published": "Fri, 16 Oct 2026 10:47:00 GMT"
+   },
+   "W11": {
+    "title": "PepsiCo Lowers 2026 EPS Outlook as North America Pressures Margins",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/pepsico-lowers-2026-eps-outlook-165500904.html",
+    "published": "Thu, 05 Nov 2026 16:55:00 GMT"
+   },
+   "W12": {
+    "title": "PepsiCo (PEP) Q3 2026 Earnings Call Transcript | The Motley Fool",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/08/pepsico-pep-q3-2026-earnings-call-transcript",
+    "published": "Fri, 09 Oct 2026 02:23:25 GMT"
+   },
+   "W13": {
+    "title": "Coca-Cola Has Crushed PepsiCo in 2026, but Retirement Investors Face a Different Dividend Decision - 24/7 Wall St.",
+    "url": "https://247wallst.com/investing/2026/11/16/coca-cola-has-crushed-pepsico-in-2026-but-retirement-investors-face-a-different-dividend-decision",
+    "published": "Mon, 16 Nov 2026 15:47:33 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.47,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 15.69,
+   "tool_calls": 5,
+   "input_tokens": 29034,
+   "output_tokens": 4701
+  },
+  {
+   "step": "researcher",
+   "seconds": 24.69,
+   "tool_calls": 5,
+   "input_tokens": 18412,
+   "output_tokens": 885
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 18,
+   "claims_rejected": 3
+  },
+  {
+   "step": "bear",
+   "seconds": 2.35,
+   "input_tokens": 3010,
+   "output_tokens": 1241
+  },
+  {
+   "step": "bull",
+   "seconds": 2.57,
+   "input_tokens": 3010,
+   "output_tokens": 1325
+  },
+  {
+   "step": "judge",
+   "seconds": 1.41,
+   "points_kept": 6,
+   "points_rejected": 3,
+   "verdict_problems": 0,
+   "input_tokens": 3694,
+   "output_tokens": 883
+  }
+ ]
+}

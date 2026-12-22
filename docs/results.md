@@ -1,70 +1,120 @@
-# Results in detail
+# Results: the measurements of phase 8
 
-Back to the [README](../README.md). Contents: [reading earnings releases](#1-reading-earnings-releases-december-2026) · [explaining earnings](#2-explaining-earnings-december-2026) · [the archived forecasts](#3-the-archived-forecasts-december-2026) · [limitations](#4-limitations)
+The five measurements fixed before building it ([plan](buffett_plan.md), section 10), on
+**60 analyses: the 20 companies, 3 runs each**, 22 December 2026.
 
-## 1. Reading earnings releases (December 2026)
+- **Setup:**
+  - data frozen (same filings, XBRL and prices in every run);
+  - model `openai/gpt-oss-120b` on Groq, temperature 0;
+  - the web searches are live, so the news an analysis sees can differ between runs.
+- **Reproduce:** `python scripts/evaluation/measure.py run --runs 3`, then `report`. The numbers are in
+  [`data/sample/evaluation/summary.json`](../data/sample/evaluation/summary.json).
+- **Cost per analysis (median):** 59k tokens (40k–110k), 33 seconds (22–42), about 5 web searches.
 
-**Protocol** ([written before the run](extraction.md)). For every earnings 8-K (item 2.02) of the 20 stocks since July 2025 (120 press releases), the LLM reads the full release (EX-99.1) and returns the GAAP figures of the quarter just ended. Each figure is compared with what the company later tagged in XBRL in its 10-Q/10-K (SEC companyfacts): a ground truth that depends neither on the LLM nor on us. Correct = within 1% (releases round to $0.1 billion) or 1 cent for EPS. Pre-registered threshold: ≥ 95% on revenue and EPS with `gpt-oss-20b`.
+## Summary
 
-| Field | gpt-oss-20b [95% CI] | gpt-oss-120b | gpt-oss-20b, protocol v1 |
+| Measurement | Result |
+|---|---|
+| 1. Figures against the 10-K, checked by hand | 8 of 8 match, after fixing the bug this test found |
+| 2. Claims with a valid source, before the check in code | 76% (filings 82%, web 62%); 100% after |
+| 3. Same rating in all 3 runs | 18 of 20 companies |
+| 4. Judge proposing a rating the numbers forbid | 0 of 60 runs |
+| 5. Companies Berkshire owns or owned | no "buy" (10 wait, 2 avoid); others: 46 wait, 2 buy |
+
+## 1. Figures
+
+Eight figures checked by hand against the income statement, cash flow statement and balance sheet of the
+10-K: MSFT 2024 revenue, net income and operating income; AAPL 2023 revenue, net income and operating
+cash flow; JPM 2023 net income and equity ([test](../tests/test_xbrl_known_values.py)).
+
+**The test found a bug.** JPM's 2023 net income read 49,600 million instead of 49,552.
+
+- **Cause:** since 2022, proxy statements (DEF 14A) tag net income in their "pay versus performance"
+  tables, rounded. Filed after the 10-K, they counted as the latest restatement.
+- **Fix:** only figures from 10-K and 10-Q reports are used now.
+- **Impact:** four companies were affected. Three by a few million (JPM, HD, CVX). One materially: MRK's
+  2021 net income read 12,345 million instead of 13,049. MRK's analyses were run again.
+
+## 2. Citations
+
+Every claim of the analyst (on the filings) and of the researcher (on the web) carries a source id and a
+quote. Code keeps it only if:
+
+- the quote is in the cited source, word for word;
+- every number of the claim is in the quote.
+
+| | Filings | Web | All |
 |---|---|---|---|
-| Revenue | **96.1%** (99/103) [90.4–98.5] | 97.1% | 84.6% (99/117) |
-| Net income | **96.4%** (107/111) [91.1–98.6] | 98.2% | 91.5% (107/117) |
-| Diluted EPS | **100%** (82/82) [95.5–100] | 100% | 93.2% (82/88) |
+| Valid as the runs checked them | 68% | 56% | 64% |
+| Valid with the ellipsis fix (below) | **82%** | **62%** | **76%** |
+| After the check (what bull, bear and judge see) | 100% | 100% | 100% |
 
-**Reading it honestly**
+**The check was too strict.** Of the 266 quotes "not in the passage", 180 were in it: the model had left
+out words and marked them with "…".
 
-- **The pre-registered protocol (v1) missed the threshold** (84.6% on revenue). Reading every error showed that 26 of the 34 were not extraction errors: six AbbVie "item 2.02" 8-Ks are guidance updates, not earnings releases, and Berkshire and Exxon never state revenue in their releases. The LLM correctly answered `null` in all 26.
-- **Protocol v2 was written down and committed before rescoring:** a field whose true value does not appear in the release in any standard format (`15,423`, `15.4 billion`, `0.52`) is left out. The rule is deterministic, uses no LLM and no judgement, and only re-judges the same answers. Both versions are reported.
-- **The 8 remaining errors, read one by one:** 4 revenue-definition cases caused by an ambiguous prompt (Costco net sales vs total revenue with membership fees; Chevron "total revenues and other income"), 2 rounded headline figures instead of the exact table value (P&G), 2 wrong lines (Exxon net income including non-controlling interests). No unit ("in millions") or sign errors.
-- **The bigger model is not needed:** `gpt-oss-120b` gains 1–2 points, within noise.
-- **Next:** the prompt fixes for these cases will be tested only on releases the prompt has never seen (January–February 2027 earnings season).
+- **Rule now:** a quote with an ellipsis passes if every piece has at least 3 words and is in the
+  source, word for word and in order.
+- **Recheck:** the same 1,227 claims were checked again with the new code, with no LLM call (the check is
+  code).
+- **Why the rest are dropped (with the fix):**
+  - numbers in the claim that are not in the quote: 186;
+  - the quote is really not in the source: 106;
+  - the quote is too short: 5.
 
-*Reproduce with `scripts/pipeline/download_earnings_sources.py` and `scripts/evaluation/eval_extraction.py --name v1` (~120 LLM calls, a few cents).*
+**Bull and bear:** 89% of their points cited only facts of the dossier and numbers found in them. The other
+11% were dropped before the judge.
 
-## 2. Explaining earnings (December 2026)
+**What "valid" does not mean:** code proves the quote exists and holds the numbers, not that it supports
+the claim. That was not measured.
 
-**What it does.** For one earnings release, `gpt-oss-20b` writes up to three reasons for the change in revenue and in net income, each with a quote. Code checks that quotes and numbers exist in the source and that the quote is about the quarter; `gpt-oss-120b` then judges whether the reason matches its source in period, scope and direction. Only what passes both is shown.
+## 3. Stability
 
-**Two tests, both with the rules committed before the run.** A reason is correct if the source says or clearly implies it, for this quarter, in the right direction, naming the segment when it is about one.
+| | Same in all 3 runs |
+|---|---|
+| Rating | 18 of 20 |
+| Quality of the business (excellent / good / weak) | 16 of 20 |
+| Moat (wide / narrow / none) | 18 of 20 |
 
-| Correct reasons (95% interval) | First test: latest quarter, 15 companies | Second test: the quarter before, 20 companies |
-|---|---|---|
-| Version | first version, judge run separately | period check, judge inside the brief |
-| With no checks | 49/83, 59% (48–69) | 75/102, 74% (64–81) |
-| After the code checks | 40/64, 62% (50–73) | 58/65, 89% (79–95) |
-| **After code and judge (what is shown)** | **32/39, 82% (67–91)** | **49/56, 88% (76–94)** |
+The two ratings that changed:
 
-**Reading it honestly**
+- **UNH: wait, buy, buy.** UNH is the only company above the 25% margin of safety (34%), so the only one
+  where "buy" is allowed. The judge weighed its regulatory and legal risks differently from run to run.
+  The rating is uncertain exactly where the decision is close.
+- **CVX: avoid, wait, avoid.** CVX has a margin of safety of −149% and a ten-year ROE of 8%. The
+  judge chose between "too expensive, wait" and "not a Buffett business, avoid": both readings are
+  defensible.
 
-- **The target was 85%: the estimate is above it, but the interval starts at 76%.** It is not proven.
-- **The labels come from an AI, not from a person.** The same AI helped build the system. In the second test it labelled the reasons before seeing the outcome of the checks on each one (it had seen how many were accepted per company).
-- **In the second test the judge did not help:** of the 7 errors left by the code it found none, and it rejected 9 correct reasons. In the first test it had found 17 of the 24 left by a weaker code check. Its value on top of the current code is not shown.
-- **The checks are too strict:** 26 of the 75 correct reasons were rejected, 17 by the code. The usual cause is a quote copied with a small change, a correct sum that is not in the quote, or "11%" where the source says "11.0%".
-- **The errors left are about meaning:** two overstate a cause ("the main driver", "the largest contributor"), others misread the source (Mastercard's rebates lower revenue, they do not raise it). Only one is about the wrong period.
-- **Three briefs of 20 show no reason:** Costco (the 10-K explains the year, not the quarter), UnitedHealth (four reasons, three of them correct and rejected) and Exxon (no figures extracted from the release).
-- **The intervals are optimistic:** they treat reasons as independent, but those of one company share sources and errors. The companies of the second test are the same, only the documents are new.
+**A weakness:** the moat came out "wide" in 58 of 60 runs. All 20 are large, dominant companies, but the
+analyst barely tells them apart.
 
-## 3. The archived forecasts (December 2026)
+## 4. The judge and the limits of code
 
-The first question of the project: given news, price metrics and SEC filings from before a date, can an LLM say whether a stock will beat SPY over the next 30 trading days? 20 stocks, 7 dates without overlapping outcomes, 140 forecasts per version.
+- **Limits:** code allows "buy" only with a margin of safety of at least 25% and at least half of the
+  tests passed. The judge never proposed a rating these limits forbid (0 of 60), so code never had to lower
+  one.
+- **Numbers of its own:** in 8 of 60 runs, a reason of the judge held a number not in the facts it cited.
+  - **What they were:** mostly intrinsic or market values in billions (AAPL 2,672.8 and 4,987.9). The
+    values are right, but the reason did not cite the valuation facts they come from.
+  - **On the page:** they show as warnings.
 
-| What the LLM reads | LLM · news | LLM · news + metrics | Always "up" |
+## 5. Common sense
+
+Berkshire owns or owned AAPL, V, MA and CVX.
+
+| | Buy | Wait | Avoid |
 |---|---|---|---|
-| Vector search, 5 news | 47.1% | 44.3% | 50.7% |
-| Hybrid search (vector + BM25), 5 news | 40.7% | 44.3% | 50.7% |
-| Hybrid search + 2 passages of SEC filings | 44.3% | 41.4% | 50.7% |
+| Berkshire's (12 runs) | 0 | 10 | 2 |
+| The other 16 (48 runs) | 2 | 46 | 0 |
 
-- **No version beats "always up".** Neither does a logistic regression on the price metrics, which predicts "up" 99% of the time.
-- **Better retrieval did not help:** hybrid search found more relevant news (NDCG@5 0.63 → 0.69, labels by an AI), the forecasts did not improve.
-- **So the target changed:** from predicting the market to explaining documents, where an answer can be checked against its source.
+- **No preference for Berkshire's stocks:** the system shows none. That is expected: Berkshire bought them
+  at other prices, and today they trade above the value code estimates.
+- **What it does not prove:** this proves nothing about the ratings being right. It only shows they are
+  not absurd.
 
-Code, full tables, figures and the live forward test are in the tag [`forecast-v1`](https://github.com/SimoneBoesso/stock-intelligence-agent/tree/forecast-v1), in particular its [results](https://github.com/SimoneBoesso/stock-intelligence-agent/blob/forecast-v1/docs/results.md).
+## Limits
 
-## 4. Limitations
-
-- **Labels by an AI:** no person has checked the reasons yet.
-- **20 large US companies:** smaller ones may write their filings in a less regular way.
-- **Few reasons:** 56 shown in the last test, so the intervals are wide.
-- **The figures are extracted, not taken from XBRL:** at release time XBRL is not out yet. Berkshire and Exxon do not state revenue in the releases tested.
-- **The fourth quarter is the hardest:** the 10-K explains the year, so the reasons can only come from the press release.
+- **20 companies, one moment, one model.** These are rates on 60 analyses, not a benchmark.
+- **The checks are mechanical.** They catch invented quotes and numbers, not a quote used out of context.
+- **The analyst's and the researcher's summaries are not checked.** The page labels them as such.
+- **The valuation is deliberately simple:** a 10% discount rate, growth capped at 12%, and owner earnings
+  estimated from capex. It answers "is the price far from a prudent value?", not "what is it worth?".

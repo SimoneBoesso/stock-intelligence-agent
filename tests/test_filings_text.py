@@ -14,18 +14,17 @@ from stock_intelligence.data.edgar import filing_rows
 def record(accession, form, accepted_at, sections, ticker="AAPL"):
     return {"ticker": ticker, "cik": "0000320193", "form": form, "filed_at": accepted_at[:10],
             "accession_number": accession, "primary_document": "doc.htm", "accepted_at": accepted_at,
-            "items": "", "sections": sections}
+            "sections": sections}
 
 
 # --- metadata ---
-def test_filing_rows_keep_acceptance_time_and_items():
-    recent = {"form": ["8-K", "4"], "filingDate": ["2026-07-30", "2026-07-30"], "accessionNumber": ["a", "b"],
-              "primaryDocument": ["a.htm", "b.htm"], "acceptanceDateTime": ["2026-07-30T20:30:28.000Z", "x"],
-              "items": ["2.02,9.01", ""]}
+def test_filing_rows_keep_10k_10q_and_acceptance_time():
+    recent = {"form": ["10-K", "8-K", "10-K/A"], "filingDate": ["2026-07-30"] * 3, "accessionNumber": ["a", "b", "c"],
+              "primaryDocument": ["a.htm", "b.htm", "c.htm"], "acceptanceDateTime": ["2026-07-30T20:30:28.000Z"] * 3}
     rows = filing_rows("AAPL", {"cik": "320193", "filings": {"recent": recent}})
-    assert rows == [{"ticker": "AAPL", "cik": "0000320193", "form": "8-K", "filed_at": "2026-07-30",
+    assert rows == [{"ticker": "AAPL", "cik": "0000320193", "form": "10-K", "filed_at": "2026-07-30",
                      "accession_number": "a", "primary_document": "a.htm",
-                     "accepted_at": "2026-07-30T20:30:28.000Z", "items": "2.02,9.01"}]
+                     "accepted_at": "2026-07-30T20:30:28.000Z"}]
 
 
 # --- chunks ---
@@ -36,24 +35,25 @@ def test_chunks_cut_between_paragraphs_and_split_long_ones():
 
 
 def test_filing_documents_header_time_and_url():
-    rec = record("0000320193-26-000070", "8-K", "2026-07-30T20:30:28.000Z",
-                 [{"name": "Item 2.02", "text": "Revenue grew 6%.\n\nServices hit a record."},
-                  {"name": "Press release", "text": "word " * 600}])
+    rec = record("0000320193-26-000070", "10-K", "2026-07-30T20:30:28.000Z",
+                 [{"name": "Business", "text": "We design phones.\n\nServices hit a record."},
+                  {"name": "Risk factors", "text": "word " * 600}])
     docs = fl.filing_documents([rec])
-    assert len(docs) == 1 + 3  # item in one chunk, press release in 3 of 250 words
-    assert docs.loc[0, "text"].startswith("AAPL 8-K Item 2.02 (SEC filing, 2026-07-30)\n")
+    assert len(docs) == 1 + 3  # business in one chunk, risk factors in 3 of 250 words
+    assert docs.loc[0, "text"].startswith("AAPL 10-K Business (SEC filing, 2026-07-30)\n")
     assert (docs["published_at"] == pd.Timestamp("2026-07-30 20:30:28", tz="UTC")).all()
     assert docs.loc[0, "url"] == "https://www.sec.gov/Archives/edgar/data/320193/000032019326000070/doc.htm"
 
 
 # --- download (edgartools replaced by a fake) ---
 class FakeReport:
-    def __init__(self, texts, releases=()):
-        self.texts, self.items = texts, [f"Item {k}" for k in texts]
-        self.press_releases = [types.SimpleNamespace(text=lambda t=t: t) for t in releases]
+    def __init__(self, texts):
+        self.texts = texts
 
-    def __getitem__(self, key):
-        return self.texts.get(key)
+    def get(self, key):  # like edgartools: an absent item may raise
+        if key not in self.texts:
+            raise KeyError(f"has no {key!r}")
+        return self.texts[key]
 
 
 @pytest.fixture()
@@ -71,33 +71,29 @@ def fake_edgar(monkeypatch):
     return reports
 
 
-def test_download_sections_8k_skips_exhibit_list_and_clips_press_release(fake_edgar):
-    fake_edgar["a"] = FakeReport({"2.02": "Results are in Exhibit 99.1.", "9.01": "Exhibits list"},
-                                 releases=["word " * 5000])
-    meta = {"ticker": "AAPL", "cik": "320193", "form": "8-K", "filed_at": "2026-07-30",
-            "accession_number": "a", "items": "2.02,9.01"}
-    sections = fl.download_sections(meta)
-    assert [s["name"] for s in sections] == ["Item 2.02", "Press release"]
-    assert len(sections[1]["text"].split()) == fl.MAX_PRESS_RELEASE_WORDS
+def meta(form, accession):
+    return {"ticker": "AAPL", "cik": "320193", "form": form, "filed_at": "2026-10-31", "accession_number": accession}
 
 
-def test_a_missing_8k_item_does_not_lose_the_filing(fake_edgar):
-    class Strict(FakeReport):
-        def __getitem__(self, key):  # like edgartools: an absent item raises
-            if key not in self.texts:
-                raise KeyError(f"has no {key!r}")
-            return self.texts[key]
+def test_download_sections_10k_keeps_business_risks_and_mda(fake_edgar):
+    business, risks, mda = ("We design phones. " * 40, "Competition is intense. " * 40, "Net sales increased. " * 40)
+    fake_edgar["k"] = FakeReport({"Item 1": business, "Item 1A": risks, "Item 7": mda, "Item 8": "tables " * 200})
+    assert fl.download_sections(meta("10-K", "k")) == [
+        {"name": "Business", "text": business.strip()},
+        {"name": "Risk factors", "text": risks.strip()},
+        {"name": "MD&A", "text": mda.strip()},
+    ]
 
-    fake_edgar["x"] = Strict({"3.03": "Rights of holders changed."}, releases=["Press text"])
-    meta = {"ticker": "AMZN", "cik": "1018724", "form": "8-K", "filed_at": "2026-03-13",
-            "accession_number": "x", "items": "8.01,3.03"}
-    assert [s["name"] for s in fl.download_sections(meta)] == ["Item 3.03", "Press release"]
+
+def test_a_missing_or_heading_only_section_does_not_lose_the_filing(fake_edgar):
+    fake_edgar["k"] = FakeReport({"Item 7": "Net sales increased. " * 40, "Item 1A": "ITEM 1A. RISK FACTORS"})
+    assert [s["name"] for s in fl.download_sections(meta("10-K", "k"))] == ["MD&A"]
 
 
 def test_download_sections_10q_keeps_mda(fake_edgar):
-    fake_edgar["q"] = FakeReport({"Part I, Item 2": "Net sales increased.", "Part I, Item 1": "tables"})
-    meta = {"ticker": "AAPL", "cik": "320193", "form": "10-Q", "filed_at": "2026-07-31", "accession_number": "q"}
-    assert fl.download_sections(meta) == [{"name": "MD&A", "text": "Net sales increased."}]
+    mda = "Net sales increased. " * 40
+    fake_edgar["q"] = FakeReport({"Part I, Item 2": mda, "Part II, Item 1A": "Same risks. " * 40})
+    assert fl.download_sections(meta("10-Q", "q")) == [{"name": "MD&A", "text": mda.strip()}]
 
 
 # --- requests ---

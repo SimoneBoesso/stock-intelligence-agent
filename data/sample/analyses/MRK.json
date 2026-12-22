@@ -1,0 +1,838 @@
+{
+ "ticker": "MRK",
+ "company": "Merck",
+ "finished_at": "2026-12-22T17:22:36+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety 7%, below the 25% required; 11 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Merck is a solid, good‑quality business with strong profitability, high ROE and a wide moat, but its current price leaves only a 7.2% margin of safety and upcoming patent expirations add risk. Consequently the committee recommends waiting for a better entry point.",
+  "reasons": [
+   {
+    "argument": "Merck generates strong, consistent cash flow and high returns on equity, with a 10‑year average ROE of 25.6% and owner earnings growing 9% annually.",
+    "sources": [
+     "M1",
+     "M3",
+     "M11",
+     "M13",
+     "M14",
+     "M15",
+     "M17"
+    ]
+   },
+   {
+    "argument": "The company enjoys a wide moat from its global brand, diversified product portfolio and extensive patent protection, though upcoming biosimilar competition and patent expirations threaten future cash flows.",
+    "sources": [
+     "F1",
+     "F10",
+     "F9",
+     "F6",
+     "F7",
+     "W1",
+     "W2"
+    ]
+   },
+   {
+    "argument": "At current prices the intrinsic valuation provides only a 7.2% margin of safety (and negative in a prudent scenario), well below Buffett’s 25% threshold, making the stock overvalued today.",
+    "sources": [
+     "V4",
+     "V5"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25%, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Pharmaceutical Preparations",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.2557881371887813,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.008734983008663188,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 7.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.16145482178899662,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.011695396369684419,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.34851967013654184,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.20383226393016746,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.24595826837295834,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.05601408508856953,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 12360000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 1.3504105090311986,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.09021588682467208,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 3.5417561049521455,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.8886818994031099,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": false
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 15.524686809137805,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.03903689514637102,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 18.52378150509912,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 6.427652883588932,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 364251698242.21765,
+   "prudent": 221722006841.77618,
+   "market_cap": 338133107594.07935,
+   "margin_base": 0.07170478758007093,
+   "margin_prudent": -0.5250317837659466,
+   "assumptions": {
+    "start_owner_earnings_base": 14656333333.333334,
+    "start_owner_earnings_prudent": 13199666666.666666,
+    "past_growth": 0.10664195356966566,
+    "growth_source": "owner earnings",
+    "growth_base": 0.10664195356966566,
+    "growth_prudent": 0.05332097678483283,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 39807000000.0,
+    "net_income": 3920000000.0,
+    "operating_income": 4659000000.0,
+    "eps_diluted": 1.41,
+    "shares_diluted": 2787000000.0,
+    "operating_cash_flow": 10376000000.0,
+    "capex": 1614000000.0,
+    "depreciation": 5471000000.0,
+    "dividends": 5124000000.0,
+    "buybacks": 3434000000.0,
+    "interest_expense": 693000000.0,
+    "equity": 40088000000.0,
+    "total_assets": 95377000000.0,
+    "debt": 24800000000.0,
+    "cash": 6515000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 40122000000.0,
+    "net_income": 2394000000.0,
+    "operating_income": 6521000000.0,
+    "eps_diluted": 0.87,
+    "shares_diluted": 2748000000.0,
+    "operating_cash_flow": 6451000000.0,
+    "capex": 1888000000.0,
+    "depreciation": 4676000000.0,
+    "dividends": 5167000000.0,
+    "buybacks": 4014000000.0,
+    "interest_expense": 754000000.0,
+    "equity": 34336000000.0,
+    "total_assets": 87872000000.0,
+    "debt": 24400000000.0,
+    "cash": 6092000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 42294000000.0,
+    "net_income": 6220000000.0,
+    "operating_income": 8701000000.0,
+    "eps_diluted": 2.32,
+    "shares_diluted": 2679000000.0,
+    "operating_cash_flow": 10922000000.0,
+    "capex": 2615000000.0,
+    "depreciation": 4519000000.0,
+    "dividends": 5172000000.0,
+    "buybacks": 9091000000.0,
+    "interest_expense": 772000000.0,
+    "equity": 26701000000.0,
+    "total_assets": 82637000000.0,
+    "debt": 25100000000.0,
+    "cash": 7965000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 39121000000.0,
+    "net_income": 9843000000.0,
+    "operating_income": 7171000000.0,
+    "eps_diluted": 3.81,
+    "shares_diluted": 2580000000.0,
+    "operating_cash_flow": 13440000000.0,
+    "capex": 3369000000.0,
+    "depreciation": 3652000000.0,
+    "dividends": 5695000000.0,
+    "buybacks": 4780000000.0,
+    "interest_expense": 893000000.0,
+    "equity": 25907000000.0,
+    "total_assets": 84397000000.0,
+    "debt": 22736000000.0,
+    "cash": 9676000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 41518000000.0,
+    "net_income": 7067000000.0,
+    "operating_income": 5863000000.0,
+    "eps_diluted": 2.78,
+    "shares_diluted": 2541000000.0,
+    "operating_cash_flow": 10253000000.0,
+    "capex": 4429000000.0,
+    "depreciation": 1669000000.0,
+    "dividends": 6215000000.0,
+    "buybacks": 1281000000.0,
+    "interest_expense": 831000000.0,
+    "equity": 25317000000.0,
+    "total_assets": 91588000000.0,
+    "debt": 25360000000.0,
+    "cash": 8050000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 48704000000.0,
+    "net_income": 13049000000.0,
+    "operating_income": 13879000000.0,
+    "eps_diluted": 5.14,
+    "shares_diluted": 2538000000.0,
+    "operating_cash_flow": 13122000000.0,
+    "capex": 4448000000.0,
+    "depreciation": 1578000000.0,
+    "dividends": 6610000000.0,
+    "buybacks": 840000000.0,
+    "interest_expense": 806000000.0,
+    "equity": 38184000000.0,
+    "total_assets": 105694000000.0,
+    "debt": 30690000000.0,
+    "cash": 8096000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 59283000000.0,
+    "net_income": 14519000000.0,
+    "operating_income": 16444000000.0,
+    "eps_diluted": 5.71,
+    "shares_diluted": 2542000000.0,
+    "operating_cash_flow": 19095000000.0,
+    "capex": 4388000000.0,
+    "depreciation": 1824000000.0,
+    "dividends": 7012000000.0,
+    "buybacks": 0.0,
+    "interest_expense": 962000000.0,
+    "equity": 45991000000.0,
+    "total_assets": 109160000000.0,
+    "debt": 28745000000.0,
+    "cash": 12694000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 60115000000.0,
+    "net_income": 365000000.0,
+    "operating_income": 1889000000.0,
+    "eps_diluted": 0.14,
+    "shares_diluted": 2547000000.0,
+    "operating_cash_flow": 13006000000.0,
+    "capex": 3863000000.0,
+    "depreciation": 1828000000.0,
+    "dividends": 7445000000.0,
+    "buybacks": 1346000000.0,
+    "interest_expense": 1146000000.0,
+    "equity": 37581000000.0,
+    "total_assets": 106675000000.0,
+    "debt": 33683000000.0,
+    "cash": 6841000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 64168000000.0,
+    "net_income": 17117000000.0,
+    "operating_income": 19936000000.0,
+    "eps_diluted": 6.74,
+    "shares_diluted": 2541000000.0,
+    "operating_cash_flow": 21468000000.0,
+    "capex": 3372000000.0,
+    "depreciation": 2104000000.0,
+    "dividends": 7840000000.0,
+    "buybacks": 1306000000.0,
+    "interest_expense": 1271000000.0,
+    "equity": 46313000000.0,
+    "total_assets": 117106000000.0,
+    "debt": 34462000000.0,
+    "cash": 13242000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 65011000000.0,
+    "net_income": 18254000000.0,
+    "operating_income": 21067000000.0,
+    "eps_diluted": 7.28,
+    "shares_diluted": 2507000000.0,
+    "operating_cash_flow": 16472000000.0,
+    "capex": 4112000000.0,
+    "depreciation": 3045000000.0,
+    "dividends": 8176000000.0,
+    "buybacks": 5084000000.0,
+    "interest_expense": 1357000000.0,
+    "equity": 52606000000.0,
+    "total_assets": 136866000000.0,
+    "debt": 46750000000.0,
+    "cash": 14565000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Merck is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products.",
+    "source": "F1",
+    "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products."
+   },
+   {
+    "text": "It sells human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers.",
+    "source": "F1",
+    "quote": "The Company sells these human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers such as health maintenance organizations, pharmacy benefit managers and other institutions."
+   },
+   {
+    "text": "The Animal Health segment markets veterinary pharmaceutical and vaccine products, as well as health management solutions, to veterinarians, distributors, animal producers, farmers and pet owners.",
+    "source": "F1",
+    "quote": "The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, ... The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "Patents covering its products are material to marketing, providing market exclusivity that is important for successful sales.",
+    "source": "F10",
+    "quote": "Patent protection is considered, in the aggregate, to be of material importance to the Company’s marketing of human health and animal health products in the U.S. and in most major foreign markets."
+   },
+   {
+    "text": "The company faces increasing competition from lower‑cost generic and biosimilar products, but its patent rights vary in strength and duration, offering protection in many markets.",
+    "source": "F6",
+    "quote": "In general, the Company faces increasing competition from lower-cost generic and biosimilar products. The patent rights that protect its products are of varying strengths and durations."
+   },
+   {
+    "text": "Merck’s global brand as a health‑care innovator adds a durable competitive advantage.",
+    "source": "F1",
+    "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions..."
+   }
+  ],
+  "management": [
+   {
+    "text": "In 2025 the company returned $13.3 billion to shareholders, comprising $8.2 billion in dividends and $5.1 billion in share repurchases.",
+    "source": "F11",
+    "quote": "During 2025, the Company returned $13.3 billion to shareholders through dividends of $8.2 billion and share repurchases of $5.1 billion."
+   },
+   {
+    "text": "The Board authorized a $10 billion share repurchase program, of which $5.1 billion (≈59 million shares) were bought back in 2025 and $1.3 billion in 2024.",
+    "source": "F12",
+    "quote": "In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. In 2025, the Company purchased $5.1 billion (approximately 59 million shares) of its common stock... The Company purchased $1.3 billion of its common stock during 2024 under an authorized share repurchase program."
+   },
+   {
+    "text": "The quarterly dividend was increased to $0.85 per share in November 2025 and paid in early 2026.",
+    "source": "F11",
+    "quote": "In November 2025, Merck’s Board of Directors approved an increase to the Company’s quarterly dividend, raising it to $0.85 per share from $0.81 per share on the Company’s outstanding common stock."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Loss of patent protection typically leads to a rapid decline in sales as generic or biosimilar versions become available, with Keytruda expected to face biosimilar competition between 2028 and 2029.",
+    "source": "F9",
+    "quote": "Loss of patent protection for one of the Company’s products typically leads to a significant and rapid loss of sales... Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029."
+   },
+   {
+    "text": "Patent disputes are costly and unpredictable and may deprive the company of market exclusivity for a patented product.",
+    "source": "F7",
+    "quote": "Patent litigation and other challenges to the Company’s patents are costly and unpredictable and may deprive the Company of market exclusivity for a patented product."
+   },
+   {
+    "text": "Political pressure in the U.S. and EU to reduce prescription‑drug spending encourages legislation that promotes generic and biosimilar use, adversely affecting cash flows.",
+    "source": "F6",
+    "quote": "In the U.S. and the EU, political pressure to reduce spending on prescription drugs has led to legislation and other measures that encourage the use of generic and biosimilar products."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Merck is a diversified global health‑care company that sells prescription medicines, vaccines and animal‑health products to wholesalers, hospitals, governments and veterinarians. Its moat is wide, built on a strong brand, a broad portfolio and a suite of patents that grant market exclusivity, though generic and biosimilar pressure erodes that advantage over time. Management returns cash through sizable dividends and share buybacks while investing heavily in R&D and capital projects. The primary long‑term risks are upcoming patent expirations, biosimilar competition and regulatory pricing pressures, making earnings predictability only moderate."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Merck agreed to acquire Rapid Micro Biosystems to add automated microbial quality‑control testing to its pharma manufacturing portfolio.",
+    "source": "W1",
+    "quote": "Merck has agreed to acquire Rapid Micro Biosystems, a maker of instruments, consumables, software, and services that automate microbial quality-control testing in pharmaceutical manufacturing."
+   },
+   {
+    "text": "Merck announced a $6.70 billion acquisition of Terns Pharmaceuticals in March 2026 to strengthen its pipeline.",
+    "source": "W2",
+    "quote": "Terns Pharmaceuticals, Inc. (2026-03-01): 6.70B USD"
+   },
+   {
+    "text": "Keytruda’s subcutaneous version, Qlex, generated $1.42 billion in sales in the first nine months of 2026 and is targeted for 30‑40% U.S. adoption by end‑2027.",
+    "source": "W5",
+    "quote": "The subcutaneous formulation of Keytruda, known as Keytruda Qlex, offers an important growth opportunity, while recording $1.42 billion in sales during the first nine months of 2026."
+   },
+   {
+    "text": "The FDA has accepted the first biosimilar application for Keytruda (FYB206), which could be approved as early as Q3 2027, signaling upcoming competition.",
+    "source": "W7",
+    "quote": "In October, the FDA accepted the first publicly announced application for a Keytruda copycat dubbed FYB206, which it could approve as early as the third quarter of 2027."
+   },
+   {
+    "text": "A Phase 3 trial showed that adding intismeran to Keytruda improved two‑year recurrence‑free survival to 82.2% versus 70.0% for Keytruda alone.",
+    "source": "W6",
+    "quote": "In the ITT population, the two-year RFS rate was 82.2% (95% CI, 79.3%–84.8%) for intismeran plus KEYTRUDA compared to 70.0% (95% CI, 65.0%–74.5%) for KEYTRUDA alone."
+   }
+  ],
+  "summary": "In the past year Merck has accelerated its portfolio expansion through two major acquisitions—Rapid Micro Biosystems for quality‑control automation and Terns Pharmaceuticals for a $6.7 billion pipeline boost. Keytruda remains the growth engine, with its subcutaneous Qlex formulation delivering $1.42 billion in sales and new combination data showing strong efficacy, but the drug faces an imminent biosimilar wave as the FDA reviews the first copycat application for approval in 2027. These moves deepen Merck's manufacturing services and pipeline while setting up a near‑term challenge to protect its flagship immunotherapy revenue beyond the 2028 patent cliff."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Merck is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products.",
+    "source": "F1",
+    "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products."
+   },
+   {
+    "text": "It sells human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers.",
+    "source": "F1",
+    "quote": "The Company sells these human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers such as health maintenance organizations, pharmacy benefit managers and other institutions."
+   },
+   {
+    "text": "The Animal Health segment markets veterinary pharmaceutical and vaccine products, as well as health management solutions, to veterinarians, distributors, animal producers, farmers and pet owners.",
+    "source": "F1",
+    "quote": "The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, ... The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners."
+   },
+   {
+    "text": "Patents covering its products are material to marketing, providing market exclusivity that is important for successful sales.",
+    "source": "F10",
+    "quote": "Patent protection is considered, in the aggregate, to be of material importance to the Company’s marketing of human health and animal health products in the U.S. and in most major foreign markets."
+   },
+   {
+    "text": "The company faces increasing competition from lower‑cost generic and biosimilar products, but its patent rights vary in strength and duration, offering protection in many markets.",
+    "source": "F6",
+    "quote": "In general, the Company faces increasing competition from lower-cost generic and biosimilar products. The patent rights that protect its products are of varying strengths and durations."
+   },
+   {
+    "text": "Merck’s global brand as a health‑care innovator adds a durable competitive advantage.",
+    "source": "F1",
+    "quote": "Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions..."
+   },
+   {
+    "text": "In 2025 the company returned $13.3 billion to shareholders, comprising $8.2 billion in dividends and $5.1 billion in share repurchases.",
+    "source": "F11",
+    "quote": "During 2025, the Company returned $13.3 billion to shareholders through dividends of $8.2 billion and share repurchases of $5.1 billion."
+   },
+   {
+    "text": "Loss of patent protection typically leads to a rapid decline in sales as generic or biosimilar versions become available, with Keytruda expected to face biosimilar competition between 2028 and 2029.",
+    "source": "F9",
+    "quote": "Loss of patent protection for one of the Company’s products typically leads to a significant and rapid loss of sales... Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029."
+   },
+   {
+    "text": "Patent disputes are costly and unpredictable and may deprive the company of market exclusivity for a patented product.",
+    "source": "F7",
+    "quote": "Patent litigation and other challenges to the Company’s patents are costly and unpredictable and may deprive the Company of market exclusivity for a patented product."
+   },
+   {
+    "text": "Political pressure in the U.S. and EU to reduce prescription‑drug spending encourages legislation that promotes generic and biosimilar use, adversely affecting cash flows.",
+    "source": "F6",
+    "quote": "In the U.S. and the EU, political pressure to reduce spending on prescription drugs has led to legislation and other measures that encourage the use of generic and biosimilar products."
+   },
+   {
+    "text": "Merck agreed to acquire Rapid Micro Biosystems to add automated microbial quality‑control testing to its pharma manufacturing portfolio.",
+    "source": "W1",
+    "quote": "Merck has agreed to acquire Rapid Micro Biosystems, a maker of instruments, consumables, software, and services that automate microbial quality-control testing in pharmaceutical manufacturing."
+   },
+   {
+    "text": "Merck announced a $6.70 billion acquisition of Terns Pharmaceuticals in March 2026 to strengthen its pipeline.",
+    "source": "W2",
+    "quote": "Terns Pharmaceuticals, Inc. (2026-03-01): 6.70B USD"
+   },
+   {
+    "text": "A Phase 3 trial showed that adding intismeran to Keytruda improved two‑year recurrence‑free survival to 82.2% versus 70.0% for Keytruda alone.",
+    "source": "W6",
+    "quote": "In the ITT population, the two-year RFS rate was 82.2% (95% CI, 79.3%–84.8%) for intismeran plus KEYTRUDA compared to 70.0% (95% CI, 65.0%–74.5%) for KEYTRUDA alone."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "The Board authorized a $10 billion share repurchase program, of which $5.1 billion (≈59 million shares) were bought back in 2025 and $1.3 billion in 2024.",
+    "source": "F12",
+    "quote": "In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. In 2025, the Company purchased $5.1 billion (approximately 59 million shares) of its common stock... The Company purchased $1.3 billion of its common stock during 2024 under an authorized share repurchase program.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "The quarterly dividend was increased to $0.85 per share in November 2025 and paid in early 2026.",
+    "source": "F11",
+    "quote": "In November 2025, Merck’s Board of Directors approved an increase to the Company’s quarterly dividend, raising it to $0.85 per share from $0.81 per share on the Company’s outstanding common stock.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "Keytruda’s subcutaneous version, Qlex, generated $1.42 billion in sales in the first nine months of 2026 and is targeted for 30‑40% U.S. adoption by end‑2027.",
+    "source": "W5",
+    "quote": "The subcutaneous formulation of Keytruda, known as Keytruda Qlex, offers an important growth opportunity, while recording $1.42 billion in sales during the first nine months of 2026.",
+    "problem": "numbers not in the source: 2027, 30, 40"
+   },
+   {
+    "text": "The FDA has accepted the first biosimilar application for Keytruda (FYB206), which could be approved as early as Q3 2027, signaling upcoming competition.",
+    "source": "W7",
+    "quote": "In October, the FDA accepted the first publicly announced application for a Keytruda copycat dubbed FYB206, which it could approve as early as the third quarter of 2027.",
+    "problem": "numbers not in the source: 3"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Merck delivers exceptional profitability, with a 10‑year average ROE of 25.6% and 7 of the last 10 years above 15%, far exceeding the 15% benchmark for quality businesses.",
+   "sources": [
+    "M1",
+    "M3"
+   ]
+  },
+  {
+   "argument": "The company has generated positive owner earnings every year for a decade, growing at a 9.0% annual rate, and its debt is modest—only 3.5 years of owner earnings to repay and an interest coverage of 15.5×—providing a strong, cash‑rich balance sheet.",
+   "sources": [
+    "M11",
+    "M13",
+    "M14",
+    "M15",
+    "M17"
+   ]
+  },
+  {
+   "argument": "Management returns capital aggressively, delivering $13.3 billion to shareholders in 2025 via dividends and buybacks while the share count has been shrinking by 1.2% per year, indicating no dilution and disciplined capital allocation.",
+   "sources": [
+    "F11",
+    "M6"
+   ]
+  },
+  {
+   "argument": "Merck’s wide moat stems from its global brand, extensive patent portfolio, and diversified product mix across human medicines, vaccines and animal health, reinforced by recent strategic acquisitions of Rapid Micro Biosystems and Terns Pharmaceuticals that expand its manufacturing capabilities and pipeline.",
+   "sources": [
+    "F1",
+    "F10",
+    "W1",
+    "W2"
+   ]
+  },
+  {
+   "argument": "Keytruda remains a powerful growth driver, with the recent Phase 3 trial of intismeran plus Keytruda showing a two‑year recurrence‑free survival of 82.2% versus 70.0% for Keytruda alone, underscoring the drug’s clinical strength and potential to sustain revenue despite upcoming biosimilar competition.",
+   "sources": [
+    "W6"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The intrinsic valuation shows only a 7.2% margin of safety in the base case and a -52.5% margin in the prudent case, far below the 25% minimum, indicating the market price is not sufficiently discounted.",
+   "sources": [
+    "V4",
+    "V5"
+   ]
+  },
+  {
+   "argument": "Merck faces imminent loss of exclusivity on its flagship immunotherapy Keytruda, with biosimilar competition expected between 2028 and 2029, and generic pressure across its portfolio, threatening its wide moat and future cash flows.",
+   "sources": [
+    "F9",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "argument": "The owner‑earnings yield is only 3.9% over three years, well under Warren Buffett’s 10% benchmark, suggesting the stock’s cash‑flow return relative to price is weak.",
+   "sources": [
+    "M18"
+   ]
+  },
+  {
+   "argument": "The company’s debt‑to‑equity ratio of 0.9x exceeds the preferred ceiling of 0.8x, adding financial risk and limiting flexibility for future investments or buybacks.",
+   "sources": [
+    "M16"
+   ]
+  },
+  {
+   "argument": "Operating margin has shown extreme volatility, with a single‑year drop of 24.6 points, far above the acceptable 5‑point swing, indicating earnings predictability is only moderate and could erode investor confidence.",
+   "sources": [
+    "M9"
+   ]
+  }
+ ],
+ "rejected_points": [],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "MRK 10-K Business (SEC filing, 2026-02-24)\nItem 1.Business. Merck & Co., Inc. (Merck or the Company) is a global health care company that delivers innovative health solutions through its prescription medicines, including biologic therapies, vaccines and animal health products. The Company’s operations are principally managed on a product basis and include two operating segments, Pharmaceutical and Animal Health, both of which are reportable segments. The Pharmaceutical segment includes human health pharmaceutical and vaccine products. Human health pharmaceutical products consist of therapeutic and preventive agents, generally sold by prescription, for the treatment of human disorders. The Company sells these human health pharmaceutical products primarily to drug wholesalers and retailers, hospitals, government agencies, and managed health care providers such as health maintenance organizations, pharmacy benefit managers and other institutions. Human health vaccine products consist of preventive pediatric, adolescent and adult vaccines. The Company sells these human health vaccines primarily to physicians, wholesalers, distributors and government entities. The Animal Health segment discovers, develops, manufactures and markets a wide range of veterinary pharmaceutical and vaccine products, as well as health management solutions and services, for the prevention, treatment and control of disease in all major livestock and companion animal species. The Company also offers an extensive suite of digitally connected identification, traceability and monitoring products. The Company sells its products to veterinarians, distributors, animal producers, farmers and pet owners.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   "F6": {
+    "text": "MRK 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Summary Risk Factors > Risk Factors > Risks Related to the Company’s Business] In general, the Company faces increasing competition from lower-cost generic and biosimilar products. The patent rights that protect its products are of varying strengths and durations. In addition, in some countries, patent protection is significantly weaker than in the U.S. or in the EU. In the U.S. and the EU, political pressure to reduce spending on prescription drugs has led to legislation and other measures that encourage the use of generic and biosimilar products. Although it is the Company’s policy to actively protect its patent rights, challenges to the Company’s products can arise at any time, and the Company’s patents may not prevent the emergence of generic or biosimilar competition for its products. Loss of patent protection for a product typically is followed promptly by generic or biosimilar substitutes, reducing the Company’s sales of that product. Availability of generic or biosimilar substitutes for the Company’s drugs may adversely affect its results of operations and cash flows. In addition, proposals emerge from time to time in the U.S. and other countries for legislation to further encourage the early and rapid approval of generic or biosimilar drugs. Any such proposal that is enacted into law could worsen this substantial negative effect on the Company’s business, cash flows, results of operations, financial condition and prospects.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   "F7": {
+    "text": "MRK 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Summary Risk Factors > Risk Factors > Risks Related to the Company’s Business] Even if the Company succeeds in obtaining patents covering its products, third parties or government authorities may challenge or seek to invalidate or circumvent its patents and patent applications. It is important for the Company’s business to successfully assert and defend the patent rights that provide market exclusivity for its products. The Company is often involved in patent disputes relating to challenges to its patents or claims by third parties of infringement against the Company. The Company asserts and defends its patents both within and outside the U.S., including by filing claims of infringement against other parties. See Item 8. “Financial Statements and Supplementary Data,” Note 10. “Contingencies and Environmental Liabilities” below. In particular, manufacturers of generic or biosimilar pharmaceutical products from time to time file abbreviated NDAs or BLAs with the FDA seeking to market generic/biosimilar forms of the Company’s products prior to the expiration of relevant patents owned or licensed by the Company. The Company normally responds by asserting one or more of its patents with a lawsuit alleging patent infringement. Patent litigation and other challenges to the Company’s patents are costly and unpredictable and may deprive the Company of market exclusivity for a patented product or, in some cases, third-party patents may prevent the Company from marketing and selling a product in a particular geographic area.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   "F9": {
+    "text": "MRK 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Summary Risk Factors > Risk Factors > Risks Related to the Company’s Business] The Company depends upon patents to provide it with exclusive marketing rights for its products for some period of time. Loss of patent protection for one of the Company’s products typically leads to a significant and rapid loss of sales for that product as lower priced generic or biosimilar versions become available. In the case of products that contribute significantly to the Company’s sales, the loss of market exclusivity can have a material adverse effect on the Company’s business, cash flows, results of operations, financial condition and prospects. Bridion will lose market exclusivity in the U.S. in July 2026 at which time the Company anticipates a significant and rapid decline in U.S. sales of Bridion. The Company expects to discontinue U.S. sales of Bridion by the end of 2026. In addition, Januvia and Janumet will lose market exclusivity in the U.S. in May 2026 and Janumet XR will lose market exclusivity in the U.S. in July 2026. The Company expects a significant decline in sales of Januvia in the first half of 2026 reflecting the impact of government price setting noted above and subsequently, following loss of market exclusivity in May 2026, the Company anticipates it will lose nearly all U.S. sales of Januvia and Janumet. Also, the Company expects that sales of Keytruda will be materially negatively impacted by biosimilar competition between 2028 and 2029. As previously disclosed, while two patents in the Keytruda composition of matter patent family expire in May and November of 2029, respectively, the Company",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   "F10": {
+    "text": "MRK 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Summary Risk Factors > Risk Factors > Risks Related to the Company’s Business] Patent protection is considered, in the aggregate, to be of material importance to the Company’s marketing of human health and animal health products in the U.S. and in most major foreign markets. Patents covering products that it has introduced normally provide market exclusivity, which is important for the successful marketing and sale of its products. The Company seeks patents covering each of its products in each of the markets where it intends to sell the products and where meaningful patent protection is available.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   "F11": {
+    "text": "MRK 10-K MD&A (SEC filing, 2026-02-24)\n[Under: Immuno-oncology > Precision molecular targeting > Tissue targeting] Merck’s capital allocation strategy continues to prioritize investments in its business to drive near- and long-term growth, including investing in the Company’s key growth drivers and its broad and diverse pipeline of novel candidates, enabled in part by the benefits of the Company’s multiyear optimization initiative. Research and development expenses in 2025 reflect increased development spending particularly in the therapeutic areas of ophthalmology, oncology and immunology. In addition, Merck remains committed to its dividend and will continue to 50 pursue the most compelling external science and technologies through value-enhancing business development transactions. In November 2025, Merck’s Board of Directors approved an increase to the Company’s quarterly dividend, raising it to $0.85 per share from $0.81 per share on the Company’s outstanding common stock. During 2025, the Company returned $13.3 billion to shareholders through dividends of $8.2 billion and share repurchases of $5.1 billion. In January 2025, Merck’s Board of Directors authorized a new share repurchase program of up to $10 billion of Merck’s common stock for its treasury. GAAP and non-GAAP EPS were negatively affected in 2025, 2024 and 2023 by $0.20, $1.28, and $6.21, respectively, of per share charges for certain upfront and pre-approval milestone payments related to collaborations and licensing agreements, as well as charges related to pre-approval assets obtained in transactions accounted for as asset acquisitions. Pricing",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   "F12": {
+    "text": "MRK 10-K MD&A (SEC filing, 2026-02-24)\n[Under: Acquired In-Process Research and Development > Capital Expenditures > Analysis of Liquidity and Capital Resources] Effective as of November 3, 2009, the Company executed a full and unconditional guarantee of the then existing debt of its subsidiary Merck Sharp & Dohme Corp. (MSD, now Merck Sharp & Dohme LLC) and MSD executed a full and unconditional guarantee of the then existing debt of the Company (excluding commercial paper), including for payments of principal and interest. These guarantees do not extend to debt issued subsequent to that date. In November 2025, Merck’s Board of Directors increased the quarterly dividend, declaring a quarterly dividend of $0.85 per share on the Company’s outstanding common stock for the first quarter of 2026 that was paid in January 2026. In January 2026, the Board of Directors declared a quarterly dividend of $0.85 per share on the Company’s outstanding common stock for the second quarter of 2026 payable in April 2026. In January 2025, Merck’s Board of Directors authorized purchases of up to $10 billion of Merck’s common stock for its treasury. The treasury stock purchase authorization has no time limit and will be made over time in open-market transactions, block transactions on or off an exchange, or in privately negotiated transactions. In 2025, the Company purchased $5.1 billion (approximately 59 million shares) of its common stock for its treasury under this and a previously authorized share repurchase program. As of December 31, 2025, the Company’s remaining share repurchase authorization was $7.3 billion. The Company purchased $1.3 billion of its common stock during 2024 under an authorized share repurchase program.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Merck Acquires Rapid Micro Biosystems for Pharma QC Automation • CHEManager is the market-leading medium for the management of the chemical and pharmaceutical industry",
+    "url": "https://chemanager-online.com/en/news/merck-acquires-rapid-micro-biosystems-for-pharma-qc-automation",
+    "published": "Tue, 17 Nov 2026 00:00:00 GMT"
+   },
+   "W2": {
+    "title": "Merck",
+    "url": "https://tavily.com/knowledge/company/g9RNsH0WaL1k",
+    "published": "date unknown"
+   },
+   "W5": {
+    "title": "Merck's Keytruda Drives its 2026 Revenue Surge: What's Ahead?",
+    "url": "https://finance.yahoo.com/healthcare/articles/mercks-keytruda-drives-2026-revenue-141800615.html",
+    "published": "Wed, 09 Dec 2026 14:18:00 GMT"
+   },
+   "W6": {
+    "title": "Merck and Moderna Will Present Results From Landmark Phase 3 INTerpath-001 Trial for Intismeran Autogene Plus KEYTRUDA® (pembrolizumab) at ESMO 2026 Presidential Symposium - Merck.com",
+    "url": "https://www.merck.com/news/merck-and-moderna-will-present-results-from-landmark-phase-3-interpath-001-trial-for-intismeran-autogene-plus-keytruda-pembrolizumab-at-esmo-2026-presidential-symposium",
+    "published": "Thu, 22 Oct 2026 00:00:00 GMT"
+   },
+   "W7": {
+    "title": "Keytruda biosimilars are coming — but they face an uphill battle | BioPharma Dive",
+    "url": "https://www.biopharmadive.com/news/keytruda-biosimilars-fda-pbm-market-share-drug/873424",
+    "published": "Mon, 02 Nov 2026 09:34:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.34,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 10.31,
+   "tool_calls": 4,
+   "input_tokens": 20053,
+   "output_tokens": 3283
+  },
+  {
+   "step": "researcher",
+   "seconds": 30.67,
+   "tool_calls": 5,
+   "input_tokens": 14900,
+   "output_tokens": 928
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 13,
+   "claims_rejected": 4
+  },
+  {
+   "step": "bear",
+   "seconds": 1.43,
+   "input_tokens": 2382,
+   "output_tokens": 954
+  },
+  {
+   "step": "bull",
+   "seconds": 2.25,
+   "input_tokens": 2382,
+   "output_tokens": 1399
+  },
+  {
+   "step": "judge",
+   "seconds": 1.94,
+   "points_kept": 10,
+   "points_rejected": 0,
+   "verdict_problems": 0,
+   "input_tokens": 3200,
+   "output_tokens": 1009
+  }
+ ]
+}

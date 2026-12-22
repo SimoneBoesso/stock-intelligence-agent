@@ -1,0 +1,898 @@
+{
+ "ticker": "AAPL",
+ "company": "Apple Inc",
+ "finished_at": "2026-12-22T17:13:10+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [
+  "reason 3: numbers not in the cited facts: 4987.9"
+ ],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -87%, below the 25% required; 13 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "excellent",
+  "summary": "Apple is an excellent business with a durable moat, outstanding returns on equity and strong cash generation, but its current market price implies a large negative margin of safety, so we recommend waiting for a better entry point.",
+  "reasons": [
+   {
+    "argument": "Apple delivers extraordinary profitability and capital efficiency, with a ten‑year average ROE of 118.1%, no net losses, low debt (debt/equity 0.7x) and a 40.2× interest coverage ratio.",
+    "sources": [
+     "M1",
+     "M4",
+     "M16",
+     "M17"
+    ]
+   },
+   {
+    "argument": "The company’s wide moat comes from its integrated hardware‑software‑services ecosystem, extensive patent portfolio, and the App Store network effect that raises switching costs, supporting a high 28.9% operating margin.",
+    "sources": [
+     "F1",
+     "F4",
+     "F6",
+     "M8",
+     "M9"
+    ]
+   },
+   {
+    "argument": "At today’s market value of $4,987.9 billion the margin of safety is –86.6% (base) and –167.9% (prudent), indicating the stock is far above its intrinsic value.",
+    "sources": [
+     "V4",
+     "V5"
+    ]
+   }
+  ],
+  "would_change_mind": "If the margin of safety (V4) became positive and reached the required 25% level, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Electronic Computers",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 1.1809803802278975,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.3607018433832909,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.10963464254383304,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.038742517913408325,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.11498057047224901,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": false
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.2885573215977707,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.021220094309800958,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": true
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.08528826048148064,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 136056000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 0.6735454071370036,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.1013842402934142,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 0.6819602479410994,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.6968677794331493,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 40.18891431477244,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.022964327661392805,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 37.73694713459671,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 44.49770268897541,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 2672780428014.328,
+   "prudent": 1862021882978.5571,
+   "market_cap": 4987880987515.32,
+   "margin_base": -0.866176860334515,
+   "margin_prudent": -1.6787445588644352,
+   "assumptions": {
+    "start_owner_earnings_base": 114882333333.33333,
+    "start_owner_earnings_prudent": 114543333333.33333,
+    "past_growth": 0.09767707092453848,
+    "growth_source": "owner earnings",
+    "growth_base": 0.09767707092453848,
+    "growth_prudent": 0.04883853546226924,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2017-09-30",
+    "revenue": 229234000000.0,
+    "net_income": 48351000000.0,
+    "operating_income": 61344000000.0,
+    "eps_diluted": 9.21,
+    "shares_diluted": 5251692000.0,
+    "operating_cash_flow": 64225000000.0,
+    "capex": 12451000000.0,
+    "depreciation": 10157000000.0,
+    "dividends": 12769000000.0,
+    "buybacks": 32900000000.0,
+    "interest_expense": 2323000000.0,
+    "equity": 134047000000.0,
+    "total_assets": 375319000000.0,
+    "debt": 97207000000.0,
+    "cash": 20289000000.0
+   },
+   {
+    "year_end": "2018-09-29",
+    "revenue": 265595000000.0,
+    "net_income": 59531000000.0,
+    "operating_income": 70898000000.0,
+    "eps_diluted": 2.98,
+    "shares_diluted": 20000435000.0,
+    "operating_cash_flow": 77434000000.0,
+    "capex": 13313000000.0,
+    "depreciation": 10903000000.0,
+    "dividends": 13712000000.0,
+    "buybacks": 72738000000.0,
+    "interest_expense": 3240000000.0,
+    "equity": 107147000000.0,
+    "total_assets": 365725000000.0,
+    "debt": 93735000000.0,
+    "cash": 25913000000.0
+   },
+   {
+    "year_end": "2019-09-28",
+    "revenue": 260174000000.0,
+    "net_income": 55256000000.0,
+    "operating_income": 63930000000.0,
+    "eps_diluted": 2.97,
+    "shares_diluted": 18595651000.0,
+    "operating_cash_flow": 69391000000.0,
+    "capex": 10495000000.0,
+    "depreciation": 12547000000.0,
+    "dividends": 14119000000.0,
+    "buybacks": 66897000000.0,
+    "interest_expense": 3576000000.0,
+    "equity": 90488000000.0,
+    "total_assets": 338516000000.0,
+    "debt": 91807000000.0,
+    "cash": 48844000000.0
+   },
+   {
+    "year_end": "2020-09-26",
+    "revenue": 274515000000.0,
+    "net_income": 57411000000.0,
+    "operating_income": 66288000000.0,
+    "eps_diluted": 3.28,
+    "shares_diluted": 17528214000.0,
+    "operating_cash_flow": 80674000000.0,
+    "capex": 7309000000.0,
+    "depreciation": 11056000000.0,
+    "dividends": 14081000000.0,
+    "buybacks": 72358000000.0,
+    "interest_expense": 2873000000.0,
+    "equity": 65339000000.0,
+    "total_assets": 323888000000.0,
+    "debt": 98667000000.0,
+    "cash": 38016000000.0
+   },
+   {
+    "year_end": "2021-09-25",
+    "revenue": 365817000000.0,
+    "net_income": 94680000000.0,
+    "operating_income": 108949000000.0,
+    "eps_diluted": 5.61,
+    "shares_diluted": 16864919000.0,
+    "operating_cash_flow": 104038000000.0,
+    "capex": 11085000000.0,
+    "depreciation": 11284000000.0,
+    "dividends": 14467000000.0,
+    "buybacks": 85971000000.0,
+    "interest_expense": 2645000000.0,
+    "equity": 63090000000.0,
+    "total_assets": 351002000000.0,
+    "debt": 118700000000.0,
+    "cash": 34940000000.0
+   },
+   {
+    "year_end": "2022-09-24",
+    "revenue": 394328000000.0,
+    "net_income": 99803000000.0,
+    "operating_income": 119437000000.0,
+    "eps_diluted": 6.11,
+    "shares_diluted": 16325819000.0,
+    "operating_cash_flow": 122151000000.0,
+    "capex": 10708000000.0,
+    "depreciation": 11104000000.0,
+    "dividends": 14841000000.0,
+    "buybacks": 89402000000.0,
+    "interest_expense": 2931000000.0,
+    "equity": 50672000000.0,
+    "total_assets": 352755000000.0,
+    "debt": 110087000000.0,
+    "cash": 23646000000.0
+   },
+   {
+    "year_end": "2023-09-30",
+    "revenue": 383285000000.0,
+    "net_income": 96995000000.0,
+    "operating_income": 114301000000.0,
+    "eps_diluted": 6.13,
+    "shares_diluted": 15812547000.0,
+    "operating_cash_flow": 110543000000.0,
+    "capex": 10959000000.0,
+    "depreciation": 11519000000.0,
+    "dividends": 15025000000.0,
+    "buybacks": 77550000000.0,
+    "interest_expense": 3933000000.0,
+    "equity": 62146000000.0,
+    "total_assets": 352583000000.0,
+    "debt": 105103000000.0,
+    "cash": 29965000000.0
+   },
+   {
+    "year_end": "2024-09-28",
+    "revenue": 391035000000.0,
+    "net_income": 93736000000.0,
+    "operating_income": 123216000000.0,
+    "eps_diluted": 6.08,
+    "shares_diluted": 15408095000.0,
+    "operating_cash_flow": 118254000000.0,
+    "capex": 9447000000.0,
+    "depreciation": 11445000000.0,
+    "dividends": 15234000000.0,
+    "buybacks": 94949000000.0,
+    "interest_expense": null,
+    "equity": 56950000000.0,
+    "total_assets": 364980000000.0,
+    "debt": 96662000000.0,
+    "cash": 29943000000.0
+   },
+   {
+    "year_end": "2025-09-27",
+    "revenue": 416161000000.0,
+    "net_income": 112010000000.0,
+    "operating_income": 133050000000.0,
+    "eps_diluted": 7.46,
+    "shares_diluted": 15004697000.0,
+    "operating_cash_flow": 111482000000.0,
+    "capex": 12715000000.0,
+    "depreciation": 11698000000.0,
+    "dividends": 15421000000.0,
+    "buybacks": 90711000000.0,
+    "interest_expense": null,
+    "equity": 73733000000.0,
+    "total_assets": 359241000000.0,
+    "debt": 90678000000.0,
+    "cash": 35934000000.0
+   },
+   {
+    "year_end": "2026-09-26",
+    "revenue": 478834000000.0,
+    "net_income": 132175000000.0,
+    "operating_income": 158063000000.0,
+    "eps_diluted": 8.98,
+    "shares_diluted": 14720306000.0,
+    "operating_cash_flow": 145097000000.0,
+    "capex": 9041000000.0,
+    "depreciation": 13423000000.0,
+    "dividends": 15721000000.0,
+    "buybacks": 86390000000.0,
+    "interest_expense": null,
+    "equity": 112093000000.0,
+    "total_assets": 404548000000.0,
+    "debt": 78114000000.0,
+    "cash": 36305000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Apple designs, manufactures and markets smartphones, PCs, tablets, wearables, accessories, and sells related services.",
+    "source": "F3",
+    "quote": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services."
+   },
+   {
+    "text": "It sells products directly and through indirect channels, which accounted for about 60% of net sales in 2026.",
+    "source": "F2",
+    "quote": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales."
+   },
+   {
+    "text": "Revenue streams include advertising, AppleCare, cloud services, digital content via the App Store, and payment services such as Apple Card and Apple Pay.",
+    "source": "F1",
+    "quote": "The Company’s advertising services include ... AppleCare ... Cloud Services ... Digital Content ... The Company offers payment services, including Apple Card®, a co-branded credit card, and Apple Pay®, a cashless payment service."
+   },
+   {
+    "text": "2026 net sales were $478.8 billion, driven primarily by iPhone, Mac, Wearables, Home, and Services.",
+    "source": "F15",
+    "quote": "Total net sales $ 478,834 ... iPhone $ 254,098 ... Mac 37,929 ... Wearables, Home and Accessories 35,577 ... Services (1) 123,301"
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "Apple holds a large number of patents, trademarks and copyrights, which protect its innovations.",
+    "source": "F6",
+    "quote": "The Company currently holds a significant number of patents, trademarks and copyrights and has registered, and applied to register, additional patents, trademarks and copyrights."
+   },
+   {
+    "text": "The App Store platform connects millions of developers and users, creating a network effect that raises switching costs.",
+    "source": "F1",
+    "quote": "The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content..."
+   },
+   {
+    "text": "Apple designs and develops the full hardware‑software‑service solution, fostering a tightly integrated ecosystem that locks in customers.",
+    "source": "F4",
+    "quote": "The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services."
+   },
+   {
+    "text": "Corporate reputation and brand strength are cited as key competitive factors, supporting pricing power.",
+    "source": "F4",
+    "quote": "Principal competitive factors important to the Company include ... corporate reputation, and the ability to effectively protect and enforce the Company’s intellectual property rights."
+   }
+  ],
+  "management": [
+   {
+    "text": "Apple’s capital return program includes a $0.27 quarterly dividend and a $100 billion share repurchase authorization; in 2026 it repurchased $85.8 billion of stock and paid $15.7 billion in dividends.",
+    "source": "F11",
+    "quote": "As of September 26, 2026, the Company’s quarterly cash dividend was $0.27 per share... In April 2026, the Company announced a new share repurchase program of up to $100 billion... During 2026, the Company repurchased $85.8 billion of its common stock and paid dividends and dividend equivalents of $15.7 billion."
+   },
+   {
+    "text": "The company held $136.9 billion in cash, cash equivalents and marketable securities as of September 26 2026.",
+    "source": "F13",
+    "quote": "The Company believes its balances of cash, cash equivalents and marketable securities, which totaled $136.9 billion as of September 26, 2026..."
+   },
+   {
+    "text": "Outstanding debt was $78.7 billion, with $10.0 billion due within 12 months.",
+    "source": "F13",
+    "quote": "As of September 26, 2026, the Company had outstanding fixed-rate notes... for an aggregate principal amount of $78.7 billion... with $10.0 billion payable within 12 months."
+   }
+  ],
+  "risks": [
+   {
+    "text": "If Apple cannot continue to develop innovative products or if competitors infringe its IP, its competitive advantage could be harmed.",
+    "source": "F6",
+    "quote": "If the Company is unable to continue to develop and sell innovative new products with attractive margins or if competitors infringe on the Company’s intellectual property, the Company’s ability to maintain a competitive advantage could be materially adversely affected."
+   },
+   {
+    "text": "Litigation and regulatory actions over consumer protection, privacy, and content moderation could be costly and disruptive.",
+    "source": "F7",
+    "quote": "The Company faces increasing risks of novel claims by private plaintiffs, consumer advocacy groups, and government authorities... defending against litigation or responding to government investigations can be expensive, time‑consuming and disruptive to the Company’s operations."
+   },
+   {
+    "text": "The business depends on carriers and resellers; changes in their financing or distribution could reduce sales.",
+    "source": "F8",
+    "quote": "The Company depends on the performance of carriers and other resellers... such plans may be discontinued or modified at any time... could materially adversely affect the Company’s business."
+   },
+   {
+    "text": "AI‑driven security threats and deep‑fake attacks could damage user security and the company’s reputation.",
+    "source": "F9",
+    "quote": "This risk increases as artificial intelligence technologies are used to produce highly targeted phishing campaigns, generate deepfake content designed to bypass authentication protocols..."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Apple’s business combines premium hardware—iPhone, Mac, iPad, wearables—and a growing services ecosystem that generates recurring revenue from the App Store, cloud, and payment services. The company’s strong brand, integrated ecosystem, and extensive patent portfolio create a wide moat that makes customer switching costly. Management returns excess cash through sizable share buybacks and a rising dividend while maintaining a solid balance sheet with ample liquidity and moderate debt. Risks include IP protection, regulatory and litigation exposure, reliance on third‑party distributors, and emerging AI‑related security and compliance challenges. While earnings have been historically predictable, the evolving competitive and regulatory landscape adds some uncertainty to long‑term forecasts."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Apple now holds a record 69% share of the U.S. smartphone market, its highest ever, underscoring a strong competitive advantage.",
+    "source": "W1",
+    "quote": "Apple grew its share of the market to 69% in Q4 2025, its highest ever and up from 65% a year ago, at the expense of Samsung, which saw its share decline to 13%, down from 18% at the same time last year."
+   },
+   {
+    "text": "The EU General Court ruled that Apple must comply with the Digital Markets Act’s interoperability requirements, imposing a binding regulatory constraint.",
+    "source": "W5",
+    "quote": "On July 8, the General Court of the European Union (General Court) ruled against Apple in several cases the company brought against the European Commission (joint cases), affirming the company’s obligations under the Digital Markets Act (DMA)."
+   },
+   {
+    "text": "The U.S. FTC sent a warning letter to Tim Cook over alleged political bias in Apple News, highlighting potential enforcement risk for the news platform.",
+    "source": "W13",
+    "quote": "Federal Trade Commission Chairman Andrew N. Ferguson issued a letter to Apple CEO Tim Cook, reminding him of Apple’s obligations to its customers."
+   },
+   {
+    "text": "Apple acquired Israeli AI startup Q.ai to boost audio‑related artificial‑intelligence features, reinforcing its AI roadmap.",
+    "source": "W15",
+    "quote": "Apple has acquired Israeli artificial intelligence startup Q.ai, a company representative confirmed on Thursday."
+   },
+   {
+    "text": "The Department of Justice antitrust case against Apple for alleged smartphone market monopolization survived a motion to dismiss, keeping the litigation alive.",
+    "source": "W10",
+    "quote": "Apple's motion to dismiss was denied in June 2025, allowing the case to proceed toward trial."
+   }
+  ],
+  "summary": "Apple has cemented a dominant position in the U.S. smartphone market, reaching a record 69% share, while facing mounting regulatory pressure in both Europe and the United States. The EU court affirmed its DMA obligations, the FTC warned about potential bias in Apple News, and a DOJ antitrust case remains active. At the same time, Apple is investing in AI through the acquisition of Q.ai, positioning the company for long‑term technological leadership."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Apple designs, manufactures and markets smartphones, PCs, tablets, wearables, accessories, and sells related services.",
+    "source": "F3",
+    "quote": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services."
+   },
+   {
+    "text": "It sells products directly and through indirect channels, which accounted for about 60% of net sales in 2026.",
+    "source": "F2",
+    "quote": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales."
+   },
+   {
+    "text": "Apple holds a large number of patents, trademarks and copyrights, which protect its innovations.",
+    "source": "F6",
+    "quote": "The Company currently holds a significant number of patents, trademarks and copyrights and has registered, and applied to register, additional patents, trademarks and copyrights."
+   },
+   {
+    "text": "The App Store platform connects millions of developers and users, creating a network effect that raises switching costs.",
+    "source": "F1",
+    "quote": "The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content..."
+   },
+   {
+    "text": "Apple designs and develops the full hardware‑software‑service solution, fostering a tightly integrated ecosystem that locks in customers.",
+    "source": "F4",
+    "quote": "The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services."
+   },
+   {
+    "text": "Corporate reputation and brand strength are cited as key competitive factors, supporting pricing power.",
+    "source": "F4",
+    "quote": "Principal competitive factors important to the Company include ... corporate reputation, and the ability to effectively protect and enforce the Company’s intellectual property rights."
+   },
+   {
+    "text": "Apple’s capital return program includes a $0.27 quarterly dividend and a $100 billion share repurchase authorization; in 2026 it repurchased $85.8 billion of stock and paid $15.7 billion in dividends.",
+    "source": "F11",
+    "quote": "As of September 26, 2026, the Company’s quarterly cash dividend was $0.27 per share... In April 2026, the Company announced a new share repurchase program of up to $100 billion... During 2026, the Company repurchased $85.8 billion of its common stock and paid dividends and dividend equivalents of $15.7 billion."
+   },
+   {
+    "text": "The company held $136.9 billion in cash, cash equivalents and marketable securities as of September 26 2026.",
+    "source": "F13",
+    "quote": "The Company believes its balances of cash, cash equivalents and marketable securities, which totaled $136.9 billion as of September 26, 2026..."
+   },
+   {
+    "text": "Outstanding debt was $78.7 billion, with $10.0 billion due within 12 months.",
+    "source": "F13",
+    "quote": "As of September 26, 2026, the Company had outstanding fixed-rate notes... for an aggregate principal amount of $78.7 billion... with $10.0 billion payable within 12 months."
+   },
+   {
+    "text": "If Apple cannot continue to develop innovative products or if competitors infringe its IP, its competitive advantage could be harmed.",
+    "source": "F6",
+    "quote": "If the Company is unable to continue to develop and sell innovative new products with attractive margins or if competitors infringe on the Company’s intellectual property, the Company’s ability to maintain a competitive advantage could be materially adversely affected."
+   },
+   {
+    "text": "Litigation and regulatory actions over consumer protection, privacy, and content moderation could be costly and disruptive.",
+    "source": "F7",
+    "quote": "The Company faces increasing risks of novel claims by private plaintiffs, consumer advocacy groups, and government authorities... defending against litigation or responding to government investigations can be expensive, time‑consuming and disruptive to the Company’s operations."
+   },
+   {
+    "text": "The business depends on carriers and resellers; changes in their financing or distribution could reduce sales.",
+    "source": "F8",
+    "quote": "The Company depends on the performance of carriers and other resellers... such plans may be discontinued or modified at any time... could materially adversely affect the Company’s business."
+   },
+   {
+    "text": "AI‑driven security threats and deep‑fake attacks could damage user security and the company’s reputation.",
+    "source": "F9",
+    "quote": "This risk increases as artificial intelligence technologies are used to produce highly targeted phishing campaigns, generate deepfake content designed to bypass authentication protocols..."
+   },
+   {
+    "text": "Apple now holds a record 69% share of the U.S. smartphone market, its highest ever, underscoring a strong competitive advantage.",
+    "source": "W1",
+    "quote": "Apple grew its share of the market to 69% in Q4 2025, its highest ever and up from 65% a year ago, at the expense of Samsung, which saw its share decline to 13%, down from 18% at the same time last year."
+   },
+   {
+    "text": "The EU General Court ruled that Apple must comply with the Digital Markets Act’s interoperability requirements, imposing a binding regulatory constraint.",
+    "source": "W5",
+    "quote": "On July 8, the General Court of the European Union (General Court) ruled against Apple in several cases the company brought against the European Commission (joint cases), affirming the company’s obligations under the Digital Markets Act (DMA)."
+   },
+   {
+    "text": "The U.S. FTC sent a warning letter to Tim Cook over alleged political bias in Apple News, highlighting potential enforcement risk for the news platform.",
+    "source": "W13",
+    "quote": "Federal Trade Commission Chairman Andrew N. Ferguson issued a letter to Apple CEO Tim Cook, reminding him of Apple’s obligations to its customers."
+   },
+   {
+    "text": "Apple acquired Israeli AI startup Q.ai to boost audio‑related artificial‑intelligence features, reinforcing its AI roadmap.",
+    "source": "W15",
+    "quote": "Apple has acquired Israeli artificial intelligence startup Q.ai, a company representative confirmed on Thursday."
+   },
+   {
+    "text": "The Department of Justice antitrust case against Apple for alleged smartphone market monopolization survived a motion to dismiss, keeping the litigation alive.",
+    "source": "W10",
+    "quote": "Apple's motion to dismiss was denied in June 2025, allowing the case to proceed toward trial."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Revenue streams include advertising, AppleCare, cloud services, digital content via the App Store, and payment services such as Apple Card and Apple Pay.",
+    "source": "F1",
+    "quote": "The Company’s advertising services include ... AppleCare ... Cloud Services ... Digital Content ... The Company offers payment services, including Apple Card®, a co-branded credit card, and Apple Pay®, a cashless payment service.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "2026 net sales were $478.8 billion, driven primarily by iPhone, Mac, Wearables, Home, and Services.",
+    "source": "F15",
+    "quote": "Total net sales $ 478,834 ... iPhone $ 254,098 ... Mac 37,929 ... Wearables, Home and Accessories 35,577 ... Services (1) 123,301",
+    "problem": "the quote is not in the passage"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Apple delivers extraordinary profitability and capital efficiency, with a ten‑year average ROE of 118.1% (M1), never posting a net loss (M4), and maintaining a low debt burden (debt/equity 0.7x, M16; debt over owner earnings 0.7 years, M15) and a 40.2× interest coverage ratio (M17).",
+   "sources": [
+    "M1",
+    "M4",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "The company generates massive free cash, evidenced by owner earnings of $136.1 billion (M11) and a 10.1% annual growth in owner earnings (M14), while consistently returning capital to shareholders through a $85.8 billion share repurchase and $15.7 billion dividends in 2026 (F11) and reducing share count by 3.9% per year (M6).",
+   "sources": [
+    "M11",
+    "M14",
+    "F11",
+    "M6"
+   ]
+  },
+  {
+   "argument": "Apple’s wide moat stems from its extensive patent portfolio (F6), fully integrated hardware‑software‑service ecosystem (F4), and the App Store network effect that raises switching costs (F1), supporting a high 28.9% operating margin (M8) with only a 2.1% point drop in its worst year (M9).",
+   "sources": [
+    "F1",
+    "F4",
+    "F6",
+    "M8",
+    "M9"
+   ]
+  },
+  {
+   "argument": "Market leadership is evident in Apple’s record 69% share of the U.S. smartphone market (W1) and its strategic AI acquisition of Q.ai (W15), while revenue continues to grow at 8.5% annually (M10), positioning the firm for sustained cash flow generation.",
+   "sources": [
+    "W1",
+    "W15",
+    "M10"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The owner earnings yield of 2.3% is far below Buffett’s 10% benchmark, and the stock trades at 37.7x earnings and 44.5x book, indicating poor price relative to cash generation.",
+   "sources": [
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "Apple’s retained earnings generate only 11.5% return, below the 15% rule, suggesting that reinvested capital is not creating sufficient value.",
+   "sources": [
+    "M7"
+   ]
+  },
+  {
+   "argument": "Ongoing regulatory and antitrust pressures—EU Digital Markets Act compliance, FTC warning over Apple News, and a DOJ antitrust case—pose material legal costs and could force business‑model changes.",
+   "sources": [
+    "W5",
+    "W13",
+    "W10",
+    "F7"
+   ]
+  },
+  {
+   "argument": "About 60% of net sales come through indirect channels; reliance on carriers and resellers exposes Apple to distribution risk if terms change or partners reduce support.",
+   "sources": [
+    "F2",
+    "F8"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "Apple is massively overvalued; market cap $4,987.9B exceeds intrinsic $2,672.8B (base) and $1,862.0B (prudent), giving a margin of safety of -86.6% and -167.9%, far short of the 25% minimum.",
+   "sources": [
+    "V1",
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 1862.0"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "AAPL 10-K Business (SEC filing, 2026-11-03)\n[Under: Products > Mac > Wearables, Home and Accessories] Home includes Apple TV 4K®, the Company’s media streaming and gaming device based on its tvOS® operating system, HomePod® and HomePod mini®, high-fidelity wireless smart speakers, and Apple HomeView™, the Company’s smart home display for home control, communication and entertainment. Accessories includes Apple-branded and third-party accessories. Apple Inc. | 2026 Form 10-K | 1 Services Advertising The Company’s advertising services include third-party licensing arrangements and the Company’s own advertising platforms. AppleCare The Company offers a portfolio of fee-based service and support products under the AppleCare® brand. The offerings provide priority access to Apple technical support, access to the global Apple authorized service network for repair and replacement services, and in many cases additional coverage for instances of accidental damage or theft and loss, depending on the country and type of product. Cloud Services The Company’s cloud services store and keep customers’ content up-to-date and available across multiple Apple devices and Windows personal computers, and will provide expanded access to Apple Intelligence™ and Siri® AI features. Digital Content The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content, such as books, music, video, games and podcasts. The Company also offers digital content through subscription-based services, including Apple Arcade®, a game service; Apple Fitness+®, a personalized fitness service; Apple Music®, which offers users a curated listening experience with on-demand radio stations; Apple News+®, a news and magazine service; and Apple TV®, which offers exclusive original content and live sports. Payment Services",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F2": {
+    "text": "AAPL 10-K Business (SEC filing, 2026-11-03)\n[Under: Cloud Services > Digital Content > Payment Services] The Company offers payment services, including Apple Card®, a co-branded credit card, and Apple Pay®, a cashless payment service. Segments The Company manages its business primarily on a geographic basis. The Company’s reportable segments consist of the Americas, Europe, Greater China, Japan and Rest of Asia Pacific. Americas includes both North and South America. Europe includes European countries, as well as India, the Middle East and Africa. Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the Company’s other reportable segments. Although the reportable segments provide similar hardware and software products and similar services, each one is managed separately to better align with the location of the Company’s customers and distribution partners and the unique market dynamics of each geographic region. Markets and Distribution The Company’s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers and other resellers, for the sale of its products and certain of its services. During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales. Competition",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F3": {
+    "text": "AAPL 10-K Business (SEC filing, 2026-11-03)\nItem 1. Business Company Background The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services. The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September. Products iPhone iPhone® is the Company’s line of smartphones based on its iOS operating system. The iPhone line includes iPhone Duo™, iPhone 18 Pro, iPhone Air®, iPhone 17, iPhone 17e and iPhone 16. Mac Mac® is the Company’s line of personal computers based on its macOS® operating system. The Mac line includes laptops MacBook Neo®, MacBook Air® and MacBook Pro®, including MacBook Pro with PROLED XDR Display and Touch, as well as desktops iMac®, Mac mini® and Mac Studio®. iPad iPad® is the Company’s line of multipurpose tablets based on its iPadOS® operating system. The iPad line includes iPad Pro®, iPad Air®, iPad and iPad mini®. Wearables, Home and Accessories Wearables includes smartwatches, wireless headphones and spatial computers. The Company’s line of smartwatches, based on its watchOS® operating system, includes Apple Watch® Series 12, Apple Watch Ultra® 4 and Apple Watch SE® 3. The Company’s line of wireless headphones includes AirPods®, AirPods Pro®, AirPods Max® and Beats® products. Apple Vision Pro® is the Company’s spatial computer based on its visionOS® operating system.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F4": {
+    "text": "AAPL 10-K Business (SEC filing, 2026-11-03)\n[Under: Segments > Markets and Distribution > Competition] The markets for the Company’s products and services are highly competitive and are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. The markets in which the Company competes are further defined by frequent introduction of new products, services and technologies, including artificial intelligence technologies, short product life cycles, evolving industry standards, and rapid adoption of technological advancements. Many of the Company’s competitors seek to compete primarily through aggressive pricing and very low cost structures, and by imitating the Company’s products and infringing on its intellectual property. Apple Inc. | 2026 Form 10-K | 2 The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies. The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services. Principal competitive factors important to the Company include price, product and service features, including security features, relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company’s intellectual property rights.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F6": {
+    "text": "AAPL 10-K Risk factors (SEC filing, 2026-11-03)\n[Under: Item 1A. Risk Factors > Macroeconomic and Industry Risks] The Company currently holds a significant number of patents, trademarks and copyrights and has registered, and applied to register, additional patents, trademarks and copyrights. In contrast, many of the Company’s competitors seek to compete primarily through aggressive pricing and very low cost structures, and by imitating the Company’s products and infringing on its intellectual property. Effective intellectual property protection is not consistently available in every country in which the Company operates. If the Company is unable to continue to develop and sell innovative new products with attractive margins or if competitors infringe on the Company’s intellectual property, the Company’s ability to maintain a competitive advantage could be materially adversely affected. Apple Inc. | 2026 Form 10-K | 7",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F7": {
+    "text": "AAPL 10-K Risk factors (SEC filing, 2026-11-03)\n[Under: Macroeconomic and Industry Risks > Business Risks > Legal and Regulatory Compliance Risks] The Company faces increasing risks of novel claims by private plaintiffs, consumer advocacy groups, and government authorities, including consumer-protection or product-liability claims arising from the design or perceived effects of its products, services and technologies, and claims alleging harm related to online safety and privacy or the adequacy of content moderation practices. In particular, claims relating to the safety of minors and compliance with laws and regulations on child safety and the distribution of exploitative material have resulted in significant litigation and regulatory action across the technology industry and could similarly expose the Company to litigation and substantial penalties, including monetary damages, injunctive relief, or requirements to change its products, services, or business policies and practices. Regardless of the merit of particular claims, defending against litigation or responding to government investigations can be expensive, time-consuming and disruptive to the Company’s operations. In recognition of these considerations, the Company may enter into agreements or other arrangements to settle litigation and resolve such challenges. However, such agreements may not always be available on acceptable terms, and litigation may still arise. Such agreements can also significantly reduce the Company’s revenue and increase the Company’s cost of sales and operating expenses. Additionally, such agreements may require the Company to change its business practices and limit the Company’s ability to offer certain products and services. Apple Inc. | 2026 Form 10-K | 14",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F8": {
+    "text": "AAPL 10-K Risk factors (SEC filing, 2026-11-03)\n[Under: Item 1A. Risk Factors > Macroeconomic and Industry Risks > Business Risks] Any of the foregoing could materially adversely affect the Company’s business, reputation, results of operations, financial condition and stock price. Apple Inc. | 2026 Form 10-K | 11 The Company depends on the performance of carriers and other resellers. The Company distributes its products and certain of its services through cellular network carriers and other resellers, many of which distribute products and services from competitors. Resellers offer financing, installment payment plans or subsidies for users’ purchases of devices, and such plans may be discontinued or modified at any time. The Company has invested and will continue to invest in programs to enhance reseller sales, including staffing selected resellers’ stores with Company employees and contractors, improving product placement displays, and developing and making digital marketing assets available to resellers. These programs can require a substantial investment while not assuring return or incremental sales. For example, the purchasing preferences and behaviors of consumers may change, the financial condition of resellers could weaken, resellers could stop distributing the Company’s products, or uncertainty regarding demand for some or all of the Company’s products could cause resellers to reduce their ordering and marketing of the Company’s products, all of which could materially adversely affect the Company’s business, results of operations, financial condition and stock price. The Company’s business and reputation are impacted by information technology system failures and network disruptions.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F9": {
+    "text": "AAPL 10-K Risk factors (SEC filing, 2026-11-03)\n[Under: Item 1A. Risk Factors > Macroeconomic and Industry Risks > Business Risks] Apple Inc. | 2026 Form 10-K | 9 security of a user’s device. This risk increases as artificial intelligence technologies are used to produce highly targeted phishing campaigns, generate deepfake content designed to bypass authentication protocols, and identify and exploit vulnerabilities at significant scale and at a highly accelerated pace. In addition, the Company can be exposed to regulatory scrutiny, product and other legal liability claims, recalls, product replacements or modifications, write-offs of inventory, property, plant and equipment or intangible assets, and significant warranty and other expenses, including litigation costs and regulatory fines. Quality problems can adversely affect the experience for users of the Company’s products, services and technologies, and result in harm to the Company’s reputation, loss of competitive advantage, poor market acceptance, reduced demand, delays in new product, service and technology introductions, and lost sales, all of which could materially adversely affect the Company’s business, reputation, results of operations, financial condition and stock price. The Company is exposed to the risk of write-downs on the value of its inventory and other assets, in addition to purchase commitment cancellation risk.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F11": {
+    "text": "AAPL 10-K MD&A (SEC filing, 2026-11-03)\n[Under: Debt > Leases > Manufacturing Purchase Obligations] The Company utilizes several outsourcing partners to manufacture subassemblies for the Company’s products and to perform final assembly and testing of finished products. The Company also obtains individual components for its products from a wide variety of individual suppliers. As of September 26, 2026, the Company had manufacturing purchase obligations of $89.7 billion, with $82.7 billion payable within 12 months. Other Purchase Obligations The Company’s other purchase obligations primarily consist of noncancelable obligations related to supplier arrangements, licensed content and intellectual property, distribution rights, and the acquisition of capital assets. As of September 26, 2026, the Company had other purchase obligations of $27.3 billion, with $9.9 billion payable within 12 months. Capital Return Program In addition to its contractual cash requirements, the Company has authorized share repurchase programs. The programs do not obligate the Company to acquire a minimum amount of shares. As of September 26, 2026, the Company’s quarterly cash dividend was $0.27 per share. The Company intends to increase its dividend on an annual basis, subject to declaration by the Board. In April 2026, the Company announced a new share repurchase program of up to $100 billion and raised its quarterly dividend from $0.26 to $0.27 per share beginning in May 2026. During 2026, the Company repurchased $85.8 billion of its common stock and paid dividends and dividend equivalents of $15.7 billion. Apple Inc. | 2026 Form 10-K | 28 Recent Accounting Pronouncements Internal-Use Software",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F13": {
+    "text": "AAPL 10-K MD&A (SEC filing, 2026-11-03)\n[Under: Selling, General and Administrative > Provision for Income Taxes > Liquidity and Capital Resources] The Company believes its balances of cash, cash equivalents and marketable securities, which totaled $136.9 billion as of September 26, 2026, along with cash generated by ongoing operations and continued access to debt markets, will be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond. The Company’s material cash requirements include the following contractual obligations: Debt As of September 26, 2026, the Company had outstanding fixed-rate notes with varying maturities for an aggregate principal amount of $78.7 billion (collectively the “Notes”), with $10.0 billion payable within 12 months. Future interest payments associated with the Notes total $34.4 billion, with $2.4 billion payable within 12 months. The Company also issues unsecured short-term promissory notes pursuant to a commercial paper program. As of September 26, 2026, the Company had $2.0 billion of commercial paper outstanding, which was payable within 12 months. Leases The Company has lease arrangements for certain equipment and facilities, including corporate, data center, manufacturing and retail space. As of September 26, 2026, the Company had fixed lease payment obligations of $17.8 billion, with $2.8 billion payable within 12 months. Manufacturing Purchase Obligations",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "F15": {
+    "text": "AAPL 10-K MD&A (SEC filing, 2026-11-03)\n[Under: Greater China > Japan > Rest of Asia Pacific] Apple Inc. | 2026 Form 10-K | 25 Products and Services Performance The following table shows net sales by category for 2026, 2025 and 2024 (dollars in millions): 2026 Change 2025 Change 2024 iPhone $ 254,098 21% $ 209,586 4% $ 201,183 Mac 37,929 13% 33,708 12% 29,984 iPad 27,929 —% 28,023 5% 26,694 Wearables, Home and Accessories 35,577 —% 35,686 (4)% 37,005 Services (1) 123,301 13% 109,158 14% 96,169 Total net sales $ 478,834 15% $ 416,161 6% $ 391,035 (1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products. iPhone iPhone net sales increased during 2026 compared to 2025 due to higher net sales of Pro models. Mac Mac net sales increased during 2026 compared to 2025 due to higher net sales of laptops. iPad iPad net sales during 2026 compared to 2025 were relatively flat. Wearables, Home and Accessories Wearables, Home and Accessories net sales during 2026 compared to 2025 were relatively flat. Services Services net sales increased during 2026 compared to 2025 primarily due to higher net sales from advertising and cloud services. Apple Inc. | 2026 Form 10-K | 26 Gross Margin Products and Services gross margin and gross margin percentage for 2026, 2025 and 2024 were as follows (dollars in millions): 2026 2025 2024 Gross margin: Products $139,659 $112,887 $109,633 Services 93,943 82,314 71,050 Total gross margin $233,602 $195,201 $180,683",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Q4 2025: Apple Share Grows to Historic Levels as US…",
+    "url": "https://counterpointresearch.com/en/insights/q4-2025-apple-share-grows-to-historic-levels-as-us-smartphone-market-up-1-yoy",
+    "published": "Mon, 02 Feb 2026 11:22:37 GMT"
+   },
+   "W5": {
+    "title": "European Court: Apple Can Not Shirk Off its Interoperability Requirements | Electronic Frontier Foundation",
+    "url": "https://www.eff.org/deeplinks/2026/07/european-court-apple-can-not-shirk-its-interoperability-requirements",
+    "published": "Tue, 14 Jul 2026 21:14:31 GMT"
+   },
+   "W10": {
+    "title": "Looking Ahead on US Antitrust Enforcement and Tech: Will 2026 Deliver More of the Same? | TechPolicy.Press",
+    "url": "https://www.techpolicy.press/looking-ahead-on-us-antitrust-enforcement-and-tech-will-2026-deliver-more-of-the-same",
+    "published": "Thu, 29 Jan 2026 16:07:08 GMT"
+   },
+   "W13": {
+    "title": "Federal Trade Commission Chairman Andrew N. Ferguson Issues Warning Letter to Apple CEO Tim Cook | Federal Trade Commission",
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2026/02/federal-trade-commission-chairman-andrew-n-ferguson-issues-warning-letter-apple-ceo-tim-cook",
+    "published": "Thu, 12 Feb 2026 15:15:30 GMT"
+   },
+   "W15": {
+    "title": "Apple acquires Israeli startup Q.ai",
+    "url": "https://www.cnbc.com/2026/01/29/apple-acquires-israeli-startup-qai-.html",
+    "published": "Thu, 29 Jan 2026 18:41:10 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.32,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 19.11,
+   "tool_calls": 4,
+   "input_tokens": 20570,
+   "output_tokens": 3815
+  },
+  {
+   "step": "researcher",
+   "seconds": 35.16,
+   "tool_calls": 5,
+   "input_tokens": 17722,
+   "output_tokens": 1349
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 18,
+   "claims_rejected": 2
+  },
+  {
+   "step": "bear",
+   "seconds": 1.96,
+   "input_tokens": 2652,
+   "output_tokens": 1086
+  },
+  {
+   "step": "bull",
+   "seconds": 2.78,
+   "input_tokens": 2652,
+   "output_tokens": 1058
+  },
+  {
+   "step": "judge",
+   "seconds": 1.83,
+   "points_kept": 8,
+   "points_rejected": 1,
+   "verdict_problems": 1,
+   "input_tokens": 3436,
+   "output_tokens": 1190
+  }
+ ]
+}

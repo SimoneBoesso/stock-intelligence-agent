@@ -1,0 +1,936 @@
+{
+ "ticker": "V",
+ "company": "Visa",
+ "finished_at": "2026-12-22T17:17:41+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -69%, below the 25% required; 11 of 13 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Visa has a wide moat and strong financials, highlighted by a 10‑year average ROE of 40.4% and low leverage, making it a good business. However, its market valuation is far above intrinsic value, giving a –69.3% margin of safety and a low owner‑earnings yield, indicating the stock is overpriced. Consequently, the recommendation is to wait for a better price.",
+  "reasons": [
+   {
+    "argument": "Visa’s 10‑year average ROE of 40.4% and zero net‑loss years, combined with low debt (0.5× debt‑to‑equity), demonstrate a high‑quality, low‑leverage business.",
+    "sources": [
+     "M1",
+     "M2",
+     "M3",
+     "M4",
+     "M15",
+     "M16"
+    ]
+   },
+   {
+    "argument": "The market value of $817.7 billion exceeds the intrinsic value of $483.0 billion, yielding a –69.3% margin of safety, which is far below the 25% threshold for a buy.",
+    "sources": [
+     "V1",
+     "V3",
+     "V4"
+    ]
+   },
+   {
+    "argument": "Regulatory actions, litigation and emerging competition from BNPL and account‑to‑account networks create uncertainty for Visa’s fee revenue and could erode its moat.",
+    "sources": [
+     "F9",
+     "F10",
+     "F11",
+     "F16",
+     "W1",
+     "W13"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to provide a margin of safety of at least 25% (i.e., price below intrinsic value)."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Services-Business Services, NEC",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.4041478184502593,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.20448717948717948,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.11754076231705568,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": null,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": null
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.13621565256153087,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": false
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.6397113549740676,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.056916687078995665,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.10719462082696851,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 22057000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 1.1910192444761225,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.09575543998122593,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 0.9316187206186725,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.5359862645731218,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 37.0844327176781,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.025408014228062305,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 34.78904173715024,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 22.643561158372222,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 483008235823.567,
+   "prudent": 335604754080.631,
+   "market_cap": 817681636989.9792,
+   "margin_base": -0.6928937776718604,
+   "margin_prudent": -1.4364423538336601,
+   "assumptions": {
+    "start_owner_earnings_base": 21026666666.666668,
+    "start_owner_earnings_prudent": 20775666666.666668,
+    "past_growth": 0.09594859087552154,
+    "growth_source": "owner earnings",
+    "growth_base": 0.09594859087552154,
+    "growth_prudent": 0.04797429543776077,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2017-09-30",
+    "revenue": 18358000000.0,
+    "net_income": 6699000000.0,
+    "operating_income": 12144000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 9317000000.0,
+    "capex": 707000000.0,
+    "depreciation": 556000000.0,
+    "dividends": 1579000000.0,
+    "buybacks": 6891000000.0,
+    "interest_expense": null,
+    "equity": 32760000000.0,
+    "total_assets": 67977000000.0,
+    "debt": 16618000000.0,
+    "cash": 9874000000.0
+   },
+   {
+    "year_end": "2018-09-30",
+    "revenue": 20609000000.0,
+    "net_income": 10301000000.0,
+    "operating_income": 12954000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 12941000000.0,
+    "capex": 718000000.0,
+    "depreciation": 613000000.0,
+    "dividends": 1918000000.0,
+    "buybacks": 7192000000.0,
+    "interest_expense": null,
+    "equity": 34006000000.0,
+    "total_assets": 69225000000.0,
+    "debt": 16630000000.0,
+    "cash": 8162000000.0
+   },
+   {
+    "year_end": "2019-09-30",
+    "revenue": 22977000000.0,
+    "net_income": 12080000000.0,
+    "operating_income": 15001000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 12784000000.0,
+    "capex": 756000000.0,
+    "depreciation": 656000000.0,
+    "dividends": 2269000000.0,
+    "buybacks": 8607000000.0,
+    "interest_expense": null,
+    "equity": 34684000000.0,
+    "total_assets": 72574000000.0,
+    "debt": 16729000000.0,
+    "cash": 7838000000.0
+   },
+   {
+    "year_end": "2020-09-30",
+    "revenue": 21846000000.0,
+    "net_income": 10866000000.0,
+    "operating_income": 14081000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 10440000000.0,
+    "capex": 736000000.0,
+    "depreciation": 767000000.0,
+    "dividends": 2664000000.0,
+    "buybacks": 8114000000.0,
+    "interest_expense": null,
+    "equity": 36210000000.0,
+    "total_assets": 80919000000.0,
+    "debt": 24070000000.0,
+    "cash": 16289000000.0
+   },
+   {
+    "year_end": "2021-09-30",
+    "revenue": 24105000000.0,
+    "net_income": 12311000000.0,
+    "operating_income": 15804000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 15227000000.0,
+    "capex": 705000000.0,
+    "depreciation": 804000000.0,
+    "dividends": 2798000000.0,
+    "buybacks": 8676000000.0,
+    "interest_expense": null,
+    "equity": 37589000000.0,
+    "total_assets": 82896000000.0,
+    "debt": 20977000000.0,
+    "cash": 16487000000.0
+   },
+   {
+    "year_end": "2022-09-30",
+    "revenue": 29310000000.0,
+    "net_income": 14957000000.0,
+    "operating_income": 18813000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 18849000000.0,
+    "capex": 970000000.0,
+    "depreciation": 861000000.0,
+    "dividends": 3203000000.0,
+    "buybacks": 11589000000.0,
+    "interest_expense": 538000000.0,
+    "equity": 35581000000.0,
+    "total_assets": 85501000000.0,
+    "debt": 20200000000.0,
+    "cash": 15689000000.0
+   },
+   {
+    "year_end": "2023-09-30",
+    "revenue": 32653000000.0,
+    "net_income": 17273000000.0,
+    "operating_income": 21000000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 20755000000.0,
+    "capex": 1059000000.0,
+    "depreciation": 943000000.0,
+    "dividends": 3751000000.0,
+    "buybacks": 12101000000.0,
+    "interest_expense": 644000000.0,
+    "equity": 38733000000.0,
+    "total_assets": 90499000000.0,
+    "debt": 20463000000.0,
+    "cash": 16286000000.0
+   },
+   {
+    "year_end": "2024-09-30",
+    "revenue": 35926000000.0,
+    "net_income": 19743000000.0,
+    "operating_income": 23595000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 19950000000.0,
+    "capex": 1257000000.0,
+    "depreciation": 1034000000.0,
+    "dividends": 4217000000.0,
+    "buybacks": 16713000000.0,
+    "interest_expense": 641000000.0,
+    "equity": 39137000000.0,
+    "total_assets": 94511000000.0,
+    "debt": 20836000000.0,
+    "cash": 11975000000.0
+   },
+   {
+    "year_end": "2025-09-30",
+    "revenue": 40000000000.0,
+    "net_income": 20058000000.0,
+    "operating_income": 23994000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 23059000000.0,
+    "capex": 1482000000.0,
+    "depreciation": 1220000000.0,
+    "dividends": 4634000000.0,
+    "buybacks": 18316000000.0,
+    "interest_expense": 589000000.0,
+    "equity": 37909000000.0,
+    "total_assets": 99627000000.0,
+    "debt": 19602000000.0,
+    "cash": 17164000000.0
+   },
+   {
+    "year_end": "2026-09-30",
+    "revenue": 45903000000.0,
+    "net_income": 23504000000.0,
+    "operating_income": 28110000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 23728000000.0,
+    "capex": 1671000000.0,
+    "depreciation": 1403000000.0,
+    "dividends": 5112000000.0,
+    "buybacks": 20451000000.0,
+    "interest_expense": 758000000.0,
+    "equity": 36111000000.0,
+    "total_assets": 94360000000.0,
+    "debt": 19355000000.0,
+    "cash": 12938000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Visa is a global payments technology company that facilitates secure, reliable and efficient global commerce and money movement.",
+    "source": "F15",
+    "quote": "Visa is a global payments technology company that facilitates secure, reliable and efficient global commerce and money movement."
+   },
+   {
+    "text": "Visa provides transaction processing services (primarily authorization, clearing and settlement) among consumers, issuing and acquiring financial institutions and sellers.",
+    "source": "F15",
+    "quote": "We provide transaction processing services (primarily authorization, clearing and settlement) among consumers, issuing and acquiring financial institutions and sellers."
+   },
+   {
+    "text": "Visa Marketing Services offers a full suite of solutions across the campaign lifecycle to deliver effective results, drive brand preference and influence consumer behavior.",
+    "source": "F1",
+    "quote": "Visa Marketing Services offers a full suite of solutions that spans across the entire campaign lifecycle... to provide marketing solutions designed to deliver effective results, drive brand preference and influence consumer behavior."
+   },
+   {
+    "text": "Visa Acceptance Solutions deliver modular, value‑added services that reduce friction and increase acceptance for sellers and acquirers.",
+    "source": "F3",
+    "quote": "Visa Acceptance Solutions provide modular, value-added services in addition to the traditional gateway function of connecting sellers to payment processing, as well as secure, reliable services for sellers and acquirers that help reduce friction and drive acceptance."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "Visa’s brand stands for acceptance, security, convenience, speed and reliability.",
+    "source": "F6",
+    "quote": "We own and manage the Visa brand, which stands for acceptance, security, convenience, speed and reliability."
+   },
+   {
+    "text": "VisaNet is a proprietary, global transaction processing network covering more than 200 countries and territories.",
+    "source": "F8",
+    "quote": "We are focused on extending, enhancing and investing in our proprietary advanced transaction processing network, VisaNet, to offer a single connection point for facilitating money movement to multiple endpoints through various form factors and innovative technologies across more than 200 countries and territories."
+   },
+   {
+    "text": "Visa’s strong brand adds value to financial institutions, sellers and partners through a wide range of products and innovative marketing.",
+    "source": "F7",
+    "quote": "Visa’s strong brand helps deliver added value to financial institutions, sellers and partners through compelling brand expressions, a wide range of products and services as well as innovative brand and marketing efforts."
+   },
+   {
+    "text": "Visa owns numerous patents and continues to pursue patents in emerging technologies.",
+    "source": "F6",
+    "quote": "We own many patents and patent applications related to our business and continue to pursue patents in emerging technologies that may have applications in our business."
+   }
+  ],
+  "management": [
+   {
+    "text": "During fiscal 2026 Visa repurchased $20.5 billion of its Class A common stock in the open market.",
+    "source": "F14",
+    "quote": "During fiscal 2026, we repurchased shares of our class A common stock in the open market for $20.5 billion."
+   },
+   {
+    "text": "Visa paid $5.1 billion in dividends in fiscal 2026 and increased the quarterly cash dividend by 16% to $0.78 per share.",
+    "source": "F14",
+    "quote": "During fiscal 2026, we declared and paid $5.1 billion in dividends to holders of our common and preferred stock."
+   },
+   {
+    "text": "Visa agreed to acquire BioCatch for $2.4 billion in cash to strengthen its fraud‑intelligence capabilities.",
+    "source": "F14",
+    "quote": "In August 2026, we entered into a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, for $2.4 billion in cash."
+   },
+   {
+    "text": "In February 2026 Visa issued $3.0 billion of fixed‑rate senior notes with maturities of 3 to 10 years.",
+    "source": "F18",
+    "quote": "In February 2026, we issued fixed-rate senior notes in a public offering in an aggregate principal amount of $3.0 billion, with maturities ranging between 3 and 10 years."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Seller and processor lobbying could force regulatory changes that reduce Visa’s transaction volume and net revenue.",
+    "source": "F9",
+    "quote": "If successful, these efforts could adversely impact consumer usage of our products, decrease our overall payments volume and net revenue, lead to regulatory enforcement and/or litigation that increases our compliance and litigation expenses, and ultimately harm our business."
+   },
+   {
+    "text": "Cyber‑security incidents could result in regulatory penalties, litigation and damage to Visa’s reputation.",
+    "source": "F10",
+    "quote": "In the event we are found to be out of compliance, we could be subject to monetary damages, civil and criminal penalties, litigation, investigations and proceedings, and damage to our reputation and brand."
+   },
+   {
+    "text": "Complex, varying regulations across jurisdictions increase costs and limit revenue opportunities.",
+    "source": "F11",
+    "quote": "Complying with these regulations increases our costs and operational complexity, and reduces our revenue opportunities."
+   },
+   {
+    "text": "Interchange multidistrict litigation has required Visa to set aside $1.6 billion in additional accruals.",
+    "source": "F16",
+    "quote": "During fiscal 2026, we recorded additional accruals of $1.6 billion to address claims associated with the interchange multidistrict litigation."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Visa operates a global payments network that processes billions of transactions and earns fees by providing authorization, clearing and settlement services to issuers, acquirers and merchants. Its wide moat stems from the Visa brand, the scale of VisaNet, extensive patent portfolio and strong network effects that make switching costly for participants. Management has returned capital through sizable share buybacks and dividend increases, while investing in acquisitions such as BioCatch and maintaining a modest debt profile. The primary uncertainties are regulatory and litigation pressures, evolving cyber‑security requirements, and the potential for new entrants to erode network value over the next decade."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "The U.S. Justice Department filed an antitrust case against Visa in early 2026 alleging illegal monopoly practices in the debit‑card market.",
+    "source": "W12",
+    "quote": "The Justice Department is eager to pursue an antitrust case against card network giant Visa over its debit card practices based on a U.S. filing late last month in federal court."
+   },
+   {
+    "text": "A $38 billion settlement of the decades‑old swipe‑fee litigation was approved by a federal judge in June 2026, ending the case for more than 12 million merchants.",
+    "source": "W14",
+    "quote": "U.S. District Judge Brian Cogan in Brooklyn, New York, said the settlement covering more than 12 million merchants was “fair, reasonable, and adequate,” and that he was likely to eventually grant final approval."
+   },
+   {
+    "text": "Visa completed its $2.4 billion acquisition of fraud‑prevention specialist BioCatch in December 2026, adding behavioral‑first, multi‑signal intelligence to its portfolio.",
+    "source": "W3",
+    "quote": "Visa (NYSE: V) today announced it has completed its acquisition of BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence."
+   },
+   {
+    "text": "Analysts note that Visa is under growing competitive pressure from buy‑now‑pay‑later platforms, FedNow/RTP account‑to‑account systems, and other digital payment networks that charge lower or no swipe fees.",
+    "source": "W1",
+    "quote": "It also faces competition from buy now, pay later (BNPL) platforms, which charge lower fees and reach more customers; account-to-account payment systems (such as FedNow and RTP), which facilitate money transfers without any swipe fees, and digital payment platforms, which could eventually shift away from card-linked payments."
+   },
+   {
+    "text": "Nearly 1,000 merchants and trade groups urged a judge to reject the proposed swipe‑fee settlement, arguing it fails to provide meaningful relief.",
+    "source": "W13",
+    "quote": "Nearly 1,000 businesses and trade associations have called on a federal judge to reject the proposed settlement of merchants’ lawsuit over Visa and Mastercard credit card swipe fees."
+   },
+   {
+    "text": "In early 2026 Visa expanded its payment‑services footprint with acquisitions of Newpay SAU and Prisma Medios de Pago, further diversifying its global network.",
+    "source": "W2",
+    "quote": "Newpay SAU (2026-02-01): undisclosed\nPrisma Medios de Pago S.A.U. (2026-02-01): undisclosed"
+   }
+  ],
+  "summary": "In the past year Visa confronted a major antitrust lawsuit over its debit‑card practices, while also securing a $38 billion settlement of the long‑running swipe‑fee case. The company bolstered its fraud‑prevention suite by completing the $2.4 billion BioCatch acquisition and added other payment‑service purchases. At the same time, regulators and merchants continue to pressure Visa on fees as new competitors such as BNPL and account‑to‑account networks erode its duopoly, suggesting fee pressure and litigation remain key long‑term considerations."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Visa is a global payments technology company that facilitates secure, reliable and efficient global commerce and money movement.",
+    "source": "F15",
+    "quote": "Visa is a global payments technology company that facilitates secure, reliable and efficient global commerce and money movement."
+   },
+   {
+    "text": "Visa provides transaction processing services (primarily authorization, clearing and settlement) among consumers, issuing and acquiring financial institutions and sellers.",
+    "source": "F15",
+    "quote": "We provide transaction processing services (primarily authorization, clearing and settlement) among consumers, issuing and acquiring financial institutions and sellers."
+   },
+   {
+    "text": "Visa Marketing Services offers a full suite of solutions across the campaign lifecycle to deliver effective results, drive brand preference and influence consumer behavior.",
+    "source": "F1",
+    "quote": "Visa Marketing Services offers a full suite of solutions that spans across the entire campaign lifecycle... to provide marketing solutions designed to deliver effective results, drive brand preference and influence consumer behavior."
+   },
+   {
+    "text": "Visa Acceptance Solutions deliver modular, value‑added services that reduce friction and increase acceptance for sellers and acquirers.",
+    "source": "F3",
+    "quote": "Visa Acceptance Solutions provide modular, value-added services in addition to the traditional gateway function of connecting sellers to payment processing, as well as secure, reliable services for sellers and acquirers that help reduce friction and drive acceptance."
+   },
+   {
+    "text": "Visa’s brand stands for acceptance, security, convenience, speed and reliability.",
+    "source": "F6",
+    "quote": "We own and manage the Visa brand, which stands for acceptance, security, convenience, speed and reliability."
+   },
+   {
+    "text": "VisaNet is a proprietary, global transaction processing network covering more than 200 countries and territories.",
+    "source": "F8",
+    "quote": "We are focused on extending, enhancing and investing in our proprietary advanced transaction processing network, VisaNet, to offer a single connection point for facilitating money movement to multiple endpoints through various form factors and innovative technologies across more than 200 countries and territories."
+   },
+   {
+    "text": "Visa’s strong brand adds value to financial institutions, sellers and partners through a wide range of products and innovative marketing.",
+    "source": "F7",
+    "quote": "Visa’s strong brand helps deliver added value to financial institutions, sellers and partners through compelling brand expressions, a wide range of products and services as well as innovative brand and marketing efforts."
+   },
+   {
+    "text": "Visa owns numerous patents and continues to pursue patents in emerging technologies.",
+    "source": "F6",
+    "quote": "We own many patents and patent applications related to our business and continue to pursue patents in emerging technologies that may have applications in our business."
+   },
+   {
+    "text": "During fiscal 2026 Visa repurchased $20.5 billion of its Class A common stock in the open market.",
+    "source": "F14",
+    "quote": "During fiscal 2026, we repurchased shares of our class A common stock in the open market for $20.5 billion."
+   },
+   {
+    "text": "Visa agreed to acquire BioCatch for $2.4 billion in cash to strengthen its fraud‑intelligence capabilities.",
+    "source": "F14",
+    "quote": "In August 2026, we entered into a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, for $2.4 billion in cash."
+   },
+   {
+    "text": "In February 2026 Visa issued $3.0 billion of fixed‑rate senior notes with maturities of 3 to 10 years.",
+    "source": "F18",
+    "quote": "In February 2026, we issued fixed-rate senior notes in a public offering in an aggregate principal amount of $3.0 billion, with maturities ranging between 3 and 10 years."
+   },
+   {
+    "text": "Seller and processor lobbying could force regulatory changes that reduce Visa’s transaction volume and net revenue.",
+    "source": "F9",
+    "quote": "If successful, these efforts could adversely impact consumer usage of our products, decrease our overall payments volume and net revenue, lead to regulatory enforcement and/or litigation that increases our compliance and litigation expenses, and ultimately harm our business."
+   },
+   {
+    "text": "Cyber‑security incidents could result in regulatory penalties, litigation and damage to Visa’s reputation.",
+    "source": "F10",
+    "quote": "In the event we are found to be out of compliance, we could be subject to monetary damages, civil and criminal penalties, litigation, investigations and proceedings, and damage to our reputation and brand."
+   },
+   {
+    "text": "Complex, varying regulations across jurisdictions increase costs and limit revenue opportunities.",
+    "source": "F11",
+    "quote": "Complying with these regulations increases our costs and operational complexity, and reduces our revenue opportunities."
+   },
+   {
+    "text": "Interchange multidistrict litigation has required Visa to set aside $1.6 billion in additional accruals.",
+    "source": "F16",
+    "quote": "During fiscal 2026, we recorded additional accruals of $1.6 billion to address claims associated with the interchange multidistrict litigation."
+   },
+   {
+    "text": "Analysts note that Visa is under growing competitive pressure from buy‑now‑pay‑later platforms, FedNow/RTP account‑to‑account systems, and other digital payment networks that charge lower or no swipe fees.",
+    "source": "W1",
+    "quote": "It also faces competition from buy now, pay later (BNPL) platforms, which charge lower fees and reach more customers; account-to-account payment systems (such as FedNow and RTP), which facilitate money transfers without any swipe fees, and digital payment platforms, which could eventually shift away from card-linked payments."
+   },
+   {
+    "text": "Nearly 1,000 merchants and trade groups urged a judge to reject the proposed swipe‑fee settlement, arguing it fails to provide meaningful relief.",
+    "source": "W13",
+    "quote": "Nearly 1,000 businesses and trade associations have called on a federal judge to reject the proposed settlement of merchants’ lawsuit over Visa and Mastercard credit card swipe fees."
+   },
+   {
+    "text": "In early 2026 Visa expanded its payment‑services footprint with acquisitions of Newpay SAU and Prisma Medios de Pago, further diversifying its global network.",
+    "source": "W2",
+    "quote": "(2026-08-01): 2.40B USD\n  - Newpay SAU (2026-02-01): undisclosed\n  - Prisma Medios de Pago S.A.U."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Visa paid $5.1 billion in dividends in fiscal 2026 and increased the quarterly cash dividend by 16% to $0.78 per share.",
+    "source": "F14",
+    "quote": "During fiscal 2026, we declared and paid $5.1 billion in dividends to holders of our common and preferred stock.",
+    "problem": "numbers not in the source: 0.78, 16"
+   },
+   {
+    "text": "The U.S. Justice Department filed an antitrust case against Visa in early 2026 alleging illegal monopoly practices in the debit‑card market.",
+    "source": "W12",
+    "quote": "The Justice Department is eager to pursue an antitrust case against card network giant Visa over its debit card practices based on a U.S. filing late last month in federal court.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "A $38 billion settlement of the decades‑old swipe‑fee litigation was approved by a federal judge in June 2026, ending the case for more than 12 million merchants.",
+    "source": "W14",
+    "quote": "U.S. District Judge Brian Cogan in Brooklyn, New York, said the settlement covering more than 12 million merchants was “fair, reasonable, and adequate,” and that he was likely to eventually grant final approval.",
+    "problem": "numbers not in the source: 2026, 38"
+   },
+   {
+    "text": "Visa completed its $2.4 billion acquisition of fraud‑prevention specialist BioCatch in December 2026, adding behavioral‑first, multi‑signal intelligence to its portfolio.",
+    "source": "W3",
+    "quote": "Visa (NYSE: V) today announced it has completed its acquisition of BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence.",
+    "problem": "numbers not in the source: 2.4, 2026"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Visa delivers world‑class profitability, with a 10‑year average ROE of 40.4%, never falling below 20.4% and achieving ≥15% ROE in all ten years.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3"
+   ]
+  },
+  {
+   "argument": "The company generates massive, growing cash; latest owner earnings are $22.1 billion, growing at 9.6% annually, with debt covering less than one year of earnings and a 0.5× debt‑to‑equity ratio, underscoring financial safety.",
+   "sources": [
+    "M11",
+    "M14",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "Management returns capital efficiently, repurchasing $20.5 billion of stock in fiscal 2026 while maintaining a modest debt profile, demonstrating confidence in the business and enhancing shareholder value.",
+   "sources": [
+    "F14"
+   ]
+  },
+  {
+   "argument": "Revenue and earnings continue to expand at double‑digit rates—10.7% revenue growth and 11.8% net income growth per year—supported by strategic acquisitions (Newpay, Prisma Medios) that broaden the payment‑services footprint.",
+   "sources": [
+    "M10",
+    "M5",
+    "W2"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "Visa trades far above its intrinsic value, giving a large negative margin of safety, indicating the price is too high for a buy.",
+   "sources": [
+    "V1",
+    "V3",
+    "V4"
+   ]
+  },
+  {
+   "argument": "The owner‑earnings yield of 2.5% is well below Buffett’s 10% benchmark, meaning the stock’s cash return relative to price is weak.",
+   "sources": [
+    "M18"
+   ]
+  },
+  {
+   "argument": "Regulatory and litigation pressures, plus rising competition from BNPL and account‑to‑account networks, threaten Visa’s fee revenue and could erode its moat.",
+   "sources": [
+    "F9",
+    "F10",
+    "F11",
+    "F16",
+    "W1",
+    "W13"
+   ]
+  },
+  {
+   "argument": "Operating margin fell 5.7% in a single year, exceeding the acceptable 5‑point volatility threshold, suggesting less predictable profitability.",
+   "sources": [
+    "M9"
+   ]
+  },
+  {
+   "argument": "Return on retained earnings is only 13.6%, below the 15% rule, indicating that retained cash is not being deployed as efficiently as desired.",
+   "sources": [
+    "M7"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bull",
+   "argument": "Visa’s moat is wide and durable, built on the Visa brand, the global VisaNet network spanning 200+ countries, a deep patent portfolio, and network effects that make switching costly, reinforced by the $2.4 billion BioCatch acquisition.",
+   "sources": [
+    "F6",
+    "F8",
+    "F14",
+    "F15"
+   ],
+   "problem": "numbers not in the cited facts: 2.4"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "V 10-K Business (SEC filing, 2026-11-05)\n[Under: Acceptance Solutions > Risk and Security Solutions > Advisory and Other Services] Visa Marketing Services offers a full suite of solutions that spans across the entire campaign lifecycle. This includes research, strategy, campaign design, execution and measurement. We bring customized solutions to Visa clients with unique activation opportunities through Visa’s sponsorship portfolio, including global sporting and entertainment events, and we utilize our data analytics and understanding of consumers’ transactional behavior to provide marketing solutions designed to deliver effective results, drive brand preference and influence consumer behavior. Our Data Solutions suite uses Visa transaction data to help clients analyze and improve performance across a range of areas, including consumer spend, peer benchmarking and fraud performance, and help clients make more informed business decisions. In addition, through our open banking platform, Tink, we continue to accelerate the development and adoption of open banking securely and at scale. Visa’s open banking capabilities range from data access use cases, such as account verification, balance check and personal finance management, to payment initiation capabilities, such as A2A transactions and seller payments. These capabilities can help our partner businesses deliver valuable services to their customers. We are fortifying the key foundations of our business model, which consist of our brand, product innovation, platforms and security, government affairs, sales and service and talent and people, in order to execute our strategy and deliver our purpose. Brand",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F3": {
+    "text": "V 10-K Business (SEC filing, 2026-11-05)\n[Under: Value-Added Services > Issuing Solutions > Acceptance Solutions] Visa Acceptance Solutions provide modular, value-added services in addition to the traditional gateway function of connecting sellers to payment processing, as well as secure, reliable services for sellers and acquirers that help reduce friction and drive acceptance. Our Network Products represent a suite of solutions designed to enhance Visa transactions for sellers and acquirers. In fiscal 2026, we launched Visa Intelligent Authorization, which uses advanced analytics and AI-enabled capabilities to help improve authorization performance while reducing payment friction for sellers, acquirers and payment service providers. Our suite also includes services such as Account Verification Service, which checks for invalid or compromised payment credentials before a purchase to help prevent fraud, and Account Updater, which provides updated account information for sellers to help strengthen customer relationships and retention. Using the Visa Acceptance Platform, acquirers, payment service providers, independent software vendors and sellers can improve the way their consumers engage and transact, while helping to mitigate fraud and lower operational costs. These solutions enable them to enhance, complement or supplement their existing payment services to adapt to changing business requirements, including support for card networks, digital wallets and other 13",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F6": {
+    "text": "V 10-K Business (SEC filing, 2026-11-05)\n[Under: Mergers and Acquisitions, Joint Ventures and Strategic Investments > Corporate Responsibility and Sustainability > Intellectual Property] We own and manage the Visa brand, which stands for acceptance, security, convenience, speed and reliability. Our portfolio of Visa-owned trademarks is important to our business. Generally, trademark registrations are valid indefinitely as long as they are in use and/or maintained. We give our clients access to these assets through agreements with our issuers and acquirers, which authorize the use of our trademarks in connection with their participation in our payments network. Additionally, we own many patents and patent applications related to our business and continue to pursue patents in emerging technologies that may have applications in our business. We rely on a combination of patent, trademark, copyright and trade secret laws in the U.S. and other jurisdictions, as well as confidentiality procedures and contractual provisions, to protect our proprietary technology. 17 Competition The global payments industry continues to undergo dynamic and rapid change. Existing and emerging competitors compete with Visa’s network and payment solutions for consumers and for participation by financial institutions and sellers. Technology and innovation are shifting consumer habits and driving growth opportunities in ecommerce, GenAI agent-based commerce, mobile payments, blockchain technology and digital currencies, including stablecoins. These advances are enabling new entrants, many of which depart from traditional network payment models. In certain countries, the evolving regulatory landscape is creating local networks or enabling additional processing competition.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F7": {
+    "text": "V 10-K Business (SEC filing, 2026-11-05)\n[Under: Risk and Security Solutions > Advisory and Other Services > Brand] Visa’s strong brand helps deliver added value to financial institutions, sellers and partners through compelling brand expressions, a wide range of products and services as well as innovative brand and marketing efforts. In line with our commitment to an expansive and diverse range of partnerships for the benefit of our stakeholders, Visa is a sponsor of top entertainment and sports events including the Olympic and Paralympic Games, the FIFA World CupTM and FIFA Women’s World CupTM, and the Red Bull Formula One Teams (the Oracle Red Bull Racing Team and the Visa Cash App RB Formula One Team), among others. Product Innovation We are focused on our product innovation to build new capabilities and enhance our existing solutions. We introduced more than 350 product releases during fiscal 2026. We are also applying agentic AI to how we build products through the Visa Agentic Toolchain, an end-to-end AI-driven pipeline with human oversight which can develop and critique requirements, create prototypes, generate and correct code, support releases and capture post-launch feedback, helping us design, build and ship products to clients faster. Teams using the Toolchain have accelerated requirement definition and feature development. For companies that want to be in the money movement or payments business, they can build on top of the Visa as a Service stack in order to connect billions of buyers and sellers through secure and seamless digital payments. We believe this scale and reach will continue to drive innovative forms of commerce and support Visa’s long-term growth.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F8": {
+    "text": "V 10-K Business (SEC filing, 2026-11-05)\n[Under: ITEM 1. Business > Overview] As the payments ecosystem continues to evolve, we have broadened this model to include digital banks, digital wallets, a range of financial technology companies (fintechs), governments and non-governmental organizations (NGOs). We are focused on extending, enhancing and investing in our proprietary advanced transaction processing network, VisaNet, to offer a single connection point for facilitating money movement to multiple endpoints through various form factors and innovative technologies across more than 200 countries and territories. With the emergence of new forms of commerce and money movement, we believe Visa's trusted brand, global network, security capabilities and risk management expertise position us to serve as a trust layer across the ecosystem, helping clients and partners adopt new technologies and payment experiences with confidence. Visa is committed to advancing innovation within the payment technology sector. Building upon our track record of industry leadership, including early adoption and integration of artificial intelligence (AI) models in payment systems, Visa continues to invest in the development and deployment of next-generation technologies, such as generative AI (GenAI), stablecoins and agentic commerce. Visa is embedding AI and agentic capabilities across both its internal workflows and its products, enabling internal efficiencies and more automated, analytics-driven solutions for clients and partners. These solutions, in turn, are helping our clients improve fraud prevention, risk management and payment performance, while enhancing the security, reliability and trust that underpin payments. During fiscal 2026, 355 billion payments and cash transactions with Visa’s brand were processed by Visa or other networks, equating to an average of",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F9": {
+    "text": "V 10-K Risk factors (SEC filing, 2026-11-05)\n[Under: Regulatory Risks > Litigation Risks > Business Risks] In addition, some sellers and processors have advocated for changes to industry practices and Visa acceptance requirements at the point of sale, including the ability for sellers to accept only certain types of Visa products, to mandate only PIN authenticated transactions, to differentiate or steer among Visa product types issued by different financial institutions, and to impose surcharges on consumers presenting Visa products as their form of payment. A number of the issues flagged in this risk factor are subject to pending litigation. For more information, please see Note 20—Legal Matters to our consolidated financial statements included in Item 8 of this report. If successful, these efforts could adversely impact consumer usage of our products, decrease our overall payments volume and net revenue, lead to regulatory enforcement and/or litigation that increases our compliance and litigation expenses, and ultimately harm our business.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F10": {
+    "text": "V 10-K Risk factors (SEC filing, 2026-11-05)\n[Under: Litigation Risks > Business Risks > Technology and Cybersecurity Risks] Furthermore, as a global financial services company, Visa is increasingly subject to complex, varied, and rapidly evolving cybersecurity regulations and cyber incident reporting requirements across numerous jurisdictions. For example, governments around the world have recently passed or are considering new critical infrastructure cybersecurity laws and regulations, some of which may apply to Visa. Any single incident may require parallel notifications to data protection authorities, cyber authorities and law enforcement, often with differing reporting thresholds, deadlines and formats. With the often short timeframes required for cyber incident reporting, there is a risk that Visa or its third-party service providers will fail to meet the reporting deadlines and requirements for any given incident. It may take considerable time for us to investigate and evaluate the full impact of cyber incidents, particularly for sophisticated attacks. These factors may inhibit our ability to provide prompt, full and reliable 31 information about the cyber incident to our clients, partners and regulators, as well as to the public. In the event we are found to be out of compliance, we could be subject to monetary damages, civil and criminal penalties, litigation, investigations and proceedings, and damage to our reputation and brand.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F11": {
+    "text": "V 10-K Risk factors (SEC filing, 2026-11-05)\n[Under: ITEM 1A. Risk Factors > Regulatory Risks] We may also face differing rules and regulations across jurisdictions in areas such as interchange reimbursement rates, preferred routing, co-badging, domestic processing and localization requirements, currency conversion, point-of-sale transaction rules and practices, privacy, cybersecurity, resilience, data use and protection, licensing requirements and associated product technology. In addition, certain payment technologies and services (e.g., tokenization, push payments and cross-border money movement) and new capabilities in furtherance of our multi-year growth strategy may bring increased licensing, supervisory and compliance obligations. As a result, the Visa operating rules and our other contractual commitments may differ from country to country, state to state, or product to product. Complying with these regulations increases our costs and operational complexity, and reduces our revenue opportunities.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F14": {
+    "text": "V 10-K MD&A (SEC filing, 2026-11-05)\n[Under: Cash Flow Data > Sources of Liquidity > Uses of Liquidity] Common stock repurchases. During fiscal 2026, we repurchased shares of our class A common stock in the open market for $20.5 billion. As of September 30, 2026, our share repurchase programs had remaining authorized funds of $24.4 billion. Share repurchases will be executed at prices we deem appropriate subject to various factors, including market conditions and our financial performance, and may be effected through accelerated share repurchase programs, open market purchases or privately negotiated transactions, including through Rule 10b5-1 plans. See Note 15—Stockholders’ Equity to our consolidated financial statements included in Item 8 of this report. Dividends. During fiscal 2026, we declared and paid $5.1 billion in dividends to holders of our common and preferred stock. On October 27, 2026, our board of directors declared a 16% increase in our quarterly cash dividend to $0.78 per share of class A common stock (determined in the case of all other outstanding common and preferred stock on an as-converted basis). We expect to continue paying quarterly dividends in cash, subject to approval by the board of directors. See Note 15—Stockholders’ Equity to our consolidated financial statements included in Item 8 of this report. 49 Acquisitions. In August 2026, we entered into a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, for $2.4 billion in cash. This acquisition is subject to customary closing conditions, including applicable regulatory approvals.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F15": {
+    "text": "V 10-K MD&A (SEC filing, 2026-11-05)\n[Under: Overview] Visa is a global payments technology company that facilitates secure, reliable and efficient global commerce and money movement. We provide transaction processing services (primarily authorization, clearing and settlement) among consumers, issuing and acquiring financial institutions and sellers. We are focused on extending, enhancing and investing in our proprietary advanced transaction processing network, VisaNet, to offer a single connection point for facilitating money movement to multiple endpoints through various form factors and innovative technologies across more than 200 countries and territories. Visa is not a financial institution. We do not issue cards, extend credit or set rates and fees for account holders of Visa card products. Financial overview. A summary of our GAAP and non-GAAP operating results is as follows: For the Years Ended % Change(1) September 30, 2026 2025 2024 2026 2025 vs. vs. 2025 2024 (in millions, except percentages and per share data) Net revenue $45,903 $40,000 $35,926 15% 11% Operating expenses $17,793 $16,006 $12,331 11% 30% Net income $23,504 $20,058 $19,743 17% 2% Diluted earnings per share $12.32 $10.20 $9.73 21% 5% Non-GAAP operating expenses(2) $14,919 $12,906 $11,609 16% 11% Non-GAAP net income(2) $25,314 $22,542 $20,389 12% 11% Non-GAAP diluted earnings per share(2) $13.27 $11.47 $10.05 16% 14% (1)Figures in the table may not recalculate exactly due to rounding. Percentage changes are calculated based on unrounded numbers. (2)For further details and a reconciliation of the GAAP to non-GAAP financial measures presented, see tables in Non-GAAP Financial Measures below.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F16": {
+    "text": "V 10-K MD&A (SEC filing, 2026-11-05)\n[Under: Overview] Interchange multidistrict litigation. During fiscal 2026, we recorded additional accruals of $1.6 billion to address claims associated with the interchange multidistrict litigation. We also made additional deposits of $1.3 billion into the U.S. litigation escrow account. The additional accruals related to the interchange multidistrict litigation could be higher or lower than deposits made into the U.S. litigation escrow account. See Note 5—U.S. and Europe Retrospective Responsibility Plans and Note 20—Legal Matters to our consolidated financial statements included in Item 8 of this report. Common stock repurchases. In April 2026, our board of directors authorized an additional $20.0 billion share repurchase program, providing multi-year flexibility. During fiscal 2026, we repurchased 61 million shares of our class A common stock in the open market for $20.5 billion. As of September 30, 2026, our share repurchase programs had remaining authorized funds of $24.4 billion. See Note 15—Stockholders’ Equity to our consolidated financial statements included in Item 8 of this report. Payments Volume and Processed Transactions Payments volume is the primary driver for our service revenue, and the number of processed transactions is the primary driver for our data processing revenue.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "F18": {
+    "text": "V 10-K MD&A (SEC filing, 2026-11-05)\n[Under: Overview] Class B-1 and B-2 common stock exchange offer. In May 2026, we accepted 3 million shares of class B-1 common stock and 120 million shares of class B-2 common stock tendered in the exchange offer. In exchange for the shares of class B-1 and B-2 common stock that were retired, we issued 61 million shares of class B-3 common stock and 23 million shares of class C common stock. See Note 15—Stockholders’ Equity to our consolidated financial statements included in Item 8 of this report. Visa may, but is under no obligation to, conduct a successive exchange offer if (i) one year has passed since the exchange offer completed in May 2026; and (ii) the estimated interchange reimbursement fees at issue in unresolved claims for damages in the U.S. covered litigation have been reduced by 50% or more since the consummation of the exchange offer in May 2026, as determined by Visa. The estimated interchange reimbursement fees at issue in unresolved claims for damages in the U.S. covered litigation was approximately $17.4 billion(1) as of May 11, 2026 and was approximately $15.9 billion(1) as of October 1, 2026. Senior notes. In February 2026, we issued fixed-rate senior notes in a public offering in an aggregate principal amount of $3.0 billion, with maturities ranging between 3 and 10 years. See Note 10—Debt to our consolidated financial statements included in Item 8 of this report.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Could Buying Visa (V) Today Set You Up for Life? | The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/03/20/could-buying-visa-today-set-you-up-for-life",
+    "published": "Fri, 20 Mar 2026 17:08:04 GMT"
+   },
+   "W2": {
+    "title": "Visa",
+    "url": "https://tavily.com/knowledge/company/jeInIzt0x47J",
+    "published": "date unknown"
+   },
+   "W3": {
+    "title": "Visa completes acquisition of BioCatch",
+    "url": "https://www.biocatch.com/press-release/visa-completes-acquisition-of-biocatch",
+    "published": "Tue, 01 Dec 2026 00:00:00 GMT"
+   },
+   "W12": {
+    "title": "DOJ presses Visa antitrust case | Payments Dive",
+    "url": "https://www.paymentsdive.com/news/doj-presses-visa-antitrust-case/808859",
+    "published": "Tue, 06 Jan 2026 10:04:00 GMT"
+   },
+   "W13": {
+    "title": "Merchants Payments Coalition | Nearly 1,000 Merchants Tell Judge Proposed Settlement of Visa/Mastercard Lawsuit is ‘Riddled With Loopholes’",
+    "url": "https://merchantspaymentscoalition.com/nearly-1000-merchants-tell-judge-proposed-settlement-visamastercard-lawsuit-riddled-loopholes",
+    "published": "Mon, 14 Sep 2026 00:00:00 GMT"
+   },
+   "W14": {
+    "title": "Visa, Mastercard $38B swipe fee settlement wins judge's approval - Maryland Daily Record",
+    "url": "https://thedailyrecord.com/2026/06/10/judge-approves-visa-mastercard-swipe-fee-settlement",
+    "published": "Wed, 10 Jun 2026 13:13:09 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.32,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 11.44,
+   "tool_calls": 4,
+   "input_tokens": 19129,
+   "output_tokens": 3439
+  },
+  {
+   "step": "researcher",
+   "seconds": 31.86,
+   "tool_calls": 5,
+   "input_tokens": 17337,
+   "output_tokens": 852
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 18,
+   "claims_rejected": 4
+  },
+  {
+   "step": "bear",
+   "seconds": 1.49,
+   "input_tokens": 2590,
+   "output_tokens": 910
+  },
+  {
+   "step": "bull",
+   "seconds": 2.82,
+   "input_tokens": 2590,
+   "output_tokens": 1175
+  },
+  {
+   "step": "judge",
+   "seconds": 2.05,
+   "points_kept": 9,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 3253,
+   "output_tokens": 1197
+  }
+ ]
+}
