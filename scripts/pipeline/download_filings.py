@@ -21,7 +21,6 @@ from dotenv import load_dotenv
 
 from stock_intelligence.config import (
     BASE_DIR,
-    EDGAR_RAW_DIR,
     FILINGS_TEXT_RAW_DIR,
     TICKER_CIK_FILE,
     load_universe,
@@ -51,12 +50,10 @@ def main() -> None:
     set_identity(user_agent)
     tickers = args.tickers.split(",") if args.tickers else list(load_universe()["tickers"])
     ciks = yaml.safe_load(TICKER_CIK_FILE.read_text())
-    EDGAR_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
     n_new = n_failed = 0
     for ticker in tickers:
-        submissions = fetch_submissions(ciks[ticker], user_agent)  # fresh metadata, also for transform_filings
-        (EDGAR_RAW_DIR / f"{ticker}.json").write_text(submissions)
+        submissions = fetch_submissions(ciks[ticker], user_agent)
         rows = [r for r in filing_rows(ticker, json.loads(submissions))
                 if r["form"] in FORMS and r["filed_at"] >= args.since and r["accepted_at"]]
         out_dir = FILINGS_TEXT_RAW_DIR / ticker

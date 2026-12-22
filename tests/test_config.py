@@ -5,13 +5,10 @@ from stock_intelligence import config
 
 def test_base_dir_is_the_repository_root():
     assert (config.BASE_DIR / "pyproject.toml").exists()
-    assert config.SCRIPTS_DIR.is_dir()
 
 
-def test_universe_matches_the_benchmark_constant():
+def test_every_ticker_has_a_name():
     universe = config.load_universe()
-    assert universe["benchmark"] == config.BENCHMARK
-    assert config.BENCHMARK not in universe["tickers"]
     assert set(universe["tickers"]) <= set(universe["names"])
 
 

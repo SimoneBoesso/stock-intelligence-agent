@@ -40,7 +40,7 @@ def test_documents_of_the_quarter_and_of_the_one_before():
 
 
 def test_fixed_passages_have_no_repeats_and_respect_the_budget(passages):
-    assert passages["article_id"].is_unique
+    assert not passages.duplicated(["url", "text"]).any()
     assert len(passages) <= 3 * ex.PASSAGES_PER_SEARCH
     assert set(passages["accession_number"]) == {"q3-8k", "q3-10q", "q2-8k", "q2-10k"}
 

@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 
 from stock_intelligence.brief.period import only_longer
+from stock_intelligence.brief.ranking import bm25_scores, rrf
 from stock_intelligence.data.filings import MAX_WORDS, chunk_text, filing_documents
-from stock_intelligence.rag.strategies import bm25_scores, rrf
 
 # The 10-Q/10-K comes out with the release or some weeks later (a 10-K can take over a month)
 REPORT_WINDOW = (pd.Timedelta(days=-2), pd.Timedelta(days=45))

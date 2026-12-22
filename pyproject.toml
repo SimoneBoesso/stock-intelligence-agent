@@ -1,20 +1,18 @@
 [project]
 name = "stock-intelligence-agent"
 version = "0.1.0"
-description = "Synthesize and evaluate financial information with LLMs (demo, not advice)."
+description = "Quarterly earnings briefs with LLMs: every reason is checked against its source (demo, not advice)."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "GPL-3.0-only" }
 dependencies = [
+  "numpy",
   "pandas",
   "pyarrow",
-  "yfinance",
   "pyyaml",
   "requests",
   "python-dotenv",
-  "scikit-learn",
   "sentence-transformers",
-  "lancedb",
   "pydantic",
   "openai",
   "edgartools",  # SEC filings text (scripts/pipeline/download_filings.py)
@@ -28,7 +26,6 @@ dev = [
   "streamlit",
   "pytest",
   "ruff",
-  "matplotlib",
 ]
 
 [build-system]

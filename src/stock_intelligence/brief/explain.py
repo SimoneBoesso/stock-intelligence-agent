@@ -17,11 +17,10 @@ import pandas as pd
 from openai import BadRequestError
 from pydantic import BaseModel, ValidationError
 
-from stock_intelligence.agent.forecast import extract_json
 from stock_intelligence.brief.card import CardLine
 from stock_intelligence.brief.passages import PassageSearch
 from stock_intelligence.brief.period import quote_period, sentences
-from stock_intelligence.llm.call import call_llm, strict_schema
+from stock_intelligence.llm.call import call_llm, extract_json, strict_schema
 
 PASSAGES_PER_SEARCH = 10  # 3 searches × 10 = the 30-passage budget shared with the agent
 MIN_QUOTE_WORDS = 5
@@ -69,7 +68,7 @@ def fixed_passages(lines: list[CardLine], current: PassageSearch, previous: Pass
         if index is not None:
             full_query = f"{query} {figure_terms(lines, figure)}".strip()
             found.append(index.search(full_query, PASSAGES_PER_SEARCH).assign(search=i))
-    return pd.concat(found, ignore_index=True).drop_duplicates("article_id").reset_index(drop=True)
+    return pd.concat(found, ignore_index=True).drop_duplicates(["url", "text"]).reset_index(drop=True)
 
 
 def build_prompt(card: str, passages: pd.DataFrame) -> str:

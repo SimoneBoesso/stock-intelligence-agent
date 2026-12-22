@@ -23,8 +23,7 @@ from datetime import date
 
 from pydantic import BaseModel, ValidationError, field_validator
 
-from stock_intelligence.agent.forecast import extract_json
-from stock_intelligence.llm.call import call_llm
+from stock_intelligence.llm.call import call_llm, extract_json
 
 FIELDS = ("revenue", "net_income", "eps_diluted")
 REL_TOLERANCE = 0.01

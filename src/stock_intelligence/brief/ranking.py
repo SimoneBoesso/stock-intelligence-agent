@@ -1,4 +1,4 @@
-"""Building blocks of the hybrid search: keyword scoring (BM25), rank fusion (RRF), near-duplicate removal."""
+"""The two halves of the hybrid search written by hand: keyword scoring (BM25) and rank fusion (RRF)."""
 
 from __future__ import annotations
 
@@ -6,12 +6,8 @@ import math
 import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
-from difflib import SequenceMatcher
 
 import numpy as np
-import pandas as pd
-
-DUPLICATE_RATIO = 0.85  # headline similarity above which two items count as the same story
 
 _TOKEN = re.compile(r"[a-z0-9]+")
 
@@ -49,27 +45,3 @@ def rrf(rankings: Iterable[Sequence], k: int = 60) -> list:
         for rank, item in enumerate(ranking, start=1):
             scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
     return sorted(scores, key=lambda item: -scores[item])
-
-
-def headline(text: str) -> str:
-    """First line of an indexed text (headline + newline + summary)."""
-    return str(text).split("\n", 1)[0].strip()
-
-
-def is_duplicate(a: str, b: str, threshold: float = DUPLICATE_RATIO) -> bool:
-    return SequenceMatcher(None, a.lower(), b.lower()).ratio() >= threshold
-
-
-def drop_near_duplicates(ranked: pd.DataFrame, k: int, text_col: str = "text") -> pd.DataFrame:
-    """First ``k`` rows of ``ranked`` (best first) whose headlines are not near-copies of an earlier one."""
-    kept: list[int] = []
-    seen: list[str] = []
-    for i, text in enumerate(ranked[text_col]):
-        h = headline(text)
-        if any(is_duplicate(h, s) for s in seen):
-            continue
-        kept.append(i)
-        seen.append(h)
-        if len(kept) == k:
-            break
-    return ranked.iloc[kept].reset_index(drop=True)

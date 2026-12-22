@@ -31,7 +31,7 @@ def filing_rows(ticker: str, submissions: dict) -> list[dict]:
     """Rows of the filings table: recent 10-K, 10-Q and 8-K.
 
     ``accepted_at`` is the moment the SEC accepted the filing (UTC): the time from
-    which it is public, used for point-in-time retrieval. ``items`` lists the 8-K items.
+    which it is public. ``items`` lists the 8-K items.
     """
     recent = submissions["filings"]["recent"]
     cik = f"{int(submissions['cik']):010d}"

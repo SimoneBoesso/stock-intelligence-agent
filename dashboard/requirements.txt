@@ -1,7 +1,3 @@
 # Only what the hosted demo needs (Streamlit Community Cloud reads this file).
 # The full project is installed from pyproject.toml.
 streamlit>=1.50
-pandas
-pyarrow
-pyyaml
-altair

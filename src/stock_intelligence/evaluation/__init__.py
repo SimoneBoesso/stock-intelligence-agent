@@ -1,1 +1,1 @@
-"""Scoring of forecasts against labels and baselines."""
+"""Statistics used by the evaluations."""

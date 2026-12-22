@@ -17,8 +17,7 @@ from typing import Literal
 from openai import BadRequestError
 from pydantic import BaseModel, ValidationError
 
-from stock_intelligence.agent.forecast import extract_json
-from stock_intelligence.llm.call import MODEL_NAME, PROVIDER, call_llm, strict_schema
+from stock_intelligence.llm.call import MODEL_NAME, PROVIDER, call_llm, extract_json, strict_schema
 
 # a larger model than the writer, so that it does not repeat its mistakes
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b" if PROVIDER == "groq" else MODEL_NAME)

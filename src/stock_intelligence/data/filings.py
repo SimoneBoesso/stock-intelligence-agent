@@ -1,4 +1,4 @@
-"""Text of SEC filings for retrieval: which sections to keep, how to chunk them, and the index rows.
+"""Text of SEC filings: which sections to keep, how to cut them into passages.
 
 What is kept (structure-aware chunking, as in the financial-RAG literature):
     8-K   the text of each disclosed item (except 9.01, the list of exhibits)
@@ -16,7 +16,6 @@ Only ``download_sections`` talks to the SEC (through edgartools); the rest is pu
 
 from __future__ import annotations
 
-import hashlib
 import re
 from collections.abc import Callable
 
@@ -62,14 +61,8 @@ def chunk_text(text: str, max_words: int = MAX_WORDS) -> list[str]:
     return chunks
 
 
-def chunk_id(accession_number: str, section: str, i: int) -> int:
-    """Stable int64 id of a chunk (the index key is (ticker, article_id))."""
-    digest = hashlib.sha1(f"{accession_number}|{section}|{i}".encode()).digest()
-    return int.from_bytes(digest[:8], "big") & (2**62 - 1)
-
-
 def filing_documents(records: list[dict], chunker: Callable[[str], list[str]] = chunk_text) -> pd.DataFrame:
-    """Index rows (text, ticker, published_at, article_id, source, url) for downloaded filings.
+    """One row per chunk of the downloaded filings.
 
     Each chunk starts with a one-line header (company, form, section, date): a chunk
     of an MD&A says "revenue grew 6%" without saying whose, the header keeps that context.
@@ -81,19 +74,17 @@ def filing_documents(records: list[dict], chunker: Callable[[str], list[str]] = 
         url = filing_url(rec["cik"], rec["accession_number"], rec["primary_document"])
         for section in rec.get("sections", []):
             header = f"{rec['ticker']} {rec['form']} {section['name']} (SEC filing, {accepted.date()})"
-            for i, chunk in enumerate(chunker(section["text"])):
+            for chunk in chunker(section["text"]):
                 rows.append({
                     "text": f"{header}\n{chunk}",
                     "ticker": rec["ticker"],
                     "published_at": accepted,
-                    "article_id": chunk_id(rec["accession_number"], section["name"], i),
-                    "source": f"SEC {rec['form']}",
                     "url": url,
                     "form": rec["form"],
                     "section": section["name"],
                     "accession_number": rec["accession_number"],
                 })
-    columns = ["text", "ticker", "published_at", "article_id", "source", "url", "form", "section", "accession_number"]
+    columns = ["text", "ticker", "published_at", "url", "form", "section", "accession_number"]
     return pd.DataFrame(rows, columns=columns)
 
 
@@ -117,7 +108,7 @@ def _item_text(report, number: str) -> str | None:
 
 
 def download_sections(meta: dict) -> list[dict]:
-    """Sections worth indexing of one filing, as [{"name", "text"}]. Needs network access to sec.gov.
+    """Sections worth keeping of one filing, as [{"name", "text"}]. Needs network access to sec.gov.
 
     ``meta`` is a row of the filings table (ticker, cik, form, filed_at, accession_number, items).
     The SEC identity must be set before (``edgar.set_identity``).

@@ -34,7 +34,6 @@ data/cache/
 *.duckdb
 *.duckdb.wal
 *.csv
-!data/sample/*.parquet
 
 # --- Vector store, indici e database locali ---
 lancedb/

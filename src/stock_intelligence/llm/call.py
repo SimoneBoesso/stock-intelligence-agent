@@ -6,12 +6,13 @@ Choose with environment variables (``.env`` or the command line):
     LLM_PROVIDER=ollama             model qwen2.5:7b-instruct, local, no limits
     LLM_MODEL=...                   override the model of the chosen provider
 
-Every forecast row stores MODEL_NAME, so runs made with different models are
-never mixed by accident. Official numbers (README, track record) = Groq only.
+Every saved result stores the model name, so runs made with different models are
+never mixed by accident. Official numbers (README) = Groq only.
 """
 
 import logging
 import os
+import re
 import time
 
 from dotenv import load_dotenv
@@ -86,6 +87,18 @@ def strict_schema(model: type[BaseModel]) -> dict:
 
     tighten(schema)
     return {"type": "json_schema", "json_schema": {"name": model.__name__, "strict": True, "schema": schema}}
+
+
+def extract_json(text: str) -> str:
+    """Pull a JSON object out of an LLM reply (handles ```json fences)."""
+    text = text.strip()
+    fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    if fence:
+        return fence.group(1)
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return text[start : end + 1]
+    raise ValueError("No JSON object found in LLM response")
 
 
 def call_llm(prompt: str, response_format: dict | None = None, model: str = MODEL_NAME) -> str:

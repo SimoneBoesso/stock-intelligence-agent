@@ -13,7 +13,7 @@ Input: una società e un trimestre. Output: una scheda breve con
 
 Perché questo e non la previsione: la previsione a 30 giorni non batte "sempre
 up" ([results.md](results.md)), l'estrazione dai comunicati invece funziona
-([extraction.md](extraction.md)). La previsione resta nel repo come esperimento chiuso.
+([extraction.md](extraction.md)). La previsione è un esperimento chiuso, archiviato nel tag `forecast-v1`.
 
 ## 2. Chi fa cosa
 
@@ -287,3 +287,10 @@ frasi, 41 giuste (87%), contro 39 su 50 (78%). È ottimista: le regole sono nate
 - **Schede senza spiegazioni:** COST, UNH, XOM.
 - **Etichette:** di un'AI (Claude), date prima di vedere l'esito delle singole frasi. Era però già
   visibile quante frasi erano state accettate per ogni società.
+
+## 13. Stato al 2026-12-22
+
+- **Previsione archiviata** nel tag `forecast-v1`: in `main` resta solo la scheda.
+- **Niente agente (versione B), per ora:** le ricerche fisse trovano i passaggi giusti e il problema
+  era leggerli bene. L'agente torna utile solo se una prova mostra cause che le ricerche non trovano.
+- **Aperti:** controlli del codice troppo severi, utilità del giudice da dimostrare, Exxon senza numeri.
