@@ -173,11 +173,17 @@ scripts/       analyze.py (CLI), precompute_demo.py
 | 7 | Dashboard e demo precalcolata | demo online senza chiavi |
 | 8 | Misure (sezione 10), README e results.md | numeri nel README |
 
-## 12. Decisioni aperte
+## 12. Decisioni prese dopo la bozza
 
-- **Prezzi:** yfinance va bene per un portfolio, ma non è un'API ufficiale.
-- **Tasso di sconto:** 10% fisso o rendimento del Treasury a 10 anni più un premio.
+- **Orchestrazione:** LangGraph.
+- **Prezzi:** yfinance (non è un'API ufficiale, ma basta per un portfolio).
+- **Tasso di sconto:** 10% fisso.
 
 ## 13. Modifiche al piano
 
+- 2026-12-22, fase 2:
+  - dal 10-Q si tiene solo l'MD&A: i suoi Risk Factors ripetono quelli del 10-K (MSFT: 11.700 parole uguali) o dicono solo che nulla è cambiato;
+  - **XOM** ha cambiato CIK nel 2026 (ExxonMobil Holdings Corporation): la storia è sul CIK precedente, ora indicato in `predecessors` di `config/universe.yaml`;
+  - edgartools non trova il testo dell'MD&A nei 10-Q di **Mastercard** (solo il titolo): le sezioni sotto 100 parole si scartano, per MA resta l'MD&A del 10-K;
+  - il numero di azioni della copertina SEC non è affidabile (GOOGL e META assenti, BRK-B e V fermi al 2010–2011): prezzo, azioni e capitalizzazione vengono da yfinance, che conta tutte le classi.
 - 2026-12-22: orchestrazione con **LangGraph** invece di un grafo scritto a mano (scelta dell'utente: è riconoscibile in un portfolio).

@@ -19,6 +19,8 @@ SAMPLE_DIR = DATA_DIR / "sample"
 
 # --- Raw downloads ---
 FILINGS_TEXT_RAW_DIR = RAW_DIR / "filings_text"  # one JSON per filing: its sections
+EDGAR_RAW_DIR = RAW_DIR / "edgar"  # SEC submissions: the list of filings of each company
+PRICES_RAW_DIR = RAW_DIR / "prices"  # daily prices and the latest market data (yfinance)
 XBRL_RAW_DIR = RAW_DIR / "xbrl"  # SEC companyfacts: every figure a company tagged in its 10-Q/10-K
 
 # --- Versioned files ---
@@ -30,7 +32,7 @@ EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 
 
 def load_universe() -> dict:
-    """Content of config/universe.yaml: ``tickers`` and ``names``."""
+    """Content of config/universe.yaml: ``tickers``, ``names`` and ``predecessors``."""
     return yaml.safe_load(UNIVERSE_FILE.read_text(encoding="utf-8"))
 
 

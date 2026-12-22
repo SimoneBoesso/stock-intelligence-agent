@@ -1,36 +1,69 @@
-"""Reported figures from SEC XBRL (companyfacts).
+"""Annual figures from SEC XBRL (companyfacts): ten years of the numbers Buffett looks at.
 
 ``https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`` holds every value a company
-tagged in its 10-Q/10-K filings, with the period it covers (``start``/``end``).
+tagged in its 10-Q/10-K filings. A *flow* (revenue, cash flow) covers a period (``start``/``end``):
+a fiscal year is a period of about 12 months (52/53-week years included). A *stock* (equity,
+debt) is a value at one date: the fiscal year end.
 
-A quarter is a fact whose period lasts about 3 months. Q4 usually has no such fact (the
-10-K reports the full year), so for additive figures (revenue, net income) it is derived
-as full year minus the first nine months. EPS is not additive (share counts change):
-a Q4 EPS without a direct fact has no ground truth.
+Companies change concept over time (``Revenues`` until 2017, then
+``RevenueFromContractWithCustomerExcludingAssessedTax``): each year takes the first concept of
+the list that has a value for it. Restated values: the most recent filing wins.
 """
 
 from __future__ import annotations
 
-from datetime import date
-
 import pandas as pd
 import requests
 
-FIELDS = {  # field -> (unit, concepts in order of preference, additive?)
-    "revenue": ("USD", [
+FLOW, STOCK = "flow", "stock"
+FIELDS = {  # field -> (kind, unit, concepts in order of preference)
+    "revenue": (FLOW, "USD", [
         "RevenueFromContractWithCustomerExcludingAssessedTax",
         "Revenues",
         "RevenuesNetOfInterestExpense",
         "SalesRevenueNet",
         "RevenueFromContractWithCustomerIncludingAssessedTax",
-    ], True),
-    "net_income": ("USD", ["NetIncomeLoss", "ProfitLoss"], True),
-    "eps_diluted": ("USD/shares", ["EarningsPerShareDiluted"], False),
+    ]),
+    "net_income": (FLOW, "USD", ["NetIncomeLoss", "ProfitLoss"]),
+    "operating_income": (FLOW, "USD", ["OperatingIncomeLoss"]),
+    "eps_diluted": (FLOW, "USD/shares", ["EarningsPerShareDiluted"]),
+    "shares_diluted": (FLOW, "shares", ["WeightedAverageNumberOfDilutedSharesOutstanding"]),
+    "operating_cash_flow": (FLOW, "USD", [
+        "NetCashProvidedByUsedInOperatingActivities",
+        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    ]),
+    "capex": (FLOW, "USD", ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"]),
+    "depreciation": (FLOW, "USD", [
+        "DepreciationDepletionAndAmortization",
+        "DepreciationAndAmortization",
+        "DepreciationAmortizationAndAccretionNet",
+        "DepreciationAmortizationAndOther",
+        "Depreciation",
+    ]),
+    "dividends": (FLOW, "USD", ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock"]),
+    "buybacks": (FLOW, "USD", ["PaymentsForRepurchaseOfCommonStock"]),
+    "interest_expense": (FLOW, "USD", ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt"]),
+    "equity": (STOCK, "USD", [
+        "StockholdersEquity",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    ]),
+    "total_assets": (STOCK, "USD", ["Assets"]),
+    "debt": (STOCK, "USD", [  # long-term debt, current part included where the company tags it
+        "LongTermDebt",
+        "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+        "DebtAndCapitalLeaseObligations",
+        "LongTermDebtNoncurrent",
+        "LongTermDebtAndCapitalLeaseObligations",
+    ]),
+    "cash": (STOCK, "USD", [
+        "CashAndCashEquivalentsAtCarryingValue",
+        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    ]),
 }
-QUARTER_DAYS = (80, 100)
 YEAR_DAYS = (350, 380)
-NINE_MONTH_DAYS = (260, 285)
-MAX_RELEASE_LAG_DAYS = 75  # an earnings release comes 2-10 weeks after the quarter ends
+ANNUAL_FORMS = ("10-K", "10-K/A")
+YEAR_END_FIELDS = ("net_income", "revenue")  # the flows whose periods define the fiscal years
+SHARES_OUTSTANDING = "EntityCommonStockSharesOutstanding"  # dei: on the cover of every 10-Q/10-K
 
 
 def fetch_companyfacts(cik: str, user_agent: str) -> str:
@@ -41,10 +74,10 @@ def fetch_companyfacts(cik: str, user_agent: str) -> str:
 
 
 def facts_table(companyfacts: dict) -> pd.DataFrame:
-    """One row per reported value of the concepts in FIELDS: concept, unit, start, end, val, form, filed."""
+    """One row per reported value of the concepts in FIELDS: concept, unit, start, end, val, form, filed, days."""
     rows = []
     gaap = companyfacts.get("facts", {}).get("us-gaap", {})
-    wanted = {c for _, concepts, _ in FIELDS.values() for c in concepts}
+    wanted = {c for _, _, concepts in FIELDS.values() for c in concepts}
     for concept in wanted & set(gaap):
         for unit, values in gaap[concept].get("units", {}).items():
             for v in values:
@@ -57,43 +90,54 @@ def facts_table(companyfacts: dict) -> pd.DataFrame:
     return df.dropna(subset=["end", "val"])
 
 
-def quarter_end_before(facts: pd.DataFrame, released: date | str) -> pd.Timestamp | None:
-    """End of the latest fiscal quarter that ended before an earnings release (≤ 75 days before)."""
-    released = pd.Timestamp(released)
-    quarters = facts[facts["days"].between(*QUARTER_DAYS) | facts["days"].between(*YEAR_DAYS)]
-    lag = (released - quarters["end"]).dt.days
-    ends = quarters.loc[(lag > 0) & (lag <= MAX_RELEASE_LAG_DAYS), "end"]
-    return ends.max() if not ends.empty else None
+def fiscal_year_ends(facts: pd.DataFrame) -> list[pd.Timestamp]:
+    """Ends of the fiscal years reported in a 10-K, oldest first."""
+    concepts = [c for field in YEAR_END_FIELDS for c in FIELDS[field][2]]
+    years = facts[facts["concept"].isin(concepts) & facts["form"].isin(ANNUAL_FORMS)
+                  & facts["days"].between(*YEAR_DAYS)]
+    return sorted(years["end"].unique())
 
 
-def _single(values: pd.DataFrame) -> float | None:
+def _latest(values: pd.DataFrame) -> float | None:
     """The value reported for one period; the most recent filing wins (restatements)."""
-    if values.empty:
-        return None
-    return float(values.sort_values("filed")["val"].iloc[-1])
+    return None if values.empty else float(values.sort_values("filed")["val"].iloc[-1])
 
 
-def quarter_value(facts: pd.DataFrame, field: str, period_end: pd.Timestamp) -> tuple[float | None, str, str]:
-    """(value, concept, method) of ``field`` for the quarter ending ``period_end``.
-
-    method: "quarter" (a 3-month fact), "year_minus_9m" (derived Q4) or "none".
-    """
-    unit, concepts, additive = FIELDS[field]
-    same_end = facts[(facts["unit"] == unit) & (facts["end"] == period_end)]
+def annual_value(facts: pd.DataFrame, field: str, year_end: pd.Timestamp) -> tuple[float | None, str]:
+    """(value, concept) of ``field`` for the fiscal year ending ``year_end``; (None, "") if not reported."""
+    kind, unit, concepts = FIELDS[field]
+    rows = facts[(facts["unit"] == unit) & (facts["end"] == year_end)]
+    rows = rows[rows["days"].between(*YEAR_DAYS)] if kind == FLOW else rows[rows["start"].isna()]
     for concept in concepts:
-        rows = same_end[same_end["concept"] == concept]
-        value = _single(rows[rows["days"].between(*QUARTER_DAYS)])
+        value = _latest(rows[rows["concept"] == concept])
         if value is not None:
-            return value, concept, "quarter"
-        if not additive:
-            continue
-        year = rows[rows["days"].between(*YEAR_DAYS)]
-        if year.empty:
-            continue
-        year_start = year.sort_values("filed")["start"].iloc[-1]
-        nine = facts[(facts["unit"] == unit) & (facts["concept"] == concept) & (facts["start"] == year_start)
-                     & facts["days"].between(*NINE_MONTH_DAYS)]
-        full, first_nine = _single(year), _single(nine)
-        if full is not None and first_nine is not None:
-            return full - first_nine, concept, "year_minus_9m"
-    return None, "", "none"
+            return value, concept
+    return None, ""
+
+
+def annual_table(facts: pd.DataFrame, years: int = 10) -> pd.DataFrame:
+    """The last ``years`` fiscal years: one row per year (index: year end), one column per field.
+
+    A missing value is NaN: a bank has no capex, a company may not tag a concept every year.
+    """
+    ends = fiscal_year_ends(facts)[-years:]
+    table = pd.DataFrame({field: [annual_value(facts, field, end)[0] for end in ends] for field in FIELDS},
+                         index=pd.DatetimeIndex(ends, name="year_end"), dtype=float)
+    return table
+
+
+def shares_outstanding(companyfacts: dict) -> tuple[float | None, pd.Timestamp | None]:
+    """Latest number of shares outstanding from the cover page, and its date.
+
+    Companies with several classes report one value per class at the same date: they are summed.
+    """
+    values = (companyfacts.get("facts", {}).get("dei", {}).get(SHARES_OUTSTANDING, {})
+              .get("units", {}).get("shares", []))
+    if not values:
+        return None, None
+    df = pd.DataFrame(values)
+    df["end"] = pd.to_datetime(df["end"])
+    last = df["end"].max()
+    at_last = df[df["end"] == last]
+    filed = at_last["filed"].max()
+    return float(at_last.loc[at_last["filed"] == filed, "val"].sum()), last

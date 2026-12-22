@@ -42,3 +42,7 @@ names:
   MRK: Merck
   COST: Costco
   PEP: PepsiCo
+
+# Earlier SEC company ids of a ticker: their filings and figures are history of the same business
+predecessors:
+  XOM: ["0000034088"]  # Exxon Mobil Corp; ExxonMobil Holdings Corporation files since 2026

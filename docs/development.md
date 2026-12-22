@@ -14,10 +14,11 @@ pytest -q
 
 ```bash
 cp .env.example .env                              # GROQ_API_KEY, SEC_USER_AGENT
-python scripts/pipeline/download_filings.py       # text of 8-K, 10-Q and 10-K
+python scripts/pipeline/update_data.py           # latest 10-K and 10-Qs, XBRL, prices
 ```
 
-Data stays under `data/`, not committed. Downloads are incremental.
+Data stays under `data/`, not committed. Only what is missing or older than a day is downloaded;
+the dashboard calls the same function (`data/ensure.py`) for the company you pick.
 
 For development without API limits, use a local model with [Ollama](https://ollama.com):
 `ollama pull qwen2.5:7b-instruct`, then `LLM_PROVIDER=ollama`.
@@ -26,12 +27,12 @@ For development without API limits, use a local model with [Ollama](https://olla
 
 ```
 src/stock_intelligence/   the logic
-  data/                   SEC filings and XBRL: download and parsing
+  data/                   SEC filings, XBRL, prices: download, parsing, ensure_data
   rag/                    chunking, hybrid search (embeddings + BM25, RRF), checks on quotes
   llm/                    LLM client
   evaluation/             confidence intervals
   config.py               paths, constants, logging
-scripts/pipeline/         downloads from the SEC
+scripts/pipeline/         data update, ticker → SEC id map
 dashboard/                Streamlit app
 docs/                     plan
 tests/

@@ -1,15 +1,13 @@
 """Text of SEC filings: which sections to keep, how to cut them into passages.
 
 What is kept (structure-aware chunking, as in the financial-RAG literature):
-    8-K   the text of each disclosed item (except 9.01, the list of exhibits)
-          and the attached press release (EX-99.1), where the earnings numbers are
-    10-Q  Part I, Item 2: Management's Discussion and Analysis (MD&A)
-    10-K  Item 7: MD&A
+    10-K  Item 1 (Business), Item 1A (Risk Factors), Item 7 (MD&A): what the company does,
+          what can go wrong, how management explains the year
+    10-Q  Part I, Item 2 (MD&A). Its risk factors are left out: they repeat the 10-K's
+          or only say that nothing changed.
 
 Point in time: a chunk is "published" when the SEC accepted the filing
-(``acceptanceDateTime`` of the submissions API, in UTC; e.g. Apple's earnings 8-K
-is accepted at 20:30 UTC = 16:30 New York, right after its press release).
-The filing date alone would be wrong: an 8-K accepted at 22:00 carries that day's date.
+(``acceptanceDateTime`` of the submissions API, in UTC).
 
 Only ``download_sections`` talks to the SEC (through edgartools); the rest is pure.
 """
@@ -23,19 +21,14 @@ import pandas as pd
 
 from stock_intelligence.data.edgar import filing_url
 
-FORMS = ("8-K", "10-Q", "10-K")
-SKIP_ITEMS = {"9.01"}  # "Financial Statements and Exhibits": only a list of attachments
+FORMS = ("10-Q", "10-K")
+SECTIONS = {  # form -> (item, name shown in passages)
+    "10-K": (("Item 1", "Business"), ("Item 1A", "Risk factors"), ("Item 7", "MD&A")),
+    "10-Q": (("Part I, Item 2", "MD&A"),),
+}
+SECTIONS_VERSION = 2  # files saved with another version are downloaded again (v1: MD&A only)
+MIN_SECTION_WORDS = 100  # less is a heading the parser found without its text (Mastercard's 10-Q MD&A)
 MAX_WORDS = 250  # chunk size: bge-small reads at most 512 tokens
-MAX_PRESS_RELEASE_WORDS = 3_000  # the narrative part; the tail is mostly tables and boilerplate
-MDA_SECTION = {"10-Q": "Part I, Item 2", "10-K": "Item 7"}
-
-_ITEM_NUMBER = re.compile(r"(\d+\.\d+)")
-
-
-def item_number(item: str) -> str:
-    """'Item 2.02' or '2.02 Results of...' → '2.02' ('' if there is none)."""
-    match = _ITEM_NUMBER.search(item)
-    return match.group(1) if match else ""
 
 
 def chunk_text(text: str, max_words: int = MAX_WORDS) -> list[str]:
@@ -88,29 +81,19 @@ def filing_documents(records: list[dict], chunker: Callable[[str], list[str]] = 
     return pd.DataFrame(rows, columns=columns)
 
 
-def _clip_words(text: str, max_words: int) -> str:
-    words = text.split()
-    return text if len(words) <= max_words else " ".join(words[:max_words])
-
-
-def _item_text(report, number: str) -> str | None:
-    """Text of an 8-K item, or None if the parser cannot find it.
-
-    The SEC metadata and the document can disagree (an AMZN 8-K listed as item 8.01
-    whose text only has "Item 3" and "Item 4"): edgartools then raises instead of
-    returning None. A missing item must not cost the whole filing.
-    """
+def _section_text(report, item: str) -> str | None:
+    """Text of one item, or None if the parser cannot find it (edgartools may raise instead)."""
     getter = getattr(report, "get", None)
     try:
-        return getter(number) if callable(getter) else report[number]
+        return getter(item) if callable(getter) else report[item]
     except (KeyError, LookupError, ValueError):
         return None
 
 
 def download_sections(meta: dict) -> list[dict]:
-    """Sections worth keeping of one filing, as [{"name", "text"}]. Needs network access to sec.gov.
+    """Sections worth keeping of one 10-K or 10-Q, as [{"name", "text"}]. Needs network access to sec.gov.
 
-    ``meta`` is a row of the filings table (ticker, cik, form, filed_at, accession_number, items).
+    ``meta`` is a row of the filings table (ticker, cik, form, filed_at, accession_number).
     The SEC identity must be set before (``edgar.set_identity``).
     """
     from edgar import Filing  # imported here: only the download needs edgartools
@@ -118,23 +101,9 @@ def download_sections(meta: dict) -> list[dict]:
     filing = Filing(form=meta["form"], filing_date=meta["filed_at"], company=meta["ticker"],
                     cik=int(meta["cik"]), accession_no=meta["accession_number"])
     report = filing.obj()
-    sections: list[dict] = []
-    if meta["form"] == "8-K":
-        items = [i for i in str(meta.get("items") or "").split(",") if i] or list(report.items or [])
-        for item in items:
-            number = item_number(item)
-            if not number or number in SKIP_ITEMS:
-                continue
-            text = _item_text(report, number)
-            if text and text.strip():
-                sections.append({"name": f"Item {number}", "text": text.strip()})
-        releases = report.press_releases
-        if releases:
-            text = releases[0].text()
-            if text and text.strip():
-                sections.append({"name": "Press release", "text": _clip_words(text.strip(), MAX_PRESS_RELEASE_WORDS)})
-    else:
-        text = report[MDA_SECTION[meta["form"]]]
-        if text and text.strip():
-            sections.append({"name": "MD&A", "text": text.strip()})
+    sections = []
+    for item, name in SECTIONS[meta["form"]]:
+        text = _section_text(report, item)
+        if text and len(text.split()) >= MIN_SECTION_WORDS:
+            sections.append({"name": name, "text": text.strip()})
     return sections

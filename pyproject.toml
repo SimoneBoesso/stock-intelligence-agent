@@ -15,7 +15,8 @@ dependencies = [
   "sentence-transformers",
   "pydantic",
   "openai",
-  "edgartools",  # SEC filings text (scripts/pipeline/download_filings.py)
+  "edgartools",  # SEC filings text
+  "yfinance",  # prices and market value
 ]
 
 [project.optional-dependencies]
