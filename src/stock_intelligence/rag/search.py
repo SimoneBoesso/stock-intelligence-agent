@@ -7,8 +7,11 @@ sentence about one segment is not read as the whole company.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from stock_intelligence.data.filings import MAX_WORDS, chunk_text, filing_documents
 from stock_intelligence.rag.ranking import bm25_scores, rrf
@@ -63,27 +66,55 @@ def chunk_with_headings(text: str, max_words: int = MAX_WORDS) -> list[str]:
 
 
 class PassageSearch:
-    """Vector and BM25 rankings over the passages of some documents, fused with RRF.
+    """Vector and BM25 rankings over the passages of some filings, fused with RRF.
 
     The headings are for the reader: ranking ignores them, because "Net Sales > Net Earnings" above
     a segment pushed it over the passage about the whole company.
+
+    With ``cache_dir``, the vectors of each filing are saved there (``<accession>.npy``) and read
+    back next time: a filing never changes once filed, and a 10-K takes seconds to embed.
     """
 
-    def __init__(self, records: list[dict], model=None) -> None:
+    def __init__(self, records: list[dict], model=None, cache_dir: Path | None = None) -> None:
         self.passages = filing_documents(records, chunker=chunk_with_headings)
         self._bodies = [_HEADINGS.sub("", text) for text in self.passages["text"]]
         self.model = model  # None: BM25 only (tests, machines without the embedding model)
         self._vectors = None
         if model is not None and not self.passages.empty:
-            self._vectors = np.asarray(model.encode(self._bodies, normalize_embeddings=True,
-                                                    show_progress_bar=False))
+            self._vectors = np.vstack([self._filing_vectors(acc, cache_dir)
+                                       for acc in self.passages["accession_number"].unique()])
 
-    def search(self, query: str, k: int):
-        if self.passages.empty:
-            return self.passages
-        rankings = [np.argsort(-bm25_scores(query, self._bodies), kind="stable").tolist()]
+    def _filing_vectors(self, accession: str, cache_dir: Path | None) -> np.ndarray:
+        rows = np.flatnonzero(self.passages["accession_number"].to_numpy() == accession)
+        bodies = [self._bodies[i] for i in rows]
+        path = cache_dir / f"{accession}.npy" if cache_dir else None
+        if path is not None and path.exists():
+            vectors = np.load(path)
+            if len(vectors) == len(bodies):  # else the chunking changed: embed again
+                return vectors
+        vectors = np.asarray(self.model.encode(bodies, normalize_embeddings=True, show_progress_bar=False),
+                             dtype=np.float32)
+        if path is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            np.save(path, vectors)
+        return vectors
+
+    def search(self, query: str, k: int, sections: Iterable[str] | None = None,
+               forms: Iterable[str] | None = None) -> pd.DataFrame:
+        """The ``k`` best passages, best first, optionally only from some sections ("Risk factors") or forms
+        ("10-K"). The index is the row of ``self.passages``: a stable id for the passage."""
+        keep = np.ones(len(self.passages), dtype=bool)
+        if sections:
+            keep &= self.passages["section"].isin(list(sections)).to_numpy()
+        if forms:
+            keep &= self.passages["form"].isin(list(forms)).to_numpy()
+        candidates = np.flatnonzero(keep)
+        if candidates.size == 0:
+            return self.passages.iloc[[]]
+        bodies = [self._bodies[i] for i in candidates]
+        rankings = [np.argsort(-bm25_scores(query, bodies), kind="stable").tolist()]
         if self._vectors is not None:
-            similarity = self._vectors @ np.asarray(
+            similarity = self._vectors[candidates] @ np.asarray(
                 self.model.encode(query, normalize_embeddings=True, show_progress_bar=False))
             rankings.insert(0, np.argsort(-similarity, kind="stable").tolist())
-        return self.passages.iloc[rrf(rankings)[:k]].reset_index(drop=True)
+        return self.passages.iloc[candidates[rrf(rankings)[:k]]]

@@ -73,3 +73,65 @@ def test_find_quote_corrects_the_passage_and_inexact_quotes():
     inexact = "Sales rose 5% driven by a positive environment, by the acquisition of GMS"
     assert q.find_quote(inexact, passages, hint=1) == (1, real)
     assert q.find_quote(inexact.replace("5%", "9%"), passages, hint=1)[0] is None
+
+
+# --- search_filings, with a fake embedding model ---
+class FakeModel:
+    """Vectors from the presence of a few words: enough to tell passages apart."""
+    WORDS = ("moat", "brand", "debt", "risk", "cloud")
+
+    def __init__(self):
+        self.calls = 0
+
+    def encode(self, texts, normalize_embeddings=True, show_progress_bar=False):
+        import numpy as np
+
+        single = isinstance(texts, str)
+        self.calls += 0 if single else 1
+        rows = [[float(w in t.lower()) for w in self.WORDS] + [0.1] for t in ([texts] if single else texts)]
+        vectors = np.asarray(rows) / np.linalg.norm(rows, axis=1, keepdims=True)
+        return vectors[0] if single else vectors
+
+
+def tenk(acc, sections):
+    rec = record(acc, "10-K", "")
+    rec["sections"] = [{"name": name, "text": text} for name, text in sections]
+    return rec
+
+
+REPORTS = [tenk("k", [("Business", "Our brand is our moat. Customers stay for decades."),
+                      ("Risk factors", "Debt markets may close and raise our cost of debt."),
+                      ("MD&A", "Cloud revenue grew 20% to $4.5 billion in the year.")])]
+
+
+def test_vectors_are_cached_per_filing(tmp_path):
+    model = FakeModel()
+    first = PassageSearch(REPORTS, model, cache_dir=tmp_path)
+    assert (tmp_path / "k.npy").exists() and model.calls == 1
+    again = PassageSearch(REPORTS, model, cache_dir=tmp_path)
+    assert model.calls == 1  # read back, not embedded again
+    assert (again._vectors == first._vectors).all()
+
+
+def test_search_can_keep_one_section():
+    search = PassageSearch(REPORTS, FakeModel())
+    assert set(search.search("debt", k=3, sections=["Risk factors"])["section"]) == {"Risk factors"}
+    assert search.search("debt", k=3, forms=["10-Q"]).empty
+
+
+def test_filing_search_gives_stable_ids_and_verifies_quotes():
+    from stock_intelligence.rag.filings_tool import FilingSearch
+
+    tool = FilingSearch(PassageSearch(REPORTS, FakeModel()), k=1)
+    out = tool("brand moat", section="Business")
+    assert out.startswith("[F1] 10-K filed 2026-11-10, Business\n") and "moat" in out
+    assert tool("cloud revenue growth").startswith("[F2]")
+    assert tool("our brand moat").startswith("[F1]")  # same passage, same id
+    assert "Unknown section" in tool("x", section="Moat")
+    assert tool.schema["function"]["parameters"]["required"] == ["query", "section"]
+
+    assert tool.verify("F2", "Cloud revenue grew 20% to $4.5 billion", "Cloud grew 20%.") == (
+        None, "Cloud revenue grew 20% to $4.5 billion")
+    problem, _ = tool.verify("F2", "Cloud revenue grew 20% to $4.5 billion", "Cloud grew 30%.")
+    assert "30" in problem
+    assert "not a passage" in tool.verify("F9", "anything at all here", "x")[0]

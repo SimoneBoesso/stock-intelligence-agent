@@ -193,4 +193,5 @@ scripts/       analyze.py (CLI), precompute_demo.py
   - utile operativo: dove manca (JNJ, MRK, XOM) si usa l'utile ante imposte; crescita: dove il capex manca nei primi anni (NVDA) si usa la crescita dell'utile netto;
   - la stabilità dei margini si misura come **calo massimo in un anno** (≤ 5 punti), non come differenza tra massimo e minimo, che puniva i margini in crescita;
   - i controlli sui numeri usano dati costruiti a mano nei test (il CI non ha i dati SEC); su quelli reali ho verificato a campione XOM e MSFT.
+- 2026-12-22, fase 4: gli embedding si salvano per filing in `data/cache/embeddings/` e si calcolano in `update_data.py`. Su CPU il primo calcolo richiede 9 s per MSFT (166 passaggi) e 69 s per JPM (992); dalla cache l'indice si costruisce in 0,02–0,12 s e una ricerca richiede 0,01–0,1 s. Il tool `search_filings` assegna gli id F1, F2… ai passaggi restituiti, e `verify` controlla le citazioni nel codice.
 - 2026-12-22: orchestrazione con **LangGraph** invece di un grafo scritto a mano (scelta dell'utente: è riconoscibile in un portfolio).

@@ -14,7 +14,7 @@ pytest -q
 
 ```bash
 cp .env.example .env                              # GROQ_API_KEY, SEC_USER_AGENT
-python scripts/pipeline/update_data.py           # latest 10-K and 10-Qs, XBRL, prices
+python scripts/pipeline/update_data.py           # latest 10-K and 10-Qs, XBRL, prices, passage vectors
 ```
 
 Then `python scripts/tools/fundamentals.py --tickers MSFT` prints the metrics and the intrinsic value.
@@ -31,7 +31,7 @@ For development without API limits, use a local model with [Ollama](https://olla
 src/stock_intelligence/   the logic
   data/                   SEC filings, XBRL, prices: download, parsing, ensure_data
   fundamentals/           Buffett's metrics, sectors, intrinsic value (code only, no LLM)
-  rag/                    chunking, hybrid search (embeddings + BM25, RRF), checks on quotes
+  rag/                    chunking, hybrid search (embeddings + BM25, RRF), search_filings tool, checks on quotes
   llm/                    LLM client
   evaluation/             confidence intervals
   config.py               paths, constants, logging

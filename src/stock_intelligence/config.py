@@ -16,6 +16,7 @@ DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 SAMPLE_DIR = DATA_DIR / "sample"
+EMBEDDINGS_CACHE_DIR = DATA_DIR / "cache" / "embeddings"  # vectors of filing passages, one file per filing
 
 # --- Raw downloads ---
 FILINGS_TEXT_RAW_DIR = RAW_DIR / "filings_text"  # one JSON per filing: its sections
