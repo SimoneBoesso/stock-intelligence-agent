@@ -1,4 +1,4 @@
-from stock_intelligence.brief.ranking import bm25_scores, rrf
+from stock_intelligence.rag.ranking import bm25_scores, rrf
 
 
 def test_bm25_prefers_documents_with_the_query_terms():

@@ -16,12 +16,10 @@ DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 SAMPLE_DIR = DATA_DIR / "sample"
-EXPERIMENTS_DIR = PROCESSED_DIR / "experiments"
 
 # --- Raw downloads ---
 FILINGS_TEXT_RAW_DIR = RAW_DIR / "filings_text"  # one JSON per filing: its sections
-PRESS_RELEASES_RAW_DIR = RAW_DIR / "press_releases"  # full EX-99.1 of earnings 8-Ks (item 2.02)
-XBRL_RAW_DIR = RAW_DIR / "xbrl"  # SEC companyfacts: reported figures, ground truth for extraction
+XBRL_RAW_DIR = RAW_DIR / "xbrl"  # SEC companyfacts: every figure a company tagged in its 10-Q/10-K
 
 # --- Versioned files ---
 UNIVERSE_FILE = CONFIG_DIR / "universe.yaml"

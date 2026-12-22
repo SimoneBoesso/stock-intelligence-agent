@@ -1,0 +1,183 @@
+# Piano: analisi Buffett multi-agente
+
+Scritto il 2026-12-22, **prima** di scrivere codice. Le modifiche successive si
+annotano in fondo, con data e motivo. Stato: bozza da approvare.
+
+## 1. Cosa fa
+
+L'utente sceglie una delle 20 società di `config/universe.yaml`. Il sistema:
+
+1. controlla che l'ultimo 10-K e i 10-Q successivi siano scaricati, se no li scarica;
+2. calcola nel codice i numeri che guarda Buffett, su 10 anni, e il valore intrinseco;
+3. un agente legge i report (RAG) e giudica moat, management e prevedibilità;
+4. un agente cerca sul web le notizie recenti e i rischi (Tavily);
+5. un agente **bull** e uno **bear** argomentano a favore e contro;
+6. un **giudice** assegna il voto su una scala e lo motiva.
+
+**È una valutazione, non una previsione.** La domanda è "questa società supera i
+criteri di Buffett, a questo prezzo?", non "il titolo salirà?". Che l'LLM non sappia
+prevedere i titoli è già stato dimostrato (tag `forecast-v1`).
+
+**Scopo:** un progetto da portfolio che mostri **orchestrazione di agenti** e **RAG**.
+
+## 2. La scala
+
+Due assi, come in Buffett: **qualità della società** e **prezzo**.
+
+| Voto | Quando |
+|---|---|
+| **Compra** | società eccellente e margine di sicurezza ≥ 25% |
+| **Prezzo da attendere** | società eccellente o buona, ma prezzo vicino o sopra il valore intrinseco |
+| **Evita** | qualità insufficiente (moat debole, debito alto, utili instabili) |
+| **Fuori dal cerchio** | business non prevedibile o modello non adatto (es. utili troppo ciclici per stimare il valore) |
+
+Il voto lo dà il giudice, **dentro limiti fissati nel codice**. Esempio: non può dare
+"Compra" se il margine di sicurezza calcolato è negativo. Se il giudice ci prova, il
+conflitto si vede nella dashboard e non viene nascosto.
+
+## 3. Chi fa cosa
+
+| Passo | Chi | RAG / tool |
+|---|---|---|
+| 0. Dati presenti? Se no, scarica | codice | SEC EDGAR, XBRL, prezzi |
+| 1. Metriche su 10 anni e valore intrinseco | **codice** (l'LLM non fa conti) | XBRL |
+| 2. Qualità: moat, management, rischi | **agente analista**, con tool | `search_filings`, `get_metric` |
+| 3. Contesto recente | **agente ricercatore**, con tool | `web_search` (Tavily) |
+| 4. Tesi a favore | **agente bull** | solo il dossier dei passi 1–3 |
+| 5. Tesi contro | **agente bear** | solo il dossier dei passi 1–3 |
+| 6. Controllo delle citazioni | **codice** | citazioni contro passaggi e pagine |
+| 7. Voto e motivazione | **giudice** | dossier + tesi + limiti del passo 1 |
+
+I passi 2 e 3 girano **in parallelo**, così come i passi 4 e 5. La sequenza è un
+grafo **LangGraph** (`StateGraph`) con uno stato condiviso tipizzato (il "dossier");
+gli agenti con tool sono sotto-grafi ReAct. Ogni passo registra input,
+output, tool chiamati, token e tempo: la dashboard mostra questa traccia, che è la
+parte "orchestrazione" da far vedere.
+
+**Regola per bull e bear:** possono usare solo fatti del dossier, e ogni fatto porta
+il suo id (`M3` per una metrica, `F12` per un passaggio dei filing, `W4` per una fonte
+web). Un'affermazione senza id, o con un id inesistente, viene scartata dal codice
+prima che la veda il giudice.
+
+## 4. Dati
+
+| Cosa | Fonte | Stato oggi |
+|---|---|---|
+| Bilanci annuali, 10+ anni | SEC XBRL companyfacts | scaricati (`data/raw/xbrl`), da estendere a più campi |
+| Testo dei filing | SEC, edgartools | da luglio 2025, ma **solo MD&A**: per Buffett servono anche **Item 1 (Business)** e **1A (Risk Factors)** del 10-K |
+| Prezzo e numero di azioni | yfinance | prezzi fino al 18/12/2026, ma lo script non c'è più: va riscritto (piccolo) |
+| Notizie e contesto | Tavily | nuova chiave API |
+
+**"Controlla e scarica":** `ensure_data(ticker)` guarda la lista dei filing della SEC e
+scarica solo i report più recenti che mancano (10-K e 10-Q successivi), più companyfacts
+e prezzi se sono più vecchi di un giorno. Nella dashboard c'è una barra di avanzamento.
+
+**Indice RAG:** riuso la ricerca ibrida che c'è già (embedding `bge-small` + BM25, fusi
+con RRF, chunk con i titoli di sezione). Un 10-K con Item 1, 1A e 7 fa circa 300–500
+passaggi: gli embedding si salvano su disco per filing, per non ricalcolarli a ogni
+analisi.
+
+## 5. Metriche (codice)
+
+Su 10 anni, da XBRL: ricavi, utile netto, utile operativo, patrimonio netto, debito a
+lungo termine, cash flow operativo, capex, azioni in circolazione, dividendi, buyback.
+
+Derivate: ROE medio e minimo, margine operativo e sua stabilità, debito/utile netto,
+owner earnings (CFO − capex), crescita per azione, utili trattenuti contro crescita
+del valore (il "test del dollaro" di Buffett).
+
+**Valore intrinseco:** DCF sugli owner earnings per azione. Crescita prudente (la
+mediana storica, con un tetto), sconto al 10%, 10 anni più valore terminale. In
+dashboard compare come un intervallo (scenario prudente / base), non come un numero
+solo. Margine di sicurezza = 1 − prezzo / valore base.
+
+**Casi speciali:**
+- **Banche (JPM)**, e in parte V e MA: niente FCF o debito/utile. Si usano ROE, ROA,
+  crescita del valore contabile per azione e P/B.
+- **Ciclici (XOM, CVX):** medie sull'intero ciclo e un avviso esplicito.
+- **BRK-B:** si analizza come le altre, ma il valore contabile pesa di più.
+
+## 6. LLM
+
+Groq, piano developer. `openai/gpt-oss-120b` per analista, bull, bear e giudice;
+`gpt-oss-20b` per i passi semplici (es. riscrivere le query di ricerca). Tool calling e
+output strutturato (pydantic e `strict_schema`, già presenti). Ollama resta per lo
+sviluppo locale.
+
+## 7. Dashboard (Streamlit)
+
+1. Scelta della società, poi lo stato dei dati ("10-K del 2026-07-30 presente, 10-Q mancante").
+2. **Verdetto:** voto, una riga di motivazione, valore intrinseco contro prezzo.
+3. **Numeri:** grafici su 10 anni (ROE, margini, owner earnings, debito).
+4. **Qualità:** giudizio su moat e management, ogni frase con la citazione del 10-K apribile.
+5. **Dibattito:** tesi bull e bear affiancate, le affermazioni scartate in grigio.
+6. **Web:** fonti con link e data.
+7. **Traccia:** il grafo degli agenti, con chiamate, tool, token e tempi.
+
+**Demo online:** le 20 analisi precalcolate in `data/sample/`, senza chiavi.
+L'analisi live gira solo in locale.
+
+## 8. Cosa si elimina
+
+Prima: tag `earnings-brief-v1` sul commit attuale, così i risultati del brief restano
+consultabili come `forecast-v1`.
+
+**Si elimina:** `extraction/earnings.py`, `brief/card.py`, `brief/write.py`,
+`brief/sources.py`, `brief/period.py`, `scripts/pipeline/download_earnings_sources.py`,
+`scripts/tools/earnings_brief.py`, `scripts/evaluation/eval_briefs.py`,
+`scripts/evaluation/eval_extraction.py`, `docs/earnings_agent_plan.md`,
+`docs/extraction.md`, i relativi test e la dashboard attuale.
+
+**Si tiene e si sposta in `rag/`:** `ranking.py` (BM25, RRF), `passages.py`
+(`PassageSearch`, chunk con titoli), il controllo delle citazioni di `explain.py`
+(`_quoted`, `closest_sentence`, `_known`).
+**Si tiene così com'è:** `data/edgar.py`, `data/filings.py` (più sezioni del 10-K),
+`data/xbrl.py` (passa da trimestri ad anni), `llm/call.py` (più tool calling),
+`config.py`, `evaluation/stats.py`.
+
+**`docs/results.md` e il README** si riscrivono: i risultati vecchi restano nel tag.
+
+## 9. Struttura nuova
+
+```
+src/stock_intelligence/
+  data/        edgar, filings, xbrl, prices, ensure (controlla e scarica)
+  rag/         chunking, ranking, search (indice su disco), quotes (controllo citazioni)
+  fundamentals/ metrics, valuation, sectors
+  agents/      analyst, researcher, bull, bear, judge, tools, prompts
+  orchestrator/ graph (LangGraph: nodi, stato, parallelismo), trace
+  llm/         call (+ tool calling)
+dashboard/     app, components
+scripts/       analyze.py (CLI), precompute_demo.py
+```
+
+## 10. Come si misura (leggero, regole fissate prima)
+
+1. **Numeri:** test unitari delle metriche contro valori XBRL controllati a mano (3 società).
+2. **Citazioni:** quota di affermazioni con fonte valida, prima e dopo il controllo nel codice.
+3. **Stabilità:** 3 esecuzioni per società; quante volte il voto cambia.
+4. **Limiti del giudice:** quante volte il voto proposto viola i limiti del codice.
+5. **Buon senso:** i voti sulle società che Berkshire possiede o ha posseduto (AAPL, V, MA,
+   CVX) contro le altre. Non è una prova di correttezza, e lo diciamo.
+
+## 11. Fasi (un commit o PR ciascuna)
+
+| # | Fase | Fatto quando |
+|---|---|---|
+| 1 | Tag ed eliminazione del vecchio brief | `pytest` verde, repo senza codice morto |
+| 2 | Dati: 10-K Item 1/1A/7, XBRL annuale, prezzi, `ensure_data` | dati delle 20 società aggiornati da zero con un comando |
+| 3 | Fondamentali e valutazione (solo codice) | metriche e DCF per 20 società, test sui 3 casi controllati |
+| 4 | RAG: indice su disco e tool `search_filings` | ricerca su un 10-K in < 1 s dopo il primo caricamento |
+| 5 | Agenti: analista e ricercatore con tool, poi bull, bear e giudice | un'analisi completa da CLI per MSFT |
+| 6 | Orchestratore: grafo, parallelismo, traccia, limiti del codice | traccia JSON completa, passi paralleli |
+| 7 | Dashboard e demo precalcolata | demo online senza chiavi |
+| 8 | Misure (sezione 10), README e results.md | numeri nel README |
+
+## 12. Decisioni aperte
+
+- **Prezzi:** yfinance va bene per un portfolio, ma non è un'API ufficiale.
+- **Tasso di sconto:** 10% fisso o rendimento del Treasury a 10 anni più un premio.
+
+## 13. Modifiche al piano
+
+- 2026-12-22: orchestrazione con **LangGraph** invece di un grafo scritto a mano (scelta dell'utente: è riconoscibile in un portfolio).

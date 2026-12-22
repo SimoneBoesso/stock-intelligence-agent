@@ -1,4 +1,4 @@
-"""Reported quarterly figures from SEC XBRL (companyfacts): the ground truth for extraction.
+"""Reported figures from SEC XBRL (companyfacts).
 
 ``https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`` holds every value a company
 tagged in its 10-Q/10-K filings, with the period it covers (``start``/``end``).
