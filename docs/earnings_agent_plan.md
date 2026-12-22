@@ -1,7 +1,7 @@
 # Piano: scheda verificata dei risultati trimestrali
 
 Scritto il 2026-12-21, **prima** di scrivere codice. Le modifiche successive si
-annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; fatta la prova sulle 15 società mai viste (risultato nella sezione 10).
+annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; fatta la prova sulle 15 società mai viste (sezione 10); versione B1 pronta, da provare su un altro trimestre (sezione 11).
 
 ## 1. Cosa fa
 
@@ -44,7 +44,7 @@ leggi una sezione · "ho finito" / "causa non trovata".
 | Ricerca hybrid | c'è, ma misurata solo sulle news: va rimisurata qui |
 | Valori di un anno prima (da XBRL) e variazioni | c'è (`brief/card.py`); manca l'EPS del quarto trimestre, che XBRL non riporta |
 | Fattori di rischio (Item 1A) | **non** sono nell'indice: fuori dalla prima versione |
-| Scheda con i soli numeri (`scripts/tools/earnings_card.py`) | c'è, provata sui 6 comunicati di Microsoft |
+| Scheda con i soli numeri (ora parte di `scripts/tools/earnings_brief.py`) | c'è, provata sui 6 comunicati di Microsoft |
 | Strumenti, agente, giudice | da scrivere |
 
 ## 4. Come si misura
@@ -240,3 +240,31 @@ l'intervallo di confidenza al 95% (Wilson; tratta le frasi come indipendenti, qu
 
 **Da qui in poi** queste 15 società non sono più "mai viste". Una modifica al sistema va
 provata su un trimestre diverso.
+
+## 11. Versione B1 e seconda prova (decisa il 2026-12-22, prima di eseguirla)
+
+**Cosa cambia rispetto ad A5 + j2:**
+
+1. **Periodo, controllato dal codice** (`brief/period.py`): una citazione che parla di nove mesi o
+   dell'anno viene respinta, e i passaggi che parlano solo di periodi lunghi non arrivano all'LLM.
+2. **Citazioni riparate:** se l'LLM salta qualche parola, la citazione diventa la frase vera del
+   documento; codice e giudice controllano su quella.
+3. **Giudice j3:** tolta la domanda sulla voce "già presente un anno prima": sulle 158 frasi votate
+   aveva bocciato 6 frasi buone e solo 4 sbagliate.
+4. **Giudice dentro la scheda** (`brief/write.py`): si mostrano solo le frasi che superano codice e
+   giudice. Il giudice legge solo quelle non respinte dal codice.
+
+**Sulle frasi già votate** (83 della prima prova, riusando i voti di j2) la scheda mostrerebbe 47
+frasi, 41 giuste (87%), contro 39 su 50 (78%). È ottimista: le regole sono nate guardando queste frasi.
+
+**Protocollo della seconda prova:**
+
+- **Dati:** il trimestre **precedente** (comunicati di luglio-settembre 2026) delle 20 società. Le
+  società sono note, i documenti no.
+- **Congelato:** B1 non cambia fino al risultato. Se uno script si rompe si corregge il guasto e lo si scrive.
+- **Misura principale:** quota di frasi giuste tra quelle **mostrate**, con intervallo al 95%.
+  Obiettivo: almeno 85%.
+- **Si riporta anche:** frasi giuste prima dei controlli, frasi giuste scartate, frasi mostrate per scheda,
+  schede senza spiegazioni.
+- **Etichette:** date da un'AI (Claude) su tutte le frasi, con la stessa definizione della sezione 9,
+  **prima** di guardare l'esito di codice e giudice. Restano voti di un'AI, non di una persona.

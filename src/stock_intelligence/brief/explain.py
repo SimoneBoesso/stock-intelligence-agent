@@ -1,15 +1,16 @@
-"""Why the figures changed: version A, three fixed searches and one LLM call.
+"""Why the figures changed: three fixed searches, one LLM call, and the checks that code can do.
 
-Version A is the baseline of the agent (docs/earnings_agent_plan.md, section 4): the searches
-are the same for every company, the LLM only writes. Every claim must copy a quote from a
-passage; code checks that the quote and the numbers are really there. This proves where a claim comes
-from, not that it reads the passage correctly: that is the job of the judge (version C).
+The searches are the same for every company, the LLM only writes. Every claim must copy a quote
+from a passage; code checks that quote and numbers are really there and that the quote is about
+the quarter. This proves where a claim comes from, not that it reads the passage correctly: that
+is the job of the judge (judge.py).
 """
 
 from __future__ import annotations
 
 import json
 import re
+from difflib import SequenceMatcher
 from typing import Literal
 
 import pandas as pd
@@ -19,10 +20,13 @@ from pydantic import BaseModel, ValidationError
 from stock_intelligence.agent.forecast import extract_json
 from stock_intelligence.brief.card import CardLine
 from stock_intelligence.brief.passages import PassageSearch
+from stock_intelligence.brief.period import quote_period, sentences
 from stock_intelligence.llm.call import call_llm, strict_schema
 
 PASSAGES_PER_SEARCH = 10  # 3 searches × 10 = the 30-passage budget shared with the agent
 MIN_QUOTE_WORDS = 5
+MAX_SENTENCE_WORDS = 90  # longer "sentences" are tables
+MIN_QUOTE_MATCH = 0.75  # share of the words of an inexact quote that its sentence must contain, in order
 # (documents, figure, query). The query of a figure also gets its checked values ("$23.3 billion
 # $22.4 billion +4%"): they are what tells the passage about the whole company from the segments.
 FIXED_SEARCHES = (
@@ -109,7 +113,7 @@ def explain(card: str, passages: pd.DataFrame, max_retries: int = 1) -> Explanat
         retry = "" if attempt == 0 else f"\n\nValidation error: {last_error}. Fix the JSON."
         try:
             raw = call_llm(prompt + retry, response_format=strict_schema(Explanation))
-            return fix_passage_numbers(Explanation.model_validate_json(extract_json(raw)), passages)
+            return fix_quotes(Explanation.model_validate_json(extract_json(raw)), passages)
         except (ValueError, ValidationError, json.JSONDecodeError, BadRequestError) as e:
             last_error = e
     raise RuntimeError(f"Explanation failed after retries: {last_error}. Last reply: {raw[:500]!r}")
@@ -145,13 +149,36 @@ def _quoted(quote: str, passage: str) -> bool:
     return _plain(quote).strip(" .;,\"'") in _plain(passage)
 
 
-def fix_passage_numbers(explanation: Explanation, passages: pd.DataFrame) -> Explanation:
-    """Point each claim to the passage its quote really comes from, if the LLM wrote another number."""
+def closest_sentence(quote: str, passage: str) -> str | None:
+    """The sentence an inexact quote was taken from: the LLM sometimes skips a few words of it."""
+    words = _plain(quote).split()
+    best, best_match = None, MIN_QUOTE_MATCH
+    for start, end in sentences(passage):
+        sentence = passage[start:end].strip()
+        if len(sentence.split()) > MAX_SENTENCE_WORDS:
+            continue
+        blocks = SequenceMatcher(None, words, _plain(sentence).split(), autojunk=False).get_matching_blocks()
+        match = sum(b.size for b in blocks) / max(len(words), 1)
+        if match >= best_match and _numbers(quote) <= _numbers(sentence):
+            best, best_match = sentence, match
+    return best
+
+
+def fix_quotes(explanation: Explanation, passages: pd.DataFrame) -> Explanation:
+    """Point each claim to the passage its quote comes from, and replace an inexact quote with the real sentence.
+
+    The claim is not touched: it is then checked and judged against the real text.
+    """
     claims = []
     for claim in explanation.claims:
         found = [i for i, text in enumerate(passages["text"], start=1) if _quoted(claim.quote, text)]
-        wrong = found and claim.passage not in found
-        claims.append(claim.model_copy(update={"passage": found[0]}) if wrong else claim)
+        update = {}
+        if found and claim.passage not in found:
+            update = {"passage": found[0]}
+        elif not found and 1 <= claim.passage <= len(passages):
+            sentence = closest_sentence(claim.quote, passages["text"].iloc[claim.passage - 1])
+            update = {"quote": sentence} if sentence else {}
+        claims.append(claim.model_copy(update=update))
     return explanation.model_copy(update={"claims": claims})
 
 
@@ -164,6 +191,8 @@ def check_claim(claim: Claim, passages: pd.DataFrame, card: str) -> str | None:
         return "the quote is too short"
     if not _quoted(claim.quote, passage):
         return "the quote is not in the passage"
+    if quote_period(claim.quote, passage, passages["form"].iloc[claim.passage - 1]) == "longer":
+        return "the quote is about a longer period than the quarter"
     # the quote, not the whole passage: "$4,293 million" for new Costco warehouses was in the passage,
     # but about something else. A difference between two amounts of the quote is allowed.
     quoted = _numbers(claim.quote)
@@ -189,29 +218,9 @@ def effect_share(claim: Claim, lines: list[CardLine]) -> float | None:
     return effect * 1e6 / abs(line.value - line.year_before)
 
 
-def _weight(share: float | None) -> str:
+def weight_text(share: float | None) -> str:
     if share is None:
         return ""
     if share > 1:
         return " (more than the whole change: other causes went the other way)"
     return f" (about {share:.0%} of the change)" if share >= 0.01 else " (less than 1% of the change)"
-
-
-def render_explanation(
-    explanation: Explanation, passages: pd.DataFrame, card: str, lines: list[CardLine]
-) -> str:
-    """The "why" section of the brief, as Markdown."""
-    names = {"revenue": "Revenue", "net_income": "Net income"}
-    out = ["## Why they changed", ""]
-    for figure, name in names.items():
-        claims = [c for c in explanation.claims if c.figure == figure]
-        out.append(f"**{name}**" + ("" if claims else ": cause not found in the filings"))
-        for c in claims:
-            problem = check_claim(c, passages, card)
-            out.append(f"- {c.claim}{_weight(effect_share(c, lines))}" + (f" ⚠ {problem}" if problem else ""))
-            if problem is None:
-                row = passages.iloc[c.passage - 1]
-                out.append(f'  > "{c.quote}" ({row["text"].splitlines()[0]}, {row["url"]})')
-        out.append("")
-    out.append("Weights compare the amount in the filing with the change; some amounts are before tax.")
-    return "\n".join(out)

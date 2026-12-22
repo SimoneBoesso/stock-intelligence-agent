@@ -1,4 +1,4 @@
-"""Version A of the brief: documents of the quarter, fixed searches, checks on quotes and numbers."""
+"""The reasons of the brief: documents of the quarter, fixed searches, checks on quotes and numbers."""
 
 import json
 
@@ -67,13 +67,12 @@ def test_untraceable_claims_are_flagged(passages, changes, problem):
     assert problem in ex.check_claim(claim(passages, **changes), passages, CARD)
 
 
-def test_explain_retries_and_missing_causes_are_shown(passages, monkeypatch):
+def test_explain_retries(passages, monkeypatch):
     good = json.dumps({"claims": [claim(passages).model_dump()], "not_found": ["revenue"]})
     replies = iter(["not json", good])
     monkeypatch.setattr(ex, "call_llm", lambda prompt, response_format: next(replies))
-    text = ex.render_explanation(ex.explain(CARD, passages), passages, CARD, LINES)
-    assert "**Revenue**: cause not found in the filings" in text
-    assert "⚠" not in text and "https://www.sec.gov" in text
+    result = ex.explain(CARD, passages)
+    assert len(result.claims) == 1 and result.not_found == ["revenue"]
 
 
 def test_a_failure_shows_the_reply(passages, monkeypatch):
@@ -122,7 +121,7 @@ def test_headings_are_shown_but_not_ranked():
 def test_a_wrong_passage_number_is_corrected(passages):
     right = claim(passages)
     wrong = right.model_copy(update={"passage": right.passage % len(passages) + 1})
-    fixed = ex.fix_passage_numbers(ex.Explanation(claims=[wrong]), passages)
+    fixed = ex.fix_quotes(ex.Explanation(claims=[wrong]), passages)
     assert fixed.claims[0].passage == right.passage
 
 
@@ -147,3 +146,13 @@ def test_a_number_from_another_sentence_of_the_passage_is_flagged(passages):
     difference = ex.Claim(figure="net_income", claim="Profit rose by $3.8 billion.", passage=1,
                           quote="Profit was $4.9 billion, against $1.1 billion.")
     assert ex.check_claim(difference, other, CARD) is None
+
+
+def test_a_quote_with_skipped_words_becomes_the_real_sentence(passages):
+    real = "Sales rose 5% driven by the impact of a positive environment, as well as by the acquisition of GMS."
+    other = passages.assign(text=[f"Costs fell. {real} Taxes rose.", *passages["text"].iloc[1:]])
+    c = ex.Claim(figure="revenue", claim="The acquisition of GMS raised sales.", passage=1,
+                 quote="Sales rose 5% driven by a positive environment, by the acquisition of GMS")
+    assert ex.fix_quotes(ex.Explanation(claims=[c]), other).claims[0].quote == real.rstrip(".") + "."
+    invented = c.model_copy(update={"quote": c.quote.replace("5%", "9%")})
+    assert ex.fix_quotes(ex.Explanation(claims=[invented]), other).claims[0].quote == invented.quote

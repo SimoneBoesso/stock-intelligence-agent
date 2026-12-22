@@ -45,7 +45,7 @@ SEC filings ─► hybrid search ─► LLM writes the reasons, each with a quot
                                   └─► LLM judge checks period, scope and meaning
 ```
 
-The LLM reads and writes, code does the arithmetic. **Main open error:** explaining the quarter with a sentence about the full year or nine months (about 20 of the 34 errors). The judge is still a separate step, not yet part of the brief.
+The LLM reads and writes, code does the arithmetic. **Main error found:** explaining the quarter with a sentence about the full year or nine months (about 20 of the 34 errors). Code now checks the period too; the next test, on a different quarter, will tell if it helps.
 
 ## The forecast
 

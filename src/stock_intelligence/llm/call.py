@@ -88,7 +88,7 @@ def strict_schema(model: type[BaseModel]) -> dict:
     return {"type": "json_schema", "json_schema": {"name": model.__name__, "strict": True, "schema": schema}}
 
 
-def call_llm(prompt: str, response_format: dict | None = None) -> str:
+def call_llm(prompt: str, response_format: dict | None = None, model: str = MODEL_NAME) -> str:
     """The text of the reply ("" if the model returned none: the reason is in the log)."""
     global requests_sent
     options = {}
@@ -99,23 +99,23 @@ def call_llm(prompt: str, response_format: dict | None = None) -> str:
         requests_sent += 1
         try:
             resp = client.chat.completions.create(
-                model=MODEL_NAME,
+                model=model,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.2,
                 **options,
             )
             choice = resp.choices[0]
             if not choice.message.content:
-                logger.warning("empty reply from %s: finish_reason=%s usage=%s", MODEL_NAME,
+                logger.warning("empty reply from %s: finish_reason=%s usage=%s", model,
                                choice.finish_reason, resp.usage)
             return choice.message.content or ""
         except RateLimitError as err:
             wait = _retry_after(err)
             if wait > MAX_WAIT_SECONDS or attempt == MAX_RETRIES:
                 raise DailyLimitError(
-                    f"{PROVIDER}/{MODEL_NAME} rate limited (retry-after {wait:.0f}s)"
+                    f"{PROVIDER}/{model} rate limited (retry-after {wait:.0f}s)"
                 ) from err
-            logger.warning("rate limit %s/%s: sleep %.0fs (attempt %d)", PROVIDER, MODEL_NAME, wait, attempt)
+            logger.warning("rate limit %s/%s: sleep %.0fs (attempt %d)", PROVIDER, model, wait, attempt)
             print(f"  rate limit → sleep {wait:.0f}s")
             time.sleep(wait)
     raise RuntimeError("unreachable")

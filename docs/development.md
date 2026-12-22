@@ -86,7 +86,7 @@ The core is a handful of short files. In this order:
 2. **Search:** `rag/strategies.py` (BM25, rank fusion), then `rag/retrieve_news.py` (the date filter, vector and hybrid search)
 3. **The forecast:** `agent/prompt.py`, `agent/forecast.py`, `llm/call.py`
 4. **Measuring it:** `baseline.py`, `evaluation/stats.py`, `evaluation/scoring.py`
-5. **The earnings brief:** `extraction/earnings.py`, `brief/card.py`, `brief/explain.py`, `brief/judge.py`
+5. **The earnings brief:** `extraction/earnings.py`, `brief/write.py` (the steps in order), then `brief/card.py`, `brief/explain.py`, `brief/period.py`, `brief/judge.py`
 
 Everything else downloads data, runs these pieces on a schedule or prints results.
 

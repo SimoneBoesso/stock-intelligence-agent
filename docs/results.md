@@ -86,7 +86,7 @@ Before spending LLM calls, each strategy is scored on the news it returns: NDCG@
 - **One error dominates:** about 20 of the 34 wrong claims explain the quarter with a sentence about the full year or nine months.
 - **Two companies end with no explanation** after the judge: Apple (rightly, all claims were about the year) and Berkshire Hathaway (three correct claims rejected).
 
-Next: a check of the period in code, then a new test on a different quarter.
+Next: a check of the period in code has been added; the new test runs on a different quarter.
 
 ## 5. Limitations
 

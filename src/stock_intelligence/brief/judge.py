@@ -11,14 +11,17 @@ it (``explain.effect_share``). A reply that cannot be read counts as a rejection
 from __future__ import annotations
 
 import json
+import os
 from typing import Literal
 
 from openai import BadRequestError
 from pydantic import BaseModel, ValidationError
 
 from stock_intelligence.agent.forecast import extract_json
-from stock_intelligence.llm.call import call_llm, strict_schema
+from stock_intelligence.llm.call import MODEL_NAME, PROVIDER, call_llm, strict_schema
 
+# a larger model than the writer, so that it does not repeat its mistakes
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b" if PROVIDER == "groq" else MODEL_NAME)
 ACCEPTED = "supported"
 UNREADABLE = "unreadable"
 
@@ -32,7 +35,6 @@ class Checks(BaseModel):
     stated_or_follows: bool
     direction_correct: bool
     amounts_correct: bool
-    as_large_a_year_before: bool
 
     @property
     def verdict(self) -> str:
@@ -44,8 +46,6 @@ class Checks(BaseModel):
             return "wrong_scope"
         if not self.direction_correct or not self.amounts_correct:
             return "contradicted"
-        if self.as_large_a_year_before:
-            return "not_a_change"
         return ACCEPTED
 
 
@@ -75,9 +75,7 @@ Answer:
 - direction_correct: true if the effect goes the way the sentence says (if the source says that
   expenses decreased earnings, the expenses went up, not down);
 - amounts_correct: true if every amount in the sentence belongs to what the sentence says it does
-  (true if there are no amounts);
-- as_large_a_year_before: true only if the passage says that the same item was as large or larger in
-  the year-before quarter, so that it cannot explain an increase.
+  (true if there are no amounts).
 
 Do not judge whether the cause is important: small and partial causes are fine.
 """
@@ -88,7 +86,8 @@ def judge_claim(card: str, claim: dict, passage: str, max_retries: int = 1) -> C
     prompt = build_prompt(card, claim["figure"], claim["claim"], claim["quote"], passage)
     for _ in range(max_retries + 1):
         try:
-            return Checks.model_validate_json(extract_json(call_llm(prompt, response_format=strict_schema(Checks))))
+            reply = call_llm(prompt, response_format=strict_schema(Checks), model=JUDGE_MODEL)
+            return Checks.model_validate_json(extract_json(reply))
         except (ValueError, ValidationError, json.JSONDecodeError, BadRequestError):
             continue
     return None

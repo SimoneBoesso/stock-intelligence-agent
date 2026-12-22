@@ -12,6 +12,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from stock_intelligence.brief.period import only_longer
 from stock_intelligence.data.filings import MAX_WORDS, chunk_text, filing_documents
 from stock_intelligence.rag.strategies import bm25_scores, rrf
 
@@ -20,12 +21,15 @@ REPORT_WINDOW = (pd.Timedelta(days=-2), pd.Timedelta(days=45))
 MIN_QUARTER_GAP = pd.Timedelta(days=60)
 MAX_HEADING_WORDS = 12
 HEADINGS_KEPT = 3
+_PERIOD_HEADING = re.compile(r"\d\d Weeks")  # PepsiCo: "12 Weeks" (quarter), "36 Weeks" (year to date)
 _HEADINGS = re.compile(r"^\[Under: .*?\] ", re.MULTILINE)
 
 
 def _is_heading(paragraph: str) -> bool:
     """A short line with no final punctuation, no figures and no list marker."""
     words = paragraph.split()
+    if _PERIOD_HEADING.fullmatch(paragraph):
+        return True
     return (0 < len(words) <= MAX_HEADING_WORDS and paragraph[0].isupper() and paragraph[-1] not in ".;:,•"
             and not re.search(r"\d{2,}|[$%]", paragraph))
 
@@ -92,8 +96,12 @@ class PassageSearch:
     a segment pushed it over the passage about the whole company.
     """
 
-    def __init__(self, records: list[dict], model=None) -> None:
-        self.passages = filing_documents(records, chunker=chunk_with_headings)
+    def __init__(self, records: list[dict], model=None, *, quarter_only: bool = False) -> None:
+        passages = filing_documents(records, chunker=chunk_with_headings)
+        if quarter_only:  # leave out what is only about nine months or the full year
+            longer = [only_longer(text, form) for text, form in zip(passages["text"], passages["form"])]
+            passages = passages[[not x for x in longer]].reset_index(drop=True)
+        self.passages = passages
         self._bodies = [_HEADINGS.sub("", text) for text in self.passages["text"]]
         self.model = model  # None: BM25 only (tests, machines without the embedding model)
         self._vectors = None
