@@ -25,7 +25,11 @@ FIELDS = {  # field -> (kind, unit, concepts in order of preference)
         "RevenueFromContractWithCustomerIncludingAssessedTax",
     ]),
     "net_income": (FLOW, "USD", ["NetIncomeLoss", "ProfitLoss"]),
-    "operating_income": (FLOW, "USD", ["OperatingIncomeLoss"]),
+    "operating_income": (FLOW, "USD", [  # pretax income where there is no operating income (JNJ, MRK, XOM)
+        "OperatingIncomeLoss",
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    ]),
     "eps_diluted": (FLOW, "USD/shares", ["EarningsPerShareDiluted"]),
     "shares_diluted": (FLOW, "shares", ["WeightedAverageNumberOfDilutedSharesOutstanding"]),
     "operating_cash_flow": (FLOW, "USD", [

@@ -186,4 +186,11 @@ scripts/       analyze.py (CLI), precompute_demo.py
   - **XOM** ha cambiato CIK nel 2026 (ExxonMobil Holdings Corporation): la storia è sul CIK precedente, ora indicato in `predecessors` di `config/universe.yaml`;
   - edgartools non trova il testo dell'MD&A nei 10-Q di **Mastercard** (solo il titolo): le sezioni sotto 100 parole si scartano, per MA resta l'MD&A del 10-K;
   - il numero di azioni della copertina SEC non è affidabile (GOOGL e META assenti, BRK-B e V fermi al 2010–2011): prezzo, azioni e capitalizzazione vengono da yfinance, che conta tutte le classi.
+- 2026-12-22, fase 3:
+  - **owner earnings in due versioni:** scenario base = cash flow operativo meno il capex fino all'ammortamento (il resto è investimento per crescere, come intende Buffett); scenario prudente = meno tutto il capex. Senza questa distinzione MSFT, META e GOOGL, che nel 2024–2026 spendono 3–4 volte l'ammortamento, risultavano care del 40–90%;
+  - valutazione a livello di **società intera** (capitalizzazione, non prezzo per azione): il numero di azioni in XBRL non è affidabile per chi ha più classi;
+  - **ciclici** (XOM, CVX): media su 10 anni e crescita zero; **banche e assicurazioni**: patrimonio × (ROE − g) / (r − g);
+  - utile operativo: dove manca (JNJ, MRK, XOM) si usa l'utile ante imposte; crescita: dove il capex manca nei primi anni (NVDA) si usa la crescita dell'utile netto;
+  - la stabilità dei margini si misura come **calo massimo in un anno** (≤ 5 punti), non come differenza tra massimo e minimo, che puniva i margini in crescita;
+  - i controlli sui numeri usano dati costruiti a mano nei test (il CI non ha i dati SEC); su quelli reali ho verificato a campione XOM e MSFT.
 - 2026-12-22: orchestrazione con **LangGraph** invece di un grafo scritto a mano (scelta dell'utente: è riconoscibile in un portfolio).
