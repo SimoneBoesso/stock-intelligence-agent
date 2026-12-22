@@ -494,6 +494,29 @@
   "cases": [],
   "runs_with_unchecked_numbers_in_reasons": 8
  },
+ "rule_baseline": {
+  "rule": "buy if the code's limits allow it, otherwise wait",
+  "same_rating": 57,
+  "of_runs": 60,
+  "different": [
+   {
+    "ticker": "CVX",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "CVX",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "UNH",
+    "rule": "buy",
+    "agents": "wait"
+   }
+  ],
+  "runs_where_buy_was_allowed": 3
+ },
  "common_sense": {
   "berkshire": {
    "wait": 10,

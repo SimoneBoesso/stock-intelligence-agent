@@ -49,9 +49,13 @@ limits: [docs/results.md](docs/results.md).
 | Same rating in all 3 runs | 18 of 20 companies |
 | Judge proposing a rating the numbers forbid | 0 of 60 runs |
 | Companies Berkshire owns or owned (AAPL, V, MA, CVX) | no "buy" (10 wait, 2 avoid) |
+| Same rating as "buy if code allows it, otherwise wait" | 57 of 60 runs |
 
-The rating changed where the call is close. For UNH, the only company above the 25% margin, the
-judge gave wait, buy, buy across the three runs.
+- **The rating is decided by code.** At these prices, the margin of safety decides it: the agents changed
+  the rating in only 3 of 60 runs.
+- **Those are the close calls,** and they are also the ratings that change between runs: for UNH, the only
+  company above the 25% margin, the judge gave wait, buy, buy.
+- **What the agents add:** the reasons, checked against their sources, not the decision.
 
 ## Dashboard
 

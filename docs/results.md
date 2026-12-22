@@ -20,6 +20,7 @@ The five measurements fixed before building it ([plan](buffett_plan.md), section
 | 3. Same rating in all 3 runs | 18 of 20 companies |
 | 4. Judge proposing a rating the numbers forbid | 0 of 60 runs |
 | 5. Companies Berkshire owns or owned | no "buy" (10 wait, 2 avoid); others: 46 wait, 2 buy |
+| 6. Same rating as a two-line rule (added afterwards) | 57 of 60 runs |
 
 ## 1. Figures
 
@@ -110,6 +111,33 @@ Berkshire owns or owned AAPL, V, MA and CVX.
   at other prices, and today they trade above the value code estimates.
 - **What it does not prove:** this proves nothing about the ratings being right. It only shows they are
   not absurd.
+
+## 6. Do the agents change the rating? (added after the first results)
+
+This measurement was not in the plan: the first results raised the question.
+
+- **The rule:** "buy" if the code's limits allow it, otherwise "wait". It needs no LLM.
+- **Result:** the agents gave the same rating in **57 of 60 runs**. The three differences:
+  - CVX "avoid" twice: the rule says "wait";
+  - UNH "wait" once: the rule says "buy".
+- **Why:** "buy" was allowed in only 3 of 60 runs, all UNH's. For every other company, code leaves
+  the judge only "wait", "avoid" or "outside the circle", and "wait" is the natural answer for a good
+  business at a high price.
+
+**What this means.** For these 20 companies, at these prices, **the rating is decided by code**: by the
+margin of safety. The agents decide it only at the margins, and these are the very cases that change
+from run to run (measurement 3).
+
+What the agents add is:
+
+- **the reasons and their sources:** why a business is good or fragile, with the passages of the filings
+  and the news, checked by code;
+- **bull and bear:** the arguments on both sides;
+- **the quality judgment:** excellent, good or weak.
+
+This is by design: the plan wanted numbers decided by code and judgment by the LLM. The result says
+the judgment changes the rating very little. A universe with cheaper companies would give the judge real
+choices; with 20 mega-caps at the end of 2026 it has almost none.
 
 ## Limits
 
