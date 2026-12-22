@@ -67,26 +67,26 @@ Before spending LLM calls, each strategy is scored on the news it returns: NDCG@
 
 ## 4. Explaining earnings (December 2026)
 
-**What it does.** For one earnings release, `gpt-oss-20b` writes up to three reasons for the change in revenue and in net income, each with a quote. Code checks that quotes and numbers exist in the source; `gpt-oss-120b` judges whether the claim matches it in period, scope and direction.
+**What it does.** For one earnings release, `gpt-oss-20b` writes up to three reasons for the change in revenue and in net income, each with a quote. Code checks that quotes and numbers exist in the source and that the quote is about the quarter; `gpt-oss-120b` then judges whether the reason matches its source in period, scope and direction. Only what passes both is shown.
 
-**Protocol.** Prompts and rules were tuned on 5 companies, then frozen and committed before running on the other 15. The planned measure is a random sample of 50 claims; all 83 were added afterwards. A claim is correct if the source says or clearly implies it, for this quarter, in the right direction, naming the segment when it is about one.
+**Two tests, both with the rules committed before the run.** A reason is correct if the source says or clearly implies it, for this quarter, in the right direction, naming the segment when it is about one.
 
-| 95% intervals in brackets | Sample of 50 (planned) | All 83 |
+| Correct reasons (95% interval) | First test: latest quarter, 15 companies | Second test: the quarter before, 20 companies |
 |---|---|---|
-| Correct before the judge | 27/50, 54% (40–67) | 49/83, 59% (48–69) |
-| Wrong claims the judge rejects | 17/23, 74% (54–87) | 23/34, 68% (51–81) |
-| Correct claims the judge rejects | 4/27, 15% (6–32) | 10/49, 20% (11–34) |
-| **Correct after the judge** | **23/29, 79% (62–90)** | **39/50, 78% (65–87)** |
+| Version | first version, judge run separately | period check, judge inside the brief |
+| With no checks | 49/83, 59% (48–69) | 75/102, 74% (64–81) |
+| After the code checks | 40/64, 62% (50–73) | 58/65, 89% (79–95) |
+| **After code and judge (what is shown)** | **32/39, 82% (67–91)** | **49/56, 88% (76–94)** |
 
 **Reading it honestly**
 
-- **The labels are weak evidence.** The plan asked for hand labels. They were assigned instead by an AI that helped build the system and had already seen the judge's verdicts. The rule for keeping the judge required hand labels, so it has not been verified.
-- **The intervals are optimistic:** they treat claims as independent, but claims about the same company share sources and errors.
-- **Lower than on the tuning companies,** where 17 of the 18 accepted claims were correct.
-- **One error dominates:** about 20 of the 34 wrong claims explain the quarter with a sentence about the full year or nine months.
-- **Two companies end with no explanation** after the judge: Apple (rightly, all claims were about the year) and Berkshire Hathaway (three correct claims rejected).
-
-Next: a check of the period in code has been added; the new test runs on a different quarter.
+- **The target was 85%: the estimate is above it, but the interval starts at 76%.** It is not proven.
+- **The labels come from an AI, not from a person.** The same AI helped build the system. In the second test it labelled the reasons before seeing the outcome of the checks on each one (it had seen how many were accepted per company).
+- **In the second test the judge did not help:** of the 7 errors left by the code it found none, and it rejected 9 correct reasons. In the first test it had found 17 of the 24 left by a weaker code check. Its value on top of the current code is not shown.
+- **The checks are too strict:** 26 of the 75 correct reasons were rejected, 17 by the code. The usual cause is a quote copied with a small change, a correct sum that is not in the quote, or "11%" where the source says "11.0%".
+- **The errors left are about meaning:** two overstate a cause ("the main driver", "the largest contributor"), others misread the source (Mastercard's rebates lower revenue, they do not raise it). Only one is about the wrong period.
+- **Three briefs of 20 show no reason:** Costco (the 10-K explains the year, not the quarter), UnitedHealth (four reasons, three of them correct and rejected) and Exxon (no figures extracted from the release).
+- **The intervals are optimistic:** they treat reasons as independent, but those of one company share sources and errors. The companies of the second test are the same, only the documents are new.
 
 ## 5. Limitations
 

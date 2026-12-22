@@ -16,7 +16,7 @@
 | Question | Answer |
 |---|---|
 | Can the LLM **read** an earnings release? | **Yes.** 96–100% accuracy on revenue, net income and EPS from 120 press releases, checked against SEC filings† |
-| Can it **explain** why the figures changed? | **Partly.** 59% of its claims are correct, 78% of those accepted by an LLM judge‡ |
+| Can it **explain** why the figures changed? | **Mostly.** 88% of the reasons shown are correct (49 of 56); without the checks 74%‡ |
 | Can it **forecast** which stocks beat the market? | **No.** 41–48% hit rate against 51% for always answering "up" |
 | Does **better retrieval** help the forecast? | **No.** Hybrid search finds more relevant news (NDCG@5 0.63 → 0.69), but the forecasts do not improve |
 
@@ -26,7 +26,7 @@
 
 *† Excluding figures the release does not state, a rule added after the first run. Under the original protocol revenue accuracy was 84.6%, below the 95% target; both are [reported](docs/results.md#3-reading-earnings-releases-december-2026).*
 
-*‡ 83 claims on 15 companies not used to build the brief: 49 correct before the judge, 39 of 50 after. **The labels come from an AI that had already seen the judge's verdicts, not from a person**: read them as indicative ([details](docs/results.md#4-explaining-earnings-december-2026)).*
+*‡ 20 companies, on a quarter not used to build the brief; 95% interval 76–94%. **The labels come from an AI, not from a person** (assigned before seeing the outcome of the checks). Most of the gain comes from the checks in code: the LLM judge found none of the 7 errors left ([details](docs/results.md#4-explaining-earnings-december-2026)).*
 
 **Main caveats:** few independent dates (7), only mega-caps, gaps in the news archive, and retrieval relevance labels assigned by an AI. Full tables, error analysis and limitations: **[docs/results.md](docs/results.md)**.
 
@@ -45,7 +45,7 @@ SEC filings ─► hybrid search ─► LLM writes the reasons, each with a quot
                                   └─► LLM judge checks period, scope and meaning
 ```
 
-The LLM reads and writes, code does the arithmetic. **Main error found:** explaining the quarter with a sentence about the full year or nine months (about 20 of the 34 errors). Code now checks the period too; the next test, on a different quarter, will tell if it helps.
+The LLM reads and writes, code does the arithmetic. **Main error found, now checked in code:** explaining the quarter with a sentence about the full year. It caused about 20 of the 34 errors of the first test; in the second, one of the 7 that got through.
 
 ## The forecast
 

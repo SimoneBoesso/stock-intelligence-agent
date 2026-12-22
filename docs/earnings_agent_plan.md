@@ -1,7 +1,7 @@
 # Piano: scheda verificata dei risultati trimestrali
 
 Scritto il 2026-12-21, **prima** di scrivere codice. Le modifiche successive si
-annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; fatta la prova sulle 15 società mai viste (sezione 10); versione B1 pronta, da provare su un altro trimestre (sezione 11).
+annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; fatta la prova sulle 15 società mai viste (sezione 10); versione B1 provata sul trimestre precedente (sezione 12).
 
 ## 1. Cosa fa
 
@@ -268,3 +268,22 @@ frasi, 41 giuste (87%), contro 39 su 50 (78%). È ottimista: le regole sono nate
   schede senza spiegazioni.
 - **Etichette:** date da un'AI (Claude) su tutte le frasi, con la stessa definizione della sezione 9,
   **prima** di guardare l'esito di codice e giudice. Restano voti di un'AI, non di una persona.
+
+## 12. Risultato della seconda prova (2026-12-22)
+
+102 frasi, 20 società (Exxon senza frasi: nessun numero estratto dal comunicato).
+
+| | Frasi | Giuste |
+|---|---|---|
+| Senza controlli | 102 | 75, 74% (64-81) |
+| Dopo il codice | 65 | 58, 89% (79-95) |
+| **Mostrate (codice e giudice)** | **56** | **49, 88% (76-94)** |
+
+- **Obiettivo (almeno 85%):** la stima lo supera, l'intervallo no (parte da 76%).
+- **Il giudice qui non è servito:** dei 7 errori lasciati dal codice non ne ha trovato nessuno, e ha
+  bocciato 9 frasi giuste.
+- **Il codice è troppo severo:** 17 frasi giuste respinte, di solito per una citazione copiata
+  con una piccola differenza, un calcolo giusto che non è nella citazione o "11%" al posto di "11,0%".
+- **Schede senza spiegazioni:** COST, UNH, XOM.
+- **Etichette:** di un'AI (Claude), date prima di vedere l'esito delle singole frasi. Era però già
+  visibile quante frasi erano state accettate per ogni società.
