@@ -1,0 +1,507 @@
+{
+ "runs": 60,
+ "failed_runs": 0,
+ "companies": 20,
+ "node_errors": {},
+ "citations": {
+  "claims_total": 1227,
+  "claims_valid_before_check": 0.643,
+  "by_source": {
+   "F": {
+    "kept": 587,
+    "rejected": 279,
+    "valid": 0.678
+   },
+   "W": {
+    "kept": 202,
+    "rejected": 159,
+    "valid": 0.56
+   }
+  },
+  "why_rejected": {
+   "the quote is not in the passage": 266,
+   "numbers not in the source": 167,
+   "the quote is too short": 5
+  },
+  "points_total": 563,
+  "points_valid_before_check": 0.885,
+  "valid_after_check": 1.0,
+  "with_ellipsis_fix": {
+   "claims_valid_before_check": 0.758,
+   "by_source": {
+    "F": 0.818,
+    "W": 0.615
+   },
+   "why_rejected": {
+    "numbers not in the source": 186,
+    "the quote is not in the passage": 106,
+    "the quote is too short": 5
+   }
+  }
+ },
+ "stability": {
+  "companies_with_all_runs": 20,
+  "same_rating": 18,
+  "same_judge_proposal": 18,
+  "same_quality": 16,
+  "same_moat": 18,
+  "per_company": {
+   "AAPL": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "excellent",
+     "excellent",
+     "excellent"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "ABBV": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "narrow",
+     "wide"
+    ]
+   },
+   "AMZN": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "BRK-B": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "COST": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "excellent",
+     "excellent",
+     "excellent"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "CVX": {
+    "ratings": [
+     "avoid",
+     "wait",
+     "avoid"
+    ],
+    "judge_proposed": [
+     "avoid",
+     "wait",
+     "avoid"
+    ],
+    "quality": [
+     "weak",
+     "good",
+     "weak"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "GOOGL": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "excellent",
+     "excellent",
+     "excellent"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "HD": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "JNJ": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "JPM": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "MA": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "META": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "MRK": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "MSFT": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "excellent",
+     "excellent",
+     "excellent"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "NVDA": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "excellent",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "PEP": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "PG": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "excellent"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "UNH": {
+    "ratings": [
+     "wait",
+     "buy",
+     "buy"
+    ],
+    "judge_proposed": [
+     "wait",
+     "buy",
+     "buy"
+    ],
+    "quality": [
+     "good",
+     "excellent",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "V": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "excellent",
+     "excellent",
+     "excellent"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   },
+   "XOM": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "narrow",
+     "wide"
+    ]
+   }
+  }
+ },
+ "judge_limits": {
+  "violations": 0,
+  "of_runs": 60,
+  "cases": [],
+  "runs_with_unchecked_numbers_in_reasons": 8
+ },
+ "common_sense": {
+  "berkshire": {
+   "wait": 10,
+   "avoid": 2
+  },
+  "others": {
+   "wait": 46,
+   "buy": 2
+  }
+ }
+}

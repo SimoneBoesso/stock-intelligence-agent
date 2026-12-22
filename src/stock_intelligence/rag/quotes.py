@@ -46,8 +46,30 @@ def known(number: str, sources: set[str]) -> bool:
     return decimals > 0 and any(f"{float(s) / 1000:.{decimals}f}" == number for s in sources)
 
 
+ELLIPSIS = re.compile(r"\.\.\.|…|\[\.\.\.\]")
+MIN_FRAGMENT_WORDS = 3
+
+
 def quoted(quote: str, passage: str) -> bool:
-    return plain(quote).strip(" .;,\"'") in plain(passage)
+    """The quote is in the passage, word for word.
+
+    An ellipsis marks words left out: then every fragment must be there, in order, and have at least
+    ``MIN_FRAGMENT_WORDS`` words (no sentence made of loose words picked across the passage).
+    """
+    text = plain(passage)
+    fragments = [plain(f).strip(" .;,\"'") for f in ELLIPSIS.split(quote)]
+    fragments = [f for f in fragments if f]
+    if len(fragments) == 1:
+        return fragments[0] in text
+    if not fragments or any(len(f.split()) < MIN_FRAGMENT_WORDS for f in fragments):
+        return False
+    position = 0
+    for fragment in fragments:
+        position = text.find(fragment, position)
+        if position < 0:
+            return False
+        position += len(fragment)
+    return True
 
 
 def closest_sentence(quote: str, passage: str) -> str | None:

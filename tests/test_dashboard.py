@@ -16,6 +16,7 @@ def test_every_company_has_a_name():
 def test_split_quote_and_formats():
     assert data.split_quote("Sales  rose 5%. Costs fell.", "sales rose 5%") == ("", "Sales rose 5%", ". Costs fell.")
     assert data.split_quote("Text", None) == ("Text", "", "")
+    assert data.split_quote("A b c. D e f g.", "a b... d e f g")[1] == "D e f g"
     assert data.fmt(0.123, "%") == "12.3%" and data.fmt(3.4e12, "USD") == "$3,400B" and data.fmt(None, "x") == "n/a"
 
 

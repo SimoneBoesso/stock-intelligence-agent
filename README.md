@@ -6,7 +6,7 @@
 latest SEC filings (RAG), research the web, argue for and against, and a judge gives a rating.
 
 > Demonstration project, not financial advice. Design and phases: [docs/buffett_plan.md](docs/buffett_plan.md)
-> (Italian). Still to come: measurements of stability and citation quality.
+> (Italian).
 
 ## What it does
 
@@ -37,13 +37,21 @@ Tavily ────────────────────────�
 Most are good businesses at prices above the value code estimates (a 10% discount rate, growth capped at 12%):
 "wait" is the expected answer for large US companies at the end of 2026, not a flaw.
 
-What the checks caught across the 20 analyses:
+## Measured
 
-- **Claims:** 271 kept, 130 dropped by code. A quote missing from the cited passage was the main reason,
-  then numbers not found in the source.
-- **Debate points:** 167 kept, 19 dropped, for citing sources or numbers not in the dossier.
-- **Limits:** the judge never broke the code's limits (no "buy" below a 25% margin of safety). In 3 of the
-  20 analyses it put a number it had computed itself into a reason; the page shows the warning.
+Five measurements fixed before building it, on 60 analyses (20 companies, 3 runs each). Details and
+limits: [docs/results.md](docs/results.md).
+
+| Measurement | Result |
+|---|---|
+| Figures against the 10-K, checked by hand | 8 of 8 match, after fixing a bug this test found |
+| Claims with a valid source, before the check in code | 76% (filings 82%, web 62%); 100% after |
+| Same rating in all 3 runs | 18 of 20 companies |
+| Judge proposing a rating the numbers forbid | 0 of 60 runs |
+| Companies Berkshire owns or owned (AAPL, V, MA, CVX) | no "buy" (10 wait, 2 avoid) |
+
+The rating changed where the call is close. For UNH, the only company above the 25% margin, the
+judge gave wait, buy, buy across the three runs.
 
 ## Dashboard
 

@@ -107,10 +107,15 @@ def _latest(values: pd.DataFrame) -> float | None:
     return None if values.empty else float(values.sort_values("filed")["val"].iloc[-1])
 
 
+# Only the financial reports: a proxy statement (DEF 14A) or an 8-K may tag rounded figures, filed later
+# (JPM's 2026 proxy: 2023 net income 49,600M against 49,552M in the 10-K).
+REPORT_FORMS = ("10-K", "10-K/A", "10-Q", "10-Q/A", "10-KT")
+
+
 def annual_value(facts: pd.DataFrame, field: str, year_end: pd.Timestamp) -> tuple[float | None, str]:
     """(value, concept) of ``field`` for the fiscal year ending ``year_end``; (None, "") if not reported."""
     kind, unit, concepts = FIELDS[field]
-    rows = facts[(facts["unit"] == unit) & (facts["end"] == year_end)]
+    rows = facts[(facts["unit"] == unit) & (facts["end"] == year_end) & facts["form"].isin(REPORT_FORMS)]
     rows = rows[rows["days"].between(*YEAR_DAYS)] if kind == FLOW else rows[rows["start"].isna()]
     for concept in concepts:
         value = _latest(rows[rows["concept"] == concept])

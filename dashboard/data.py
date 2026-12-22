@@ -121,7 +121,8 @@ def split_quote(text: str, quote: str | None) -> tuple[str, str, str]:
     text = re.sub(r"\s+", " ", text).strip()
     if not quote:
         return text, "", ""
-    words = quote.strip(" .;,\"'").split()
+    fragments = re.split(r"\.\.\.|…", quote)  # words left out: highlight the longest piece
+    words = max(fragments, key=len).strip(" .;,\"'").split()
     match = re.search(r"\s+".join(re.escape(w) for w in words), text, re.IGNORECASE) if words else None
     return (text[: match.start()], match.group(), text[match.end():]) if match else (text, "", "")
 

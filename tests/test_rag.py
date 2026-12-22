@@ -134,3 +134,12 @@ def test_filing_search_gives_stable_ids_and_verifies_quotes():
     problem, _ = tool.verify("F2", "Cloud revenue grew 20% to $4.5 billion", "Cloud grew 30%.")
     assert "30" in problem
     assert "not a passage" in tool.verify("F9", "anything at all here", "x")[0]
+
+
+def test_a_quote_with_an_ellipsis_must_have_its_fragments_in_order():
+    passage = "Revenue grew 12% this year. Cloud demand was strong in every region, and margins improved."
+    assert q.quoted("Revenue grew 12% this year... and margins improved", passage)
+    assert q.quoted("Revenue grew 12% this year … in every region", passage)
+    assert not q.quoted("margins improved... Revenue grew 12%", passage)  # wrong order
+    assert not q.quoted("Revenue grew 12%... and ... improved", passage)  # loose words
+    assert not q.quoted("Revenue grew 12% this year... margins fell sharply", passage)

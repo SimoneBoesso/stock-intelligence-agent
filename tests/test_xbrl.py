@@ -27,6 +27,7 @@ COMPANYFACTS = {"facts": {
             flow("2024-01-01", "2024-12-31", 20e9, "2025-02-20"),
             flow("2024-01-01", "2024-12-31", 19e9, "2026-02-20"),  # restated in the next 10-K: wins
             flow("2025-01-01", "2025-12-31", 25e9, "2026-02-20"),
+            flow("2025-01-01", "2025-12-31", 25.1e9, "2026-04-06", "DEF 14A"),  # rounded, in a proxy: ignored
         ]}},
         "StockholdersEquity": {"units": {"USD": [
             stock("2024-12-31", 80e9, "2025-02-20"),

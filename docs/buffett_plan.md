@@ -201,6 +201,10 @@ scripts/       analyze.py (CLI), precompute_demo.py
   - la valutazione ha i suoi id (V1–V5), con la regola del 25% scritta, e gli id citati dentro il testo non contano come numeri;
   - il giudice non può scartare fatti, ma le sue motivazioni passano lo stesso controllo dei punti: i problemi si mostrano (`verdict_problems`). Su MSFT, nella prima prova, aveva scritto "un calo del 30%", che era un suo calcolo, e sbagliato;
   - prime prove: MSFT **wait** (qualità eccellente), JPM **wait** (buona); circa 70 s e circa 70k token per analisi; affermazioni scartate dal codice: 4–7 su 17–20 (citazioni accorciate con "…", numeri non presenti nella frase citata).
+- 2026-12-22, fase 8 (risultati in [results.md](results.md)):
+  - la misura 1 ha trovato un errore: le proxy (DEF 14A, tabelle "pay versus performance") etichettano l'utile netto arrotondato e, depositate dopo il 10-K, vincevano come ultima riesposizione (MRK 2021: 12.345 invece di 13.049 milioni). Ora si usano solo 10-K e 10-Q;
+  - la misura 2 ha trovato che il controllo delle citazioni era troppo severo: 180 delle 266 citazioni "non trovate" c'erano, con "…" al posto di parole omesse. Ora ogni pezzo (almeno 3 parole) deve essere nel testo, in ordine. Le 60 analisi sono state ricontrollate con il nuovo codice, senza rifare le chiamate all'LLM;
+  - la misura 1 usa 3 società (MSFT, AAPL, JPM) e 8 cifre, come previsto.
 - 2026-12-22, fasi 6–7:
   - **errore trovato con la dashboard:** gli split azionari (AAPL 4:1 nel 2020, NVDA, GOOGL e AMZN 20:1 nel 2022) non sono riesposti nei valori XBRL degli anni precedenti, e risultavano come una "diluizione" del 12% l'anno, che il giudice di AAPL aveva usato come motivazione. Ora gli split si riconoscono dai salti (≥ 1,6× in un anno, vicini a un numero intero) e le analisi della demo sono state ricalcolate;
   - **patrimonio netto negativo** per i buyback (HD, ABBV in 3 anni su 10): il ROE di quegli anni era −255% e il giudice di HD aveva dato "avoid" per un "ROE profondamente negativo". Ora il ROE non è definito dove il patrimonio è negativo e la pagina lo segnala; HD passa a "wait";
