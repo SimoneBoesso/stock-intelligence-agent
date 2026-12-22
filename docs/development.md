@@ -5,7 +5,7 @@ Back to the [README](../README.md). The step-by-step walk-through of a forecast 
 ## How a forecast is made
 
 ```
-             Finnhub · GDELT              yfinance (+ SPY)
+                  Finnhub                 yfinance (+ SPY)
                     │                           │
           incremental news archive        daily prices
                     │                           │
@@ -67,17 +67,28 @@ Data pipeline and forecasts (need API keys; data is stored locally under `data/`
 python scripts/forward_daily.py --tickers AAPL,MSFT,PG        # news → index → prices/labels → resolve → forecasts → report
 python scripts/forward/backfill_forward.py --start 2026-10-07 --end 2026-12-11 --tickers AAPL,MSFT,PG
 python scripts/forward/forward_report.py --by-ticker
-python scripts/tools/make_figures.py
 ```
 
 Development without API quotas (local model via [Ollama](https://ollama.com)):
 
 ```bash
 ollama pull qwen2.5:7b-instruct
-LLM_PROVIDER=ollama python scripts/tools/run_forecast.py --ticker AAPL --date 2026-12-10
+LLM_PROVIDER=ollama python scripts/tools/demo.py --llm
 ```
 
 Daily schedule: [`deploy/systemd/README.md`](../deploy/systemd/README.md).
+
+## Where to start reading
+
+The core is a handful of short files. In this order:
+
+1. **The target and the rule against look-ahead:** `labels.py`, `features.py`
+2. **Search:** `rag/strategies.py` (BM25, rank fusion), then `rag/retrieve_news.py` (the date filter, vector and hybrid search)
+3. **The forecast:** `agent/prompt.py`, `agent/forecast.py`, `llm/call.py`
+4. **Measuring it:** `baseline.py`, `evaluation/stats.py`, `evaluation/scoring.py`
+5. **The earnings brief:** `extraction/earnings.py`, `brief/card.py`, `brief/explain.py`, `brief/judge.py`
+
+Everything else downloads data, runs these pieces on a schedule or prints results.
 
 ## Repository layout
 
@@ -91,13 +102,12 @@ src/stock_intelligence/   the logic
   rag/ agent/ llm/        news index and retrieval, prompt and forecast, LLM client
   schemas/                the Pydantic Forecast
   forward/                forecast registry, resolution, report
-  evaluation/             paired statistics, scoring
-  experiments/            experiment log
+  evaluation/             paired statistics, scoring, retrieval measures
 scripts/forward_daily.py  the daily job: launches the steps below in order
 scripts/pipeline/         download → transform → news index, labels
 scripts/forward/          log forecasts, resolve them, report, backfill missed days
 scripts/evaluation/       evaluations on past dates
-scripts/tools/            demo, single forecast, figures, sample data
+scripts/tools/            demo, earnings brief, figures, sample data
 tests/                    point-in-time, features, labels, data pipeline, forward test, evaluation, data-quality checks
 dashboard/                Streamlit demo on the sample data
 deploy/systemd/           daily forward-test timer

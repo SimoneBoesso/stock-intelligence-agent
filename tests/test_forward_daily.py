@@ -27,11 +27,9 @@ def run_job(monkeypatch, failing: str | None = None) -> list[str]:
     return steps
 
 
-def test_job_keeps_archived_gdelt_without_downloading_it(monkeypatch):
+def test_job_runs_the_steps_in_order(monkeypatch):
     steps = run_job(monkeypatch)
-    assert "download_gdelt" not in steps
-    # transform_news overwrites news.parquet, so the GDELT on disk must be re-appended before indexing
-    assert steps[:4] == ["download_news", "transform_news", "transform_gdelt", "build_news_index"]
+    assert steps[:3] == ["download_news", "transform_news", "build_news_index"]
     assert steps.count("forward_log") == 2
     assert steps[-1] == "forward_report"
 

@@ -21,7 +21,7 @@ tickers:
   - COST
   - PEP
 
-# Company names for text search (GDELT DOC API has no ticker field)
+# Company names, used in the search queries
 names:
   AAPL: Apple Inc
   MSFT: Microsoft

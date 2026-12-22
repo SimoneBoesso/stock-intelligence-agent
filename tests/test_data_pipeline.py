@@ -17,7 +17,7 @@ from stock_intelligence import config
 @pytest.fixture
 def pipeline(tmp_path, monkeypatch):
     """``pipeline.run("script", *args)`` with every data path under ``tmp_path``."""
-    folders = {name: tmp_path / name for name in ("PRICES_RAW_DIR", "NEWS_RAW_DIR", "GDELT_RAW_DIR")}
+    folders = {name: tmp_path / name for name in ("PRICES_RAW_DIR", "NEWS_RAW_DIR")}
     files = {name: tmp_path / "out" / name for name in ("PRICES_FILE", "NEWS_FILE")}
     for folder in (*folders.values(), tmp_path / "out"):
         folder.mkdir()
@@ -44,11 +44,6 @@ def finnhub(article_id: int, day: str, **fields) -> dict:
             "source": "Reuters", "url": f"https://x/{article_id}", **fields}
 
 
-def gdelt(url: str, day: str, **fields) -> dict:
-    return {"url": url, "title": f"title {url}", "seendate": f"{day.replace('-', '')}T104500Z", "domain": "d.com",
-            **fields}
-
-
 def response(payload, status: int = 200) -> SimpleNamespace:
     def raise_for_status():
         if status >= 400:
@@ -70,7 +65,7 @@ def test_prices_are_stacked_with_ticker_and_date(pipeline):
     assert out[["ticker", "close"]].values.tolist() == [["AAPL", 1.0], ["AAPL", 2.0], ["SPY", 3.0]]  # no empty close
 
 
-def test_finnhub_then_gdelt_make_one_news_table(pipeline):
+def test_news_table_is_sorted_and_clean(pipeline):
     articles = [finnhub(2, "2026-12-11"), finnhub(1, "2026-12-10", summary=""), finnhub(1, "2026-12-10"),
                 finnhub(3, "2026-12-12", headline=""), {"headline": "no id or date"}]
     (pipeline.NEWS_RAW_DIR / "AAPL.json").write_text(json.dumps(articles))
@@ -79,15 +74,6 @@ def test_finnhub_then_gdelt_make_one_news_table(pipeline):
     assert news["article_id"].tolist() == [1, 2]  # sorted by time, no duplicates, no empty headline
     assert pd.isna(news.loc[0, "summary"])
     assert news.loc[0, "published_at"] == pd.Timestamp("2026-12-10T12:00:00Z")
-
-    more = [gdelt("https://x/2", "2026-12-11"), gdelt("https://y/9", "2026-12-09"), gdelt("https://z", "bad-date")]
-    (pipeline.GDELT_RAW_DIR / "AAPL.json").write_text(json.dumps(more))
-    for _ in range(2):  # running it again adds nothing
-        pipeline.run("transform_gdelt")
-        out = pd.read_parquet(pipeline.NEWS_FILE)
-        assert out["url"].tolist() == ["https://y/9", "https://x/1", "https://x/2"]
-        assert out["source"].tolist() == ["d.com", "Reuters", "Reuters"]  # same url: Finnhub wins
-    assert out.loc[0, "published_at"] == pd.Timestamp("2026-12-09T10:45:00Z")
 
 
 # --- downloads ---
@@ -117,35 +103,6 @@ def test_failed_finnhub_download_leaves_the_archive_alone(pipeline, monkeypatch)
     with pytest.raises(SystemExit) as stop:
         pipeline.run("download_news", "--tickers", "AAPL", "--days", "1")
     assert stop.value.code == 1 and path.read_text() == before
-
-
-def test_gdelt_download_adds_to_the_archive(pipeline, monkeypatch):
-    path = pipeline.GDELT_RAW_DIR / "AAPL.json"
-    path.write_text(json.dumps([gdelt("u1", "2026-12-01")]))
-    queries = []
-
-    def get(url, params, **kwargs):
-        queries.append((params["query"], params["timespan"]))
-        return response({"articles": [gdelt("u1", "2026-12-01"), gdelt("u2", "2026-12-02"), {"title": "no url"}]})
-
-    monkeypatch.setattr(requests, "get", get)
-    pipeline.run("download_gdelt", "--ticker", "AAPL", "--days", "7")
-    assert queries == [('"Apple Inc" sourcelang:english', "7d")]
-    assert [a["url"] for a in json.loads(path.read_text())] == ["u1", "u2"]
-
-
-def test_gdelt_window_is_split_into_chunks(pipeline, monkeypatch):
-    windows = []
-
-    def get(url, params, **kwargs):
-        windows.append((params["startdatetime"][:8], params["enddatetime"][:8]))
-        return response({"articles": [gdelt(f"u{len(windows)}", "2026-12-01")]})
-
-    monkeypatch.setattr(requests, "get", get)
-    window = ("--start", "2026-12-01", "--end", "2026-12-03")
-    pipeline.run("download_gdelt", "--ticker", "AAPL", *window, "--chunk-days", "2")
-    assert windows == [("20261201", "20261203"), ("20261203", "20261203")]
-    assert len(json.loads((pipeline.GDELT_RAW_DIR / "AAPL.json").read_text())) == 2
 
 
 def test_prices_are_downloaded_for_the_universe_and_spy(pipeline, monkeypatch):

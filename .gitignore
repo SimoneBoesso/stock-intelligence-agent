@@ -70,7 +70,6 @@ rabbitmq-data/
 mongo-data/
 
 # --- Report generati ---
-docs/figures/results.png
 reports/_build/
 _site/
 .quarto/

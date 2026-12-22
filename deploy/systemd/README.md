@@ -6,7 +6,7 @@ parte alla prima accensione successiva.
 
 ## Cosa fa
 
-1. **News:** scarica da Finnhub, ricrea `news.parquet`, riaggiunge le news GDELT già in archivio e ricostruisce l'indice.
+1. **News:** scarica da Finnhub, ricrea `news.parquet` e aggiunge all'indice gli articoli nuovi.
 2. **Prezzi:** scarica da Yahoo, ricrea `prices.parquet` e calcola le label.
 3. **Previsioni vecchie:** assegna l'esito a quelle arrivate a 30 giorni di borsa.
 4. **Previsioni nuove:** ne registra due per ticker (`news` e `news_metrics`). Quelle già fatte per quella data si saltano.
@@ -14,9 +14,6 @@ parte alla prima accensione successiva.
 
 Il primo passo che fallisce ferma il job. Solo le previsioni proseguono con gli altri ticker: se ne manca
 qualcuna, il job finisce con `ERROR: forecasts missing for …`. Rilanciarlo è sicuro: non crea duplicati.
-
-GDELT non viene più scaricato: forniva circa l'1% delle notizie recuperate e il suo limite di richieste
-(HTTP 429) costava fino a 15 minuti a lancio. Per aggiornarlo a mano c'è `scripts/pipeline/download_gdelt.py`.
 
 ## Installazione
 

@@ -19,6 +19,7 @@ import json
 import logging
 import time
 from datetime import date, datetime, timezone
+from uuid import uuid4
 
 import pandas as pd
 from sentence_transformers import SentenceTransformer
@@ -34,7 +35,6 @@ from stock_intelligence.config import (
     load_universe,
     setup_logging,
 )
-from stock_intelligence.experiments.log import new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.forward.registry import add_forecasts, is_logged, load_registry
 from stock_intelligence.llm import call as llm_call
@@ -48,14 +48,10 @@ from stock_intelligence.rag.retrieve_news import (
 from stock_intelligence.safe_write import save_with_backup
 
 VARIANTS = ["news", "news_metrics"]
-LLM_MODEL = getattr(llm_call, "MODEL_NAME", "openai/gpt-oss-20b")
-
-FORECASTS_FILE.parent.mkdir(parents=True, exist_ok=True)
 logger = logging.getLogger(__name__)
 
 
-def main() -> None:
-    setup_logging("forward_log")
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Log forward-test forecasts (no labels)")
     parser.add_argument("--date", default=None, help="Forecast date YYYY-MM-DD (default: today UTC)")
     parser.add_argument("--ticker", help="Single ticker (default: full universe)")
@@ -84,126 +80,132 @@ def main() -> None:
         help=f"Comma-separated subset of {VARIANTS} (default: all)",
     )
     args = parser.parse_args()
-    variants = [v.strip() for v in args.variants.split(",") if v.strip()]
-    if not variants or set(variants) - set(VARIANTS):
+    args.variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    if not args.variants or set(args.variants) - set(VARIANTS):
         parser.error(f"--variants must be a subset of {VARIANTS}")
+    args.date = args.date or date.today().isoformat()
+    return args
 
-    forecast_date = args.date or date.today().isoformat()
+
+def read_documents(
+    ticker: str, name: str, args: argparse.Namespace, embedder
+) -> tuple[pd.DataFrame, pd.DataFrame | None]:
+    """(news, filings) published before the forecast date; filings is None if the version does not use them."""
+    where = {"model": embedder, "ticker": ticker, "current_date": args.date, "version": args.retrieval, "name": name}
+    return retrieve_for_forecast(**where, top_k=args.k), retrieve_filings_for_forecast(**where)
+
+
+def read_metrics(ticker: str, day: str, features: pd.DataFrame, logreg) -> tuple[dict | None, dict]:
+    """(metrics, columns to store: the metrics and the baseline's prediction). (None, {}) if there are none.
+
+    Missing metrics must not stop the news-only series.
+    """
+    try:
+        metrics = metrics_asof(features, ticker, day)
+        pred, p_up = predict_logreg(logreg, metrics)
+    except ValueError as e:
+        logger.warning("no metrics: %s", e)
+        print(f"WARN {ticker}: {e}")
+        return None, {}
+    return metrics, {**metrics, "logreg_pred": pred, "logreg_p_up": p_up}
+
+
+def forecast_row(
+    ticker: str, variant: str, run_id: str, args: argparse.Namespace,
+    news: pd.DataFrame, filings: pd.DataFrame | None, metrics: dict | None, baseline: dict,
+) -> dict:
+    """One LLM call → one registry row, still without its outcome."""
+    if variant == "news_metrics" and metrics is None:
+        raise ValueError("metrics not available")
+    prompt_metrics = format_metrics(metrics) if variant == "news_metrics" else None
+    forecast = run_forecast(ticker, args.date, news, prompt_metrics, filings_df=filings)
+    return {
+        "run_id": run_id,
+        "logged_at_utc": datetime.now(timezone.utc).isoformat(),
+        "ticker": ticker,
+        "forecast_date": args.date,
+        "variant": variant,
+        "pred": forecast.direction.value,
+        "confidence": float(forecast.confidence),
+        "rationale": forecast.rationale,
+        "sources": json.dumps(forecast.sources),
+        "n_news": len(news),
+        "n_filings": len(filings) if filings is not None else pd.NA,
+        "embed_model": EMBED_MODEL,
+        "llm_model": llm_call.MODEL_NAME,
+        "k": args.k,
+        "retrieval_version": args.retrieval,
+        "mode": args.mode,
+        **baseline,
+        "label": pd.NA,
+        "correct": pd.NA,
+        "resolved_at_utc": pd.NA,
+    }
+
+
+def make_forecasts(existing: pd.DataFrame, args: argparse.Namespace) -> tuple[list[dict], int, bool]:
+    """Every forecast not logged yet. Returns (rows, number failed, whether the LLM quota ran out)."""
     universe = load_universe()
-    tickers = [args.ticker] if args.ticker else list(universe["tickers"])
     names = universe.get("names", {})
+    tickers = [args.ticker] if args.ticker else universe["tickers"]
+    run_id = f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{uuid4().hex[:8]}"
+    print(f"run_id={run_id} forecast_date={args.date} tickers={len(tickers)} mode={args.mode} "
+          f"retrieval={args.retrieval}")
 
-    run_id = new_run_id()
-    existing = load_registry(FORECASTS_FILE)
     embedder = SentenceTransformer(EMBED_MODEL)
     features = build_features(pd.read_parquet(PRICES_FILE))
     logreg = fit_logreg(features, pd.read_parquet(LABELS_FILE))
-    new_rows: list[dict] = []
-    quota_hit = False
+
+    rows: list[dict] = []
     n_failed = 0
-
-    print(f"run_id={run_id} forecast_date={forecast_date} tickers={len(tickers)} mode={args.mode} "
-          f"retrieval={args.retrieval}")
-
     for ticker in tickers:
-        if quota_hit:
-            break
-        todo = [v for v in variants if args.force or not is_logged(existing, ticker, forecast_date, v)]
+        todo = [v for v in args.variants if args.force or not is_logged(existing, ticker, args.date, v)]
         if not todo:
-            print(f"SKIP {ticker}: already logged for {forecast_date}")
+            print(f"SKIP {ticker}: already logged for {args.date}")
             continue
         try:
-            news_df = retrieve_for_forecast(
-                model=embedder,
-                ticker=ticker,
-                current_date=forecast_date,
-                top_k=args.k,
-                version=args.retrieval,
-                name=names.get(ticker, ticker),
-            )
-            filings_df = retrieve_filings_for_forecast(
-                model=embedder,
-                ticker=ticker,
-                current_date=forecast_date,
-                version=args.retrieval,
-                name=names.get(ticker, ticker),
-            )
-        except Exception as e:
+            news, filings = read_documents(ticker, names.get(ticker, ticker), args, embedder)
+        except Exception as e:  # one ticker must not stop the others
             logger.exception("FAIL %s: %s", ticker, e)
             print(f"FAIL {ticker}: {e}")
             n_failed += len(todo)
             continue
-
-        # Missing metrics must not stop the news-only series.
-        metrics: dict | None = None
-        baseline: dict = {}
-        try:
-            metrics = metrics_asof(features, ticker, forecast_date)
-            pred, p_up = predict_logreg(logreg, metrics)
-            baseline = {**metrics, "logreg_pred": pred, "logreg_p_up": p_up}
-        except ValueError as e:
-            logger.warning("no metrics: %s", e)
-            print(f"WARN {ticker}: {e}")
+        metrics, baseline = read_metrics(ticker, args.date, features, logreg)
 
         for variant in todo:
+            if rows:
+                time.sleep(args.sleep)
             try:
-                if variant == "news_metrics" and metrics is None:
-                    raise ValueError("metrics not available")
-                if new_rows:
-                    time.sleep(args.sleep)
-                prompt_metrics = format_metrics(metrics) if variant == "news_metrics" else None
-                forecast = run_forecast(ticker, forecast_date, news_df, prompt_metrics, filings_df=filings_df)
-                row = {
-                    "run_id": run_id,
-                    "logged_at_utc": datetime.now(timezone.utc).isoformat(),
-                    "ticker": ticker,
-                    "forecast_date": forecast_date,
-                    "variant": variant,
-                    "pred": forecast.direction.value,
-                    "confidence": float(forecast.confidence),
-                    "rationale": forecast.rationale,
-                    "sources": json.dumps(forecast.sources),
-                    "n_news": int(len(news_df)),
-                    "n_filings": int(len(filings_df)) if filings_df is not None else pd.NA,
-                    "embed_model": EMBED_MODEL,
-                    "llm_model": LLM_MODEL,
-                    "k": args.k,
-                    "retrieval_version": args.retrieval,
-                    "mode": args.mode,
-                    **baseline,
-                    "label": pd.NA,
-                    "correct": pd.NA,
-                    "resolved_at_utc": pd.NA,
-                }
-                new_rows.append(row)
-                print(
-                    f"OK {ticker} [{variant}]: pred={row['pred']} conf={row['confidence']:.2f} "
-                    f"n_news={row['n_news']} logreg={row.get('logreg_pred', 'n/a')}"
-                )
-                logger.info("OK %s %s %s pred=%s", ticker, forecast_date, variant, row["pred"])
+                row = forecast_row(ticker, variant, run_id, args, news, filings, metrics, baseline)
             except DailyLimitError as e:
                 logger.error("QUOTA %s %s: %s", ticker, variant, e)
                 print(f"QUOTA {ticker} [{variant}]: {e} → stopping, saving what is done")
-                quota_hit = True
-                break
+                return rows, n_failed, True
             except Exception as e:
                 logger.exception("FAIL %s %s: %s", ticker, variant, e)
                 print(f"FAIL {ticker} [{variant}]: {e}")
                 n_failed += 1
+                continue
+            rows.append(row)
+            logger.info("OK %s %s %s pred=%s", ticker, args.date, variant, row["pred"])
+            print(f"OK {ticker} [{variant}]: pred={row['pred']} conf={row['confidence']:.2f} "
+                  f"n_news={row['n_news']} logreg={row.get('logreg_pred', 'n/a')}")
+    return rows, n_failed, False
 
-    if not new_rows:
+
+def main() -> None:
+    args = parse_args()
+    setup_logging("forward_log")
+    FORECASTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    existing = load_registry(FORECASTS_FILE)
+    rows, n_failed, quota_hit = make_forecasts(existing, args)
+
+    if rows:
+        registry = add_forecasts(existing, pd.DataFrame(rows), replace=args.force)
+        save_with_backup(registry, FORECASTS_FILE)
+        print(f"Saved {len(rows)} new forecasts (total {len(registry)}) → {FORECASTS_FILE}")
+    else:
         print(f"No new rows. Registry → {FORECASTS_FILE}")
-        if quota_hit:
-            raise SystemExit(QUOTA_EXIT_CODE)
-        if n_failed:
-            raise SystemExit(1)
-        return
-
-    add = pd.DataFrame(new_rows)
-    out = add_forecasts(existing, add, replace=args.force)
-    save_with_backup(out, FORECASTS_FILE)
-    print(f"Saved {len(add)} new forecasts (total {len(out)}) → {FORECASTS_FILE}")
-    print("Resolve later: python scripts/forward/forward_resolve.py")
     if quota_hit:
         raise SystemExit(QUOTA_EXIT_CODE)
     if n_failed:

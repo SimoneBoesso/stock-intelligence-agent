@@ -2,17 +2,15 @@ import math
 
 import pandas as pd
 
-from stock_intelligence.rag.strategies import (
+from stock_intelligence.evaluation.retrieval_metrics import (
     NOISE_PATTERN,
     RECAP_PATTERN,
-    bm25_scores,
-    drop_near_duplicates,
     list_metrics,
     mention_aliases,
     mentions,
     ndcg_at_k,
-    rrf,
 )
+from stock_intelligence.rag.strategies import bm25_scores, drop_near_duplicates, rrf
 
 
 def test_bm25_prefers_documents_with_the_query_terms():

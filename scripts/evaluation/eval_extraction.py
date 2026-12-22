@@ -32,7 +32,6 @@ from stock_intelligence.config import (
 )
 from stock_intelligence.data.xbrl import facts_table, quarter_end_before, quarter_value
 from stock_intelligence.evaluation.stats import wilson
-from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.extraction.earnings import FIELDS, STATUSES, extract_figures, field_status
 from stock_intelligence.llm import call as llm_call
 from stock_intelligence.llm.call import DailyLimitError
@@ -195,12 +194,7 @@ def main() -> None:
         rows.to_parquet(out_path, index=False)
     else:
         rows = run(args, out_path)
-    results = report(rows)
-    if results and not args.score_only:
-        log_experiment(run_id=new_run_id(), kind="eval_extraction", n=int(rows["accession_number"].nunique()),
-                       metrics=results, sample_path=str(out_path), preds_path=str(out_path),
-                       notes=f"{args.name}: earnings press releases vs XBRL",
-                       extra={"llm_model": llm_call.MODEL_NAME})
+    report(rows)
 
 
 if __name__ == "__main__":

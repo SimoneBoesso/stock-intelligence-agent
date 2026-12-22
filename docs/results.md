@@ -26,7 +26,7 @@ Back to the [README](../README.md). Contents: [forecasts](#1-forecasts-phase-b-d
 
 ![Rank IC on each date](figures/phase_b_rank_ic.png)
 
-*Regenerate with `scripts/tools/make_phase_b_figures.py`. A live forward test (AAPL, MSFT, PG, logged daily before the outcome) keeps running alongside; its figure is `scripts/tools/make_figures.py`.*
+*Regenerate with `scripts/tools/make_phase_b_figures.py`. A live forward test (AAPL, MSFT, PG, logged daily before the outcome) keeps running alongside.*
 
 ## 2. Retrieval, measured on its own
 
@@ -96,7 +96,7 @@ Next: a check of the period in code, then a new test on a different quarter.
 - **Relevance labels by an AI:** the NDCG labels for the retrieval comparison were assigned by an LLM, not by people, and have not been checked by hand yet. The 90 labels added later for the reranker were not blind to the strategy.
 - **The logistic baseline is close to "always up":** on 2023–2026 data it predicts `up` 99% of the time (probability 0.45–0.58): the price metrics carry almost no signal for this target.
 - **Retrieval:** v1 (default) uses one fixed query and returns mostly Yahoo commentary; v2/v3 are measured but off by default because they did not improve the forecasts.
-- **Cited sources are not yet checked** against the retrieved news. This is planned as a code guardrail in the LangGraph agent.
+- **Cited sources are not yet checked** against the retrieved news. The dashboard only shows whether each link exists in the archive.
 - **API limits:** the evaluations ran on Groq's pay-as-you-go tier (cents per run); the free tier allows 100 requests per day per model.
-- **One live news source:** the daily job downloads from Finnhub only. GDELT was dropped after measuring it: 2% of the archive, about 1% of the retrieved news (8 of 765), and up to 15 minutes of rate-limit retries per run. Articles already archived are kept, so the evaluation in progress does not change.
+- **One live news source:** the daily job downloads from Finnhub only. GDELT was dropped after measuring it: 2% of the archive, about 1% of the retrieved news (8 of 765), and up to 15 minutes of rate-limit retries per run. Its download code was then removed; the articles already in the index stay there.
 - **Backfill is not a live test:** the news archive was assembled after the fact. Only the forward test is fully clean.

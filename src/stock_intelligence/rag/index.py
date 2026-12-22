@@ -27,7 +27,7 @@ CHUNK_SIZE = 5_000  # rows embedded and added per step
 
 
 def news_documents(news: pd.DataFrame) -> pd.DataFrame:
-    """One text per article: headline + summary (summary may be missing, e.g. GDELT or sample data)."""
+    """One text per article: headline + summary (summary may be missing, e.g. in the sample data)."""
     df = news.copy()
     df["published_at"] = pd.to_datetime(df["published_at"], utc=True)
     summary = df["summary"].fillna("") if "summary" in df.columns else ""

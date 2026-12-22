@@ -38,21 +38,16 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 from stock_intelligence.config import (
-    BENCHMARK,
     EMBED_MODEL,
     EXPERIMENTS_DIR,
     PRICES_FILE,
     load_universe,
     setup_logging,
 )
+from stock_intelligence.evaluation.retrieval_metrics import list_metrics, mention_aliases, ndcg_at_k
 from stock_intelligence.rag import retrieve_news as retrieval
-from stock_intelligence.rag.strategies import (
-    drop_near_duplicates,
-    list_metrics,
-    mention_aliases,
-    ndcg_at_k,
-    rrf,
-)
+from stock_intelligence.rag.strategies import drop_near_duplicates, rrf
+from stock_intelligence.trading_days import spaced_dates
 
 logger = logging.getLogger(__name__)
 
@@ -73,14 +68,6 @@ def focused_queries(ticker: str, name: str) -> list[str]:
         f"{name} new product deal lawsuit regulation",
         f"{name} stock outlook risks competition",
     ]
-
-
-def spaced_dates(prices: pd.DataFrame, start: str, end: str | None, step: int) -> list[str]:
-    days = pd.DatetimeIndex(pd.to_datetime(prices.loc[prices["ticker"] == BENCHMARK, "date"])).sort_values()
-    days = days[days >= pd.Timestamp(start)]
-    if end:
-        days = days[days <= pd.Timestamp(end)]
-    return [d.strftime("%Y-%m-%d") for d in days[::step]]
 
 
 def vector(model, ticker: str, date: str, query: str, k: int) -> pd.DataFrame:

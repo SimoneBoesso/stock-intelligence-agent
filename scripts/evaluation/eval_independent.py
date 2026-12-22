@@ -39,7 +39,6 @@ from sentence_transformers import SentenceTransformer
 from stock_intelligence.agent.forecast import run_forecast
 from stock_intelligence.baseline import fit_logreg, predict_logreg
 from stock_intelligence.config import (
-    BENCHMARK,
     EMBED_MODEL,
     EXPERIMENTS_DIR,
     HORIZON_DAYS,
@@ -57,7 +56,6 @@ from stock_intelligence.evaluation.scoring import (
     score_arms,
     summarize_ranks,
 )
-from stock_intelligence.experiments.log import log_experiment, new_run_id
 from stock_intelligence.features import build_features, format_metrics, metrics_asof
 from stock_intelligence.labels import find_outcomes
 from stock_intelligence.llm import call as llm_call
@@ -68,20 +66,13 @@ from stock_intelligence.rag.retrieve_news import (
     retrieve_filings_for_forecast,
     retrieve_for_forecast,
 )
+from stock_intelligence.trading_days import spaced_dates
 
 BASELINES = ["always_up", "logreg"]
 LLM_ARMS = {"llm_news": False, "llm_news_metrics": True}  # arm -> uses metrics
 GROQ_MAX_CALLS = 80  # of 100 requests/day
 MAX_CALLS_PER_ROW = 2 * len(LLM_ARMS)  # every arm may retry once on invalid JSON
 CONF_BUCKETS = [0.0, 0.6, 0.7, 1.0]
-
-
-# --------------------------------------------------------------------------- dates
-def spaced_dates(prices: pd.DataFrame, start: str, end: str, step: int) -> list[str]:
-    """Every ``step``-th trading day (SPY calendar) in [start, end]."""
-    days = pd.DatetimeIndex(pd.to_datetime(prices.loc[prices["ticker"] == BENCHMARK, "date"])).sort_values()
-    days = days[(days >= pd.Timestamp(start)) & (days <= pd.Timestamp(end))]
-    return [d.strftime("%Y-%m-%d") for d in days[::step]]
 
 
 # --------------------------------------------------------------------------- forecasts
@@ -136,8 +127,8 @@ def forecast_one(
     return row
 
 
-def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
-    """Produce missing forecasts. Returns (finished, number of new rows)."""
+def run(args: argparse.Namespace, out_path: Path) -> bool:
+    """Produce the missing forecasts. False if a call limit stopped it before the end."""
     universe = load_universe()
     tickers = args.tickers.split(",") if args.tickers else list(universe["tickers"])
 
@@ -161,7 +152,6 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
     if failed.any():
         print(f"Retrying {failed.sum()} forecasts that failed in an earlier run")
         done = done[~failed].reset_index(drop=True)
-    n_new = 0
     done_keys = set(zip(done["ticker"], done["date"])) if not done.empty else set()
 
     for date in dates:
@@ -176,13 +166,13 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
                 n_done = len(wanted & set(zip(done["ticker"], done["date"]))) if not done.empty else 0
                 print(f"CALL CAP: {llm_call.requests_sent} LLM requests sent (max {args.max_calls}). "
                       f"Saved {n_done}/{total} forecasts; rerun tomorrow, after the daily job, to resume.")
-                return False, n_new + len(new_rows)
+                return False
             try:
                 row = forecast_one(ticker, date, features, logreg, embedder, args.k, args.sleep, args.retrieval)
             except DailyLimitError as e:
                 print(f"QUOTA at {date} {ticker}: {e}. Saving and stopping; rerun later to resume.")
                 save(out_path, done, new_rows)
-                return False, n_new + len(new_rows)
+                return False
             except ValueError as e:  # no metrics for this ticker/date
                 row = {"ticker": ticker, "date": date, "skip_reason": str(e)}
             new_rows.append(row)
@@ -190,11 +180,10 @@ def run(args: argparse.Namespace, out_path: Path) -> tuple[bool, int]:
                   f"news={row.get('pred_llm_news')} +metrics={row.get('pred_llm_news_metrics')} "
                   f"logreg={row.get('pred_logreg')}")
         done = save(out_path, done, new_rows)
-        n_new += len(new_rows)
     n_failed = int(failed_rows(done).sum())
     if n_failed:
         print(f"WARNING: {n_failed} forecasts failed; rerun the same command to retry them.")
-    return True, n_new
+    return True
 
 
 def save(path: Path, done: pd.DataFrame, new_rows: list[dict]) -> pd.DataFrame:
@@ -225,7 +214,7 @@ def overlap_lags(step: int, horizon: int = HORIZON_DAYS) -> int:
 
 
 def score(preds: pd.DataFrame, lags: int = 0) -> dict[str, float]:
-    """Print the scores and return them as one flat row for the experiment registry.
+    """Print the scores and return them as one flat dict.
 
     ``lags`` > 0 means that the outcome windows of nearby dates overlap: the rank IC
     t-statistic is then corrected (Newey-West), while the hit-rate CI and McNemar
@@ -292,27 +281,11 @@ def main() -> None:
         parser.error(f"--max-calls must be at least {MAX_CALLS_PER_ROW} (one forecast row)")
 
     out_path = EXPERIMENTS_DIR / f"eval_{args.name}_preds.parquet"
-    n_new = 0
-    if not args.score_only:
-        finished, n_new = run(args, out_path)
-        if not finished:
-            raise SystemExit(QUOTA_EXIT_CODE)
+    if not args.score_only and not run(args, out_path):
+        raise SystemExit(QUOTA_EXIT_CODE)
 
     preds = attach_labels(load_done(out_path), pd.read_parquet(LABELS_FILE), pd.read_parquet(PRICES_FILE))
-    results = score(preds, lags=overlap_lags(args.step))
-    if results and n_new:  # log once per run that added forecasts
-        registry = log_experiment(
-            run_id=new_run_id(),
-            kind="eval_independent",
-            n=int(preds["label"].notna().sum()),
-            metrics=results,
-            sample_path=str(out_path),
-            preds_path=str(out_path),
-            notes=f"{args.name}: step={args.step} start={args.start}",
-            extra={"llm_model": llm_call.MODEL_NAME, "embed_model": EMBED_MODEL, "k": args.k,
-                   "retrieval_version": args.retrieval},
-        )
-        print(f"\nLogged → {registry}")
+    score(preds, lags=overlap_lags(args.step))
 
 
 if __name__ == "__main__":

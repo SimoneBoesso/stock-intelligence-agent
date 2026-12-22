@@ -49,7 +49,7 @@ Queste regole sono coperte da test:
 
 | Passo | Cosa succede | Dove |
 |---|---|---|
-| Archivio | News Finnhub (con titolo e sommario) + GDELT (solo titolo, archivio non più aggiornato dal job) → `news.parquet` | `data/finnhub.py`, `data/gdelt.py`, `data/news.py` |
+| Archivio | News Finnhub (titolo e sommario) → `news.parquet` | `data/finnhub.py`, `data/news.py` |
 | Indice | Testo = titolo + sommario → vettore con `BAAI/bge-small-en-v1.5` → LanceDB, con ticker e `published_at` | `rag/index.py` |
 | Query | Frase fissa: `"{TICKER} company news earnings"`, trasformata in vettore con lo stesso modello | `scripts/forward/forward_log.py` |
 | Filtro | `ticker = TICKER` **e** `D − 30gg ≤ published_at < D`, applicato **prima** della ricerca (`prefilter`) | `rag/retrieve_news.py` |

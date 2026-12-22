@@ -41,14 +41,14 @@ def make_args(max_calls):
 
 
 def test_call_cap_stops_and_rerun_resumes_without_duplicates(offline, monkeypatch, tmp_path):
-    finished, n_new = ev.run(make_args(max_calls=9), tmp_path / "x")
+    finished = ev.run(make_args(max_calls=9), tmp_path / "x")
     assert not finished
     assert ev.llm_call.requests_sent <= 9
-    assert n_new == len(offline["rows"]) == 3  # stopped mid-date: partial date is saved
+    assert len(offline["rows"]) == 3  # stopped mid-date: partial date is saved
 
     monkeypatch.setattr(ev.llm_call, "requests_sent", 0)  # next day, new process
-    finished, n_new = ev.run(make_args(max_calls=None), tmp_path / "x")
-    assert finished and n_new == 5
+    finished = ev.run(make_args(max_calls=None), tmp_path / "x")
+    assert finished and ev.llm_call.requests_sent == 10
     assert len(offline["rows"]) == 8
     assert not offline["rows"].duplicated(["ticker", "date"]).any()
 
@@ -61,8 +61,8 @@ def test_rerun_retries_only_failed_rows(offline, tmp_path):
     rows[5] = {"ticker": "MSFT", "date": days[2], "skip_reason": "no metrics"}  # not a failure: keep
     offline["rows"] = pd.DataFrame(rows)
 
-    finished, n_new = ev.run(make_args(max_calls=None), tmp_path / "x")
-    assert finished and n_new == 1
+    finished = ev.run(make_args(max_calls=None), tmp_path / "x")
+    assert finished
     result = offline["rows"]
     assert len(result) == 8 and not result.duplicated(["ticker", "date"]).any()
     assert result.iloc[-1][["ticker", "date"]].tolist() == ["AAPL", days[1]]

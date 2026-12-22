@@ -1,8 +1,10 @@
-"""Map calendar dates to trading days (for resolving forecasts)."""
+"""The trading calendar: next session after a date, and evenly spaced evaluation dates."""
 
 from __future__ import annotations
 
 import pandas as pd
+
+from stock_intelligence.config import BENCHMARK
 
 
 def next_trading_day(day: str, trading_days: pd.DatetimeIndex) -> str | None:
@@ -16,3 +18,12 @@ def next_trading_day(day: str, trading_days: pd.DatetimeIndex) -> str | None:
     if pos >= len(days):
         return None
     return days[pos].strftime("%Y-%m-%d")
+
+
+def spaced_dates(prices: pd.DataFrame, start: str, end: str | None, step: int) -> list[str]:
+    """Every ``step``-th trading day (SPY calendar) from ``start`` to ``end`` (None = last price)."""
+    days = pd.DatetimeIndex(pd.to_datetime(prices.loc[prices["ticker"] == BENCHMARK, "date"])).sort_values()
+    days = days[days >= pd.Timestamp(start)]
+    if end:
+        days = days[days <= pd.Timestamp(end)]
+    return [d.strftime("%Y-%m-%d") for d in days[::step]]

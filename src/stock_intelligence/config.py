@@ -25,7 +25,6 @@ FILINGS_INDEX_DIR = DATA_DIR / "indexes" / "filings_lancedb"
 # --- Raw downloads ---
 PRICES_RAW_DIR = RAW_DIR / "prices"
 NEWS_RAW_DIR = RAW_DIR / "news"
-GDELT_RAW_DIR = RAW_DIR / "news_gdelt"
 EDGAR_RAW_DIR = RAW_DIR / "edgar"
 FILINGS_TEXT_RAW_DIR = RAW_DIR / "filings_text"  # one JSON per filing: its sections
 PRESS_RELEASES_RAW_DIR = RAW_DIR / "press_releases"  # full EX-99.1 of earnings 8-Ks (item 2.02)
@@ -34,7 +33,6 @@ XBRL_RAW_DIR = RAW_DIR / "xbrl"  # SEC companyfacts: reported figures, ground tr
 # --- Processed tables ---
 PRICES_FILE = PROCESSED_DIR / "prices.parquet"
 NEWS_FILE = PROCESSED_DIR / "news.parquet"
-EXPERIMENTS_FILE = EXPERIMENTS_DIR / "experiments.csv"
 LABELS_FILE = PROCESSED_DIR / "labels.parquet"
 FORECASTS_FILE = PROCESSED_DIR / "forward_forecasts.parquet"
 

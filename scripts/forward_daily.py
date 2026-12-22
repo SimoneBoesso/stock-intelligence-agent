@@ -1,10 +1,5 @@
 """Daily forward-test job: refresh news+index → prices/labels → resolve → log forecasts.
 
-Pipeline order matters: ``transform_news`` overwrites news.parquet, then
-``transform_gdelt`` re-appends the GDELT articles already on disk; then LanceDB index is rebuilt.
-
-GDELT is no longer downloaded here: it supplied about 1% of the retrieved news, and
-its rate limit cost up to 15 minutes per run. ``download_gdelt.py`` still works by hand.
 Every step is required: the first failure stops the job. Only the forecasts go on with the
 other tickers; if some are missing, the job ends with an error instead of "done".
 
@@ -71,11 +66,8 @@ def main() -> None:
     tickers = [t.strip() for t in args.tickers.split(",") if t.strip()] if args.tickers else None
 
     if not args.skip_news:
-        # Finnhub raw → parquet (overwrite)
         run([py, str(SCRIPTS_DIR / "pipeline" / "download_news.py")])
         run([py, str(SCRIPTS_DIR / "pipeline" / "transform_news.py")])
-        # GDELT articles already on disk → append parquet (no download)
-        run([py, str(SCRIPTS_DIR / "pipeline" / "transform_gdelt.py")])
         run([py, str(SCRIPTS_DIR / "pipeline" / "build_news_index.py")])
 
     if not args.skip_prices:

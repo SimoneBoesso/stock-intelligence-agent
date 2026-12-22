@@ -4,18 +4,16 @@ import logging
 from datetime import datetime, timezone
 
 from stock_intelligence.config import NEWS_FILE, NEWS_RAW_DIR, setup_logging
-from stock_intelligence.data import finnhub
-from stock_intelligence.data.news import build_rows, finnhub_table
+from stock_intelligence.data.news import news_table
 
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
     setup_logging("transform_news")
-    rows = build_rows(NEWS_RAW_DIR, finnhub.news_row, datetime.now(timezone.utc))
-    if rows.empty:
+    news = news_table(NEWS_RAW_DIR, datetime.now(timezone.utc))
+    if news.empty:
         raise SystemExit(f"No news rows built from {NEWS_RAW_DIR}")
-    news = finnhub_table(rows)
     NEWS_FILE.parent.mkdir(parents=True, exist_ok=True)
     news.to_parquet(NEWS_FILE, index=False)
 
