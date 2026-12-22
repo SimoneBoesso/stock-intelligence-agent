@@ -1,0 +1,871 @@
+{
+ "ticker": "NVDA",
+ "company": "NVIDIA",
+ "finished_at": "2026-12-22T16:29:15+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -88%, below the 25% required; 11 of 12 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "NVIDIA has a high‑quality business with exceptional profitability, low leverage and a wide moat, but its current market price yields a -88.4% margin of safety and a 1.9% owner‑earnings yield, far below Buffett’s 10% benchmark. Consequently, investors should wait for a more attractive price before buying.",
+  "reasons": [
+   {
+    "argument": "NVIDIA delivers world‑class profitability with a 10‑year average ROE of 55.5%, never below 17.9%, operating margin of 37.7%, ultra‑low leverage and strong interest coverage.",
+    "sources": [
+     "M1",
+     "M2",
+     "M3",
+     "M8",
+     "M15",
+     "M16",
+     "M17"
+    ]
+   },
+   {
+    "argument": "The company enjoys a wide moat through its platform strategy, proprietary NVLink interconnects, recurring software licensing, and a large developer ecosystem that creates strong switching costs and network effects.",
+    "sources": [
+     "F3",
+     "F5",
+     "F4"
+    ]
+   },
+   {
+    "argument": "At today’s market value the margin of safety is -88.4% and owner‑earnings yield is only 1.9%, while price‑to‑earnings is 27.1× and price‑to‑book is 20.7×, indicating the stock is priced far above its earnings power.",
+    "sources": [
+     "V4",
+     "M18",
+     "M19",
+     "M20"
+    ]
+   }
+  ],
+  "would_change_mind": "If the margin of safety improved to at least +25%, the rating would change to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Semiconductors & Related Devices",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.5548405114599458,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.17933611151027445,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.585203078810288,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.006347823445527201,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.5709735382775184,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.37663550654684935,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.2164819690269613,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.46586696824412144,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 96676000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 2.1252198381990857,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 5.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": null
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": null,
+    "unit": "%",
+    "rule": "positive",
+    "passed": null
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 0.13765375237063127,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.05383583503398117,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 503.42471042471044,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.018885204119935942,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 27.129853719043325,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 20.709123397000344,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 1728665488150.1707,
+   "prudent": 1085106867898.3558,
+   "market_cap": 3257400146484.375,
+   "margin_base": -0.884343829858077,
+   "margin_prudent": -2.0019164405376357,
+   "assumptions": {
+    "start_owner_earnings_base": 63040333333.333336,
+    "start_owner_earnings_prudent": 61516666666.666664,
+    "past_growth": 0.585203078810288,
+    "growth_source": "net income",
+    "growth_base": 0.12,
+    "growth_prudent": 0.06,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2017-01-29",
+    "revenue": 6910000000.0,
+    "net_income": 1666000000.0,
+    "operating_income": 1934000000.0,
+    "eps_diluted": 2.57,
+    "shares_diluted": 649000000.0,
+    "operating_cash_flow": 1672000000.0,
+    "capex": null,
+    "depreciation": 187000000.0,
+    "dividends": 261000000.0,
+    "buybacks": 739000000.0,
+    "interest_expense": 58000000.0,
+    "equity": 5762000000.0,
+    "total_assets": 9841000000.0,
+    "debt": 1983000000.0,
+    "cash": 1766000000.0
+   },
+   {
+    "year_end": "2018-01-28",
+    "revenue": 9714000000.0,
+    "net_income": 3047000000.0,
+    "operating_income": 3210000000.0,
+    "eps_diluted": 4.82,
+    "shares_diluted": 632000000.0,
+    "operating_cash_flow": 3502000000.0,
+    "capex": null,
+    "depreciation": 199000000.0,
+    "dividends": 341000000.0,
+    "buybacks": 909000000.0,
+    "interest_expense": 61000000.0,
+    "equity": 7471000000.0,
+    "total_assets": 11241000000.0,
+    "debt": 1985000000.0,
+    "cash": 4002000000.0
+   },
+   {
+    "year_end": "2019-01-27",
+    "revenue": 11716000000.0,
+    "net_income": 4141000000.0,
+    "operating_income": 3804000000.0,
+    "eps_diluted": 6.63,
+    "shares_diluted": 625000000.0,
+    "operating_cash_flow": 3743000000.0,
+    "capex": null,
+    "depreciation": 262000000.0,
+    "dividends": 371000000.0,
+    "buybacks": 1579000000.0,
+    "interest_expense": 58000000.0,
+    "equity": 9342000000.0,
+    "total_assets": 13292000000.0,
+    "debt": 1988000000.0,
+    "cash": 782000000.0
+   },
+   {
+    "year_end": "2020-01-26",
+    "revenue": 10918000000.0,
+    "net_income": 2796000000.0,
+    "operating_income": 2846000000.0,
+    "eps_diluted": 1.13,
+    "shares_diluted": 2472000000.0,
+    "operating_cash_flow": 4761000000.0,
+    "capex": null,
+    "depreciation": 381000000.0,
+    "dividends": 390000000.0,
+    "buybacks": 0.0,
+    "interest_expense": 52000000.0,
+    "equity": 12204000000.0,
+    "total_assets": 17315000000.0,
+    "debt": 1991000000.0,
+    "cash": 10896000000.0
+   },
+   {
+    "year_end": "2021-01-31",
+    "revenue": 16675000000.0,
+    "net_income": 4332000000.0,
+    "operating_income": 4532000000.0,
+    "eps_diluted": 1.73,
+    "shares_diluted": 2510000000.0,
+    "operating_cash_flow": 5822000000.0,
+    "capex": null,
+    "depreciation": 1098000000.0,
+    "dividends": 395000000.0,
+    "buybacks": 0.0,
+    "interest_expense": 184000000.0,
+    "equity": 16893000000.0,
+    "total_assets": 28791000000.0,
+    "debt": 6963000000.0,
+    "cash": 847000000.0
+   },
+   {
+    "year_end": "2022-01-30",
+    "revenue": 26914000000.0,
+    "net_income": 9752000000.0,
+    "operating_income": 10041000000.0,
+    "eps_diluted": 3.85,
+    "shares_diluted": 2535000000.0,
+    "operating_cash_flow": 9108000000.0,
+    "capex": 976000000.0,
+    "depreciation": 1174000000.0,
+    "dividends": 399000000.0,
+    "buybacks": 0.0,
+    "interest_expense": 236000000.0,
+    "equity": 26612000000.0,
+    "total_assets": 44187000000.0,
+    "debt": 10946000000.0,
+    "cash": 1990000000.0
+   },
+   {
+    "year_end": "2023-01-29",
+    "revenue": 26974000000.0,
+    "net_income": 4368000000.0,
+    "operating_income": 4224000000.0,
+    "eps_diluted": 0.17,
+    "shares_diluted": 25070000000.0,
+    "operating_cash_flow": 5641000000.0,
+    "capex": 1833000000.0,
+    "depreciation": 1544000000.0,
+    "dividends": 398000000.0,
+    "buybacks": 10039000000.0,
+    "interest_expense": 262000000.0,
+    "equity": 22101000000.0,
+    "total_assets": 41182000000.0,
+    "debt": 10953000000.0,
+    "cash": 3389000000.0
+   },
+   {
+    "year_end": "2024-01-28",
+    "revenue": 60922000000.0,
+    "net_income": 29760000000.0,
+    "operating_income": 32972000000.0,
+    "eps_diluted": 1.19,
+    "shares_diluted": 24940000000.0,
+    "operating_cash_flow": 28090000000.0,
+    "capex": 1069000000.0,
+    "depreciation": 1508000000.0,
+    "dividends": 395000000.0,
+    "buybacks": 9533000000.0,
+    "interest_expense": 257000000.0,
+    "equity": 42978000000.0,
+    "total_assets": 65728000000.0,
+    "debt": 9709000000.0,
+    "cash": 7280000000.0
+   },
+   {
+    "year_end": "2025-01-26",
+    "revenue": 130497000000.0,
+    "net_income": 72880000000.0,
+    "operating_income": 81453000000.0,
+    "eps_diluted": 2.94,
+    "shares_diluted": 24804000000.0,
+    "operating_cash_flow": 64089000000.0,
+    "capex": 3236000000.0,
+    "depreciation": 1864000000.0,
+    "dividends": 834000000.0,
+    "buybacks": 33706000000.0,
+    "interest_expense": 247000000.0,
+    "equity": 79327000000.0,
+    "total_assets": 111601000000.0,
+    "debt": 8463000000.0,
+    "cash": 8589000000.0
+   },
+   {
+    "year_end": "2026-01-25",
+    "revenue": 215938000000.0,
+    "net_income": 120067000000.0,
+    "operating_income": 130387000000.0,
+    "eps_diluted": 4.9,
+    "shares_diluted": 24514000000.0,
+    "operating_cash_flow": 102718000000.0,
+    "capex": 6042000000.0,
+    "depreciation": 2843000000.0,
+    "dividends": 974000000.0,
+    "buybacks": 40086000000.0,
+    "interest_expense": 259000000.0,
+    "equity": 157293000000.0,
+    "total_assets": 206803000000.0,
+    "debt": 8468000000.0,
+    "cash": 10605000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "NVIDIA sells GPUs and related hardware and software across two segments: Compute & Networking for data‑center, AI and automotive, and Graphics for gaming and workstation markets.",
+    "source": "F1",
+    "quote": "The Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software. The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics."
+   },
+   {
+    "text": "Revenue is generated from hardware sales and from paid software licenses such as NVIDIA AI Enterprise and NVIDIA vGPU.",
+    "source": "F4",
+    "quote": "we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise‑grade AI software and NVIDIA vGPU software for graphics‑rich virtual desktops and workstations."
+   },
+   {
+    "text": "The company follows a platform strategy that bundles hardware, software, libraries, AI models and services to create unique value and lock‑in for customers.",
+    "source": "F3",
+    "quote": "NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, AI models and training data sets, and services to create unique value for the markets we serve."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "A large and growing developer ecosystem and installed base creates strong switching costs and network effects.",
+    "source": "F3",
+    "quote": "The large and growing number of developers and installed base across our platforms strengthens our ecosystem and increases the value of our platform for our customers."
+   },
+   {
+    "text": "Proprietary NVLink interconnects and end‑to‑end networking give NVIDIA a performance and cost advantage in data‑center scale platforms.",
+    "source": "F5",
+    "quote": "Our networking offerings include NVLink interconnects and switches, end‑to‑end platforms for InfiniBand and Ethernet, consisting of network adapters, cables, DPUs, switch chips and systems, as well as software."
+   },
+   {
+    "text": "Recurring software licensing (AI Enterprise, vGPU) leverages NVIDIA’s IP and locks customers into its platform.",
+    "source": "F4",
+    "quote": "we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise‑grade AI software and NVIDIA vGPU software for graphics‑rich virtual desktops and workstations."
+   }
+  ],
+  "management": [
+   {
+    "text": "NVIDIA repurchased 303 million shares for $62.1 billion in fiscal 2027, demonstrating aggressive capital return.",
+    "source": "F15",
+    "quote": "In the third quarter and first nine months of fiscal year 2027, we repurchased 100 million and 303 million shares of our common stock for $22.2 billion and $62.1 billion, respectively."
+   },
+   {
+    "text": "The board raised the quarterly cash dividend to $0.25 per share and paid $12.3 billion in dividends in the first nine months of fiscal 2027.",
+    "source": "F15",
+    "quote": "We paid cash dividends of $6.0 billion and $12.3 billion to our shareholders during the third quarter and first nine months of fiscal year 2027... On May 18, 2026, we increased our quarterly cash dividend from $0.01 per share to $0.25 per share."
+   },
+   {
+    "text": "In June 2026 NVIDIA issued $25 billion of senior unsecured notes for general corporate purposes, showing use of debt for flexibility.",
+    "source": "F18",
+    "quote": "In June 2026, we issued an aggregate of $25.0 billion of senior unsecured notes across seven tranches for general corporate purposes."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Intense competition from AMD, Intel and large cloud providers could erode NVIDIA’s market share.",
+    "source": "F6",
+    "quote": "Competition could adversely impact our market share and financial results."
+   },
+   {
+    "text": "Shortages of data‑center capacity, energy or capital for AI infrastructure could limit customer demand.",
+    "source": "F7",
+    "quote": "The availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers and partners is crucial, and any shortage of these ... could impact our future revenue and financial performance."
+   },
+   {
+    "text": "Export controls and geopolitical restrictions may limit sales to key markets and give rivals an advantage.",
+    "source": "F9",
+    "quote": "Export controls have and are likely in the future to have a disproportionate impact on NVIDIA and may disadvantage us against certain of our competitors that sell chips that are outside the scope of such control."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "NVIDIA operates a two‑segment business selling high‑performance GPUs, networking hardware and a broad software stack that serves gamers, creators, data‑center operators and automotive OEMs. Its platform approach, massive developer ecosystem and proprietary interconnects create strong switching costs and recurring software revenue, giving it a wide moat. Management returns capital aggressively through share buybacks and a growing dividend while using modest debt for flexibility. However, the company faces medium‑predictability earnings due to margin volatility, intense competition, reliance on customers' AI infrastructure spending, and exposure to export controls and other regulatory risks."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Nvidia holds roughly 80‑90% of the AI accelerator market by revenue, underscoring its dominant position despite emerging rivals.",
+    "source": "W2",
+    "quote": "NVIDIA holds approximately 80-90% of the AI accelerator market by revenue as of 2024-2025."
+   },
+   {
+    "text": "Jensen Huang resigned as CEO; CFO Colette Kress was appointed interim CEO and Harvey C. Jones became the company’s first chair of the board.",
+    "source": "W15",
+    "quote": "Colette Kress, Executive Vice President and Chief Financial Officer, Appointed Interim CEO"
+   },
+   {
+    "text": "The European Union is reviewing Nvidia’s $13 billion acquisition of Hugging Face, which could delay or block the deal.",
+    "source": "W6",
+    "quote": "European Union competition officials will screen Nvidia’s $13 billion bid for New York‑based AI startup Hugging Face, the bloc’s regulators said after the chip giant referred the deal for review in November."
+   },
+   {
+    "text": "Nvidia is sued for alleged patent infringement related to its data‑center networking portfolio.",
+    "source": "W9",
+    "quote": "Nvidia has been hit with a patent infringement lawsuit aimed at sales of its data center networking portfolio."
+   },
+   {
+    "text": "A copyright class action alleges Nvidia used copyrighted works to train its NeMo Megatron‑GPT large language models without permission.",
+    "source": "W11",
+    "quote": "Authors sued chipmaker NVIDIA Corp. over its artificial intelligence models for using their copyrighted works in training its NeMo Megatron–GPT series of large language models."
+   },
+   {
+    "text": "Nvidia forecasts FY2027 revenue of $108 billion (±2%) and explicitly excludes any data‑center compute revenue from China, while announcing partnerships to mobilize over $500 billion of third‑party capital for AI infrastructure.",
+    "source": "W14",
+    "quote": "Revenue is expected to be $108.0 billion, plus or minus 2%... NVIDIA is not assuming any Data Center compute revenue from China in its outlook."
+   }
+  ],
+  "summary": "Nvidia remains the overwhelming leader in AI accelerators, controlling roughly 80‑90% of the market, but faces mounting competitive pressure from AMD and Qualcomm. The company is undergoing a major leadership transition with Jensen Huang’s resignation and a new interim CEO, while also confronting an EU antitrust review of its $13 billion Hugging Face acquisition and multiple patent and copyright lawsuits. Despite these headwinds, Nvidia projects FY2027 revenue of $108 billion, excludes China data‑center sales, and is mobilizing $500 billion of third‑party capital to fund AI infrastructure build‑out."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "NVIDIA sells GPUs and related hardware and software across two segments: Compute & Networking for data‑center, AI and automotive, and Graphics for gaming and workstation markets.",
+    "source": "F1",
+    "quote": "The Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software. The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics."
+   },
+   {
+    "text": "Revenue is generated from hardware sales and from paid software licenses such as NVIDIA AI Enterprise and NVIDIA vGPU.",
+    "source": "F4",
+    "quote": "we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise‑grade AI software and NVIDIA vGPU software for graphics‑rich virtual desktops and workstations."
+   },
+   {
+    "text": "The company follows a platform strategy that bundles hardware, software, libraries, AI models and services to create unique value and lock‑in for customers.",
+    "source": "F3",
+    "quote": "NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, AI models and training data sets, and services to create unique value for the markets we serve."
+   },
+   {
+    "text": "A large and growing developer ecosystem and installed base creates strong switching costs and network effects.",
+    "source": "F3",
+    "quote": "The large and growing number of developers and installed base across our platforms strengthens our ecosystem and increases the value of our platform for our customers."
+   },
+   {
+    "text": "Proprietary NVLink interconnects and end‑to‑end networking give NVIDIA a performance and cost advantage in data‑center scale platforms.",
+    "source": "F5",
+    "quote": "Our networking offerings include NVLink interconnects and switches, end‑to‑end platforms for InfiniBand and Ethernet, consisting of network adapters, cables, DPUs, switch chips and systems, as well as software."
+   },
+   {
+    "text": "Recurring software licensing (AI Enterprise, vGPU) leverages NVIDIA’s IP and locks customers into its platform.",
+    "source": "F4",
+    "quote": "we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise‑grade AI software and NVIDIA vGPU software for graphics‑rich virtual desktops and workstations."
+   },
+   {
+    "text": "NVIDIA repurchased 303 million shares for $62.1 billion in fiscal 2027, demonstrating aggressive capital return.",
+    "source": "F15",
+    "quote": "In the third quarter and first nine months of fiscal year 2027, we repurchased 100 million and 303 million shares of our common stock for $22.2 billion and $62.1 billion, respectively."
+   },
+   {
+    "text": "Intense competition from AMD, Intel and large cloud providers could erode NVIDIA’s market share.",
+    "source": "F6",
+    "quote": "Competition could adversely impact our market share and financial results."
+   },
+   {
+    "text": "Shortages of data‑center capacity, energy or capital for AI infrastructure could limit customer demand.",
+    "source": "F7",
+    "quote": "The availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers and partners is crucial, and any shortage of these and other necessary resources could impact our future revenue and financial performance."
+   },
+   {
+    "text": "Export controls and geopolitical restrictions may limit sales to key markets and give rivals an advantage.",
+    "source": "F9",
+    "quote": "Export controls have and are likely in the future to have a disproportionate impact on NVIDIA and may disadvantage us against certain of our competitors that sell chips that are outside the scope of such control."
+   },
+   {
+    "text": "Nvidia holds roughly 80‑90% of the AI accelerator market by revenue, underscoring its dominant position despite emerging rivals.",
+    "source": "W2",
+    "quote": "NVIDIA holds approximately 80-90% of the AI accelerator market by revenue as of 2024-2025."
+   },
+   {
+    "text": "Jensen Huang resigned as CEO; CFO Colette Kress was appointed interim CEO and Harvey C. Jones became the company’s first chair of the board.",
+    "source": "W15",
+    "quote": "Colette Kress, Executive Vice President and Chief Financial Officer, Appointed Interim CEO"
+   },
+   {
+    "text": "The European Union is reviewing Nvidia’s $13 billion acquisition of Hugging Face, which could delay or block the deal.",
+    "source": "W6",
+    "quote": "European Union competition officials will screen Nvidia’s NVDA 2.50%increase; up pointing triangle $13 billion bid for New York-based AI startup Hugging Face, the bloc’s regulators said after the chip giant referred the deal for review in November."
+   },
+   {
+    "text": "Nvidia is sued for alleged patent infringement related to its data‑center networking portfolio.",
+    "source": "W9",
+    "quote": "Nvidia has been hit with a patent infringement lawsuit aimed at sales of its data center networking portfolio."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "The board raised the quarterly cash dividend to $0.25 per share and paid $12.3 billion in dividends in the first nine months of fiscal 2027.",
+    "source": "F15",
+    "quote": "We paid cash dividends of $6.0 billion and $12.3 billion to our shareholders during the third quarter and first nine months of fiscal year 2027... On May 18, 2026, we increased our quarterly cash dividend from $0.01 per share to $0.25 per share.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "In June 2026 NVIDIA issued $25 billion of senior unsecured notes for general corporate purposes, showing use of debt for flexibility.",
+    "source": "F18",
+    "quote": "In June 2026, we issued an aggregate of $25.0 billion of senior unsecured notes across seven tranches for general corporate purposes.",
+    "problem": "numbers not in the source: 25"
+   },
+   {
+    "text": "A copyright class action alleges Nvidia used copyrighted works to train its NeMo Megatron‑GPT large language models without permission.",
+    "source": "W11",
+    "quote": "Authors sued chipmaker NVIDIA Corp. over its artificial intelligence models for using their copyrighted works in training its NeMo Megatron–GPT series of large language models.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Nvidia forecasts FY2027 revenue of $108 billion (±2%) and explicitly excludes any data‑center compute revenue from China, while announcing partnerships to mobilize over $500 billion of third‑party capital for AI infrastructure.",
+    "source": "W14",
+    "quote": "Revenue is expected to be $108.0 billion, plus or minus 2%... NVIDIA is not assuming any Data Center compute revenue from China in its outlook.",
+    "problem": "the quote is not in the passage"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "NVIDIA delivers world‑class profitability: a 10‑year average ROE of 55.5% (M1), never dropping below 17.9% in any year (M2), with ROE ≥15% in all 10 years (M3), and a 57.1% return on retained earnings (M7); its 10‑year average operating margin of 37.7% (M8) and ultra‑low leverage (debt‑to‑owner‑earnings 0.1 years M15, debt‑to‑equity 0.1x M16, interest coverage 503.4x M17) underscore a durable economic engine.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3",
+    "M7",
+    "M8",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "A wide moat stems from NVIDIA’s platform strategy that bundles GPUs, networking, software, libraries, AI models and services, creating strong switching costs and network effects (F3); proprietary NVLink interconnects and end‑to‑end networking give a performance and cost edge (F5); paid AI Enterprise and vGPU licenses generate recurring software revenue (F4); and a large, growing developer ecosystem further entrenches customers (F3).",
+   "sources": [
+    "F3",
+    "F5",
+    "F4",
+    "F3"
+   ]
+  },
+  {
+   "argument": "NVIDIA dominates the AI accelerator market with roughly 80‑90% share (W2), fueling rapid top‑line expansion—46.6% annual revenue growth over the past decade (M10) and owner earnings of $96.7 billion in the latest year (M11); capex exceeds depreciation by 2.1 times (M12), indicating aggressive reinvestment to capture the AI wave.",
+   "sources": [
+    "W2",
+    "M10",
+    "M11",
+    "M12"
+   ]
+  },
+  {
+   "argument": "Management returns capital aggressively while preserving financial flexibility: 303 million shares repurchased for $62.1 billion in FY2027 (F15), a debt load that can be repaid in 0.1 years of owner earnings (M15) and a 20.7× price‑to‑book ratio reflecting confidence in future cash generation (M20).",
+   "sources": [
+    "F15",
+    "M15",
+    "M20"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "Owner earnings yield is only 1.9%, well below Buffett’s 10% benchmark, while price multiples are elevated at 27.1× earnings and 20.7× book value, indicating the stock is priced far above its earnings power.",
+   "sources": [
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "Operating margin volatility is extreme; the largest one‑year drop was 21.6%, far above the acceptable 5‑point swing, suggesting earnings are unpredictable.",
+   "sources": [
+    "M9"
+   ]
+  },
+  {
+   "argument": "NVIDIA faces multiple competitive and regulatory threats that could erode its wide moat: intense rivalry from AMD, Intel and cloud providers, export‑control restrictions, an EU antitrust review of its $13 billion Hugging Face acquisition, and a patent‑infringement lawsuit over its data‑center networking portfolio.",
+   "sources": [
+    "F6",
+    "F9",
+    "W6",
+    "W9"
+   ]
+  },
+  {
+   "argument": "Leadership instability after Jensen Huang’s resignation and the appointment of an interim CEO creates uncertainty around strategic continuity and execution.",
+   "sources": [
+    "W15"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "The market value of $3,257.4 billion far exceeds any intrinsic estimate, giving a negative margin of safety of -88.4% in the base case and -200.2% in the prudent case, which fails the minimum 25% safety rule.",
+   "sources": [
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 3257.4"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "NVDA 10-K Business (SEC filing, 2026-02-25)\n[Under: Item 1. Business > Our Company] Gamers choose NVIDIA GPUs to enjoy immersive, increasingly cinematic virtual worlds. In addition to serving the growing number of gamers, the market for PC GPUs is expanding because of the growing population of live streamers, broadcasters, artists, and creators. With the advent of generative and agentic AI, we expect a broader set of PC users to choose NVIDIA GPUs for running these applications locally on their PC, which is critical for privacy, latency, and cost-sensitive AI applications. Professional artists, architects and designers use NVIDIA partner products accelerated with our GPUs and software platform for a range of creative, engineering, and design use cases, such as creating visual effects in movies or designing buildings and products. In addition, generative and agentic AI is expanding the market for our workstation-class GPUs, as more enterprise customers develop and deploy AI applications with their data on-premises. Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998. Our Businesses We report our business results in two segments. The Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software. The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. Our Markets",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F3": {
+    "text": "NVDA 10-K Business (SEC filing, 2026-02-25)\n[Under: Item 1. Business > Our Company] NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, AI models and training data sets, and services to create unique value for the markets we serve. While the computing requirements of these end markets are diverse, we address them with a unified underlying programmable architecture allowing us to support several multi-billion-dollar end markets with the same underlying technology by using a variety of software stacks developed either internally or by third-party developers and partners. The large and growing number of developers and installed base across our platforms strengthens our ecosystem and increases the value of our platform for our customers.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F4": {
+    "text": "NVDA 10-K Business (SEC filing, 2026-02-25)\n[Under: Our Businesses > Our Markets > Data Center] While our approach starts with powerful chips, what makes it a full-stack computing platform is our large body of software, including the CUDA development platform, the CUDA-X collection of acceleration libraries, AI models and training data sets, APIs, SDKs, and domain-specific application frameworks. In addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations. In fiscal year 2025, we launched the NVIDIA Blackwell architecture, a full set of data center scale infrastructure that includes GPUs, CPUs, DPUs, interconnects, switch chips and systems, and networking adapters. Blackwell excels at processing cutting edge generative AI and accelerated computing workloads with market leading performance and efficiency. Offered in a number of configurations, for customers across industries and a diverse set of AI and accelerated computing use cases. In fiscal year 2026, we unveiled the NVIDIA Rubin platform, which is expected to commence production shipments in the second half of fiscal year 2027. Built for agentic AI and reasoning, it excels at processing multi-step problem-solving and massive long-context workflows, delivering up to a 10x reduction in cost per token compared to Blackwell. For physical AI, we provide an end-to-end platform spanning data center infrastructure, open models, systems, embedded compute modules, and software stacks to train, simulate, and deploy advanced automation and robotics solutions. Gaming",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F5": {
+    "text": "NVDA 10-K Business (SEC filing, 2026-02-25)\n[Under: Our Businesses > Our Markets > Data Center] Our networking offerings include NVLink interconnects and switches, end-to-end platforms for InfiniBand and Ethernet, consisting of network adapters, cables, DPUs, switch chips and systems, as well as software. This has enabled us to architect data center-scale computing platforms that can interconnect up to hundreds of thousands of compute nodes with high-performance networking. Fueled by an expansion in AI and HPC workloads, the data center has become the new unit of computing, with networking as an integral part. In fiscal year 2026, we introduced NVIDIA NVLink Fusion to enable hyperscalers and custom ASIC designers to integrate custom CPUs and XPUs with our platform. Our customers include all major public and private cloud providers, AI model makers, enterprises and startups, and public sector entities. We work with industry leaders to help build or transform their applications and data center infrastructure. Some of our direct customers include original equipment manufacturers, or OEMs, original device manufacturers, or ODMs, system integrators and distributors which we partner with to help bring our products to market. We also have partnerships in automotive, healthcare, financial services, manufacturing, retail, and technology among others, to accelerate the adoption of AI. At the foundation of the NVIDIA accelerated computing platform are our GPUs, which excel at parallel workloads such as the training and inferencing of neural networks. These Data Center systems are extreme co-designed with the GPU, CPU, NVLink switch, DPU, NIC, and scale-out networking along with software stacks and algorithms to deliver data center-scale computing solutions.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F6": {
+    "text": "NVDA 10-K Risk factors (SEC filing, 2026-02-25)\n[Under: Risks Related to Regulatory, Legal, Our Stock, and Other Matters > Risk Factors > Risks Related to Our Industry and Markets] We have entered into an intellectual property license arrangement with Groq, Inc., or Groq, that required significant, nonrefundable payments. Successfully incorporating the licensed technology into our architectures and product roadmaps requires significant engineering effort and may not occur on expected timelines or at all. The licensed technology may not achieve the desired results as designed or achieve customer or ecosystem adoption. The economic outcomes of this arrangement depend on our ability to translate the licensed technology into commercially viable products and services over time, and we may be unable to recover the associated costs or realize an adequate return on this spend. If our efforts to use the licensed technology are delayed or unsuccessful, our business, operating results, and financial condition could be negatively impacted. We entered into multi-year cloud service agreements to support our research and development activities. The timing and availability of these cloud services have changed and may continue to shift, impacting our revenue, expenses, and development timelines, and these arrangements may not deliver anticipated benefits. We also offer or plan to offer standalone software solutions, including NVIDIA AI Enterprise, NVIDIA Omniverse, NVIDIA DRIVE, and other software products. These business models or strategies may not be successful, and we may fail to sell any meaningful standalone software or services. We may incur significant costs and may not achieve any significant revenue from these offerings. Competition could adversely impact our market share and financial results.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F7": {
+    "text": "NVDA 10-K Risk factors (SEC filing, 2026-02-25)\n[Under: Risk Factors > Risks Related to Our Industry and Markets > Risks Related to Demand, Supply, and Manufacturing] •new product introductions and transitions resulting in less demand for existing products; •new or unexpected end-use cases; •increase in demand for competitive products; •changes in end-user demand; •purchasing decisions made, and inventory levels held by, distributors, ODMs, OEMs, system integrators, other channel partners and other third parties; 15 •the ability of developers, end customers and other third parties to build, enhance, and maintain accelerated computing applications that leverage our platforms; •the demand for accelerated computing, AI-related cloud services, or large language models; •changes that impact the ecosystem for the architectures underlying our products and technologies; •government actions or changes in governmental policies, such as export controls, increased restrictions on gaming usage, or tariffs; •our customers’ and partners’ ability to secure capital and energy and to build complex datacenter infrastructure timely; and •the availability of third-party content on our platforms, such as GeForce NOW. The availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers and partners is crucial, and any shortage of these and other necessary resources could impact our future revenue and financial performance. Expanding energy capacity to meet demand is a complex, multi-year process involving significant regulatory, technical, and construction challenges. In addition, access to capital can be particularly constrained for less-capitalized companies, which may face difficulties securing financing for large-scale infrastructure projects. These limitations could delay customer and partner deployments or reduce the scale of accelerated computing and AI adoption.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F9": {
+    "text": "NVDA 10-K Risk factors (SEC filing, 2026-02-25)\n[Under: Risks Related to Demand, Supply, and Manufacturing > Risks Related to Our Global Operating Business > Risks Related to Regulatory, Legal, Our Stock and Other Matters] Export controls have and are likely in the future to have a disproportionate impact on NVIDIA and may disadvantage us against certain of our competitors that sell chips that are outside the scope of such control. Export controls have already and may in the future encourage customers outside China and other impacted regions to “design-out” certain U.S. semiconductors from their products to reduce the compliance burden and risk, and to ensure that they are able to serve markets worldwide. Export controls have already encouraged and may in the future encourage overseas governments to request that our customers purchase from our competitors rather than NVIDIA or other U.S. firms, harming our business, market position, and financial results. As a result, export controls have in the past and may in the future negatively impact demand for our products and services not only in China, but also in other markets, such as Europe, Latin America, and Southeast Asia. Export controls increase the risk of investing in U.S. advanced semiconductor products, because by the time a new product is ready for market, it may be subject to new unilateral export controls restricting its sale, resulting in excess inventory and purchase obligations as we recently experienced with the H20. At the same time, such controls may increase investment in foreign competitors, which would be less likely to be restricted by U.S. controls.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "F15": {
+    "text": "NVDA 10-Q MD&A (SEC filing, 2026-12-09)\n[Under: Liquidity and Capital Resources > Liquidity > Capital Return to Shareholders] In the third quarter and first nine months of fiscal year 2027, we repurchased 100 million and 303 million shares of our common stock for $22.2 billion and $62.1 billion, respectively. In May and September 2026, our Board of Directors approved $80.0 billion and $150.0 billion in additional share repurchase authorizations, respectively, without expiration. As of October 25, 2026, we had, subject to certain specifications, $227.3 billion of share repurchase authorization remaining for our common stock. We may execute repurchases from time to time, subject to market conditions, operating requirements and other investment opportunities, in the open market, in privately negotiated transactions, pursuant to a Rule 10b5-1 trading plan or in structured share repurchase agreements in compliance with Rule 10b-18 of the Exchange Act. Our share repurchase program may be suspended at any time at our discretion. 36 We paid cash dividends of $6.0 billion and $12.3 billion to our shareholders during the third quarter and first nine months of fiscal year 2027, respectively. On May 18, 2026, we increased our quarterly cash dividend from $0.01 per share to $0.25 per share. The payment of future cash dividends is subject to our Board of Directors’ continuing determination that the declaration of dividends is in the best interests of our shareholders.",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+   },
+   "F18": {
+    "text": "NVDA 10-Q MD&A (SEC filing, 2026-08-26)\n[Under: Liquidity and Capital Resources > Liquidity > Capital Return to Shareholders] We paid cash dividends to our shareholders of $6.0 billion and $6.3 billion during the second quarter and first half of fiscal year 2027, respectively. On May 18, 2026, we increased our quarterly cash dividend from $0.01 per share to $0.25 per share. The payment of future cash dividends is subject to our Board of Directors’ continuing determination that the declaration of dividends is in the best interests of our shareholders. The U.S. Inflation Reduction Act of 2022 requires a 1% excise tax on certain share repurchases in excess of shares issued for employee compensation made after December 31, 2022. The excise tax is included in our share repurchase cost and was not significant for the second quarter and first half of fiscal year 2027. Outstanding Indebtedness and Commercial Paper Program In June 2026, we issued an aggregate of $25.0 billion of senior unsecured notes across seven tranches for general corporate purposes. Our aggregate debt maturities as of July 26, 2026, by year payable, were as follows: Jul 26, 2026 (In millions) Due in one year $ 1,000 Due in one to five years 15,000 Due in five to ten years 7,500 Due in greater than ten years 10,000 Unamortized debt discount and issuance costs (134) Net carrying amount $ 33,366 Less short-term portion 1,000 Total long-term portion $ 32,366",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-08-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+   }
+  },
+  "web": {
+   "W2": {
+    "title": "NVIDIA AI GPU Market Share 2026: ~80% of AI Accelerators",
+    "url": "https://siliconanalysts.com/analysis/nvidia-ai-accelerator-market-share-2024-2026",
+    "published": "Sat, 21 Feb 2026 00:00:00 GMT"
+   },
+   "W6": {
+    "title": "Nvidia’s $13 Billion Hugging Face Deal Faces EU Antitrust Review - WSJ",
+    "url": "https://www.wsj.com/business/eu-officials-set-to-review-nvidias-13-billion-hugging-face-deal-bb7b204c",
+    "published": "Mon, 21 Dec 2026 13:36:00 GMT"
+   },
+   "W9": {
+    "title": "Nvidia’s data center networking portfolio hit by claims of ‘willful’ patent infringement - SDxCentral",
+    "url": "https://www.sdxcentral.com/news/nvidias-data-center-networking-portfolio-hit-by-claims-of-willful-patent-infringement",
+    "published": "Wed, 18 Nov 2026 00:00:00 GMT"
+   },
+   "W11": {
+    "title": "COPYRIGHT—N.D. Cal.: NVIDIA must... | VitalLaw.com",
+    "url": "https://www.vitallaw.com/news/copyright-n-d-cal-nvidia-must-face-direct-infringement-claim-over-shadow-library-downloads/ipm01492a698b1e194934be831a11e697925a",
+    "published": "Wed, 21 Jan 2026 00:00:00 GMT"
+   },
+   "W14": {
+    "title": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2027 | NVIDIA Newsroom",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+    "published": "Wed, 26 Aug 2026 00:00:00 GMT"
+   },
+   "W15": {
+    "title": "NVIDIA Announces CEO Transition | NVIDIA Newsroom",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+    "published": "Thu, 12 Nov 2026 00:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.28,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 14.14,
+   "tool_calls": 4,
+   "input_tokens": 19770,
+   "output_tokens": 4222
+  },
+  {
+   "step": "researcher",
+   "seconds": 30.62,
+   "tool_calls": 5,
+   "input_tokens": 16158,
+   "output_tokens": 3030
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 14,
+   "claims_rejected": 4
+  },
+  {
+   "step": "bear",
+   "seconds": 1.53,
+   "input_tokens": 2362,
+   "output_tokens": 839
+  },
+  {
+   "step": "bull",
+   "seconds": 1.71,
+   "input_tokens": 2362,
+   "output_tokens": 1058
+  },
+  {
+   "step": "judge",
+   "seconds": 1.87,
+   "points_kept": 8,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 3256,
+   "output_tokens": 1030
+  }
+ ]
+}

@@ -1,0 +1,888 @@
+{
+ "ticker": "ABBV",
+ "company": "AbbVie",
+ "finished_at": "2026-12-22T16:41:56+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -7%, below the 25% required; 7 of 12 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "AbbVie shows strong cash generation, high operating margins and impressive historical ROE, indicating a solid business, but its current price exceeds intrinsic value, earnings yield is low, and financial safety metrics fall short of Buffett's thresholds, so investors should wait for a better price.",
+  "reasons": [
+   {
+    "argument": "The company generates $17.8 billion of owner earnings, has delivered 10.4% annual growth over ten years, and its debt could be repaid in just 3.4 years of owner earnings, indicating a cash‑rich, low‑leverage business.",
+    "sources": [
+     "M11",
+     "M14",
+     "M15"
+    ]
+   },
+   {
+    "argument": "AbbVie maintains a 28.1% average operating margin and a 10.1% annual revenue growth rate, showing pricing power and a growing top line that supports earnings durability.",
+    "sources": [
+     "M8",
+     "M10"
+    ]
+   },
+   {
+    "argument": "The market price is above intrinsic value, giving a negative margin of safety of -6.9% in the base case and -58.9% in the prudent case, far short of the 25% safety buffer Buffett requires.",
+    "sources": [
+     "V4",
+     "V5"
+    ]
+   },
+   {
+    "argument": "Owner‑earnings yield is only 3.8% and interest coverage is 5.2x, both well below Buffett’s preferred thresholds, indicating a poor return on price paid and limited financial cushion.",
+    "sources": [
+     "M18",
+     "M17"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to provide a margin of safety of at least 25%, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Pharmaceutical Preparations",
+  "warnings": [
+   "equity was negative in 3 of 10 years (buybacks): return on equity is left out of those years and means little in the others"
+  ],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.8146013480702239,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.3522126457593974,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 6.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": false
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": -0.03334838425991149,
+    "unit": "%",
+    "rule": "positive",
+    "passed": false
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": 0.009318673578468273,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": false
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": null,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": null
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.2810382872428707,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.14340033206073513,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.10142189048804329,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 17816000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 1.5931758530183726,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.10448912385722742,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 3.3531277075030324,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": -19.725688073394494,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": null
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 5.210853784998272,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": false
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.03775744705516658,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 120.5584636294351,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": -155.80430192599167,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 476504035981.6791,
+   "prudent": 320707012763.1739,
+   "market_cap": 509480067297.99274,
+   "margin_base": -0.0692040965579177,
+   "margin_prudent": -0.5886153000159629,
+   "assumptions": {
+    "start_owner_earnings_base": 19465666666.666668,
+    "start_owner_earnings_prudent": 19236666666.666668,
+    "past_growth": 0.10458467365175594,
+    "growth_source": "owner earnings",
+    "growth_base": 0.10458467365175594,
+    "growth_prudent": 0.05229233682587797,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 25638000000.0,
+    "net_income": 5953000000.0,
+    "operating_income": 9340000000.0,
+    "eps_diluted": 3.63,
+    "shares_diluted": 1631000000.0,
+    "operating_cash_flow": 7041000000.0,
+    "capex": 479000000.0,
+    "depreciation": 425000000.0,
+    "dividends": 3717000000.0,
+    "buybacks": 6033000000.0,
+    "interest_expense": 1047000000.0,
+    "equity": 4636000000.0,
+    "total_assets": 66099000000.0,
+    "debt": 36465000000.0,
+    "cash": 5100000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 28216000000.0,
+    "net_income": 5309000000.0,
+    "operating_income": 9545000000.0,
+    "eps_diluted": 3.3,
+    "shares_diluted": 1603000000.0,
+    "operating_cash_flow": 9960000000.0,
+    "capex": 529000000.0,
+    "depreciation": 425000000.0,
+    "dividends": 4107000000.0,
+    "buybacks": 1410000000.0,
+    "interest_expense": 1150000000.0,
+    "equity": 5097000000.0,
+    "total_assets": 70786000000.0,
+    "debt": 36968000000.0,
+    "cash": 9303000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 32753000000.0,
+    "net_income": 5687000000.0,
+    "operating_income": 6383000000.0,
+    "eps_diluted": 3.66,
+    "shares_diluted": 1546000000.0,
+    "operating_cash_flow": 13427000000.0,
+    "capex": 638000000.0,
+    "depreciation": 471000000.0,
+    "dividends": 5580000000.0,
+    "buybacks": 12014000000.0,
+    "interest_expense": 1348000000.0,
+    "equity": -8446000000.0,
+    "total_assets": 59352000000.0,
+    "debt": 36611000000.0,
+    "cash": 7289000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 33266000000.0,
+    "net_income": 7882000000.0,
+    "operating_income": 12983000000.0,
+    "eps_diluted": 5.28,
+    "shares_diluted": 1484000000.0,
+    "operating_cash_flow": 13324000000.0,
+    "capex": 552000000.0,
+    "depreciation": 464000000.0,
+    "dividends": 6366000000.0,
+    "buybacks": 629000000.0,
+    "interest_expense": 1784000000.0,
+    "equity": -8172000000.0,
+    "total_assets": 89115000000.0,
+    "debt": 67233000000.0,
+    "cash": 39924000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 45804000000.0,
+    "net_income": 4616000000.0,
+    "operating_income": 11363000000.0,
+    "eps_diluted": 2.72,
+    "shares_diluted": 1673000000.0,
+    "operating_cash_flow": 17588000000.0,
+    "capex": 798000000.0,
+    "depreciation": 666000000.0,
+    "dividends": 7716000000.0,
+    "buybacks": 978000000.0,
+    "interest_expense": 2454000000.0,
+    "equity": 13076000000.0,
+    "total_assets": 150565000000.0,
+    "debt": 84948000000.0,
+    "cash": 8449000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 56197000000.0,
+    "net_income": 11542000000.0,
+    "operating_income": 17924000000.0,
+    "eps_diluted": 6.45,
+    "shares_diluted": 1777000000.0,
+    "operating_cash_flow": 22777000000.0,
+    "capex": 787000000.0,
+    "depreciation": 803000000.0,
+    "dividends": 9261000000.0,
+    "buybacks": 934000000.0,
+    "interest_expense": 2423000000.0,
+    "equity": 15408000000.0,
+    "total_assets": 146529000000.0,
+    "debt": 75962000000.0,
+    "cash": 9746000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 58054000000.0,
+    "net_income": 11836000000.0,
+    "operating_income": 18117000000.0,
+    "eps_diluted": 6.63,
+    "shares_diluted": 1778000000.0,
+    "operating_cash_flow": 24943000000.0,
+    "capex": 695000000.0,
+    "depreciation": 778000000.0,
+    "dividends": 10043000000.0,
+    "buybacks": 1487000000.0,
+    "interest_expense": 2230000000.0,
+    "equity": 17254000000.0,
+    "total_assets": 138805000000.0,
+    "debt": 63128000000.0,
+    "cash": 9201000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 54318000000.0,
+    "net_income": 4863000000.0,
+    "operating_income": 12757000000.0,
+    "eps_diluted": 2.72,
+    "shares_diluted": 1773000000.0,
+    "operating_cash_flow": 22839000000.0,
+    "capex": 777000000.0,
+    "depreciation": 752000000.0,
+    "dividends": 10539000000.0,
+    "buybacks": 1972000000.0,
+    "interest_expense": 2224000000.0,
+    "equity": 10360000000.0,
+    "total_assets": 134711000000.0,
+    "debt": 59245000000.0,
+    "cash": 12814000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 56334000000.0,
+    "net_income": 4278000000.0,
+    "operating_income": 9137000000.0,
+    "eps_diluted": 2.39,
+    "shares_diluted": 1773000000.0,
+    "operating_cash_flow": 18806000000.0,
+    "capex": 974000000.0,
+    "depreciation": 764000000.0,
+    "dividends": 11025000000.0,
+    "buybacks": 1708000000.0,
+    "interest_expense": 2808000000.0,
+    "equity": 3325000000.0,
+    "total_assets": 135161000000.0,
+    "debt": 66841000000.0,
+    "cash": 5524000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 61160000000.0,
+    "net_income": 4226000000.0,
+    "operating_income": 15075000000.0,
+    "eps_diluted": 2.36,
+    "shares_diluted": 1773000000.0,
+    "operating_cash_flow": 19030000000.0,
+    "capex": 1214000000.0,
+    "depreciation": 762000000.0,
+    "dividends": 11657000000.0,
+    "buybacks": 980000000.0,
+    "interest_expense": 2893000000.0,
+    "equity": -3270000000.0,
+    "total_assets": 133960000000.0,
+    "debt": 64503000000.0,
+    "cash": 5229000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "AbbVie develops, manufactures, commercializes and sells innovative medicines and therapies worldwide.",
+    "source": "F2",
+    "quote": "AbbVie operates as a single global business segment dedicated to the research and development, manufacturing, commercialization and sale of innovative medicines and therapies."
+   },
+   {
+    "text": "It markets and distributes its products through a mix of dedicated sales teams, regional resources and distributorships, selling to physicians, payers, wholesalers and government agencies.",
+    "source": "F3",
+    "quote": "AbbVie utilizes a combination of dedicated commercial resources, regional commercial resources and distributorships to market, sell and distribute its products worldwide."
+   },
+   {
+    "text": "In the United States, the majority of its pharmaceutical sales are routed through three independent wholesale distributors, with no single customer accounting for more than 43% of U.S. revenue.",
+    "source": "F4",
+    "quote": "In the United States, AbbVie distributes pharmaceutical products principally through independent wholesale distributors, with some sales directly to retailers, pharmacies, patients or other customers."
+   }
+  ],
+  "moat": "narrow",
+  "moat_claims": [
+   {
+    "text": "AbbVie holds a large portfolio of patents and patent applications, many extending into the mid‑2040s, which it deems material to its business.",
+    "source": "F6",
+    "quote": "AbbVie owns or has licensed rights to a substantial number of patents and patent applications."
+   },
+   {
+    "text": "Key products such as risankizumab (Skyrizi) and upadacitinib (Rinvoq) are protected by U.S. composition‑of‑matter patents expiring in 2033, with a settlement that delays generic entry until at least April 2037.",
+    "source": "F8",
+    "quote": "The United States composition of matter patents covering risankizumab and upadacitinib are expected to expire in 2033."
+   },
+   {
+    "text": "Despite these protections, the company operates in highly competitive markets where biosimilars, generics and new therapies can erode sales.",
+    "source": "F5",
+    "quote": "The markets for AbbVie's products are highly competitive."
+   }
+  ],
+  "management": [
+   {
+    "text": "The board increased the quarterly dividend to $1.73 per share in 2025, reflecting a commitment to return cash to shareholders.",
+    "source": "F19",
+    "quote": "On October 31, 2025, AbbVie announced that its board of directors declared an increase in the company’s quarterly dividend from $1.64 per share to $1.73 per share..."
+   },
+   {
+    "text": "AbbVie repurchased 3 million shares for $606 million in 2025 and 7 million shares for $1.3 billion in 2024 under its open‑ended share‑repurchase authorization.",
+    "source": "F18",
+    "quote": "AbbVie repurchased 3 million shares for $606 million in 2025 and 7 million shares for $1.3 billion in 2024."
+   }
+  ],
+  "risks": [
+   {
+    "text": "The pharmaceutical markets are highly competitive, and the introduction of biosimilars or generics could reduce AbbVie’s product revenues.",
+    "source": "F5",
+    "quote": "The markets for AbbVie's products are highly competitive."
+   },
+   {
+    "text": "AbbVie may need additional financing for R&D or acquisitions, and unfavorable credit conditions could limit its ability to fund growth.",
+    "source": "F15",
+    "quote": "AbbVie may need additional financing in the future to meet its capital needs or to make opportunistic acquisitions, and such financing may not be available on favorable terms, if at all."
+   },
+   {
+    "text": "Cybersecurity breaches or insufficient cyber‑insurance could cause material financial and reputational damage.",
+    "source": "F14",
+    "quote": "AbbVie’s cyber insurance may not be sufficient to cover the financial, legal, business or reputational losses that may result from an interruption or breach of AbbVie systems or those of our third-party vendors."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "AbbVie is a global pharmaceutical company that discovers, develops, manufactures and sells innovative medicines, primarily through a network of sales teams, distributors and wholesale partners. Its earnings are supported by a sizable patent portfolio that protects key products such as Skyrizi and Rinvoq for many years, but the protection is limited by strong competition and the eventual entry of biosimilars. Management returns cash via a growing dividend and sizable share repurchases, yet the business faces risks from competitive pressure, potential financing constraints, and cyber threats, making long‑term earnings predictability only moderate."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Humira U.S. sales fell sharply as biosimilar competition reduced its market share to under 20%.",
+    "source": "W1",
+    "quote": "AbbVie announced Humira net revenues of only $425,000,000 for the second quarter, another massive drop of 47% versus the same quarter of last year."
+   },
+   {
+    "text": "Skyrizi and Rinvoq drove a record $61.1 billion in total sales in 2025, offsetting Humira losses.",
+    "source": "W2",
+    "quote": "In 2025, the duo propelled the company to a record-breaking $61.1 billion in total sales, an 8.6% increase over 2024 that eclipsed the company’s previous peak revenue of $58 billion in 2022."
+   },
+   {
+    "text": "AbbVie won a court ruling that Botox must be excluded from Medicare’s drug‑price‑negotiation program.",
+    "source": "W10",
+    "quote": "A federal judge in the U.S. District Court for the District of Columbia ruled Oct. 29 that AbbVie’s Botox must be excluded from Medicare’s Drug Price Negotiation Program, according to court documents."
+   },
+   {
+    "text": "The company filed a lawsuit challenging the 340B program’s patient definition, alleging it hampers its ability to audit abuse.",
+    "source": "W9",
+    "quote": "In its lawsuit, the Illinois-based drugmaker says it encountered the issue firsthand when it looked to audit certain hospitals and prescribers that it believed were abusing the program, but it was denied the ability to investigate based on HRSA’s reliance on its “outdated, overly expansive, and erroneous definition of the term ‘patient.’”"
+   },
+   {
+    "text": "AbbVie agreed to acquire Apogee Therapeutics for $10.9 billion to bolster its immunology pipeline.",
+    "source": "W11",
+    "quote": "Under the terms of the transaction, AbbVie will acquire all outstanding shares of Apogee for $135.11 per share in cash."
+   },
+   {
+    "text": "The FDA added a seizure‑risk warning to AbbVie’s Vyalev infusion therapy, highlighting potential safety concerns.",
+    "source": "W7",
+    "quote": "The FDA is slapping the same warning on those meds, considering a likely risk based on “biological plausibility” and clinical trial data from the meds."
+   },
+   {
+    "text": "CEO Robert Michael’s compensation rose 75% to $32.5 million in 2025, reflecting confidence in his leadership after taking the helm in 2024.",
+    "source": "W15",
+    "quote": "In 2025, AbbVie paid Michael $32.5 million, a 75% jump from his $18.5 million paycheck in 2024, according to the pharma’s proxy statement."
+   }
+  ],
+  "summary": "In the past year AbbVie has seen its legacy blockbuster Humira eroded by biosimilars, with U.S. sales plunging and market share falling below 20%, but the company has successfully shifted growth to newer immunology drugs Skyrizi and Rinvoq, driving record revenue. It secured a regulatory win excluding Botox from Medicare price negotiations, while also pursuing litigation over the 340B program and facing an FDA safety warning on its Vyalev infusion therapy. A major acquisition of Apogee Therapeutics expands its next‑generation immunology pipeline, and stable leadership under CEO Robert Michael continues to guide the transformation."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "AbbVie develops, manufactures, commercializes and sells innovative medicines and therapies worldwide.",
+    "source": "F2",
+    "quote": "AbbVie operates as a single global business segment dedicated to the research and development, manufacturing, commercialization and sale of innovative medicines and therapies."
+   },
+   {
+    "text": "It markets and distributes its products through a mix of dedicated sales teams, regional resources and distributorships, selling to physicians, payers, wholesalers and government agencies.",
+    "source": "F3",
+    "quote": "AbbVie utilizes a combination of dedicated commercial resources, regional commercial resources and distributorships to market, sell and distribute its products worldwide."
+   },
+   {
+    "text": "Despite these protections, the company operates in highly competitive markets where biosimilars, generics and new therapies can erode sales.",
+    "source": "F5",
+    "quote": "The markets for AbbVie's products are highly competitive."
+   },
+   {
+    "text": "The board increased the quarterly dividend to $1.73 per share in 2025, reflecting a commitment to return cash to shareholders.",
+    "source": "F19",
+    "quote": "On October 31, 2025, AbbVie announced that its board of directors declared an increase in the company’s quarterly dividend from $1.64 per share to $1.73 per share..."
+   },
+   {
+    "text": "AbbVie repurchased 3 million shares for $606 million in 2025 and 7 million shares for $1.3 billion in 2024 under its open‑ended share‑repurchase authorization.",
+    "source": "F18",
+    "quote": "AbbVie repurchased 3 million shares for $606 million in 2025 and 7 million shares for $1.3 billion in 2024."
+   },
+   {
+    "text": "The pharmaceutical markets are highly competitive, and the introduction of biosimilars or generics could reduce AbbVie’s product revenues.",
+    "source": "F5",
+    "quote": "The markets for AbbVie's products are highly competitive."
+   },
+   {
+    "text": "AbbVie may need additional financing for R&D or acquisitions, and unfavorable credit conditions could limit its ability to fund growth.",
+    "source": "F15",
+    "quote": "AbbVie may need additional financing in the future to meet its capital needs or to make opportunistic acquisitions, and such financing may not be available on favorable terms, if at all."
+   },
+   {
+    "text": "Cybersecurity breaches or insufficient cyber‑insurance could cause material financial and reputational damage.",
+    "source": "F14",
+    "quote": "AbbVie’s cyber insurance may not be sufficient to cover the financial, legal, business or reputational losses that may result from an interruption or breach of AbbVie systems or those of our third-party vendors."
+   },
+   {
+    "text": "Skyrizi and Rinvoq drove a record $61.1 billion in total sales in 2025, offsetting Humira losses.",
+    "source": "W2",
+    "quote": "In 2025, the duo propelled the company to a record-breaking $61.1 billion in total sales, an 8.6% increase over 2024 that eclipsed the company’s previous peak revenue of $58 billion in 2022."
+   },
+   {
+    "text": "AbbVie won a court ruling that Botox must be excluded from Medicare’s drug‑price‑negotiation program.",
+    "source": "W10",
+    "quote": "A federal judge in the U.S. District Court for the District of Columbia ruled Oct. 29 that AbbVie’s Botox must be excluded from Medicare’s Drug Price Negotiation Program, according to court documents."
+   },
+   {
+    "text": "The FDA added a seizure‑risk warning to AbbVie’s Vyalev infusion therapy, highlighting potential safety concerns.",
+    "source": "W7",
+    "quote": "The FDA is slapping the same warning on those meds, considering a likely risk based on “biological plausibility” and clinical trial data from the meds."
+   },
+   {
+    "text": "CEO Robert Michael’s compensation rose 75% to $32.5 million in 2025, reflecting confidence in his leadership after taking the helm in 2024.",
+    "source": "W15",
+    "quote": "In 2025, AbbVie paid Michael $32.5 million, a 75% jump from his $18.5 million paycheck in 2024, according to the pharma’s proxy statement."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "In the United States, the majority of its pharmaceutical sales are routed through three independent wholesale distributors, with no single customer accounting for more than 43% of U.S. revenue.",
+    "source": "F4",
+    "quote": "In the United States, AbbVie distributes pharmaceutical products principally through independent wholesale distributors, with some sales directly to retailers, pharmacies, patients or other customers.",
+    "problem": "numbers not in the source: 43"
+   },
+   {
+    "text": "AbbVie holds a large portfolio of patents and patent applications, many extending into the mid‑2040s, which it deems material to its business.",
+    "source": "F6",
+    "quote": "AbbVie owns or has licensed rights to a substantial number of patents and patent applications.",
+    "problem": "numbers not in the source: 2040"
+   },
+   {
+    "text": "Key products such as risankizumab (Skyrizi) and upadacitinib (Rinvoq) are protected by U.S. composition‑of‑matter patents expiring in 2033, with a settlement that delays generic entry until at least April 2037.",
+    "source": "F8",
+    "quote": "The United States composition of matter patents covering risankizumab and upadacitinib are expected to expire in 2033.",
+    "problem": "numbers not in the source: 2037"
+   },
+   {
+    "text": "Humira U.S. sales fell sharply as biosimilar competition reduced its market share to under 20%.",
+    "source": "W1",
+    "quote": "AbbVie announced Humira net revenues of only $425,000,000 for the second quarter, another massive drop of 47% versus the same quarter of last year.",
+    "problem": "numbers not in the source: 20"
+   },
+   {
+    "text": "The company filed a lawsuit challenging the 340B program’s patient definition, alleging it hampers its ability to audit abuse.",
+    "source": "W9",
+    "quote": "In its lawsuit, the Illinois-based drugmaker says it encountered the issue firsthand when it looked to audit certain hospitals and prescribers that it believed were abusing the program, but it was denied the ability to investigate based on HRSA’s reliance on its “outdated, overly expansive, and erroneous definition of the term ‘patient.’”",
+    "problem": "numbers not in the source: 340"
+   },
+   {
+    "text": "AbbVie agreed to acquire Apogee Therapeutics for $10.9 billion to bolster its immunology pipeline.",
+    "source": "W11",
+    "quote": "Under the terms of the transaction, AbbVie will acquire all outstanding shares of Apogee for $135.11 per share in cash.",
+    "problem": "numbers not in the source: 10.9"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "AbbVie generates $17.8 billion of owner earnings, has delivered 10.4% annual growth over ten years, and its debt would be repaid in just 3.4 years of owner earnings, indicating a cash‑rich, low‑leverage business that can sustain dividends and buybacks.",
+   "sources": [
+    "M11",
+    "M14",
+    "M15"
+   ]
+  },
+  {
+   "argument": "The company maintains a 28.1% average operating margin and a 10.1% annual revenue growth rate over the past decade, showing pricing power and a growing top line that supports earnings durability.",
+   "sources": [
+    "M8",
+    "M10"
+   ]
+  },
+  {
+   "argument": "AbbVie’s ten‑year average return on equity of 81.5% (with a low of 35.2% in the worst year) and zero net‑loss years demonstrate a high‑quality business that creates shareholder value even in down periods.",
+   "sources": [
+    "M1",
+    "M2",
+    "M4"
+   ]
+  },
+  {
+   "argument": "Patent‑protected immunology drugs Skyrizi and Rinvoq drove record $61.1 billion sales in 2025, and a court ruling keeps Botox out of Medicare price negotiations, reinforcing the company’s competitive advantages and future cash flow visibility.",
+   "sources": [
+    "W2",
+    "W10",
+    "F2"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The current market price is materially above intrinsic value, giving a negative margin of safety of -6.9% in the base case and -58.9% in the prudent case, far short of the 25% safety buffer required for a purchase.",
+   "sources": [
+    "V3",
+    "V4",
+    "V5"
+   ]
+  },
+  {
+   "argument": "AbbVie’s earnings are stagnating: net income has been shrinking at -3.3% per year, and the owner‑earnings yield of 3.8% is well below Buffett’s 10% benchmark, indicating poor return on the price paid.",
+   "sources": [
+    "M5",
+    "M18"
+   ]
+  },
+  {
+   "argument": "Financial risk is elevated: interest coverage is only 5.2x, below the preferred 8x threshold, and debt‑to‑equity stands at -19.7x, far exceeding the maximum acceptable 0.8x, raising concerns about leverage and financing flexibility.",
+   "sources": [
+    "M17",
+    "M16"
+   ]
+  },
+  {
+   "argument": "The company’s moat is eroding: the legacy blockbuster Humira is losing market share to biosimilars, the markets are described as highly competitive, and a recent FDA safety warning on Vyalev adds regulatory risk, making future revenue less predictable.",
+   "sources": [
+    "F5",
+    "W7",
+    "W2"
+   ]
+  },
+  {
+   "argument": "Shareholder dilution and extreme valuation multiples further warn against buying: share count has risen 0.9% per year, price‑to‑earnings is 120.6x and price‑to‑book is -155.8x, all indicating an over‑priced stock.",
+   "sources": [
+    "M6",
+    "M19",
+    "M20"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bull",
+   "argument": "AbbVie has raised its quarterly dividend to $1.73 per share and repurchased 10 million shares for $1.9 billion in 2024‑2025, signaling confidence in cash generation and a commitment to return excess capital to investors.",
+   "sources": [
+    "F19",
+    "F18"
+   ],
+   "problem": "numbers not in the cited facts: 1.9, 10"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F2": {
+    "text": "ABBV 10-K Business (SEC filing, 2026-02-20)\n[Under: ITEM 1. BUSINESS > Overview > Segments] AbbVie operates as a single global business segment dedicated to the research and development, manufacturing, commercialization and sale of innovative medicines and therapies. This operating structure enables the Chief Executive Officer, as Chief Operating Decision Maker (CODM), to allocate resources and assess business performance on a global basis in order to achieve established long-term strategic goals. Consistent with this structure, a global research and development and supply chain organization is responsible for the discovery, development, manufacturing and supply of products. Commercial efforts that coordinate the marketing, sales and distribution of these products are organized by geographic region or therapeutic area. All of these activities are supported by a global corporate administrative staff. The determination of a single business segment is consistent with the consolidated financial information regularly reviewed by the CODM for purposes of assessing performance, allocating resources and planning and forecasting future periods. See Note 16, \"Segment and Geographic Area Information\" to the Consolidated Financial Statements included under Item 8, \"Financial Statements and Supplementary Data\" and the sales information related to AbbVie's key products and geographies included under Item 7, \"Management's Discussion and Analysis of Financial Condition and Results of Operations.\" Products AbbVie's portfolio of products includes a broad line of therapies that address some of the world's most complex and serious diseases. Immunology products. AbbVie maintains an extensive immunology portfolio across rheumatology, dermatology and gastroenterology. AbbVie's immunology products address unmet needs for patients with autoimmune diseases. These products are:",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F3": {
+    "text": "ABBV 10-K Business (SEC filing, 2026-02-20)\n[Under: Segments > Products > Marketing, Sales and Distribution Capabilities] AbbVie utilizes a combination of dedicated commercial resources, regional commercial resources and distributorships to market, sell and distribute its products worldwide. AbbVie directs its primary marketing efforts toward securing the prescription, or recommendation, of its brand of products by physicians, external experts and other health care providers. Managed care providers (for example, health maintenance organizations and pharmacy benefit managers), hospitals and state and federal government agencies (for example, State Medicaid programs, the United States Department of Veterans Affairs and the United States Department of Defense) are also important customers. AbbVie also markets directly to consumers themselves, although in the United States many of the company's products must be sold pursuant to a prescription. Outside of the United States, AbbVie focuses its promotional and market access efforts on external experts, payers, physicians and health systems. AbbVie also provides patient support programs closely related to its products. AbbVie's products are generally sold worldwide directly to wholesalers, distributors, government agencies, health care facilities, specialty pharmacies and independent retailers from AbbVie-owned distribution centers and public warehouses. Certain products (including aesthetic products and devices) are also sold directly to physicians and other licensed healthcare providers. Although AbbVie's business does not have significant seasonality, AbbVie's product revenues may be affected by end customer and retail buying patterns, fluctuations in wholesaler inventory levels and other factors.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F4": {
+    "text": "ABBV 10-K Business (SEC filing, 2026-02-20)\n[Under: Segments > Products > Marketing, Sales and Distribution Capabilities] In the United States, AbbVie distributes pharmaceutical products principally through independent wholesale distributors, with some sales directly to retailers, pharmacies, patients or other customers. In 2025, three wholesale distributors (McKesson Corporation, Cardinal Health, Inc. and Cencora, Inc.) accounted for substantially all of AbbVie's pharmaceutical product sales in the United States. No individual wholesaler accounted for greater than 43% of AbbVie's 2025 gross revenues in the United States. Outside the United States, AbbVie sells products primarily to wholesalers or through distributors, and depending on the market, works through largely centralized national payers systems to agree on reimbursement terms. Certain products are co-marketed or co-promoted with other companies. AbbVie has no single customer that, if the customer were lost, would have a material adverse effect on the company's business. Orders are generally filled on a current basis and order backlog is not material to AbbVie's business. 5 | 2025 Form 10-K Competition",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F5": {
+    "text": "ABBV 10-K Business (SEC filing, 2026-02-20)\n[Under: Products > Marketing, Sales and Distribution Capabilities > Competition] The markets for AbbVie's products are highly competitive. AbbVie competes with other research-based pharmaceuticals and biotechnology companies that discover, manufacture, market and sell proprietary pharmaceutical products, therapies and biologics. For example, AbbVie's immunology products compete with IL-23 inhibitors, IL-17 inhibitors, JAK inhibitors, biosimilars and other competitive products intended to treat a number of disease states, and AbbVie's oncology products compete with targeted therapies including BTK inhibitors, ADCs, cell therapies and other competitive products intended to treat certain cancers. In addition, a number of other companies have successfully developed and market products that are being positioned as competitors to Botox. The search for technological innovations in pharmaceutical products is a significant aspect of competition. The introduction of new products by competitors and changes in medical practices and procedures can result in product obsolescence. Price is also a competitive factor. In addition, the substitution of generic and biosimilar pharmaceutical products for branded pharmaceutical products creates competitive pressures on AbbVie's products that do not have patent protection. New products or treatments brought to market by AbbVie’s competitors could cause revenues for AbbVie’s products to decrease due to price reductions and sales volume decreases.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F6": {
+    "text": "ABBV 10-K Business (SEC filing, 2026-02-20)\n[Under: Marketing, Sales and Distribution Capabilities > Competition > Intellectual Property Protection and Regulatory Exclusivity] Biologics may be entitled to exclusivity under the Biologics Price Competition and Innovation Act, which was passed on March 23, 2010 as Title VII to the Patient Protection and Affordable Care Act. The law provides a pathway for approval of biosimilars following the expiration of 12 years of regulatory exclusivity for the innovator biologic and a potential additional 180 day-extension term for conducting pediatric studies. Biologics are also eligible for orphan drug exclusivity, as discussed above. The law also includes an extensive process for the innovator biologic and biosimilar manufacturer to litigate patent infringement, validity and enforceability. The European Union has also created a pathway for approval of biosimilars and has published guidelines for approval of certain biosimilar products. The more complex nature of biologics and biosimilar products has led to close regulatory scrutiny over follow-on biosimilar products, which can reduce the effect of biosimilars on sales of the innovator biologic as compared to the sales erosion caused by generic versions of small molecule pharmaceutical products. AbbVie owns or has licensed rights to a substantial number of patents and patent applications. AbbVie licenses or owns a patent portfolio of thousands of patent families, each of which includes United States patent applications and/or issued patents and may also contain the non-United States counterparts to these patents and applications. These patents and applications, including various patents that expire during the period 2026 to the mid 2040s, in aggregate are believed to be of material importance in the operation of AbbVie’s business.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F8": {
+    "text": "ABBV 10-K Business (SEC filing, 2026-02-20)\n[Under: Marketing, Sales and Distribution Capabilities > Competition > Intellectual Property Protection and Regulatory Exclusivity] The following patents, licenses and trademarks are significant: those related to risankizumab (which is sold under the trademark Skyrizi) and those related to upadacitinib (which is sold under the trademark Rinvoq). The United States composition of matter patents covering risankizumab and upadacitinib are expected to expire in 2033. In September 2025, AbbVie settled litigation with all generic manufacturers that filed abbreviated new drug applications with the U.S. FDA for generic versions of upadacitinib tablets. Given the settlement and license agreements, which are subject to standard acceleration provisions, assuming pediatric exclusivity is granted, no generic entry for Rinvoq tablets is expected prior to April 2037 in the United States. AbbVie believes that no other single patent, license, trademark (or related group of patents, licenses, or trademarks), is material in relation to the company’s business as a whole. AbbVie may rely, in some circumstances, on trade secrets to protect its technology. AbbVie seeks to protect its technology and product candidates, in part, by confidentiality agreements with its employees, consultants, advisors, contractors and collaborators. These agreements may be breached, and AbbVie may not have adequate remedies for any breach. In addition, AbbVie’s trade secrets may otherwise become known or be independently discovered by competitors. To the extent that AbbVie’s employees, consultants, advisors, contractors and collaborators use intellectual property owned by others in their work for the company, disputes may arise as to the rights in related or resulting know-how and inventions. Licensing, Acquisitions and Other Arrangements",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F14": {
+    "text": "ABBV 10-K Risk factors (SEC filing, 2026-02-20)\n[Under: ITEM 1A. RISK FACTORS > Risks Related to AbbVie's Business] AbbVie and potentially substantial remediation costs. In addition, AbbVie’s cyber insurance may not be sufficient to cover the financial, legal, business or reputational losses that may result from an interruption or breach of AbbVie systems or those of our third-party vendors.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F15": {
+    "text": "ABBV 10-K Risk factors (SEC filing, 2026-02-20)\n[Under: ITEM 1A. RISK FACTORS > Risks Related to AbbVie's Business] AbbVie may need additional financing in the future to meet its capital needs or to make opportunistic acquisitions, and such financing may not be available on favorable terms, if at all. AbbVie may need additional financing in the future to meet its capital needs or to make opportunistic acquisitions. For example, it may need to increase its investment in research and development activities. The capital and credit markets may experience extreme volatility and disruption, which may lead to uncertainty and liquidity issues for both borrowers and investors, and AbbVie may be unable to obtain any desired additional financing on terms favorable to it, if at all. If AbbVie 2025 Form 10-K | 22 loses its investment grade credit rating or adequate funds are not available on acceptable terms, AbbVie may be unable to fund its expansion, successfully develop or enhance products, or respond to competitive pressures, any of which could negatively affect AbbVie's business. If AbbVie raises additional funds by issuing debt or entering into credit facilities, it may be subject to limitations on its operations due to restrictive covenants. Failure to comply with these covenants could adversely affect AbbVie's business. AbbVie depends on information technology and a failure of, or significant disruption to, those systems, or a failure to adequately adopt emerging technologies such as artificial intelligence, could have a material adverse effect on AbbVie's business.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F18": {
+    "text": "ABBV 10-K MD&A (SEC filing, 2026-02-20)\n[Under: Net Revenues > Other Operating Income > Income Tax Expense] The company's stock repurchase authorization permits purchases of AbbVie shares from time to time in open-market or private transactions at management’s discretion. The program has no time limit and can be discontinued at any time. AbbVie repurchased 3 million shares for $606 million in 2025 and 7 million shares for $1.3 billion in 2024. AbbVie's remaining stock repurchase authorization was $2.9 billion as of December 31, 2025. On February 16, 2023, AbbVie's board of directors authorized a $5.0 billion increase to the existing stock repurchase authorization. During 2025 and 2024, the company issued and redeemed commercial paper. The balance of commercial paper borrowings outstanding was $499 million as of December 31, 2025. There were no commercial paper borrowings outstanding as of December 31, 2024. AbbVie may issue additional commercial paper or retire commercial paper to meet liquidity requirements as needed. Credit Risk AbbVie monitors economic conditions, the creditworthiness of customers and government regulations and funding, both domestically and abroad. AbbVie regularly communicates with its customers regarding the status of receivable balances, including their payment plans and obtains positive confirmation of the validity of the receivables. AbbVie establishes an allowance for credit losses equal to the estimate of future losses over the contractual life of outstanding accounts receivable. AbbVie may also utilize factoring arrangements to mitigate credit risk, although the receivables included in such arrangements have historically not been a significant amount of total outstanding receivables. Credit Facilities, Access to Capital and Credit Ratings Credit Facilities",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   },
+   "F19": {
+    "text": "ABBV 10-K MD&A (SEC filing, 2026-02-20)\n[Under: Income Taxes > Short-term Borrowings > Quarterly Cash Dividend] On October 31, 2025, AbbVie announced that its board of directors declared an increase in the company’s quarterly dividend from $1.64 per share to $1.73 per share beginning with the dividend payable on February 17, 2026 to stockholders of record as of January 16, 2026. This reflects an increase of approximately 5.5% over the previous quarterly rate. The timing, declaration, amount of and payment of any dividends by AbbVie in the future is within the discretion of its board of directors and will depend upon many factors, including AbbVie's financial condition, earnings, capital requirements of its operating subsidiaries, covenants associated with certain of AbbVie's debt service obligations, legal requirements, regulatory constraints, industry practice, ability to access capital markets and other factors deemed relevant by its board of directors. Collaborations, Licensing and Other Arrangements",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "US Humira Sales Overwhelmed by Biosimilar Competition | Biosimilars Review & Report",
+    "url": "https://biosimilarsrr.com/2026/08/17/us-humira-sales-overwhelmed-by-biosimilar-competition",
+    "published": "Mon, 17 Aug 2026 17:17:34 GMT"
+   },
+   "W2": {
+    "title": "AbbVie touts Skyrizi, Rinvoq prowess amid J&J IBD competition",
+    "url": "https://www.fiercepharma.com/pharma/abbvie-hitting-record-sales-high-skyrizi-gains-holds-its-own-growing-ibd-arena-despite-jj",
+    "published": "Wed, 04 Feb 2026 19:52:52 GMT"
+   },
+   "W7": {
+    "title": "FDA flags seizure risk tied to common Parkinson's meds",
+    "url": "https://www.fiercepharma.com/pharma/fda-mandates-label-updates-common-parkinsons-disease-meds-based-seizure-safety-flag",
+    "published": "Mon, 23 Mar 2026 15:39:22 GMT"
+   },
+   "W9": {
+    "title": "AbbVie takes aim at 'outdated' 340B program guidance in new suit",
+    "url": "https://www.fiercepharma.com/pharma/abbvie-challenges-outdated-340b-drug-discount-program-guidance-new-suit",
+    "published": "Thu, 09 Apr 2026 15:33:25 GMT"
+   },
+   "W10": {
+    "title": "AbbVie wins drug price control lawsuit against HHS",
+    "url": "https://www.beckershospitalreview.com/legal-regulatory-issues/abbvie-wins-drug-price-control-lawsuit-against-hhs",
+    "published": "Mon, 02 Nov 2026 17:50:31 GMT"
+   },
+   "W11": {
+    "title": "AbbVie to Acquire Apogee Therapeutics, Deepening Immunology Portfolio - Jun 22, 2026",
+    "url": "https://news.abbvie.com/2026-06-22-AbbVie-to-Acquire-Apogee-Therapeutics,-Deepening-Immunology-Portfolio",
+    "published": "Mon, 22 Jun 2026 00:00:00 GMT"
+   },
+   "W15": {
+    "title": "J&J, AbbVie CEOs See Pay Spike to More Than $30M - BioSpace",
+    "url": "https://www.biospace.com/business/j-j-abbvie-ceos-see-pay-spike-to-more-than-30m",
+    "published": "Thu, 12 Mar 2026 12:01:48 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.27,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 19.09,
+   "tool_calls": 4,
+   "input_tokens": 19856,
+   "output_tokens": 3643
+  },
+  {
+   "step": "researcher",
+   "seconds": 28.7,
+   "tool_calls": 5,
+   "input_tokens": 19756,
+   "output_tokens": 3119
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 12,
+   "claims_rejected": 6
+  },
+  {
+   "step": "bear",
+   "seconds": 2.05,
+   "input_tokens": 2267,
+   "output_tokens": 1120
+  },
+  {
+   "step": "bull",
+   "seconds": 2.05,
+   "input_tokens": 2267,
+   "output_tokens": 1319
+  },
+  {
+   "step": "judge",
+   "seconds": 1.49,
+   "points_kept": 9,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 3066,
+   "output_tokens": 911
+  }
+ ]
+}

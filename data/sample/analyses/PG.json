@@ -1,0 +1,912 @@
+{
+ "ticker": "PG",
+ "company": "Procter & Gamble",
+ "finished_at": "2026-12-22T16:32:54+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -53%, below the 25% required; 12 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Procter & Gamble has a durable moat, strong brand portfolio and consistently high returns on equity, low leverage and disciplined capital allocation, making it a good business by Buffett standards. However, the stock trades far above its intrinsic value, with a negative margin of safety and a low owner‑earnings yield, so it is overpriced at today’s price. Consequently the recommendation is to wait for a better entry point.",
+  "reasons": [
+   {
+    "argument": "The company delivers high profitability and capital efficiency, with a 10‑year average ROE of 26.6%, nine of ten years above 15%, a 19.3% return on retained earnings and a 20.8% average operating margin, while maintaining low leverage (debt/equity 0.4×) and strong interest coverage.",
+    "sources": [
+     "M1",
+     "M3",
+     "M7",
+     "M8",
+     "M16",
+     "M17"
+    ]
+   },
+   {
+    "argument": "Its wide moat stems from globally recognized brands, extensive patents and trademarks, and leadership positions that create strong consumer loyalty and switching costs.",
+    "sources": [
+     "F2",
+     "F4"
+    ]
+   },
+   {
+    "argument": "Owner‑earnings yield is only 3.8% and the stock trades at 25.1× earnings and 7.4× book, indicating the market price is well above the cash‑generating ability of the business.",
+    "sources": [
+     "M18",
+     "M19",
+     "M20"
+    ]
+   },
+   {
+    "argument": "The valuation shows a negative margin of safety of -52.9% (base) and -93.7% (prudent), far short of the 25% safety buffer Buffett requires for a purchase.",
+    "sources": [
+     "V4",
+     "V5"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25% relative to intrinsic value, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.2657422217818126,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.07758157313212956,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 9.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.07122683904985849,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.013607001900016291,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.19290825934893732,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.2083764739531206,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.1188812223789134,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.03286135501351661,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 15147000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 1.3952531645569621,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.05034579105545545,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 1.4989828283933062,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.42057778350610375,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 22.517673888255416,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.03779985994930138,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 25.123520197310185,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 7.422658486973896,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 263647234893.40332,
+   "prudent": 208103384694.0498,
+   "market_cap": 403132005086.03925,
+   "margin_base": -0.5290583466541259,
+   "margin_prudent": -0.9371717844893168,
+   "assumptions": {
+    "start_owner_earnings_base": 16105333333.333334,
+    "start_owner_earnings_prudent": 15238333333.333334,
+    "past_growth": 0.049796061756239185,
+    "growth_source": "owner earnings",
+    "growth_base": 0.049796061756239185,
+    "growth_prudent": 0.024898030878119592,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2017-06-30",
+    "revenue": 65058000000.0,
+    "net_income": 15326000000.0,
+    "operating_income": 13766000000.0,
+    "eps_diluted": 5.59,
+    "shares_diluted": 2740400000.0,
+    "operating_cash_flow": 12753000000.0,
+    "capex": 3384000000.0,
+    "depreciation": 2820000000.0,
+    "dividends": 7236000000.0,
+    "buybacks": 5204000000.0,
+    "interest_expense": 465000000.0,
+    "equity": 55778000000.0,
+    "total_assets": 120406000000.0,
+    "debt": 18038000000.0,
+    "cash": 5569000000.0
+   },
+   {
+    "year_end": "2018-06-30",
+    "revenue": 66832000000.0,
+    "net_income": 9750000000.0,
+    "operating_income": 13363000000.0,
+    "eps_diluted": 3.67,
+    "shares_diluted": 2656700000.0,
+    "operating_cash_flow": 14867000000.0,
+    "capex": 3717000000.0,
+    "depreciation": 2834000000.0,
+    "dividends": 7310000000.0,
+    "buybacks": 7004000000.0,
+    "interest_expense": 506000000.0,
+    "equity": 52883000000.0,
+    "total_assets": 118310000000.0,
+    "debt": 20863000000.0,
+    "cash": 2569000000.0
+   },
+   {
+    "year_end": "2019-06-30",
+    "revenue": 67684000000.0,
+    "net_income": 3897000000.0,
+    "operating_income": 5487000000.0,
+    "eps_diluted": 1.43,
+    "shares_diluted": 2539500000.0,
+    "operating_cash_flow": 15242000000.0,
+    "capex": 3347000000.0,
+    "depreciation": 2824000000.0,
+    "dividends": 7498000000.0,
+    "buybacks": 5003000000.0,
+    "interest_expense": 509000000.0,
+    "equity": 47579000000.0,
+    "total_assets": 115095000000.0,
+    "debt": 20395000000.0,
+    "cash": 4239000000.0
+   },
+   {
+    "year_end": "2020-06-30",
+    "revenue": 70950000000.0,
+    "net_income": 13027000000.0,
+    "operating_income": 15706000000.0,
+    "eps_diluted": 4.96,
+    "shares_diluted": 2625800000.0,
+    "operating_cash_flow": 17403000000.0,
+    "capex": 3073000000.0,
+    "depreciation": 3013000000.0,
+    "dividends": 7789000000.0,
+    "buybacks": 7405000000.0,
+    "interest_expense": 465000000.0,
+    "equity": 46878000000.0,
+    "total_assets": 120700000000.0,
+    "debt": 23537000000.0,
+    "cash": 16181000000.0
+   },
+   {
+    "year_end": "2021-06-30",
+    "revenue": 76118000000.0,
+    "net_income": 14306000000.0,
+    "operating_income": 17986000000.0,
+    "eps_diluted": 5.5,
+    "shares_diluted": 2601000000.0,
+    "operating_cash_flow": 18371000000.0,
+    "capex": 2787000000.0,
+    "depreciation": 2735000000.0,
+    "dividends": 8263000000.0,
+    "buybacks": 11009000000.0,
+    "interest_expense": 502000000.0,
+    "equity": 46654000000.0,
+    "total_assets": 119307000000.0,
+    "debt": 23099000000.0,
+    "cash": 10288000000.0
+   },
+   {
+    "year_end": "2022-06-30",
+    "revenue": 80187000000.0,
+    "net_income": 14742000000.0,
+    "operating_income": 17813000000.0,
+    "eps_diluted": 5.81,
+    "shares_diluted": 2539100000.0,
+    "operating_cash_flow": 16723000000.0,
+    "capex": 3156000000.0,
+    "depreciation": 2807000000.0,
+    "dividends": 8770000000.0,
+    "buybacks": 10003000000.0,
+    "interest_expense": 439000000.0,
+    "equity": 46854000000.0,
+    "total_assets": 117208000000.0,
+    "debt": 22848000000.0,
+    "cash": 7214000000.0
+   },
+   {
+    "year_end": "2023-06-30",
+    "revenue": 82006000000.0,
+    "net_income": 14653000000.0,
+    "operating_income": 18134000000.0,
+    "eps_diluted": 5.9,
+    "shares_diluted": 2483900000.0,
+    "operating_cash_flow": 16848000000.0,
+    "capex": 3062000000.0,
+    "depreciation": 2714000000.0,
+    "dividends": 8999000000.0,
+    "buybacks": 7353000000.0,
+    "interest_expense": 756000000.0,
+    "equity": 47065000000.0,
+    "total_assets": 120829000000.0,
+    "debt": 24378000000.0,
+    "cash": 8246000000.0
+   },
+   {
+    "year_end": "2024-06-30",
+    "revenue": 84039000000.0,
+    "net_income": 14879000000.0,
+    "operating_income": 18545000000.0,
+    "eps_diluted": 6.02,
+    "shares_diluted": 2471900000.0,
+    "operating_cash_flow": 19846000000.0,
+    "capex": 3322000000.0,
+    "depreciation": 2896000000.0,
+    "dividends": 9312000000.0,
+    "buybacks": 5006000000.0,
+    "interest_expense": 925000000.0,
+    "equity": 50559000000.0,
+    "total_assets": 122370000000.0,
+    "debt": 25269000000.0,
+    "cash": 9482000000.0
+   },
+   {
+    "year_end": "2025-06-30",
+    "revenue": 84284000000.0,
+    "net_income": 15974000000.0,
+    "operating_income": 20451000000.0,
+    "eps_diluted": 6.51,
+    "shares_diluted": 2454400000.0,
+    "operating_cash_flow": 17817000000.0,
+    "capex": 3773000000.0,
+    "depreciation": 2847000000.0,
+    "dividends": 9872000000.0,
+    "buybacks": 6500000000.0,
+    "interest_expense": 907000000.0,
+    "equity": 52284000000.0,
+    "total_assets": 125231000000.0,
+    "debt": 24995000000.0,
+    "cash": 9556000000.0
+   },
+   {
+    "year_end": "2026-06-30",
+    "revenue": 87032000000.0,
+    "net_income": 16046000000.0,
+    "operating_income": 19748000000.0,
+    "eps_diluted": 6.62,
+    "shares_diluted": 2422500000.0,
+    "operating_cash_flow": 19556000000.0,
+    "capex": 4409000000.0,
+    "depreciation": 3160000000.0,
+    "dividends": 10232000000.0,
+    "buybacks": 5028000000.0,
+    "interest_expense": 877000000.0,
+    "equity": 54311000000.0,
+    "total_assets": 126521000000.0,
+    "debt": 22842000000.0,
+    "cash": 9942000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "P&G is a world‑leading multinational consumer goods company that provides trusted, branded products of superior quality, performance and value to consumers worldwide.",
+    "source": "F1",
+    "quote": "The Procter & Gamble Company (the Company) is a world‑leading multinational consumer goods company focused on providing trusted, branded products of superior quality, performance and value to improve the lives of consumers around the world - now and for generations to come."
+   },
+   {
+    "text": "It creates, manufactures, markets and distributes a diversified portfolio of daily‑use products across categories, leveraging product performance, packaging, brand communication, retail execution and value.",
+    "source": "F4",
+    "quote": "We create, manufacture, market and distribute a diversified portfolio of daily‑use products to delight consumers with irresistible superiority across five key vectors - product performance, packaging, brand communication, retail execution and value."
+   },
+   {
+    "text": "Its customers include mass merchandisers, digital commerce channels, grocery, drug stores and other retailers, with Walmart accounting for about 16% of sales and the top ten customers about 43% of net sales.",
+    "source": "F5",
+    "quote": "Sales to Walmart Inc. and its affiliates represent approximately 16% of our total sales in 2026, 2025 and 2024. No other customer represents more than 10% of our total sales."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "P&G owns extensive patents and trademarks that protect product formulations, processes and branding.",
+    "source": "F2",
+    "quote": "We own or have rights to patents and trademarks, which are used in connection with our activity in all businesses."
+   },
+   {
+    "text": "The company holds leadership or significant market‑share positions in many of its segments, reflecting strong brand strength and consumer loyalty.",
+    "source": "F2",
+    "quote": "In this highly competitive setting, we are well positioned in the industry segments and markets in which we operate, often holding a leadership or significant market share position."
+   },
+   {
+    "text": "Its integrated strategy across product, packaging, brand communication, retail execution and value creates differentiation and switching costs for consumers.",
+    "source": "F2",
+    "quote": "Our integrated strategy and our focus on driving superiority across product, packaging, brand communication, retail execution and value are key differentiators in the marketplace."
+   }
+  ],
+  "management": [
+   {
+    "text": "Excess operating cash is first used to fund shareholder dividends, with remaining cash allocated to share repurchases and acquisitions.",
+    "source": "F13",
+    "quote": "Excess operating cash is used first to fund shareholder dividends. Other discretionary uses include share repurchases and acquisitions to complement our portfolio of businesses, brands and geographies."
+   },
+   {
+    "text": "The company maintains strong credit ratings and uses short‑ and long‑term debt to fund discretionary items such as acquisitions and share repurchases.",
+    "source": "F14",
+    "quote": "We utilize short‑ and long‑term debt to fund discretionary items, such as acquisitions and share repurchases. We have strong short‑ and long‑term debt ratings, that have enabled and should continue to enable us to refinance our debt as it becomes due in commercial paper and bond markets."
+   },
+   {
+    "text": "Total debt as of June 30 2026 was $34.5 billion.",
+    "source": "F16",
+    "quote": "Total debt $ 34,490"
+   }
+  ],
+  "risks": [
+   {
+    "text": "A product recall or marketing failure could damage brand reputation and hurt sales and cash flow.",
+    "source": "F7",
+    "quote": "Our results of operations or cash flows could also be negatively impacted if the Company or one of our brands suffers substantial harm to its reputation due to a significant product recall, product‑related ..."
+   },
+   {
+    "text": "Acquisitions, joint ventures or divestitures may not deliver expected synergies, leading to earnings dilution or goodwill impairments.",
+    "source": "F8",
+    "quote": "Our results of operations and cash flows have been and could be impacted by acquisitions or joint venture activities, if: ... we are not able to deliver the expected cost and growth synergies associated with such acquisitions and joint ventures, including as a result of integration and collaboration challenges, which could also result an impairment of goodwill and intangible assets."
+   },
+   {
+    "text": "Floating‑rate and foreign‑currency debt expose the company to interest‑rate and exchange‑rate fluctuations that could increase borrowing costs.",
+    "source": "F9",
+    "quote": "We have a significant amount of debt, including floating rate and foreign currency debt and derivatives, as part of our capital markets activities."
+   },
+   {
+    "text": "Geopolitical conflicts and macroeconomic instability could disrupt supply chains, raise commodity costs and depress consumer demand.",
+    "source": "F10",
+    "quote": "The conflict in the Middle East could also adversely impact our financial results and operations due to, for example, volatility in global energy markets, supply chain disruptions, inflationary pressures or trade restrictions."
+   },
+   {
+    "text": "Evolving cybersecurity threats pose risks to data, systems, networks and supply‑chain operations.",
+    "source": "F11",
+    "quote": "Increasing and evolving information security threats, including advanced persistent cybersecurity threats and the use of AI to autonomously find and exploit weaknesses, ... pose a risk to the security of our services, systems, networks and supply chain."
+   }
+  ],
+  "predictability": "high",
+  "summary": "Procter & Gamble is a global consumer‑goods leader that designs, manufactures, markets and distributes a broad range of daily‑use products sold in about 180 countries, serving a diversified set of retailers with Walmart as its largest single customer. Its wide moat stems from strong, protected brands, extensive patents and trademarks, and leadership positions that create high consumer loyalty and switching costs. Management allocates abundant cash flow first to dividends, then to share repurchases and strategic acquisitions, while maintaining a solid balance sheet with modest debt and strong credit ratings. The main long‑term risks include brand‑reputation damage, integration challenges from acquisitions, debt‑related interest‑rate and currency exposure, geopolitical and macroeconomic disruptions, and cybersecurity threats. Overall, the business’s diversified, high‑margin portfolio and disciplined capital allocation give Buffett‑style investors a high degree of earnings predictability, though the identified risks warrant monitoring."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Shailesh Jejurikar was appointed both President and CEO and, effective August 1, 2026, also became Chairman of the Board, succeeding long‑time leader Jon Moeller.",
+    "source": "W12",
+    "quote": "Shailesh Jejurikar has been appointed Chairman of the Board, effective August 1, 2026. Jejurikar assumes the position in addition to his role as President and Chief Executive Officer."
+   },
+   {
+    "text": "P&G’s restructuring plan, launched in June 2025, is on track to finish by fiscal 2027, aims to cut up to 7,000 non‑manufacturing jobs and target up to $10 billion of AI‑driven cost savings.",
+    "source": "W3",
+    "quote": "P&G’s restructuring, announced in June 2025, remains on track for completion by the end of fiscal 2027... The company also remains on track to reduce up to 7,000 non-manufacturing roles... P&G Targets Up to $10 Billion in Savings With AI and Automation"
+   },
+   {
+    "text": "P&G’s U.S. market share rose to 34.56% in the 12 months ending Q1 2026, up from 33.69% in the prior quarter, indicating a modest gain against rivals.",
+    "source": "W2",
+    "quote": "Procter and Gamble Co, 34.56%, 33.69%"
+   },
+   {
+    "text": "The company completed two health‑care acquisitions in 2026: Thorne HealthTech for $3.8 billion in August and Ginger Health Company in January, expanding its consumer‑health portfolio.",
+    "source": "W4",
+    "quote": "- Thorne HealthTech, Inc. (2026-08-01): 3.80B USD\n- Ginger Health Company (2026-01-01): undisclosed"
+   },
+   {
+    "text": "P&G faces new litigation, including a October 2026 class action alleging harmful ingredients in Crest, Sensodyne and Parodontax toothpastes, and a 2025 Canadian green‑washing suit over Charmin’s “Keep Forests as Forests” campaign.",
+    "source": "W6",
+    "quote": "Class actions allege that certain Crest, Sensodyne and Parodontax toothpastes contain an ingredient that could harm the mouth and gums."
+   },
+   {
+    "text": "A separate Canadian class action filed on Jan 23 2025 claims P&G’s Charmin marketing misrepresents its environmental impact, reflecting growing regulatory pressure on sustainability claims.",
+    "source": "W7",
+    "quote": "On January 23, 2025, a class action was filed against Procter & Gamble, alleging that Procter & Gamble’s “Keep Forests as Forests” campaign, including “Protect-Grow-Restore” messaging, misrepresents the environmental footprint of Charmin toilet paper."
+   }
+  ],
+  "summary": "In the past year Procter & Gamble has reshaped its leadership, announced a major AI‑driven restructuring, and continued to expand into health‑tech through multi‑billion‑dollar acquisitions. The company has modestly increased its U.S. market share while facing new consumer‑product lawsuits and heightened regulatory scrutiny over packaging and environmental claims, factors that could influence its competitive position over the next decade."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "P&G is a world‑leading multinational consumer goods company that provides trusted, branded products of superior quality, performance and value to consumers worldwide.",
+    "source": "F1",
+    "quote": "The Procter & Gamble Company (the Company) is a world‑leading multinational consumer goods company focused on providing trusted, branded products of superior quality, performance and value to improve the lives of consumers around the world - now and for generations to come."
+   },
+   {
+    "text": "It creates, manufactures, markets and distributes a diversified portfolio of daily‑use products across categories, leveraging product performance, packaging, brand communication, retail execution and value.",
+    "source": "F4",
+    "quote": "We create, manufacture, market and distribute a diversified portfolio of daily‑use products to delight consumers with irresistible superiority across five key vectors - product performance, packaging, brand communication, retail execution and value."
+   },
+   {
+    "text": "P&G owns extensive patents and trademarks that protect product formulations, processes and branding.",
+    "source": "F2",
+    "quote": "We own or have rights to patents and trademarks, which are used in connection with our activity in all businesses."
+   },
+   {
+    "text": "The company holds leadership or significant market‑share positions in many of its segments, reflecting strong brand strength and consumer loyalty.",
+    "source": "F2",
+    "quote": "In this highly competitive setting, we are well positioned in the industry segments and markets in which we operate, often holding a leadership or significant market share position."
+   },
+   {
+    "text": "Its integrated strategy across product, packaging, brand communication, retail execution and value creates differentiation and switching costs for consumers.",
+    "source": "F2",
+    "quote": "Our integrated strategy and our focus on driving superiority across product, packaging, brand communication, retail execution and value are key differentiators in the marketplace."
+   },
+   {
+    "text": "Excess operating cash is first used to fund shareholder dividends, with remaining cash allocated to share repurchases and acquisitions.",
+    "source": "F13",
+    "quote": "Excess operating cash is used first to fund shareholder dividends. Other discretionary uses include share repurchases and acquisitions to complement our portfolio of businesses, brands and geographies."
+   },
+   {
+    "text": "The company maintains strong credit ratings and uses short‑ and long‑term debt to fund discretionary items such as acquisitions and share repurchases.",
+    "source": "F14",
+    "quote": "We utilize short‑ and long‑term debt to fund discretionary items, such as acquisitions and share repurchases. We have strong short‑ and long‑term debt ratings, that have enabled and should continue to enable us to refinance our debt as it becomes due in commercial paper and bond markets."
+   },
+   {
+    "text": "A product recall or marketing failure could damage brand reputation and hurt sales and cash flow.",
+    "source": "F7",
+    "quote": "Our results of operations or cash flows could also be negatively impacted if the Company or one of our brands suffers substantial harm to its reputation due to a significant product recall, product‑related ..."
+   },
+   {
+    "text": "Floating‑rate and foreign‑currency debt expose the company to interest‑rate and exchange‑rate fluctuations that could increase borrowing costs.",
+    "source": "F9",
+    "quote": "We have a significant amount of debt, including floating rate and foreign currency debt and derivatives, as part of our capital markets activities."
+   },
+   {
+    "text": "Geopolitical conflicts and macroeconomic instability could disrupt supply chains, raise commodity costs and depress consumer demand.",
+    "source": "F10",
+    "quote": "The conflict in the Middle East could also adversely impact our financial results and operations due to, for example, volatility in global energy markets, supply chain disruptions, inflationary pressures or trade restrictions."
+   },
+   {
+    "text": "Evolving cybersecurity threats pose risks to data, systems, networks and supply‑chain operations.",
+    "source": "F11",
+    "quote": "Increasing and evolving information security threats, including advanced persistent cybersecurity threats and the use of AI to autonomously find and exploit weaknesses, obtain information, craft social engineering content and execute large-scale attacks with increased speed and minimal human effort, pose a risk to the security of our services, systems, networks and supply chain, as well as the confidentiality, availability and integrity of our data and of our critical business operations."
+   },
+   {
+    "text": "Shailesh Jejurikar was appointed both President and CEO and, effective August 1, 2026, also became Chairman of the Board, succeeding long‑time leader Jon Moeller.",
+    "source": "W12",
+    "quote": "Shailesh Jejurikar has been appointed Chairman of the Board, effective August 1, 2026. Jejurikar assumes the position in addition to his role as President and Chief Executive Officer."
+   },
+   {
+    "text": "A separate Canadian class action filed on Jan 23 2025 claims P&G’s Charmin marketing misrepresents its environmental impact, reflecting growing regulatory pressure on sustainability claims.",
+    "source": "W7",
+    "quote": "On January 23, 2025, a class action was filed against Procter & Gamble, alleging that Procter & Gamble’s “Keep Forests as Forests” campaign, including “Protect-Grow-Restore” messaging, misrepresents the environmental footprint of Charmin toilet paper."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Its customers include mass merchandisers, digital commerce channels, grocery, drug stores and other retailers, with Walmart accounting for about 16% of sales and the top ten customers about 43% of net sales.",
+    "source": "F5",
+    "quote": "Sales to Walmart Inc. and its affiliates represent approximately 16% of our total sales in 2026, 2025 and 2024. No other customer represents more than 10% of our total sales.",
+    "problem": "numbers not in the source: 43"
+   },
+   {
+    "text": "Total debt as of June 30 2026 was $34.5 billion.",
+    "source": "F16",
+    "quote": "Total debt $ 34,490",
+    "problem": "the quote is too short"
+   },
+   {
+    "text": "Acquisitions, joint ventures or divestitures may not deliver expected synergies, leading to earnings dilution or goodwill impairments.",
+    "source": "F8",
+    "quote": "Our results of operations and cash flows have been and could be impacted by acquisitions or joint venture activities, if: ... we are not able to deliver the expected cost and growth synergies associated with such acquisitions and joint ventures, including as a result of integration and collaboration challenges, which could also result an impairment of goodwill and intangible assets.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "P&G’s restructuring plan, launched in June 2025, is on track to finish by fiscal 2027, aims to cut up to 7,000 non‑manufacturing jobs and target up to $10 billion of AI‑driven cost savings.",
+    "source": "W3",
+    "quote": "P&G’s restructuring, announced in June 2025, remains on track for completion by the end of fiscal 2027... The company also remains on track to reduce up to 7,000 non-manufacturing roles... P&G Targets Up to $10 Billion in Savings With AI and Automation",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "P&G’s U.S. market share rose to 34.56% in the 12 months ending Q1 2026, up from 33.69% in the prior quarter, indicating a modest gain against rivals.",
+    "source": "W2",
+    "quote": "Procter and Gamble Co, 34.56%, 33.69%",
+    "problem": "numbers not in the source: 12, 2026"
+   },
+   {
+    "text": "The company completed two health‑care acquisitions in 2026: Thorne HealthTech for $3.8 billion in August and Ginger Health Company in January, expanding its consumer‑health portfolio.",
+    "source": "W4",
+    "quote": "- Thorne HealthTech, Inc. (2026-08-01): 3.80B USD\n- Ginger Health Company (2026-01-01): undisclosed",
+    "problem": "numbers not in the source: 3.8"
+   },
+   {
+    "text": "P&G faces new litigation, including a October 2026 class action alleging harmful ingredients in Crest, Sensodyne and Parodontax toothpastes, and a 2025 Canadian green‑washing suit over Charmin’s “Keep Forests as Forests” campaign.",
+    "source": "W6",
+    "quote": "Class actions allege that certain Crest, Sensodyne and Parodontax toothpastes contain an ingredient that could harm the mouth and gums.",
+    "problem": "numbers not in the source: 2025"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Procter & Gamble delivers exceptional profitability and capital efficiency, with a 10‑year average ROE of 26.6%, nine of the last ten years above 15%, a 19.3% return on retained earnings, and a 20.8% average operating margin, while maintaining low leverage (debt/equity 0.4×) and an interest coverage of 22.5×.",
+   "sources": [
+    "M1",
+    "M3",
+    "M7",
+    "M8",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "The company’s wide moat is anchored by globally recognized brands, extensive patents and trademarks, and leadership positions that generate strong consumer loyalty and switching costs, reinforced by an integrated strategy across product, packaging, brand communication, retail execution and value.",
+   "sources": [
+    "F2",
+    "F2",
+    "F4"
+   ]
+  },
+  {
+   "argument": "Capital is allocated first to generous dividends, then to share repurchases that have consistently reduced share count by 1.4% annually, demonstrating a shareholder‑friendly approach that enhances earnings per share.",
+   "sources": [
+    "F13",
+    "M6"
+   ]
+  },
+  {
+   "argument": "Recent strategic moves—including a new AI‑driven restructuring, multi‑billion‑dollar health‑tech acquisitions, and the appointment of Shailesh Jejurikar as CEO and Chairman—position PG for continued modest revenue (3.3% annual) and owner‑earnings growth (5.0% annual), supporting a long‑term upside.",
+   "sources": [
+    "W12",
+    "M10",
+    "M14"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "Owner‑earnings yield is only 3.8%, far short of Buffett’s 10% benchmark, while the stock trades at 25.1× earnings and 7.4× book, indicating an over‑priced valuation relative to its cash‑generating ability.",
+   "sources": [
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "Operating performance shows volatility: the largest one‑year drop in operating margin was 11.9 points (exceeding the 5‑point predictability rule) and the lowest ROE in a year was 7.8%, below the 10% minimum, suggesting the business can falter in tougher periods.",
+   "sources": [
+    "M9",
+    "M2"
+   ]
+  },
+  {
+   "argument": "Significant external threats could erode the moat: a class‑action lawsuit over Charmin’s environmental claims (W7), a recent leadership transition (W12), exposure to floating‑rate and foreign‑currency debt (F9), potential brand‑reputation damage from product recalls (F7), geopolitical and macro‑economic disruptions (F10), and escalating cybersecurity risks (F11) all pose material risks to earnings stability.",
+   "sources": [
+    "W7",
+    "W12",
+    "F9",
+    "F7",
+    "F10",
+    "F11"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "The market values P&G at $403.1 billion, far above its intrinsic value of $263.6 billion (base) and $208.1 billion (prudent), yielding negative margins of safety of –52.9% and –93.7%, well below the 25% safety threshold for a buy.",
+   "sources": [
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 208.1, 263.6"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "PG 10-K Business (SEC filing, 2026-08-04)\nItem 1. Business. The Procter & Gamble Company (the Company) is a world-leading multinational consumer goods company focused on providing trusted, branded products of superior quality, performance and value to improve the lives of consumers around the world - now and for generations to come. Our products are sold in about 180 countries and territories throughout the world. The Company was incorporated in Ohio in 1905, having first been established as a New Jersey corporation in 1890, and was built from a business founded in Cincinnati in 1837 by William Procter and James Gamble. Additional information required by this item is incorporated herein by reference to Management's Discussion and Analysis (MD&A); and Notes 1 and 2 to our Consolidated Financial Statements. Unless the context indicates otherwise, the terms \"Company,\" \"P&G,\" \"we,\" \"our\" or \"us\" as used herein refer to The Procter & Gamble Company (the registrant) and its subsidiaries. Throughout this Form 10-K, we incorporate by reference information from other documents filed with the Securities and Exchange Commission (SEC).",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F2": {
+    "text": "PG 10-K Business (SEC filing, 2026-08-04)\n[Under: Financial Information about Segments > Narrative Description of Business] Trademarks and Patents. We own or have rights to patents and trademarks, which are used in connection with our activity in all businesses. Our patents cover a range of product features, including significant product formulation and processes used to manufacture our products. The trademarks are important to the overall marketing and branding of our products. In part, our success can be attributed to the existence and continued protection of these trademarks and patents. Competitive Condition. The markets in which our products are sold are highly competitive. Our products compete against similar products from a broad range of companies, both large and small, both established and new, including well-known global competitors. In many of the markets and industry segments, we compete against other branded products as well as retailers' private-label brands. In this highly competitive setting, we are well positioned in the industry segments and markets in which we operate, often holding a leadership or significant market share position. Our integrated strategy and our focus on driving superiority across product, packaging, brand communication, retail execution and value are key differentiators in the marketplace. 2 The Procter & Gamble Company",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F4": {
+    "text": "PG 10-K Business (SEC filing, 2026-08-04)\n[Under: Financial Information about Segments > Narrative Description of Business] Business Model. Our business model is focused on delivering sustainable value creation by driving balanced top- and bottom-line growth. We create, manufacture, market and distribute a diversified portfolio of daily-use products to delight consumers with irresistible superiority across five key vectors - product performance, packaging, brand communication, retail execution and value. We invest in research and development and consumer insights to invent new categories or products and innovate our existing products, ensuring they meet evolving consumer needs and preferences. We leverage marketing strategies including advertising, promotions and endorsements to drive brand awareness and loyalty among consumers. The Company utilizes various distribution channels, including retail stores, digital commerce platforms and direct-to-consumer platforms to deliver our products. Our business model relies on continued productivity improvements to fuel investments in research and development and marketing and deliver value creation. Our objective is to deliver sustainable and balanced top- and bottom-line growth while serving the needs of all stakeholders — consumers, customers, employees, society and shareowners. Key Product Categories. Information on key product categories can be found in the MD&A and Note 2 to our Consolidated Financial Statements.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F5": {
+    "text": "PG 10-K Business (SEC filing, 2026-08-04)\n[Under: Financial Information about Segments > Narrative Description of Business] Key Customers. Our customers include mass merchandisers, digital commerce (including social commerce) channels, grocery stores, membership club stores, drug stores, department stores, distributors, wholesalers, specialty beauty stores (including airport duty-free stores), high-frequency stores, pharmacies, electronics stores and professional channels. We also sell direct to consumers. Sales to Walmart Inc. and its affiliates represent approximately 16% of our total sales in 2026, 2025 and 2024. No other customer represents more than 10% of our total sales. Our top ten customers accounted for approximately 43% of our total net sales in 2026 and 2025 and 42% in 2024. Sources and Availability of Materials. Almost all of the raw and packaging materials used by the Company are purchased from third parties, some of whom are single-source suppliers. We produce certain raw materials, primarily chemicals, for further use in the manufacturing process. In addition, fuel, natural gas and derivative products are important commodities consumed in our manufacturing processes and in the transportation of input materials and finished products. The prices we pay for materials and other commodities are subject to fluctuation including new or increased tariffs. When prices for these items change, we may or may not pass the change to our customers. The Company purchases a substantial variety of other raw and packaging materials, none of which are material to our business taken as a whole.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F7": {
+    "text": "PG 10-K Risk factors (SEC filing, 2026-08-04)\n[Under: MACROECONOMIC CONDITIONS AND RELATED FINANCIAL RISKS > The Procter & Gamble Company 5 > BUSINESS OPERATIONS RISKS] The Company's reputation, and the reputation of our brands, form the foundation of our relationships with key stakeholders and other constituencies, including consumers, customers and suppliers. The quality and safety of our products are critical to our business. Many of our brands have worldwide recognition and our financial success directly depends on the success of our brands. The success of our brands can suffer if our marketing plans or product initiatives do not have the desired impact on a brand's image or its ability to attract consumers. Our results of operations or cash flows could also be negatively impacted if the Company or one of our brands suffers substantial harm to its reputation due to a significant product recall, product-related 6 The Procter & Gamble Company",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F8": {
+    "text": "PG 10-K Risk factors (SEC filing, 2026-08-04)\n[Under: BUSINESS OPERATIONS RISKS > The Procter & Gamble Company 7 > BUSINESS STRATEGY & ORGANIZATIONAL RISKS] As a company that manages a portfolio of consumer brands, our ongoing business model includes a certain level of acquisition, joint venture and divestiture activities. We must be able to successfully manage the impacts of these activities, while at the same time delivering against our business objectives. Specifically, our financial results have been and could be adversely impacted by the dilutive impacts from the loss of earnings associated with divested brands or dissolution of joint ventures. Our results of operations and cash flows have been and could be impacted by acquisitions or joint venture activities, if: 1) changes in the cash flows or other market-based assumptions cause the value of acquired assets to fall below book value, or 2) we are not able to deliver the expected cost and growth synergies associated with such acquisitions and joint ventures, including as a result of integration and collaboration challenges, which could also result in an impairment of goodwill and intangible assets. 8 The Procter & Gamble Company Our business results depend on our ability to successfully manage productivity improvements and ongoing organizational change, including attracting, developing and retaining key talent as part of our overall succession planning.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F9": {
+    "text": "PG 10-K Risk factors (SEC filing, 2026-08-04)\n[Under: MACROECONOMIC CONDITIONS AND RELATED FINANCIAL RISKS] We have a significant amount of debt, including floating rate and foreign currency debt and derivatives, as part of our capital markets activities. As we refinance debt or renew derivatives, we are exposed to movement in global interest rates and rate differentials. The maturity cash outflows of foreign currency debt and derivative instruments could be adversely impacted by significant appreciation of foreign currency exchange rates (particularly the Euro), which could impact our overall cash flows and interest expense. Moreover, discriminatory or conflicting fiscal or trade policies in different countries, including changes to tariffs and existing trade policies and agreements, have and could adversely affect our results. See also the Results of Operations and Cash Flow, Financial Condition and Liquidity sections of the MD&A and the Consolidated Financial Statements and related Notes. We also have businesses and maintain local currency cash balances in a number of countries with currency exchange, import authorization, pricing or other controls or restrictions. Our results of operations, financial condition and cash flows could be adversely impacted if we are unable to successfully manage such controls and restrictions, continue existing business operations and repatriate earnings from overseas, or if new or increased tariffs, quotas, exchange or price controls, trade barriers or similar restrictions are imposed on our business. 4 The Procter & Gamble Company Uncertain economic or social conditions may adversely impact demand for our products or cause our customers and other business partners to suffer financial hardship, which could adversely impact our business.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F10": {
+    "text": "PG 10-K Risk factors (SEC filing, 2026-08-04)\n[Under: MACROECONOMIC CONDITIONS AND RELATED FINANCIAL RISKS] The conflict in the Middle East could also adversely impact our financial results and operations due to, for example, volatility in global energy markets, supply chain disruptions, inflationary pressures or trade restrictions. More broadly, there could be additional negative impacts to our net sales, earnings and cash flows should these situations worsen or other geopolitical conflicts arise, including, among other potential impacts, economic recessions in certain neighboring countries or globally due to inflationary pressures, energy and supply chain cost increases or the geographic proximity of the conflicts relative to the rest of other markets. Changes in geopolitical conditions could also amplify or affect the other risk factors set forth in this Part I, Item 1A, including, but not limited to, foreign exchange volatility, disruptions to the financial and credit markets, energy supply and supply chain disruptions, increased risks of an information security or operational technology incident, cost fluctuations and commodity cost increases and increased costs to ensure compliance with global and local laws and regulations. Disruptions in credit markets or to our banking partners or changes to our credit ratings may reduce our access to credit or overall liquidity. A disruption in the credit markets or a downgrade of our current credit rating could increase our future borrowing costs and impair our ability to access capital and credit markets on terms commercially acceptable to us, which could adversely affect our The Procter & Gamble Company 5",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F11": {
+    "text": "PG 10-K Risk factors (SEC filing, 2026-08-04)\n[Under: MACROECONOMIC CONDITIONS AND RELATED FINANCIAL RISKS > The Procter & Gamble Company 5 > BUSINESS OPERATIONS RISKS] Increasing and evolving information security threats, including advanced persistent cybersecurity threats and the use of AI to autonomously find and exploit weaknesses, obtain information, craft social engineering content and execute large-scale attacks with increased speed and minimal human effort, pose a risk to the security of our services, systems, networks and supply chain, as well as the confidentiality, availability and integrity of our data and of our critical business operations. In addition, because the techniques, tools and tactics used in cyber-attacks frequently change, continue to advance in sophistication and may be difficult to detect for periods of time, we and our third-party providers may face difficulties in anticipating and implementing adequate preventative measures, quickly evaluating the full impact of an attack or fully containing and mitigating harms after such an attack. Our IT/OT databases and systems and our third-party providers’ databases and systems have been, and will likely continue to be, subject to advanced computer viruses or other malicious codes, ransomware, unauthorized access attempts, denial of service attacks, phishing (including the use of adversarial AI techniques), social engineering, credential stuffing, automated vulnerability discovery, data encryption or exfiltration, deep fakes, hacking, supply chain software compromise and other cyber-attacks. Such attacks may originate from outside parties, hackers, criminal organizations or other threat actors, including The Procter & Gamble Company 7",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F13": {
+    "text": "PG 10-K MD&A (SEC filing, 2026-08-04)\n[Under: CORPORATE > Restructuring Program to Deliver Productivity and Cost Savings > CASH FLOW, FINANCIAL CONDITION AND LIQUIDITY] Operating cash flow provides the primary source of cash to fund operating needs and capital expenditures. Excess operating cash is used first to fund shareholder dividends. Other discretionary uses include share repurchases and acquisitions to complement our portfolio of businesses, brands and geographies. As necessary, we may supplement operating cash flow with debt to fund these activities. The overall cash position of the Company reflects our strong business results and a global cash management strategy that takes into account liquidity management, economic factors and tax considerations. Cash Flow Analysis ($ millions) 2026 2025 Net cash provided by operating activities $ 19,556 $ 17,817 Net cash used in investing activities (4,624) (3,818) Net cash used in financing activities (14,460) (14,036) Adjusted Free Cash Flow 15,835 14,606 Adjusted Free Cash Flow Productivity 100 % 87 % Operating Cash Flow",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F14": {
+    "text": "PG 10-K MD&A (SEC filing, 2026-08-04)\n[Under: Investing Cash Flow > Financing Cash Flow > Liquidity] At June 30, 2026, our current liabilities exceeded current assets by $12.5 billion, largely due to accounts payable, short-term borrowings and debt due within one year. We anticipate being able to support our short-term liquidity and operating needs largely through cash generated from operations. The Company regularly assesses its cash needs and the available sources to fund these needs. As of June 30, 2026, the Company had $8.9 billion of cash and cash equivalents related to foreign subsidiaries, primarily in various European and Asian countries. We did not have material cash and cash equivalents related to any country subject to exchange controls that significantly restrict our ability to access or repatriate the funds. Under current law, we do not expect restrictions or taxes on repatriation of cash held outside of the U.S. to have a material effect on our overall liquidity, financial condition or the results of operations for the foreseeable future. We utilize short- and long-term debt to fund discretionary items, such as acquisitions and share repurchases. We have strong short- and long-term debt ratings, that have enabled and should continue to enable us to refinance our debt as it becomes due in commercial paper and bond markets. In addition, we have agreements with a diverse group of financial institutions that, if needed, should provide sufficient funding to meet short-term financing requirements.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   },
+   "F16": {
+    "text": "PG 10-K MD&A (SEC filing, 2026-08-04)\n[Under: Liquidity > Guarantees and Other Off-Balance Sheet Arrangements > Contractual Commitments] The following table provides information on the amount and payable date of our contractual commitments as of June 30, 2026.($ millions) Total Less Than 1 Year 1-3 Years 3-5 Years After 5 Years RECORDED LIABILITIES Total debt $ 34,490 $ 11,357 $ 4,173 $ 6,306 $ 12,654 Leases 1,028 246 376 208 198 OTHER Interest payments relating to long-term debt 6,102 884 1,365 1,075 2,777 Minimum pension funding (1) 573 186 387 — — Purchase obligations (2) 3,651 1,155 1,366 636 494 TOTAL CONTRACTUAL COMMITMENTS $ 45,843 $ 13,828 $ 7,667 $ 8,225 $ 16,123 (1)Represents future pension payments to comply with local funding requirements. These future pension payments assume the Company continues to meet its future statutory funding requirements. Considering the current economic environment in which the Company operates, the Company believes its cash flows are adequate to meet the future statutory funding requirements. The projected payments beyond fiscal year 2029 are not currently determinable.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
+   }
+  },
+  "web": {
+   "W2": {
+    "title": "PG's Market share relative to its competitors, as of Q1 2026",
+    "url": "https://csimarket.com/stocks/competitionSEG2.php?code=PG",
+    "published": "Wed, 16 Dec 2026 16:00:00 GMT"
+   },
+   "W3": {
+    "title": "Procter & Gamble Targets Up to $10 Billion in Savings With AI and Automation — TradingView News",
+    "url": "https://www.tradingview.com/news/marketbeat:86b3c17ad094b:0-procter-gamble-targets-up-to-10-billion-in-savings-with-ai-and-automation",
+    "published": "Fri, 20 Nov 2026 08:12:12 GMT"
+   },
+   "W4": {
+    "title": "Procter & Gamble",
+    "url": "https://tavily.com/knowledge/company/RQTergzcRwrC",
+    "published": "date unknown"
+   },
+   "W6": {
+    "title": "The Procter & Gamble Company | The ClassAction.org Legal News Wire | Breaking Class Action Lawsuit & Settlement News",
+    "url": "https://www.classaction.org/news/category/the-procter-gamble-company",
+    "published": "Tue, 20 Oct 2026 00:00:00 GMT"
+   },
+   "W7": {
+    "title": "Climate Litigation Updates (January 30, 2026) | Sabin Center for Climate Change Law",
+    "url": "https://climate.law.columbia.edu/news/climate-litigation-updates-january-30-2026",
+    "published": "Fri, 30 Jan 2026 00:00:00 GMT"
+   },
+   "W12": {
+    "title": "Shailesh Jejurikar Appointed Chairman of P&G Board of Directors",
+    "url": "https://us.pg.com/newsroom/news-releases/Shailesh-Jejurikar-Appointed-Chairman-of-PG-Board-of-Directors",
+    "published": "Wed, 29 Jul 2026 00:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.28,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 11.59,
+   "tool_calls": 5,
+   "input_tokens": 26793,
+   "output_tokens": 3834
+  },
+  {
+   "step": "researcher",
+   "seconds": 22.13,
+   "tool_calls": 3,
+   "input_tokens": 8847,
+   "output_tokens": 1792
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 13,
+   "claims_rejected": 7
+  },
+  {
+   "step": "bear",
+   "seconds": 1.49,
+   "input_tokens": 2412,
+   "output_tokens": 751
+  },
+  {
+   "step": "bull",
+   "seconds": 2.55,
+   "input_tokens": 2412,
+   "output_tokens": 1583
+  },
+  {
+   "step": "judge",
+   "seconds": 2.02,
+   "points_kept": 7,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 3183,
+   "output_tokens": 1160
+  }
+ ]
+}

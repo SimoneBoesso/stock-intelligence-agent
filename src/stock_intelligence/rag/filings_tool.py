@@ -57,18 +57,6 @@ class FilingSearch:
         cache = EMBEDDINGS_CACHE_DIR / EMBED_MODEL.replace("/", "__") / ticker
         return cls(PassageSearch(reports, model, cache_dir=cache), k)
 
-    @property
-    def schema(self) -> dict:
-        """The tool definition in the OpenAI / Groq function-calling format."""
-        return {"type": "function", "function": {
-            "name": self.name, "description": self.description,
-            "parameters": {"type": "object", "properties": {
-                "query": {"type": "string", "description": "What to look for, in the words of a filing"},
-                "section": {"type": ["string", "null"], "enum": [*SECTIONS, None],
-                            "description": "Only this section; null for all"},
-            }, "required": ["query", "section"], "additionalProperties": False},
-        }}
-
     def _id(self, row: int, passage: pd.Series) -> str:
         if row not in self._ids:
             self._ids[row] = f"F{len(self._ids) + 1}"

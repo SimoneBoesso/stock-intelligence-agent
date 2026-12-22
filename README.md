@@ -5,10 +5,10 @@
 **Would Warren Buffett buy this stock, at this price?** Pick one of 20 large US companies: agents read its
 latest SEC filings (RAG), research the web, argue for and against, and a judge gives a rating.
 
-> **Work in progress.** Design and phases: [docs/buffett_plan.md](docs/buffett_plan.md) (Italian).
-> Demonstration project, not financial advice.
+> Demonstration project, not financial advice. Design and phases: [docs/buffett_plan.md](docs/buffett_plan.md)
+> (Italian). Still to come: measurements of stability and citation quality.
 
-## What it will do
+## What it does
 
 ```
 SEC filings ─► download if missing ─► XBRL: 10 years of figures ─► code: metrics, intrinsic value
@@ -27,6 +27,44 @@ Tavily ────────────────────────�
 - **Orchestration with LangGraph:** analyst and researcher run in parallel, then bull and bear; the trace of
   every step is shown.
 
+## The 20 companies, 22 December 2026
+
+| Rating | Companies |
+|---|---|
+| ✅ Buy | UNH (margin of safety 34%) |
+| ⏳ Wait for a better price | the other 19 |
+
+Most are good businesses at prices above the value code estimates (a 10% discount rate, growth capped at 12%):
+"wait" is the expected answer for large US companies at the end of 2026, not a flaw.
+
+What the checks caught across the 20 analyses:
+
+- **Claims:** 271 kept, 130 dropped by code. A quote missing from the cited passage was the main reason,
+  then numbers not found in the source.
+- **Debate points:** 167 kept, 19 dropped, for citing sources or numbers not in the dossier.
+- **Limits:** the judge never broke the code's limits (no "buy" below a 25% margin of safety). In 3 of the
+  20 analyses it put a number it had computed itself into a reason; the page shows the warning.
+
+## Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+- The page shows:
+  - the rating and the decisive reasons, each with its sources (a click shows the metric, the filing passage
+    with the quote highlighted, or the web page);
+  - price against intrinsic value;
+  - ten years of figures;
+  - the analyst's reading of the filings, with the dropped claims and why;
+  - bull and bear side by side;
+  - the news;
+  - the agent graph with times, searches and tokens.
+- **Without API keys** it shows the saved analyses in `data/sample/analyses/`. Of the web pages they keep only
+  the title, link, date and quoted sentence.
+- **With `GROQ_API_KEY`, `TAVILY_API_KEY` and `SEC_USER_AGENT` in `.env`** it can run a new analysis, following
+  the steps live (about a minute, about 70k tokens).
+
 ## Earlier versions
 
 - **Verified earnings brief** (tag [`earnings-brief-v1`](https://github.com/SimoneBoesso/stock-intelligence-agent/tree/earnings-brief-v1)):
@@ -42,6 +80,10 @@ Tavily ────────────────────────�
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q
+streamlit run dashboard/app.py                     # the saved analyses, no keys needed
+python scripts/pipeline/update_data.py             # SEC filings, XBRL, prices, embeddings (SEC_USER_AGENT)
+python scripts/analyze.py --ticker MSFT            # one analysis (GROQ_API_KEY, TAVILY_API_KEY)
+python scripts/precompute_demo.py                  # the analyses of the demo
 ```
 
 More in [docs/development.md](docs/development.md).

@@ -215,3 +215,60 @@ def test_advocates_are_told_to_use_only_the_dossier(side):
     run_advocate(llm, side, "Acme", "ACM", "DOSSIER TEXT")
     prompt = llm.prompts[-1][0].content
     assert "DOSSIER TEXT" in prompt and "Use only the facts in the dossier" in prompt and side.upper() in prompt
+
+
+def test_a_failing_researcher_does_not_stop_the_analysis(monkeypatch):
+    tool = filings()
+    monkeypatch.setattr(orchestration, "analyze_fundamentals", lambda ticker: fundamentals_of())
+    monkeypatch.setattr(orchestration.FilingSearch, "for_company", classmethod(lambda cls, t, model=None: tool))
+
+    class BrokenTavily:
+        def search(self, query, **kwargs):
+            raise ConnectionError("no network")
+
+    def broken_researcher(*args, **kwargs):
+        raise ConnectionError("Tavily is down")
+
+    monkeypatch.setattr(orchestration, "run_researcher", broken_researcher)
+    answers = {QualityReport: QualityReport(business=[], moat="narrow", moat_claims=[], management=[], risks=[],
+                                            predictability="medium", summary="s"),
+               Thesis: Thesis(points=[]),
+               Verdict: Verdict(rating="wait", quality="good", summary="s", reasons=[], would_change_mind="x")}
+    graph = orchestration.make_graph(llm=ScriptedLLM(answers=answers), web_client=BrokenTavily())
+    steps = []
+    for kind, payload in orchestration.stream_analysis("MSFT", update_data=False, graph=graph):
+        if kind == "step":
+            steps.append(payload)
+        else:
+            state = payload
+    researcher = next(s for s in steps if s["step"] == "researcher")
+    assert "Tavily is down" in researcher["error"]
+    assert state["rating"] == "wait" and state["news"] is None
+    assert to_dict(state)["sources"]["web"] == {}
+
+
+
+def test_a_malformed_tool_call_is_asked_again():
+    from stock_intelligence.agents import react
+
+    report = QualityReport(business=[], moat="narrow", moat_claims=[], management=[], risks=[],
+                           predictability="medium", summary="s")
+
+    class Flaky:
+        calls = 0
+
+        def bind_tools(self, tools, **kwargs):
+            return self
+
+        def with_structured_output(self, *args, **kwargs):
+            return type("Answer", (), {"invoke": lambda _, messages: report})()
+
+        def invoke(self, messages):
+            Flaky.calls += 1
+            if Flaky.calls == 1:
+                raise ValueError("Error code: 400 - tool_use_failed: Failed to parse tool call arguments as JSON")
+            return react.AIMessage(content="done")
+
+    agent = react.build_react_agent(Flaky(), [], "system", QualityReport, max_tool_calls=1)
+    out = agent.invoke({"messages": [react.HumanMessage("go")], "tool_calls": 0})
+    assert Flaky.calls == 2 and out["result"] == report

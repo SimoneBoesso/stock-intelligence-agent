@@ -1,0 +1,897 @@
+{
+ "ticker": "XOM",
+ "company": "Exxon Mobil",
+ "finished_at": "2026-12-22T16:31:50+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -144%, below the 25% required; 8 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Exxon Mobil has a wide moat, strong cash generation and low debt, but its profitability metrics fall short of Buffett’s standards and its earnings are volatile, while the stock trades far above intrinsic value, so we recommend waiting for a better price.",
+  "reasons": [
+   {
+    "argument": "The stock is dramatically overvalued: market cap $649.3 billion far exceeds the base intrinsic value $265.6 billion, giving a negative margin of safety of –144.5%",
+    "sources": [
+     "V3",
+     "V1",
+     "V4"
+    ]
+   },
+   {
+    "argument": "Ten‑year average ROE is only 11.0%, it posted a –12.9% ROE in its worst year, and only two of ten years achieved ROE ≥15%, all below Buffett’s preferred thresholds",
+    "sources": [
+     "M1",
+     "M2",
+     "M3"
+    ]
+   },
+   {
+    "argument": "Operating margins are highly volatile; the biggest one‑year drop was 24.0 points, far above the acceptable 5‑point swing, undermining earnings predictability",
+    "sources": [
+     "M9",
+     "M8"
+    ]
+   },
+   {
+    "argument": "Owner earnings yield is just 4.5% versus Buffett’s 10% benchmark, and the stock trades at 22.5× earnings and 2.5× book, indicating a price that is too high for the cash returns it generates",
+    "sources": [
+     "M18",
+     "M19",
+     "M20"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to create a margin of safety of at least 25%."
+ },
+ "fundamentals": {
+  "kind": "cyclical",
+  "industry": "Petroleum Refining",
+  "warnings": [
+   "Cyclical: earnings follow commodity prices; averages over ten years, less reliable valuation.",
+   "cyclical: ten-year average, no growth"
+  ],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.10960758895046477,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": false
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": -0.1286697247706422,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 2.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": false
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 1.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": false
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.10692613542115259,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": 0.003542639827025962,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.29642766358676054,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.08640325608681317,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.2402140437438579,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.05764458717936849,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 23612000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 1.0909860347016505,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 9.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": false
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.1312514619644587,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 1.1702590626352845,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.13200789556876624,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 68.43781094527363,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.04506501115170114,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 22.509687037578086,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 2.503101219464051,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 265577576744.46088,
+   "prudent": 253366103271.47183,
+   "market_cap": 649269412911.9023,
+   "margin_base": -1.4447448495873214,
+   "margin_prudent": -1.5625740954631002,
+   "assumptions": {
+    "start_owner_earnings_base": 23268400000.0,
+    "start_owner_earnings_prudent": 22198500000.0,
+    "past_growth": 0.13577356162340815,
+    "growth_source": "owner earnings",
+    "growth_base": 0.0,
+    "growth_prudent": 0.0,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": "cyclical: ten-year average, no growth"
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 200628000000.0,
+    "net_income": 7840000000.0,
+    "operating_income": 7969000000.0,
+    "eps_diluted": 1.88,
+    "shares_diluted": null,
+    "operating_cash_flow": 22082000000.0,
+    "capex": 16163000000.0,
+    "depreciation": 22308000000.0,
+    "dividends": 12453000000.0,
+    "buybacks": 977000000.0,
+    "interest_expense": 453000000.0,
+    "equity": 167325000000.0,
+    "total_assets": 330314000000.0,
+    "debt": 27700000000.0,
+    "cash": 3657000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 237162000000.0,
+    "net_income": 19710000000.0,
+    "operating_income": 18674000000.0,
+    "eps_diluted": 4.63,
+    "shares_diluted": null,
+    "operating_cash_flow": 30066000000.0,
+    "capex": 15402000000.0,
+    "depreciation": 19893000000.0,
+    "dividends": 13001000000.0,
+    "buybacks": 747000000.0,
+    "interest_expense": 601000000.0,
+    "equity": 187688000000.0,
+    "total_assets": 348691000000.0,
+    "debt": 23100000000.0,
+    "cash": 3177000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 279332000000.0,
+    "net_income": 20840000000.0,
+    "operating_income": 30953000000.0,
+    "eps_diluted": 4.88,
+    "shares_diluted": null,
+    "operating_cash_flow": 36014000000.0,
+    "capex": 19574000000.0,
+    "depreciation": 18745000000.0,
+    "dividends": 13798000000.0,
+    "buybacks": 626000000.0,
+    "interest_expense": 766000000.0,
+    "equity": 191794000000.0,
+    "total_assets": 346196000000.0,
+    "debt": 20538000000.0,
+    "cash": 3042000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 255583000000.0,
+    "net_income": 14340000000.0,
+    "operating_income": 20056000000.0,
+    "eps_diluted": 3.36,
+    "shares_diluted": null,
+    "operating_cash_flow": 29716000000.0,
+    "capex": 24361000000.0,
+    "depreciation": 18998000000.0,
+    "dividends": 14652000000.0,
+    "buybacks": 594000000.0,
+    "interest_expense": 830000000.0,
+    "equity": 191650000000.0,
+    "total_assets": 362597000000.0,
+    "debt": 26342000000.0,
+    "cash": 3089000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 178574000000.0,
+    "net_income": -22440000000.0,
+    "operating_income": -28883000000.0,
+    "eps_diluted": -5.25,
+    "shares_diluted": null,
+    "operating_cash_flow": 14668000000.0,
+    "capex": 17282000000.0,
+    "depreciation": 46009000000.0,
+    "dividends": 14865000000.0,
+    "buybacks": 405000000.0,
+    "interest_expense": 1158000000.0,
+    "equity": 157150000000.0,
+    "total_assets": 332750000000.0,
+    "debt": 47182000000.0,
+    "cash": 4364000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 276692000000.0,
+    "net_income": 23040000000.0,
+    "operating_income": 31234000000.0,
+    "eps_diluted": 5.39,
+    "shares_diluted": null,
+    "operating_cash_flow": 48129000000.0,
+    "capex": 12076000000.0,
+    "depreciation": 20607000000.0,
+    "dividends": 14924000000.0,
+    "buybacks": 155000000.0,
+    "interest_expense": 947000000.0,
+    "equity": 168577000000.0,
+    "total_assets": 338923000000.0,
+    "debt": 43428000000.0,
+    "cash": 6802000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 413680000000.0,
+    "net_income": 55740000000.0,
+    "operating_income": 77753000000.0,
+    "eps_diluted": 13.26,
+    "shares_diluted": null,
+    "operating_cash_flow": 76797000000.0,
+    "capex": 18407000000.0,
+    "depreciation": 24040000000.0,
+    "dividends": 14939000000.0,
+    "buybacks": 15155000000.0,
+    "interest_expense": 798000000.0,
+    "equity": 195049000000.0,
+    "total_assets": 369067000000.0,
+    "debt": 40559000000.0,
+    "cash": 29640000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 344582000000.0,
+    "net_income": 36010000000.0,
+    "operating_income": 52783000000.0,
+    "eps_diluted": 8.89,
+    "shares_diluted": null,
+    "operating_cash_flow": 55369000000.0,
+    "capex": 21919000000.0,
+    "depreciation": 20641000000.0,
+    "dividends": 14941000000.0,
+    "buybacks": 17748000000.0,
+    "interest_expense": 849000000.0,
+    "equity": 204802000000.0,
+    "total_assets": 376317000000.0,
+    "debt": 37483000000.0,
+    "cash": 31539000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 349585000000.0,
+    "net_income": 33680000000.0,
+    "operating_income": 48873000000.0,
+    "eps_diluted": 7.84,
+    "shares_diluted": null,
+    "operating_cash_flow": 55022000000.0,
+    "capex": 24306000000.0,
+    "depreciation": 23442000000.0,
+    "dividends": 16704000000.0,
+    "buybacks": 19629000000.0,
+    "interest_expense": 996000000.0,
+    "equity": 263705000000.0,
+    "total_assets": 453475000000.0,
+    "debt": 36755000000.0,
+    "cash": 23029000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 332238000000.0,
+    "net_income": 28844000000.0,
+    "operating_income": 41268000000.0,
+    "eps_diluted": 6.7,
+    "shares_diluted": null,
+    "operating_cash_flow": 51970000000.0,
+    "capex": 28358000000.0,
+    "depreciation": 25993000000.0,
+    "dividends": 17231000000.0,
+    "buybacks": 20273000000.0,
+    "interest_expense": 603000000.0,
+    "equity": 259386000000.0,
+    "total_assets": 448980000000.0,
+    "debt": 34241000000.0,
+    "cash": 10681000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "ExxonMobil’s core activities are exploring for and producing crude oil and natural gas, and manufacturing, trading, transporting and selling crude oil, natural gas, petroleum products, petrochemicals and a range of specialty products.",
+    "source": "F1",
+    "quote": "Our principal business involves exploration for, and production of, crude oil and natural gas; manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products"
+   },
+   {
+    "text": "The company supplies energy, fuel and chemical needs to both industrial and individual consumers worldwide through a global network of markets.",
+    "source": "F3",
+    "quote": "The energy and petrochemical industries are highly competitive, both within the industries and also with other industries in supplying the energy, fuel, and chemical needs of industrial and individual consumers"
+   },
+   {
+    "text": "ExxonMobil is expanding into lower‑emission businesses such as carbon capture, hydrogen, ammonia, low‑emission fuels, resin systems, carbon materials, low‑carbon data centers and lithium.",
+    "source": "F1",
+    "quote": "pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium"
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "ExxonMobil’s integrated global scale across upstream, downstream and chemicals gives it cost advantages and the ability to manage expenses efficiently.",
+    "source": "F6",
+    "quote": "An important component of ExxonMobil’s competitive performance... is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis, and successfully integrate and achieve the anticipated synergies of acquisitions"
+   },
+   {
+    "text": "The company holds over 8,000 active patents worldwide, underscoring a deep proprietary technology base.",
+    "source": "F3",
+    "quote": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025"
+   },
+   {
+    "text": "Its globally recognized brands—Exxon, Esso, Mobil and XTO—provide strong customer recognition and switching costs.",
+    "source": "F1",
+    "quote": "Exxon Mobil Corporation's divisions and affiliates have many names, including ExxonMobil, Exxon, Esso, Mobil or XTO"
+   },
+   {
+    "text": "Continuous focus on operational efficiency, cost control and productivity enhancements sustains a durable competitive edge.",
+    "source": "F6",
+    "quote": "This requires continuous management focus, including technology integration and improvements, cost control, productivity enhancements"
+   }
+  ],
+  "management": [
+   {
+    "text": "Dividend payments rose to $4.00 per share in 2025, amounting to $17.2 billion.",
+    "source": "F11",
+    "quote": "Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion"
+   },
+   {
+    "text": "The firm repurchased 180.1 million shares for $20 billion in 2025 and intends to continue a $20 billion annual repurchase pace through 2026.",
+    "source": "F11",
+    "quote": "During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion in 2025"
+   },
+   {
+    "text": "Cash was used to repay $5.9 billion of debt in 2024.",
+    "source": "F12",
+    "quote": "During 2024, the Corporation utilized cash to repay debt of $5.9 billion"
+   },
+   {
+    "text": "Capital expenditures increased to $24.3 billion in 2024, reflecting ongoing investment in property, plant and equipment.",
+    "source": "F11",
+    "quote": "Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023"
+   }
+  ],
+  "risks": [
+   {
+    "text": "Earnings are highly sensitive to oil, gas and petrochemical price fluctuations; a material price decline could severely impact results, especially upstream.",
+    "source": "F7",
+    "quote": "Any material decline in oil or natural gas prices could have a material adverse effect on the Company’s operations, results, financial condition, and proved reserves, especially in the Upstream segment"
+   },
+   {
+    "text": "Regulatory and climate‑change policies could affect the cost and commercial viability of lower‑emission technologies the company is pursuing.",
+    "source": "F8",
+    "quote": "Our future results and ability to grow our business... will depend in part on the success of these research and collaboration efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost‑competitive manner"
+   },
+   {
+    "text": "State‑owned competitors and alternative energy sources increase competitive pressure and may erode margins.",
+    "source": "F9",
+    "quote": "We face competition not only from other private firms, but also from state‑owned companies... our hydrocarbon‑based energy products are also subject to growing and, in many cases, government‑supported competition from alternative energy sources"
+   },
+   {
+    "text": "Government restrictions on access, licensing or sanctions can limit resource development and give rivals an advantage.",
+    "source": "F10",
+    "quote": "A number of countries limit access to their oil and gas resources... Restrictions on foreign investment... may increase... such restrictions may provide a competitive advantage to competitors who may not be subject to comparable restrictions"
+   }
+  ],
+  "predictability": "medium",
+  "summary": "ExxonMobil is a globally integrated energy and petrochemical company that explores, produces, refines and markets oil, gas, chemicals and emerging low‑carbon products for industrial and consumer markets. Its massive scale, well‑known brands and extensive patent portfolio give it a wide moat, especially through cost efficiencies and operational expertise. Management returns capital via sizable dividends, aggressive share repurchases and debt repayment while continuing to invest heavily in capital projects and new technologies. The business faces material risks from commodity price volatility, climate‑related regulation, state‑owned competition and geopolitical access constraints, which make earnings ten years out moderately predictable."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "ExxonMobil’s $60 billion acquisition of Pioneer Natural Resources made it the largest producer in the Permian Basin, reshaping market share.",
+    "source": "W10",
+    "quote": "the $60 billion acquisition and integration of Pioneer Natural Resources, which made ExxonMobil the largest producer in the Permian Basin."
+   },
+   {
+    "text": "Exxon’s management announced a plan to invest about $20 billion in lower‑emission projects between 2025 and 2030.",
+    "source": "W4",
+    "quote": "ExxonMobil's (XOM +2.78%) management said it plans to invest roughly $20 billion in lower‑emission projects between 2025 and 2030."
+   },
+   {
+    "text": "The company cautioned that actual low‑carbon capital spending will depend on the availability of projects and public‑policy support.",
+    "source": "W5",
+    "quote": "Capital investment guidance in lower‑emission investments is based on our corporate plan; however, actual investment levels will be subject to the availability of the opportunity set and public policy support, and focused on returns."
+   },
+   {
+    "text": "Exxon remains a defendant in a major climate‑change wrongful‑death lawsuit, adding legal risk to its operations.",
+    "source": "W7",
+    "quote": "The remaining defendants are Exxon Mobil Corporation, ExxonMobil Oil Corporation, and Transmontaigne Partners LLC."
+   },
+   {
+    "text": "2026 capital expenditures across majors are expected to ease, with Exxon focusing more on low‑carbon solutions while keeping overall spending disciplined.",
+    "source": "W2",
+    "quote": "Combined capital expenditures by six major integrated oil companies… are expected to ease to about $110.2 billion in 2026… Beyond upstream investments, ExxonMobil is advancing projects within its Low Carbon Solutions division, including carbon capture and storage (CCS), hydrogen, and lithium initiatives."
+   }
+  ],
+  "summary": "In the past twelve months ExxonMobil completed its $60 billion Pioneer Natural Resources acquisition, making it the largest Permian Basin producer and reshaping the competitive landscape. The company has pledged roughly $20 billion for lower‑emission projects through 2030, but actual spending will depend on policy support, while 2026 capital spending remains disciplined and increasingly directed toward low‑carbon solutions. At the same time, Exxon faces a suite of climate‑change lawsuits that could impose financial and reputational risks, though its senior leadership under Darren Woods remains stable."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "ExxonMobil’s core activities are exploring for and producing crude oil and natural gas, and manufacturing, trading, transporting and selling crude oil, natural gas, petroleum products, petrochemicals and a range of specialty products.",
+    "source": "F1",
+    "quote": "Our principal business involves exploration for, and production of, crude oil and natural gas; manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products"
+   },
+   {
+    "text": "The company supplies energy, fuel and chemical needs to both industrial and individual consumers worldwide through a global network of markets.",
+    "source": "F3",
+    "quote": "The energy and petrochemical industries are highly competitive, both within the industries and also with other industries in supplying the energy, fuel, and chemical needs of industrial and individual consumers"
+   },
+   {
+    "text": "ExxonMobil is expanding into lower‑emission businesses such as carbon capture, hydrogen, ammonia, low‑emission fuels, resin systems, carbon materials, low‑carbon data centers and lithium.",
+    "source": "F1",
+    "quote": "pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium"
+   },
+   {
+    "text": "ExxonMobil’s integrated global scale across upstream, downstream and chemicals gives it cost advantages and the ability to manage expenses efficiently.",
+    "source": "F6",
+    "quote": "An important component of ExxonMobil’s competitive performance, especially given the commodity-based nature of many of our businesses, is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis, and successfully integrate and achieve the anticipated synergies of acquisitions."
+   },
+   {
+    "text": "Its globally recognized brands—Exxon, Esso, Mobil and XTO—provide strong customer recognition and switching costs.",
+    "source": "F1",
+    "quote": "Exxon Mobil Corporation's divisions and affiliates have many names, including ExxonMobil, Exxon, Esso, Mobil or XTO"
+   },
+   {
+    "text": "Continuous focus on operational efficiency, cost control and productivity enhancements sustains a durable competitive edge.",
+    "source": "F6",
+    "quote": "This requires continuous management focus, including technology integration and improvements, cost control, productivity enhancements"
+   },
+   {
+    "text": "Cash was used to repay $5.9 billion of debt in 2024.",
+    "source": "F12",
+    "quote": "During 2024, the Corporation utilized cash to repay debt of $5.9 billion"
+   },
+   {
+    "text": "Earnings are highly sensitive to oil, gas and petrochemical price fluctuations; a material price decline could severely impact results, especially upstream.",
+    "source": "F7",
+    "quote": "Any material decline in oil or natural gas prices could have a material adverse effect on the Company’s operations, results, financial condition, and proved reserves, especially in the Upstream segment"
+   },
+   {
+    "text": "Regulatory and climate‑change policies could affect the cost and commercial viability of lower‑emission technologies the company is pursuing.",
+    "source": "F8",
+    "quote": "Our future results and ability to grow our business, help others meet their emission-reduction goals, and succeed in a lower-emissions future will depend in part on the success of these research and collaboration efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost-competitive manner. 5 Table of Contents Financial Table of Contents"
+   },
+   {
+    "text": "ExxonMobil’s $60 billion acquisition of Pioneer Natural Resources made it the largest producer in the Permian Basin, reshaping market share.",
+    "source": "W10",
+    "quote": "the $60 billion acquisition and integration of Pioneer Natural Resources, which made ExxonMobil the largest producer in the Permian Basin."
+   },
+   {
+    "text": "Exxon’s management announced a plan to invest about $20 billion in lower‑emission projects between 2025 and 2030.",
+    "source": "W4",
+    "quote": "ExxonMobil's (XOM +2.78%) management said it plans to invest roughly $20 billion in lower‑emission projects between 2025 and 2030."
+   },
+   {
+    "text": "The company cautioned that actual low‑carbon capital spending will depend on the availability of projects and public‑policy support.",
+    "source": "W5",
+    "quote": "Capital investment guidance in lower‑emission investments is based on our corporate plan; however, actual investment levels will be subject to the availability of the opportunity set and public policy support, and focused on returns."
+   },
+   {
+    "text": "Exxon remains a defendant in a major climate‑change wrongful‑death lawsuit, adding legal risk to its operations.",
+    "source": "W7",
+    "quote": "The remaining defendants are Exxon Mobil Corporation, ExxonMobil Oil Corporation, and Transmontaigne Partners LLC."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "The company holds over 8,000 active patents worldwide, underscoring a deep proprietary technology base.",
+    "source": "F3",
+    "quote": "ExxonMobil held over 8 thousand active patents worldwide at the end of 2025",
+    "problem": "numbers not in the source: 8000"
+   },
+   {
+    "text": "Dividend payments rose to $4.00 per share in 2025, amounting to $17.2 billion.",
+    "source": "F11",
+    "quote": "Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion",
+    "problem": "numbers not in the source: 2025"
+   },
+   {
+    "text": "The firm repurchased 180.1 million shares for $20 billion in 2025 and intends to continue a $20 billion annual repurchase pace through 2026.",
+    "source": "F11",
+    "quote": "During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion in 2025",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "Capital expenditures increased to $24.3 billion in 2024, reflecting ongoing investment in property, plant and equipment.",
+    "source": "F11",
+    "quote": "Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023",
+    "problem": "numbers not in the source: 2024"
+   },
+   {
+    "text": "State‑owned competitors and alternative energy sources increase competitive pressure and may erode margins.",
+    "source": "F9",
+    "quote": "We face competition not only from other private firms, but also from state‑owned companies... our hydrocarbon‑based energy products are also subject to growing and, in many cases, government‑supported competition from alternative energy sources",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Government restrictions on access, licensing or sanctions can limit resource development and give rivals an advantage.",
+    "source": "F10",
+    "quote": "A number of countries limit access to their oil and gas resources... Restrictions on foreign investment... may increase... such restrictions may provide a competitive advantage to competitors who may not be subject to comparable restrictions",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "2026 capital expenditures across majors are expected to ease, with Exxon focusing more on low‑carbon solutions while keeping overall spending disciplined.",
+    "source": "W2",
+    "quote": "Combined capital expenditures by six major integrated oil companies… are expected to ease to about $110.2 billion in 2026… Beyond upstream investments, ExxonMobil is advancing projects within its Low Carbon Solutions division, including carbon capture and storage (CCS), hydrogen, and lithium initiatives.",
+    "problem": "the quote is not in the passage"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Exxon Mobil generates $23.6 billion of owner earnings, can cover its debt in 1.2 years, has a debt‑to‑equity of 0.1× and an interest coverage of 68.4×, giving it a rock‑solid financial cushion to sustain dividends and repurchases through commodity cycles.",
+   "sources": [
+    "M11",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "argument": "The company delivers a 29.6% return on retained earnings and has grown owner earnings at a 13.1% annual rate, while net income and revenue have risen 10.7% and 5.8% per year respectively, demonstrating efficient use of capital.",
+   "sources": [
+    "M7",
+    "M14",
+    "M5",
+    "M10"
+   ]
+  },
+  {
+   "argument": "Exxon’s integrated global scale across upstream, downstream and chemicals provides cost advantages, its globally recognized brands create switching costs, and continuous operational efficiency sustains a wide moat.",
+   "sources": [
+    "F6",
+    "F1",
+    "F6",
+    "F1"
+   ]
+  },
+  {
+   "argument": "The $60 billion Pioneer Natural Resources acquisition made Exxon the largest Permian Basin producer, and a $20 billion commitment to lower‑emission projects positions it for the energy transition.",
+   "sources": [
+    "W10",
+    "W4"
+   ]
+  },
+  {
+   "argument": "Share count has risen only 0.4% per year, indicating limited dilution, while management returns capital through sizable dividends, aggressive share repurchases and debt repayment, aligning with shareholder interests.",
+   "sources": [
+    "M6",
+    "F12"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The stock is dramatically overvalued: market cap $649.3 billion far exceeds the base intrinsic value $265.6 billion, giving a negative margin of safety of –144.5%, well beyond the 25% minimum for a buy.",
+   "sources": [
+    "V3",
+    "V1",
+    "V4"
+   ]
+  },
+  {
+   "argument": "Exxon’s profitability metrics fall short of Buffett’s standards: ten‑year average ROE is only 11.0% (rule ≥15%), it posted a –12.9% ROE in its worst year, and only two of ten years achieved ROE ≥15%.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3"
+   ]
+  },
+  {
+   "argument": "Operating margins are highly volatile; the biggest one‑year drop was 24.0 points, far above the acceptable 5‑point swing, undermining earnings predictability for a ten‑year horizon.",
+   "sources": [
+    "M9",
+    "M8"
+   ]
+  },
+  {
+   "argument": "Owner earnings yield is just 4.5% versus Buffett’s 10% benchmark, while the stock trades at 22.5× earnings and 2.5× book, indicating a price that is too high for the cash returns it generates.",
+   "sources": [
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "Exxon faces material climate‑related and commodity risks: earnings are highly sensitive to oil and gas price swings, it is a defendant in a major climate‑change wrongful‑death lawsuit, and its lower‑emission investments depend on uncertain policy support.",
+   "sources": [
+    "F7",
+    "F8",
+    "W7",
+    "W5"
+   ]
+  }
+ ],
+ "rejected_points": [],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "XOM 10-K Business (SEC filing, 2026-02-18)\nITEM 1. BUSINESS Exxon Mobil Corporation was incorporated in the State of New Jersey in 1882. Divisions and affiliated companies of ExxonMobil operate or market products in the United States and most other countries of the world. Our principal business involves exploration for, and production of, crude oil and natural gas; manufacture, trade, transport and sale of crude oil, natural gas, petroleum products, petrochemicals, and a wide variety of specialty products; and pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium. Affiliates of ExxonMobil conduct extensive research programs in support of these businesses. Exxon Mobil Corporation's divisions and affiliates have many names, including ExxonMobil, Exxon, Esso, Mobil or XTO. For convenience and simplicity, in this report the terms ExxonMobil, Exxon, Esso, Mobil, and XTO, as well as terms like Corporation, Company, our, we, and its, are sometimes used as abbreviated references to specific affiliates or groups of affiliates. The precise meaning depends on the context in question.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F3": {
+    "text": "XOM 10-K Business (SEC filing, 2026-02-18)\n[Under: ITEM 1. BUSINESS] The energy and petrochemical industries are highly competitive, both within the industries and also with other industries in supplying the energy, fuel, and chemical needs of industrial and individual consumers. Certain industry participants, including ExxonMobil, are expanding the scope of investments in lower-emission energy and emission-reduction services and technologies. The Corporation competes with other firms in the sale or purchase of needed goods and services in many national and international markets and employs all methods of competition which are lawful and appropriate for such purposes. Operating data and industry segment information for the Corporation are contained in the Financial Section of this report under the following: “Management's Discussion and Analysis of Financial Condition and Results of Operations: Business Results” and Note 3. Information on oil and gas reserves is contained in the “Oil and Gas Reserves” part of the “Supplemental Information on Oil and Gas Exploration and Production Activities” portion of the Financial Section of this report. ExxonMobil has a long-standing commitment to the development of proprietary technology. We have a wide array of research programs designed to meet the needs identified in each of our businesses. ExxonMobil held over 8 thousand active patents worldwide at the end of 2025. Although technology is an important contributor to the overall operations and results of our Company, the profitability of each business segment is not dependent on any individual patent, trade secret, trademark, license, franchise, or concession.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F6": {
+    "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: Climate Change and Energy Transition > Table of Contents Financial Table of Contents > Operational and Other Factors] The term “project” as used in this report can refer to a variety of different activities and does not necessarily have the same meaning as in any government payment transparency reports. Operational efficiency. An important component of ExxonMobil’s competitive performance, especially given the commodity-based nature of many of our businesses, is our ability to operate efficiently, including our ability to manage expenses, improve production yields on an ongoing basis, and successfully integrate and achieve the anticipated synergies of acquisitions. This requires continuous management focus, including technology integration and improvements, cost control, productivity enhancements, harmonizing functions, policies, procedures and processes, regular reappraisal of our asset portfolio, and the recruitment, development, and retention of high caliber employees. Research and development and technological change. To maintain our competitive position, especially in light of the technological nature of our businesses, the dynamic and rapidly evolving technological landscape, and the need for continuous efficiency improvement, ExxonMobil’s technology, research, and development organizations must be successful and able to adapt to a changing market, regulatory, and policy environment, both nationally and internationally, including continuous improvement in the efficiency of hydraulic fracturing technology and developing technologies to help reduce greenhouse gas emissions. To remain competitive, we must also continuously adapt and capture the benefits of new and emerging technologies, such as AI, including successfully applying advances in the ability to process and integrate large amounts of data to our businesses and decision-making processes. 6 Table of Contents Financial Table of Contents",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F7": {
+    "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: ITEM 1A. RISK FACTORS > Supply and Demand] The oil, gas, and petrochemical businesses are fundamentally commodity businesses. This means ExxonMobil’s operations and earnings may be significantly affected by changes in oil, gas, and petrochemical prices and by changes in margins on refined products. Oil, gas, petrochemical, and product prices and margins in turn depend on local, regional, and global events or conditions that affect supply and demand for the relevant commodity or product. Any material decline in oil or natural gas prices could have a material adverse effect on the Company’s operations, results, financial condition, and proved reserves, especially in the Upstream segment. On the other hand, a material increase in oil or natural gas prices could have a material adverse effect on the Company’s operations and results, especially in the Energy Products, Chemical Products, and Specialty Products segments. Our pursuit of lower-emission and other new business opportunities, including carbon capture and storage, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, carbon materials, low-carbon data centers, and lithium also depends on the growth and development of markets for those products and services, including implementation of supportive and stable government policies and developments in existing and new technology to enable those products and services to be provided on a cost-effective basis at commercial scale. See “Climate Change and Energy Transition” in this Item 1A.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F8": {
+    "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: Government and Political Factors > Table of Contents Financial Table of Contents > Climate Change and Energy Transition] Technology and lower-emission solutions. Achieving societal ambitions to reduce greenhouse gas emissions and ultimately achieve net zero will require new technologies and added infrastructure to reduce the cost and increase the scalability of solutions to reduce emissions, as well as technologies such as carbon capture and storage (CCS). CCS technologies, focused initially on capturing and sequestering CO2 emissions from high-carbon intensity industrial activities, can assist in meeting society’s objective to mitigate atmospheric greenhouse gas levels while also helping to ensure the availability of the reliable and affordable energy the world requires. ExxonMobil has established a Low Carbon Solutions (LCS) business unit and is continuing efforts in our existing businesses to advance the development and deployment of these technologies and projects, including CCS, hydrogen and ammonia, lower-emission fuels, ProxximaTM resin systems, advanced energy-saving materials, low-carbon data centers, lithium, and other technologies. The Company’s efforts include both in-house research and development as well as collaborative efforts with leading universities and with commercial partners involved in new energy technologies. Our future results and ability to grow our business, help others meet their emission-reduction goals, and succeed in a lower-emissions future will depend in part on the success of these research and collaboration efforts and on our ability to adapt and apply the strengths of our current business model to providing the energy products of the future in a cost-competitive manner. 5 Table of Contents Financial Table of Contents",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F9": {
+    "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: Climate Change and Energy Transition > Operational and Other Factors > Table of Contents Financial Table of Contents] Competition. As noted in Item 1 above, the energy and petrochemical industries are highly competitive. We face competition not only from other private firms, but also from state-owned companies that are increasingly competing for opportunities outside of their home countries and as partners with other private firms. In some cases, these state-owned companies may pursue opportunities in furtherance of strategic, national, or supranational objectives of their government owners, with less focus on financial returns than companies owned by private shareholders, such as ExxonMobil. Technology and expertise provided by industry service companies or AI may also enhance the competitiveness of firms that may not have the internal resources and capabilities of ExxonMobil or reduce the need for resource-owning countries to partner with private-sector oil and gas companies in order to monetize national resources. As described in more detail above, our hydrocarbon-based energy products are also subject to growing and, in many cases, government-supported competition from alternative energy sources. In addition, as we enter new markets in pursuit of lower-emission and other new business opportunities, we will need to compete effectively with established competitors in these markets, as well as with new market entrants seeking to capitalize on these opportunities, while successfully navigating changing market conditions or technologies.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F10": {
+    "text": "XOM 10-K Risk factors (SEC filing, 2026-02-18)\n[Under: Supply and Demand > Table of Contents Financial Table of Contents > Government and Political Factors] Access limitations. A number of countries limit access to their oil and gas resources, including by restricting leasing, licensing, or permitting activities directly or indirectly through the influence on these processes by well-funded local or international groups opposing the development of these resources. They also may place resources off-limits from development altogether. Restrictions on production of oil and gas could increase to the extent governments view such measures as a viable approach for pursuing national and global energy, security, and climate policies. Restrictions on foreign investment in the oil and gas sector tend to increase in times of high commodity prices or when national governments may have less need for outside sources of private capital. Many countries also restrict the import or export of certain products based on point of origin, and such restrictions may increase during periods of escalating geopolitical or trade tensions. Restrictions on doing business. ExxonMobil is subject to laws and sanctions imposed by the United States and by other jurisdictions where we do business that may prohibit ExxonMobil or its affiliates from doing business in certain countries or with certain counterparties or restrict or impede the kind of business that may be conducted, including acquiring and divesting certain assets or importing or exporting certain materials or products. Such restrictions may provide a competitive advantage to competitors who may not be subject to comparable restrictions.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F11": {
+    "text": "XOM 10-K MD&A (SEC filing, 2026-02-18)\n[Under: MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS > Cash Flow from Operating Activities > Cash Flow from Investing Activities] Cash used in investing activities netted to $19.9 billion in 2024, $0.7 billion higher than 2023. Spending for property, plant, and equipment of $24.3 billion increased $2.4 billion from 2023. Proceeds from asset sales and returns of investments of $5.0 billion compared to $4.1 billion in 2023. Additional investments and advances were $0.3 billion higher in 2024, while proceeds from other investing activities including collection of advances increased by $0.4 billion. 59 Table of Contents Financial Table of Contents MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS Cash Flow from Financing Activities 2025 Cash used in financing activities was $39.1 billion in 2025, $3.7 billion lower than 2024. Dividend payments on common shares increased to $4.00 per share from $3.84 per share and totaled $17.2 billion. During 2025, the Corporation continued its share repurchase program, including the purchase of 180.1 million shares at a book value of $20 billion in 2025. In its 2025 Corporate Plan Update released December 9, 2025, the Corporation stated that it is expected to continue its share repurchase program with a $20 billion repurchase pace per year through 2026, assuming reasonable market conditions. The stock repurchase program does not obligate the Company to acquire any particular amount of common stock, and it may be discontinued or resumed at any time. The timing and amount of shares actually purchased in the future will depend on market, business, and other factors. 2024",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   },
+   "F12": {
+    "text": "XOM 10-K MD&A (SEC filing, 2026-02-18)\n[Under: Table of Contents Financial Table of Contents > MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS > Cash Flow from Financing Activities] Cash used in financing activities was $42.8 billion in 2024, $8.5 billion higher than 2023. Dividend payments on common shares increased to $3.84 per share from $3.68 per share and totaled $16.7 billion. During 2024, the Corporation utilized cash to repay debt of $5.9 billion. During 2024, the Corporation continued its share repurchase program, including the purchase of 167 million shares at a book value of $19.1 billion in 2024. Contractual Obligations The Corporation has contractual obligations involving commitments to third parties that impact its liquidity and capital resource needs. These contractual obligations are primarily for leases, debt, asset retirement obligations, pension and other postretirement benefits, take-or-pay and unconditional purchase obligations, and firm capital commitments. See Notes 4, 9, 12, and 13 for information related to pensions, asset retirement obligations, long-term debt, and leases, respectively. In addition, the Corporation also enters into commodity purchase obligations (volumetric commitments with no fixed or minimum price) which are resold shortly after purchase, either in an active, highly liquid market, or under long-term, unconditional sales contracts with similar pricing terms. Examples include long-term, noncancelable LNG and natural gas purchase commitments and commitments to purchase refinery products at market prices. These commitments are not meaningful in assessing liquidity and cash flow because the purchases will be offset in the same periods by cash received from the related sales transactions.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm"
+   }
+  },
+  "web": {
+   "W2": {
+    "title": "2026 capital spending stays disciplined | Oil & Gas Journal",
+    "url": "https://www.ogj.com/general-interest/economics-markets/article/55363514/2026-capital-spending-stays-disciplined",
+    "published": "Tue, 24 Mar 2026 00:00:00 GMT"
+   },
+   "W4": {
+    "title": "Prediction: ExxonMobil's Low-Carbon Bets Finally Show Up in Guidance by 2027 | The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/09/17/predict-exxonmobil-low-carbon-bets-guidance-2027",
+    "published": "Thu, 17 Sep 2026 13:45:00 GMT"
+   },
+   "W5": {
+    "title": "EXXON MOBIL CORP, 8-K, filed 2026-05-01, EX-99.1 - SEC.gov",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000065/livef8k1q26991.htm",
+    "published": "Fri, 01 May 2026 00:00:00 GMT"
+   },
+   "W7": {
+    "title": "Climate Litigation Updates (October 9, 2026) | Sabin Center for Climate Change Law",
+    "url": "https://climate.law.columbia.edu/news/climate-litigation-updates-october-9-2026",
+    "published": "Thu, 17 Dec 2026 22:14:28 GMT"
+   },
+   "W10": {
+    "title": "TMC Announces Appointment of Liam Mallon, Former President of ExxonMobil Upstream, to its Board of Directors",
+    "url": "https://finance.yahoo.com/energy/articles/tmc-announces-appointment-liam-mallon-120000485.html",
+    "published": "Tue, 29 Sep 2026 12:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.29,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 12.64,
+   "tool_calls": 5,
+   "input_tokens": 29154,
+   "output_tokens": 4420
+  },
+  {
+   "step": "researcher",
+   "seconds": 32.77,
+   "tool_calls": 5,
+   "input_tokens": 15464,
+   "output_tokens": 908
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 13,
+   "claims_rejected": 7
+  },
+  {
+   "step": "bear",
+   "seconds": 1.84,
+   "input_tokens": 2395,
+   "output_tokens": 1022
+  },
+  {
+   "step": "bull",
+   "seconds": 1.94,
+   "input_tokens": 2395,
+   "output_tokens": 1290
+  },
+  {
+   "step": "judge",
+   "seconds": 1.84,
+   "points_kept": 10,
+   "points_rejected": 0,
+   "verdict_problems": 0,
+   "input_tokens": 3228,
+   "output_tokens": 1148
+  }
+ ]
+}

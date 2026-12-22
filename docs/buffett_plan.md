@@ -201,4 +201,11 @@ scripts/       analyze.py (CLI), precompute_demo.py
   - la valutazione ha i suoi id (V1–V5), con la regola del 25% scritta, e gli id citati dentro il testo non contano come numeri;
   - il giudice non può scartare fatti, ma le sue motivazioni passano lo stesso controllo dei punti: i problemi si mostrano (`verdict_problems`). Su MSFT, nella prima prova, aveva scritto "un calo del 30%", che era un suo calcolo, e sbagliato;
   - prime prove: MSFT **wait** (qualità eccellente), JPM **wait** (buona); circa 70 s e circa 70k token per analisi; affermazioni scartate dal codice: 4–7 su 17–20 (citazioni accorciate con "…", numeri non presenti nella frase citata).
+- 2026-12-22, fasi 6–7:
+  - **errore trovato con la dashboard:** gli split azionari (AAPL 4:1 nel 2020, NVDA, GOOGL e AMZN 20:1 nel 2022) non sono riesposti nei valori XBRL degli anni precedenti, e risultavano come una "diluizione" del 12% l'anno, che il giudice di AAPL aveva usato come motivazione. Ora gli split si riconoscono dai salti (≥ 1,6× in un anno, vicini a un numero intero) e le analisi della demo sono state ricalcolate;
+  - **patrimonio netto negativo** per i buyback (HD, ABBV in 3 anni su 10): il ROE di quegli anni era −255% e il giudice di HD aveva dato "avoid" per un "ROE profondamente negativo". Ora il ROE non è definito dove il patrimonio è negativo e la pagina lo segnala; HD passa a "wait";
+  - Groq a volte rifiuta una chiamata allo strumento con JSON non valido (`tool_use_failed`): l'agente ripete il passo spiegando l'errore e con temperatura 0,6 (a temperatura 0 ripeteva la stessa chiamata sbagliata);
+  - un nodo che fallisce (analista o ricercatore) non ferma l'analisi: l'errore compare nella traccia e nella pagina;
+  - la dashboard segue i passi in diretta (`stream_analysis`, LangGraph `stream_mode` updates + values);
+  - la demo online legge `data/sample/analyses/`: degli articoli web si tengono solo titolo, link, data e la frase citata (il testo appartiene all'editore); dei filing SEC solo i passaggi citati.
 - 2026-12-22: orchestrazione con **LangGraph** invece di un grafo scritto a mano (scelta dell'utente: è riconoscibile in un portfolio).

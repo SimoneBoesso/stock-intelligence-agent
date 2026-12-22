@@ -39,8 +39,8 @@ def to_dict(state: dict) -> dict:
         "fundamentals": {"kind": f.kind, "industry": f.industry, "warnings": f.warnings,
                          "metrics": [m.as_dict() for m in f.metrics], "valuation": f.valuation.as_dict(),
                          "table": table.to_dict(orient="records")},
-        "quality": state["quality"].model_dump(),
-        "news": state["news"].model_dump(),
+        "quality": state["quality"].model_dump() if state.get("quality") else None,
+        "news": state["news"].model_dump() if state.get("news") else None,
         "claims": {
             "kept": [c.model_dump() for c in state["quality_checked"].kept + state["news_checked"].kept],
             "rejected": [{**c.model_dump(), "problem": p}
@@ -50,7 +50,8 @@ def to_dict(state: dict) -> dict:
         "bear": [p.model_dump() for p in state["bear_points"]],
         "rejected_points": [{"side": side, **p.model_dump(), "problem": problem}
                             for side, p, problem in state["rejected_points"]],
-        "sources": {"filings": state["filings"].cited, "web": state["web"].cited},
+        "sources": {"filings": state["filings"].cited if state.get("filings") else {},
+                    "web": state["web"].cited if state.get("web") else {}},
         "dossier": state["dossier"],
         "trace": state["trace"],
     })

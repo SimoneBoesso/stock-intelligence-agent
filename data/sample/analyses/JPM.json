@@ -1,0 +1,804 @@
+{
+ "ticker": "JPM",
+ "company": "JPMorgan",
+ "finished_at": "2026-12-22T16:30:07+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -52%, below the 25% required; 6 of 9 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "JPMorgan Chase has a durable moat, strong 10‑year average ROE of 13.6% and consistent earnings growth, but its current market valuation is far above intrinsic value, giving a –51.8% margin of safety. The combination of solid fundamentals and significant overpricing leads to a “wait” recommendation until the price comes down.",
+  "reasons": [
+   {
+    "argument": "The bank delivers superior profitability for a bank, with a 10‑year average ROE of 13.6% and 8 of the last 10 years at or above 10%.",
+    "sources": [
+     "M1",
+     "M3"
+    ]
+   },
+   {
+    "argument": "It has shown consistent earnings expansion (10‑year net‑income growth 10.6%), never posted a net loss, and reduced share count by 3.1% per year, indicating effective capital returns and no dilution.",
+    "sources": [
+     "M5",
+     "M4",
+     "M6"
+    ]
+   },
+   {
+    "argument": "The market caps JPMorgan at $814.6 billion versus a base‑case intrinsic value of $536.7 billion, yielding a –51.8% margin of safety, far short of the required 25% upside for a buy.",
+    "sources": [
+     "V3",
+     "V1",
+     "V4"
+    ]
+   },
+   {
+    "argument": "Book‑value growth averages only 4.0% per year, return on retained earnings is 13.7% (below the 15% rule), and the lowest ROE in the decade fell to 9.6%, all indicating weaker growth and profitability metrics.",
+    "sources": [
+     "M9",
+     "M7",
+     "M2"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to provide a margin of safety of at least +25%, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "bank",
+  "industry": "National Commercial Banks",
+  "warnings": [
+   "Bank: deposits are not debt and there is no capex; judged on ROE and book value."
+  ],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.13605303443931,
+    "unit": "%",
+    "rule": "at least 10%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.09586905231200099,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 10% or more",
+    "value": 8.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.1058237974121119,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.030916027526427303,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.1374863258339594,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": false
+   },
+   {
+    "id": "M8",
+    "name": "Average return on assets",
+    "value": 0.011760751202749858,
+    "unit": "%",
+    "rule": "at least 1% for a bank",
+    "passed": true
+   },
+   {
+    "id": "M9",
+    "name": "Book value growth per year (10 years)",
+    "value": 0.04020628572728979,
+    "unit": "%",
+    "rule": "at least 8%",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Equity over total assets",
+    "value": 0.08190874370042261,
+    "unit": "%",
+    "rule": "higher is safer",
+    "passed": null
+   },
+   {
+    "id": "M11",
+    "name": "Price over earnings (latest year)",
+    "value": 14.291139050374767,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Price over book value",
+    "value": 2.2475428235211585,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "book_value",
+   "base": 536664529281.52844,
+   "prudent": 422926914314.14075,
+   "market_cap": 814594925871.3617,
+   "margin_base": -0.5178847891473632,
+   "margin_prudent": -0.9260891144570162,
+   "assumptions": {
+    "equity": 362438000000.0,
+    "roe_base": 0.13605303443931,
+    "roe_prudent": 0.11251708864291426,
+    "growth": 0.025,
+    "discount_rate": 0.1
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 96569000000.0,
+    "net_income": 24733000000.0,
+    "operating_income": 34536000000.0,
+    "eps_diluted": 6.19,
+    "shares_diluted": 3690000000.0,
+    "operating_cash_flow": 21884000000.0,
+    "capex": null,
+    "depreciation": 5478000000.0,
+    "dividends": 8476000000.0,
+    "buybacks": 9082000000.0,
+    "interest_expense": 9818000000.0,
+    "equity": 254190000000.0,
+    "total_assets": 2490972000000.0,
+    "debt": 295245000000.0,
+    "cash": 391154000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 100705000000.0,
+    "net_income": 24441000000.0,
+    "operating_income": 35900000000.0,
+    "eps_diluted": 6.31,
+    "shares_diluted": 3576800000.0,
+    "operating_cash_flow": -10827000000.0,
+    "capex": null,
+    "depreciation": 6179000000.0,
+    "dividends": 8993000000.0,
+    "buybacks": 15410000000.0,
+    "interest_expense": 13874000000.0,
+    "equity": 255693000000.0,
+    "total_assets": 2533600000000.0,
+    "debt": 284080000000.0,
+    "cash": 431304000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 108783000000.0,
+    "net_income": 32474000000.0,
+    "operating_income": 40764000000.0,
+    "eps_diluted": 9.0,
+    "shares_diluted": 3414000000.0,
+    "operating_cash_flow": 15614000000.0,
+    "capex": null,
+    "depreciation": 7791000000.0,
+    "dividends": 10109000000.0,
+    "buybacks": 19983000000.0,
+    "interest_expense": 21041000000.0,
+    "equity": 256515000000.0,
+    "total_assets": 2622532000000.0,
+    "debt": 282031000000.0,
+    "cash": 278793000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 115720000000.0,
+    "net_income": 36431000000.0,
+    "operating_income": 44866000000.0,
+    "eps_diluted": 10.72,
+    "shares_diluted": 3230400000.0,
+    "operating_cash_flow": 4092000000.0,
+    "capex": null,
+    "depreciation": 8368000000.0,
+    "dividends": 12343000000.0,
+    "buybacks": 24001000000.0,
+    "interest_expense": 26795000000.0,
+    "equity": 261330000000.0,
+    "total_assets": 2686477000000.0,
+    "debt": 291498000000.0,
+    "cash": 263631000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 119951000000.0,
+    "net_income": 29131000000.0,
+    "operating_income": 35815000000.0,
+    "eps_diluted": 8.88,
+    "shares_diluted": 3087400000.0,
+    "operating_cash_flow": -79910000000.0,
+    "capex": null,
+    "depreciation": 8614000000.0,
+    "dividends": 12690000000.0,
+    "buybacks": 6517000000.0,
+    "interest_expense": 9960000000.0,
+    "equity": 279354000000.0,
+    "total_assets": 3384757000000.0,
+    "debt": 281685000000.0,
+    "cash": 527609000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 121649000000.0,
+    "net_income": 48300000000.0,
+    "operating_income": 59562000000.0,
+    "eps_diluted": 15.36,
+    "shares_diluted": 3026600000.0,
+    "operating_cash_flow": 78084000000.0,
+    "capex": null,
+    "depreciation": 7932000000.0,
+    "dividends": 12858000000.0,
+    "buybacks": 18408000000.0,
+    "interest_expense": 5553000000.0,
+    "equity": 294127000000.0,
+    "total_assets": 3743567000000.0,
+    "debt": 301005000000.0,
+    "cash": 740834000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 128695000000.0,
+    "net_income": 37700000000.0,
+    "operating_income": 46166000000.0,
+    "eps_diluted": 12.09,
+    "shares_diluted": 2970000000.0,
+    "operating_cash_flow": 107119000000.0,
+    "capex": null,
+    "depreciation": 7051000000.0,
+    "dividends": 13562000000.0,
+    "buybacks": 3162000000.0,
+    "interest_expense": 26097000000.0,
+    "equity": 292332000000.0,
+    "total_assets": 3665743000000.0,
+    "debt": 295865000000.0,
+    "cash": 567234000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 158104000000.0,
+    "net_income": 49600000000.0,
+    "operating_income": 61612000000.0,
+    "eps_diluted": 16.23,
+    "shares_diluted": 2943100000.0,
+    "operating_cash_flow": 12974000000.0,
+    "capex": null,
+    "depreciation": 7512000000.0,
+    "dividends": 13463000000.0,
+    "buybacks": 9824000000.0,
+    "interest_expense": 81321000000.0,
+    "equity": 327878000000.0,
+    "total_assets": 3875393000000.0,
+    "debt": 391825000000.0,
+    "cash": 624151000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 177556000000.0,
+    "net_income": 58500000000.0,
+    "operating_income": 75081000000.0,
+    "eps_diluted": 19.75,
+    "shares_diluted": 2879000000.0,
+    "operating_cash_flow": -42012000000.0,
+    "capex": null,
+    "depreciation": 7938000000.0,
+    "dividends": 14783000000.0,
+    "buybacks": 18830000000.0,
+    "interest_expense": null,
+    "equity": 344758000000.0,
+    "total_assets": 4002814000000.0,
+    "debt": 401418000000.0,
+    "cash": 469317000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 182447000000.0,
+    "net_income": 57000000000.0,
+    "operating_income": 72595000000.0,
+    "eps_diluted": 20.02,
+    "shares_diluted": 2781500000.0,
+    "operating_cash_flow": -147782000000.0,
+    "capex": null,
+    "depreciation": 8821000000.0,
+    "dividends": 16625000000.0,
+    "buybacks": 31591000000.0,
+    "interest_expense": null,
+    "equity": 362438000000.0,
+    "total_assets": 4424900000000.0,
+    "debt": 435206000000.0,
+    "cash": 343338000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "JPMorgan Chase is a leading financial services firm offering investment banking, consumer and small‑business services, commercial banking, transaction processing, and asset management.",
+    "source": "F2",
+    "quote": "The Firm is a leader in investment banking, financial services for consumers and small businesses, commercial banking, financial transaction processing and asset management."
+   },
+   {
+    "text": "It serves millions of customers in the United States and many of the world’s most prominent corporate, institutional and government clients under the J.P. Morgan and Chase brands.",
+    "source": "F2",
+    "quote": "Under the J.P. Morgan and Chase brands, the Firm serves millions of customers, predominantly in the U.S., and many of the world’s most prominent corporate, institutional and government clients globally."
+   },
+   {
+    "text": "The company competes on the quality and variety of its products, transaction execution, innovation, reputation and price.",
+    "source": "F1",
+    "quote": "The Firm’s businesses generally compete on the basis of the quality and variety of the Firm’s products and services, transaction execution, innovation, reputation and price."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "The J.P. Morgan and Chase brands give the firm a globally recognized reputation advantage.",
+    "source": "F2",
+    "quote": "Under the J.P. Morgan and Chase brands, the Firm serves millions of customers, predominantly in the U.S., and many of the world’s most prominent corporate, institutional and government clients globally."
+   },
+   {
+    "text": "Competition is judged on reputation, indicating the firm’s strong brand provides pricing power.",
+    "source": "F1",
+    "quote": "The Firm’s businesses generally compete on the basis of the quality and variety of the Firm’s products and services, transaction execution, innovation, reputation and price."
+   },
+   {
+    "text": "Its national banking network in 48 states and international subsidiaries create high switching costs for customers.",
+    "source": "F2",
+    "quote": "JPMorgan Chase Bank, National Association (“JPMorgan Chase Bank, N.A.”), a national banking association with U.S. branches in 48 states and Washington, D.C."
+   },
+   {
+    "text": "With $4.4 trillion in assets, the firm enjoys economies of scale that lower costs across its diversified lines.",
+    "source": "F2",
+    "quote": "JPMorgan Chase had $4.4 trillion in assets and $362.4 billion in stockholders’ equity as of December 31, 2025."
+   }
+  ],
+  "management": [
+   {
+    "text": "The board declared a quarterly common stock dividend of $1.50 per share in December 2025.",
+    "source": "F14",
+    "quote": "On December 9, 2025, the Firm announced that its Board of Directors had declared a quarterly common stock dividend of $1.50 per share, payable on January 31, 2026."
+   },
+   {
+    "text": "The board authorized a new $50 billion common‑share repurchase program in July 2025, and a similar $50 billion program in July 2026.",
+    "source": "F14",
+    "quote": "On July 1, 2025, the Firm announced that its Board of Directors had authorized a new $50 billion common share repurchase program, effective July 1, 2025."
+   },
+   {
+    "text": "In Q2 2026 the firm shifted $8.5 billion of capital to the Commercial & Investment Bank to support growth.",
+    "source": "F15",
+    "quote": "During the three months ended June 30, 2026, the capital allocated to CIB from Corporate was increased by $8.5 billion, compared with the capital allocated in the first quarter of 2026, in connection with growth in the business."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Extensive legal and regulatory supervision creates risk that changes in law or enforcement could affect operations.",
+    "source": "F10",
+    "quote": "Legal and Regulatory risks, including the impact of extensive supervision and regulation, as well as changes to or in the application, interpretation or enforcement of applicable law ..."
+   },
+   {
+    "text": "Political, market, credit and liquidity risks from economic uncertainty, interest‑rate moves and counter‑party deterioration could hurt earnings and liquidity.",
+    "source": "F9",
+    "quote": "•Political risks, including the potential negative effects on JPMorganChase’s businesses due to economic uncertainty... •Market risks, including the effects that unfavorable economic and market events and conditions, political developments, changes in interest rates and credit spreads, and market fluctuations could have on JPMorganChase’s businesses..."
+   },
+   {
+    "text": "A downgrade of the firm’s credit rating could raise funding costs and limit capital distributions.",
+    "source": "F13",
+    "quote": "Any rating downgrade could also increase the credit spreads charged by market participants for taking credit risk on JPMorgan Chase & Co. and its subsidiaries."
+   },
+   {
+    "text": "Operational disruptions from natural disasters, climate events, health emergencies or civil unrest could impair the business.",
+    "source": "F12",
+    "quote": "•failure or perceived failure by clients, customers or counterparties... natural disasters, severe weather conditions or the effects of climate change ... health emergencies ... events arising from any outbreak or escalation of civil unrest, hostilities, terrorist acts or other violence or criminal activity."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "JPMorgan Chase is a diversified financial services powerhouse that earns fees and interest by offering investment banking, consumer banking, commercial banking, transaction processing and asset management to millions of customers and large institutional clients worldwide. Its globally recognized J.P. Morgan and Chase brands, massive asset base and nationwide branch network create a wide moat that supports pricing power and high switching costs. Management returns capital through steady dividends and large share‑repurchase programs while allocating additional capital to growth areas such as the Commercial & Investment Bank. However, the firm faces medium‑predictability risks from heavy regulation, market and credit volatility, potential rating downgrades and operational disruptions that could affect earnings over the next decade."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "JPMorgan is signaling willingness to spend up to $20 billion on a strategic acquisition in the next few years, reflecting excess capital and a possible growth lever.",
+    "source": "W3",
+    "quote": "JPMorgan Chase could use as much as $20bn on an acquisition in the next few years"
+   },
+   {
+    "text": "The bank raised its 2026 expense outlook by $1 billion to roughly $106 billion, citing stronger performance as the driver.",
+    "source": "W14",
+    "quote": "JPMorgan now expected its 2026 expenses to be about $1bn above earlier guidance, saying 'We think it'll be closer to $106bn'"
+   },
+   {
+    "text": "A federal court dismissed JPMorgan’s attempt to block a related antitrust case, leaving a separate municipal‑derivatives lawsuit against the bank alive.",
+    "source": "W7",
+    "quote": "the court dismissed JPMorgan’s complaint, allowing Richmond’s separate action to proceed unimpeded"
+   },
+   {
+    "text": "In the high‑profile lawsuit filed by former President Donald Trump, JPMorgan’s CEO Jamie Dimon was removed as a defendant, though the case over alleged politically motivated debanking continues.",
+    "source": "W9",
+    "quote": "JPMorgan Chase CEO Jamie Dimon has been dropped as a defendant in President Donald Trump’s lawsuit against the bank."
+   },
+   {
+    "text": "JPMorgan enjoys a dominant presence in large‑language‑model answers, giving it a marketing edge, but the firm acknowledges rising competition from fintechs and AI‑driven rivals.",
+    "source": "W10",
+    "quote": "JPMorganChase has an outsize presence in the output of large language models"
+   }
+  ],
+  "summary": "Over the past year JPMorgan has signaled a new acquisition appetite of up to $20 billion while raising its expense outlook to $106 billion, indicating both growth ambition and higher cost pressures. Legal exposure persists, with an antitrust case proceeding and the Trump debanking lawsuit still active despite the CEO’s removal as a defendant. Meanwhile, the bank’s strong visibility in AI‑driven consumer queries bolsters its brand, yet it faces accelerating competition from fintech and AI‑focused rivals that could reshape banking over the next decade."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "JPMorgan Chase is a leading financial services firm offering investment banking, consumer and small‑business services, commercial banking, transaction processing, and asset management.",
+    "source": "F2",
+    "quote": "The Firm is a leader in investment banking, financial services for consumers and small businesses, commercial banking, financial transaction processing and asset management."
+   },
+   {
+    "text": "It serves millions of customers in the United States and many of the world’s most prominent corporate, institutional and government clients under the J.P. Morgan and Chase brands.",
+    "source": "F2",
+    "quote": "Under the J.P. Morgan and Chase brands, the Firm serves millions of customers, predominantly in the U.S., and many of the world’s most prominent corporate, institutional and government clients globally."
+   },
+   {
+    "text": "The company competes on the quality and variety of its products, transaction execution, innovation, reputation and price.",
+    "source": "F1",
+    "quote": "The Firm’s businesses generally compete on the basis of the quality and variety of the Firm’s products and services, transaction execution, innovation, reputation and price."
+   },
+   {
+    "text": "The J.P. Morgan and Chase brands give the firm a globally recognized reputation advantage.",
+    "source": "F2",
+    "quote": "Under the J.P. Morgan and Chase brands, the Firm serves millions of customers, predominantly in the U.S., and many of the world’s most prominent corporate, institutional and government clients globally."
+   },
+   {
+    "text": "Competition is judged on reputation, indicating the firm’s strong brand provides pricing power.",
+    "source": "F1",
+    "quote": "The Firm’s businesses generally compete on the basis of the quality and variety of the Firm’s products and services, transaction execution, innovation, reputation and price."
+   },
+   {
+    "text": "Its national banking network in 48 states and international subsidiaries create high switching costs for customers.",
+    "source": "F2",
+    "quote": "JPMorgan Chase Bank, National Association (“JPMorgan Chase Bank, N.A.”), a national banking association with U.S. branches in 48 states and Washington, D.C."
+   },
+   {
+    "text": "With $4.4 trillion in assets, the firm enjoys economies of scale that lower costs across its diversified lines.",
+    "source": "F2",
+    "quote": "JPMorganChase had $4.4 trillion in assets and $362.4 billion in stockholders’ equity as of December 31, 2025."
+   },
+   {
+    "text": "The board declared a quarterly common stock dividend of $1.50 per share in December 2025.",
+    "source": "F14",
+    "quote": "On December 9, 2025, the Firm announced that its Board of Directors had declared a quarterly common stock dividend of $1.50 per share, payable on January 31, 2026."
+   },
+   {
+    "text": "Extensive legal and regulatory supervision creates risk that changes in law or enforcement could affect operations.",
+    "source": "F10",
+    "quote": "Legal and Regulatory risks, including the impact of extensive supervision and regulation, as well as changes to or in the application, interpretation or enforcement of applicable law ..."
+   },
+   {
+    "text": "A downgrade of the firm’s credit rating could raise funding costs and limit capital distributions.",
+    "source": "F13",
+    "quote": "Any rating downgrade could also increase the credit spreads charged by market participants for taking credit risk on JPMorgan Chase & Co. and its subsidiaries."
+   },
+   {
+    "text": "Operational disruptions from natural disasters, climate events, health emergencies or civil unrest could impair the business.",
+    "source": "F12",
+    "quote": "•failure or perceived failure by clients, customers or counterparties of JPMorganChase, or by other parties, including newly-acquired businesses, companies in which JPMorganChase has made principal investments, parties to joint ventures with JPMorganChase and vendors with which 24 JPMorganChase does business, to comply with applicable law •natural disasters, severe weather conditions or the effects of climate change •accidents such as explosions or structural failures •health emergencies, or •events arising from any outbreak or escalation of civil unrest, hostilities, terrorist acts or other violence or criminal activity."
+   },
+   {
+    "text": "JPMorgan is signaling willingness to spend up to $20 billion on a strategic acquisition in the next few years, reflecting excess capital and a possible growth lever.",
+    "source": "W3",
+    "quote": "JPMorgan Chase could use as much as $20bn on an acquisition in the next few years"
+   },
+   {
+    "text": "A federal court dismissed JPMorgan’s attempt to block a related antitrust case, leaving a separate municipal‑derivatives lawsuit against the bank alive.",
+    "source": "W7",
+    "quote": "the court dismissed JPMorgan’s complaint, allowing Richmond’s separate action to proceed unimpeded"
+   },
+   {
+    "text": "In the high‑profile lawsuit filed by former President Donald Trump, JPMorgan’s CEO Jamie Dimon was removed as a defendant, though the case over alleged politically motivated debanking continues.",
+    "source": "W9",
+    "quote": "JPMorgan Chase CEO Jamie Dimon has been dropped as a defendant in President Donald Trump’s lawsuit against the bank."
+   },
+   {
+    "text": "JPMorgan enjoys a dominant presence in large‑language‑model answers, giving it a marketing edge, but the firm acknowledges rising competition from fintechs and AI‑driven rivals.",
+    "source": "W10",
+    "quote": "JPMorganChase has an outsize presence in the output of large language models"
+   }
+  ],
+  "rejected": [
+   {
+    "text": "The board authorized a new $50 billion common‑share repurchase program in July 2025, and a similar $50 billion program in July 2026.",
+    "source": "F14",
+    "quote": "On July 1, 2025, the Firm announced that its Board of Directors had authorized a new $50 billion common share repurchase program, effective July 1, 2025.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "In Q2 2026 the firm shifted $8.5 billion of capital to the Commercial & Investment Bank to support growth.",
+    "source": "F15",
+    "quote": "During the three months ended June 30, 2026, the capital allocated to CIB from Corporate was increased by $8.5 billion, compared with the capital allocated in the first quarter of 2026, in connection with growth in the business.",
+    "problem": "numbers not in the source: 2"
+   },
+   {
+    "text": "Political, market, credit and liquidity risks from economic uncertainty, interest‑rate moves and counter‑party deterioration could hurt earnings and liquidity.",
+    "source": "F9",
+    "quote": "•Political risks, including the potential negative effects on JPMorganChase’s businesses due to economic uncertainty... •Market risks, including the effects that unfavorable economic and market events and conditions, political developments, changes in interest rates and credit spreads, and market fluctuations could have on JPMorganChase’s businesses...",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "The bank raised its 2026 expense outlook by $1 billion to roughly $106 billion, citing stronger performance as the driver.",
+    "source": "W14",
+    "quote": "JPMorgan now expected its 2026 expenses to be about $1bn above earlier guidance, saying 'We think it'll be closer to $106bn'",
+    "problem": "the quote is not in the passage"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "JPMorgan delivers superior profitability for a bank, with a 10‑year average ROE of 13.6% and 8 of the last 10 years at or above 10%, far exceeding the 10% benchmark.",
+   "sources": [
+    "M1",
+    "M3"
+   ]
+  },
+  {
+   "argument": "The firm has shown consistent earnings expansion, posting a 10‑year net‑income growth rate of 10.6% and never recorded a net loss, while also reducing share count by 3.1% per year, indicating effective capital returns and no dilution.",
+   "sources": [
+    "M5",
+    "M4",
+    "M6"
+   ]
+  },
+  {
+   "argument": "The bank returns capital to shareholders through a $1.50 quarterly dividend and large share‑repurchase programs, reinforcing shareholder value while maintaining a modest price‑to‑book multiple of 2.2× and price‑to‑earnings of 14.3×, which are reasonable for a high‑quality, cash‑generating bank.",
+   "sources": [
+    "F14",
+    "M11",
+    "M12"
+   ]
+  },
+  {
+   "argument": "Despite the market pricing JPMorgan at $814.6 billion (V3), the intrinsic valuation based on book value yields $536.7 billion (V1); the gap reflects market over‑pessimism about regulatory and operational risks, while the bank’s strong earnings, low dilution and growth‑oriented acquisition capacity ($20 billion) suggest upside potential.",
+   "sources": [
+    "V3",
+    "V1",
+    "W3"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The stock is dramatically overvalued: the market caps JPMorgan at $814.6 billion versus a base‑case intrinsic value of $536.7 billion, yielding a -51.8% margin of safety, far short of the required 25% upside for a buy.",
+   "sources": [
+    "V3",
+    "V1",
+    "V4"
+   ]
+  },
+  {
+   "argument": "Key growth drivers lag expectations: book‑value growth averages only 4.0% per year (well below the 8% benchmark), return on retained earnings is 13.7% (under the 15% rule), and the lowest ROE in the decade fell to 9.6%, breaching the 10% minimum.",
+   "sources": [
+    "M9",
+    "M7",
+    "M2"
+   ]
+  },
+  {
+   "argument": "Regulatory and legal headwinds are material: a federal antitrust suit remains active, the high‑profile Trump debanking lawsuit persists, and any credit‑rating downgrade could raise funding costs, all of which add uncertainty to earnings.",
+   "sources": [
+    "F10",
+    "F13",
+    "W7",
+    "W9"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bull",
+   "argument": "JPMorgan’s wide moat stems from its globally recognized J.P. Morgan and Chase brands, a national branch network in 48 states, $4.4 trillion in assets and diversified revenue streams across investment banking, consumer, commercial and asset‑management businesses, creating high switching costs and pricing power.",
+   "sources": [
+    "F2",
+    "F2",
+    "F2",
+    "F1"
+   ],
+   "problem": "numbers not in the cited facts: 4.4, 48"
+  },
+  {
+   "side": "bear",
+   "argument": "Competitive pressure and cost inflation threaten the moat: JPMorgan faces accelerating competition from fintech and AI‑driven rivals, has raised its expense outlook to $106 billion, and plans up to $20 billion of acquisitions that could strain margins.",
+   "sources": [
+    "W10",
+    "W3"
+   ],
+   "problem": "numbers not in the cited facts: 106"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "JPM 10-K Business (SEC filing, 2026-02-13)\n[Under: Overview > Business segments & Corporate > Competition] JPMorganChase and its subsidiaries and affiliates operate in highly competitive environments. Competitors include other banks, brokerage firms, investment banking companies, merchant banks, hedge funds, commodity trading companies, private equity firms, insurance companies, mutual fund companies, investment managers, credit card companies, mortgage banking companies, trust companies, securities processing companies, automobile financing companies, leasing companies, e-commerce and other internet-based companies, digital asset and other financial technology companies, and other companies engaged in providing similar and new products and services. The Firm’s businesses generally compete on the basis of the quality and variety of the Firm’s products and services, transaction execution, innovation, reputation and price. Competition also varies based on the types of clients, customers, industries and geographies served. With respect to some of its geographies and products, JPMorganChase competes globally; with respect to others, the Firm competes on a national or regional basis. New competitors in the financial services industry continue to emerge, including firms that offer products and services solely through the internet and non-financial companies that offer products and services that disintermediate traditional banking products and services offered by financial services firms such as JPMorganChase. 1 Part I Supervision and regulation",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F2": {
+    "text": "JPM 10-K Business (SEC filing, 2026-02-13)\nItem 1. Business. Overview JPMorgan Chase & Co. (“JPMorganChase” or the “Firm”, NYSE: JPM), a financial holding company incorporated under Delaware law in 1968, is a leading financial services firm based in the United States of America (“U.S.”), with operations worldwide. JPMorganChase had $4.4 trillion in assets and $362.4 billion in stockholders’ equity as of December 31, 2025. The Firm is a leader in investment banking, financial services for consumers and small businesses, commercial banking, financial transaction processing and asset management. Under the J.P. Morgan and Chase brands, the Firm serves millions of customers, predominantly in the U.S., and many of the world’s most prominent corporate, institutional and government clients globally. JPMorganChase’s principal bank subsidiary is JPMorgan Chase Bank, National Association (“JPMorgan Chase Bank, N.A.”), a national banking association with U.S. branches in 48 states and Washington, D.C. JPMorganChase’s principal non-bank subsidiary is J.P. Morgan Securities LLC (“J.P. Morgan Securities”), a U.S. broker-dealer. The bank and non-bank subsidiaries of JPMorganChase operate nationally as well as through overseas branches and subsidiaries, representative offices and subsidiary foreign banks. The Firm’s principal operating subsidiaries outside the U.S. are J.P. Morgan Securities plc and J.P. Morgan SE (“JPMSE”), which are subsidiaries of JPMorgan Chase Bank, N.A. and are based in the United Kingdom (“U.K.”) and Germany, respectively.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F9": {
+    "text": "JPM 10-K Risk factors (SEC filing, 2026-02-13)\n[Under: Summary] •Political risks, including the potential negative effects on JPMorganChase’s businesses due to economic uncertainty resulting from political developments. •Market risks, including the effects that unfavorable economic and market events and conditions, political developments, changes in interest rates and credit spreads, and market fluctuations could have on JPMorganChase’s businesses, investments and market-making positions, as well as on its earnings and liquidity and capital levels. •Credit risks, including the effects from adverse changes in the financial condition of clients, customers, counterparties, central counterparties and other market participants; the potential for losses due to declines in the value of collateral; and potential negative impacts from concentrations of credit risk with respect to clients, customers, counterparties and other market participants. •Liquidity risks, including the risk that JPMorganChase’s ability to operate could be impaired by constrained liquidity; the dependence of JPMorgan Chase & Co. on its subsidiaries for funding; and the potential adverse effects that any downgrades of JPMorganChase’s credit ratings could have on its liquidity and cost of funding. •Capital risks, including the risk that JPMorganChase’s ability to distribute capital to shareholders or to support its business activities could be limited if it does not satisfy applicable regulatory capital requirements.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F10": {
+    "text": "JPM 10-K Risk factors (SEC filing, 2026-02-13)\nItem 1A. Risk Factors. The following discussion sets forth the material risk factors that could affect JPMorganChase’s financial condition and operations. Readers should not consider any descriptions of these factors to be a complete set of all potential risks that could affect the Firm. Any of the risk factors discussed below could by itself, or combined with other factors, materially and adversely affect JPMorganChase’s business, results of operations, financial condition, capital position, liquidity, competitive position or reputation, including by materially increasing expenses or decreasing revenues, which could result in material losses or a decrease in earnings. Summary The principal risk factors include: •Legal and Regulatory risks, including the impact of extensive supervision and regulation, as well as changes to or in the application, interpretation or enforcement of applicable law or executive branch actions, on JPMorganChase’s business and operations; the ways in which differences in regulatory implementation in different jurisdictions or with respect to certain competitors could negatively impact JPMorganChase’s business; the ways in which governmental policies that discourage or penalize business relationships with certain industries, or require specific business practices, could negatively affect JPMorganChase's businesses; the penalties and other repercussions that JPMorganChase could face when resolving litigation or investigations by governmental authorities; the ways in which less predictable legal and regulatory frameworks in certain jurisdictions could negatively impact JPMorganChase’s operations and financial results; and the losses that security holders and other unsecured creditors will absorb if JPMorganChase were to enter into a resolution.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F12": {
+    "text": "JPM 10-K Risk factors (SEC filing, 2026-02-13)\n[Under: Operational > JPMorganChase or its clients, customers, counterparties or employees > Part I] •failure or perceived failure by clients, customers or counterparties of JPMorganChase, or by other parties, including newly-acquired businesses, companies in which JPMorganChase has made principal investments, parties to joint ventures with JPMorganChase and vendors with which 24 JPMorganChase does business, to comply with applicable law •natural disasters, severe weather conditions or the effects of climate change •accidents such as explosions or structural failures •health emergencies, or •events arising from any outbreak or escalation of civil unrest, hostilities, terrorist acts or other violence or criminal activity.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F13": {
+    "text": "JPM 10-K Risk factors (SEC filing, 2026-02-13)\n[Under: Credit > Part I > Liquidity] Any rating downgrade could also increase the credit spreads charged by market participants for taking credit risk on JPMorgan Chase & Co. and its subsidiaries. This could, in turn, adversely affect the value of debt and other obligations of JPMorgan Chase & Co. and its subsidiaries. Capital JPMorganChase’s ability to distribute capital to shareholders, and to support its business activities could be limited if it does not satisfy applicable regulatory capital requirements. JPMorganChase is subject to various regulatory capital requirements, and the amount of capital that it is required to hold under those requirements could increase at any given time due to factors such as: 19 Part I •actions by banking regulators, as well as changes in applicable law or how applicable law is implemented by banking regulators •changes in the composition of JPMorganChase’s balance sheet or developments that could increase RWA, such as increased market risk, customer delinquencies, client credit rating downgrades or other factors, and •increases in estimated stress losses as determined by the Federal Reserve under CCAR, which could increase JPMorganChase’s SCB. Although more likely in times of stress, JPMorganChase may use its regulatory capital buffers allowing capital ratios to decline below regulatory requirements, subjecting it to restrictions on capital distributions and discretionary bonus payments to its executive officers.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F14": {
+    "text": "JPM 10-K MD&A (SEC filing, 2026-02-13)\n[Under: RWA rollforward > Supplementary leverage ratio > Line of business and Corporate equity] December 31, (in billions) January 1, 2025 2024 2026 Consumer & Community Banking $ 61.5 $ 56.0 $ 54.5 Commercial & Investment Bank 166.5 149.5 132.0 Asset & Wealth Management 16.0 16.0 15.5 Corporate 98.4 120.9 122.7 Total common stockholders’ equity $ 342.4 $ 342.4 $ 324.7 96 JPMorgan Chase & Co./2025 Form 10-K Capital actions Common stock dividends The Firm’s common stock dividends are planned as part of the Capital Management governance framework in line with the Firm’s capital management objectives. On December 9, 2025, the Firm announced that its Board of Directors had declared a quarterly common stock dividend of $1.50 per share, payable on January 31, 2026. The Firm’s dividends are subject to approval by the Board of Directors on a quarterly basis. Refer to Note 21 and Note 26 for information regarding dividend restrictions. The following table shows the common dividend payout ratio based on net income applicable to common equity. Year ended December 31, 2025 2024 2023 Common dividend payout ratio 29% 24% 25% Common stock repurchases On July 1, 2025, the Firm announced that its Board of Directors had authorized a new $50 billion common share repurchase program, effective July 1, 2025. Through June 30, 2025, the Firm was authorized to purchase up to $30 billion of common shares under its previously-approved common share repurchase program that was announced on June 28, 2024. The following table sets forth the Firm’s repurchases of common stock for the years ended December 31, 2025, 2024 and 2023.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+   },
+   "F15": {
+    "text": "JPM 10-Q MD&A (SEC filing, 2026-11-03)\n[Under: RWA rollforward > Supplementary leverage ratio > Line of business and Corporate equity] (in billions) September 30, December 31, 2026 2025 Consumer & Community Banking $ 61.5 $ 56.0 Commercial & Investment Bank 175.0 (a) 149.5 Asset & Wealth Management 16.0 16.0 Corporate 98.8 (a) 120.9 Total common stockholders’ equity $ 351.3 $ 342.4 (a)During the three months ended June 30, 2026, the capital allocated to CIB from Corporate was increased by $8.5 billion, compared with the capital allocated in the first quarter of 2026, in connection with growth in the business. 49 Capital actions Common stock dividends The Firm’s common stock dividends are planned as part of the Capital Management governance framework in line with the Firm’s capital management objectives. On September 15, 2026, the Firm announced that its Board of Directors had declared a quarterly common stock dividend of $1.65 per share, payable on October 31, 2026, an increase from the prior dividend of $1.50 per share. The Firm’s dividends are subject to approval by the Board of Directors on a quarterly basis. Common stock repurchases On June 24, 2026, the Firm announced that its Board of Directors had authorized a new $50 billion common share repurchase program, effective July 1, 2026. Through June 30, 2026, the Firm was authorized to purchase up to $50 billion of common shares under its previously-approved common share repurchase program that was announced on July 1, 2025. The following table sets forth the Firm’s repurchases of common stock for the three and nine months ended September 30, 2026 and 2025.",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+   }
+  },
+  "web": {
+   "W3": {
+    "title": "JPMorgan could spend up to $20bn on acquisition, says Jamie Dimon",
+    "url": "https://www.retailbankerinternational.com/news/jpmorgan-could-spend-20bn-acquisition",
+    "published": "Fri, 29 May 2026 12:39:13 GMT"
+   },
+   "W7": {
+    "title": "ANTITRUST—S.D.N.Y.: Prior antitrust... | VitalLaw.com",
+    "url": "https://www.vitallaw.com/news/antitrust-s-d-n-y-prior-antitrust-settlement-does-not-bar-richmond-s-fca-suit-over-federally-taxable-swaps/ald0189e61d6a1dce4e8d9fd5d63441dd9678",
+    "published": "Wed, 18 Nov 2026 00:00:00 GMT"
+   },
+   "W9": {
+    "title": "Trump’s JPMorgan suit drops Jamie Dimon as defendant | Banking Dive",
+    "url": "https://www.bankingdive.com/news/trump-jpmorgan-debanking-lawsuit-dimon-dropped-as-defendant/885923",
+    "published": "Tue, 15 Dec 2026 12:22:36 GMT"
+   },
+   "W10": {
+    "title": "JPMorgan owns AI answers. Here's how rivals can compete | American Banker",
+    "url": "https://www.americanbanker.com/news/jpmorgan-owns-ai-answers-heres-how-rivals-can-compete",
+    "published": "Wed, 22 Jul 2026 16:48:39 GMT"
+   },
+   "W14": {
+    "title": "JPMorgan could spend up to $20bn on acquisition, says Jamie Dimon",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-could-spend-20bn-acquisition-133913501.html",
+    "published": "Fri, 29 May 2026 13:39:13 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.36,
+   "metrics": 12,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 17.28,
+   "tool_calls": 5,
+   "input_tokens": 27082,
+   "output_tokens": 3760
+  },
+  {
+   "step": "researcher",
+   "seconds": 25.83,
+   "tool_calls": 5,
+   "input_tokens": 19408,
+   "output_tokens": 892
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 15,
+   "claims_rejected": 4
+  },
+  {
+   "step": "bear",
+   "seconds": 1.64,
+   "input_tokens": 2287,
+   "output_tokens": 784
+  },
+  {
+   "step": "bull",
+   "seconds": 2.04,
+   "input_tokens": 2287,
+   "output_tokens": 1338
+  },
+  {
+   "step": "judge",
+   "seconds": 2.3,
+   "points_kept": 7,
+   "points_rejected": 2,
+   "verdict_problems": 0,
+   "input_tokens": 3022,
+   "output_tokens": 1390
+  }
+ ]
+}

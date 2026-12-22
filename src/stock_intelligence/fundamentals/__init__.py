@@ -35,4 +35,8 @@ def analyze_fundamentals(ticker: str) -> Fundamentals:
     valuation = value_company(table, market, kind)
     if valuation.note:
         warnings.append(valuation.note)
+    negative = int((table["equity"] <= 0).sum()) if "equity" in table else 0
+    if negative:
+        warnings.append(f"equity was negative in {negative} of {len(table)} years (buybacks): return on equity "
+                        "is left out of those years and means little in the others")
     return Fundamentals(ticker, kind, industry, table, compute_metrics(table, market, kind), valuation, warnings)

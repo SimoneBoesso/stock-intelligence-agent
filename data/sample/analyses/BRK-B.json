@@ -1,0 +1,857 @@
+{
+ "ticker": "BRK-B",
+ "company": "Berkshire Hathaway",
+ "finished_at": "2026-12-22T16:38:58+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -48%, below the 25% required; 4 of 7 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Berkshire Hathaway has a durable, diversified franchise with strong profitability metrics that meet Buffett's thresholds, but the current market price exceeds intrinsic value by a large margin, making the stock overvalued at today’s price. The business quality is good, not excellent, due to some concentration and key‑person risks that temper its moat.",
+  "reasons": [
+   {
+    "argument": "Average ROE of 11.2% over ten years, net income growth of 19.4% and book‑value growth of 10.9% per year exceed Buffett’s profitability criteria.",
+    "sources": [
+     "M1",
+     "M5",
+     "M9"
+    ]
+   },
+   {
+    "argument": "A wide moat is provided by GEICO’s strong brand and low‑cost direct model, BNSF’s extensive rail network, and regulated utilities with tariff‑protected cash flows, delivering low‑cost capital and stable earnings.",
+    "sources": [
+     "F3",
+     "F6",
+     "F24"
+    ]
+   },
+   {
+    "argument": "Key‑person dependence and a highly concentrated equity portfolio create significant risk, and competitive/technological pressures on the rail and insurance franchises could erode earnings.",
+    "sources": [
+     "F14",
+     "F16",
+     "W16",
+     "F15"
+    ]
+   }
+  ],
+  "would_change_mind": "If the market price fell enough to produce a margin of safety of at least +25%, the rating would shift to buy."
+ },
+ "fundamentals": {
+  "kind": "insurer",
+  "industry": "Fire, Marine & Casualty Insurance",
+  "warnings": [
+   "Insurer: cash flow moves with premiums and claims; judged on book value."
+  ],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.11219771901723403,
+    "unit": "%",
+    "rule": "at least 10%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": -0.046464813504787046,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 10% or more",
+    "value": 5.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": false
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 1.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": false
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.19366999457153122,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": null,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": null
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.15700332584033339,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average return on assets",
+    "value": 0.05482951274988428,
+    "unit": "%",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Book value growth per year (10 years)",
+    "value": 0.10929286479918843,
+    "unit": "%",
+    "rule": "at least 8%",
+    "passed": true
+   },
+   {
+    "id": "M10",
+    "name": "Equity over total assets",
+    "value": 0.5870013811431414,
+    "unit": "%",
+    "rule": "higher is safer",
+    "passed": null
+   },
+   {
+    "id": "M11",
+    "name": "Price over earnings (latest year)",
+    "value": 18.442025087922644,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Price over book value",
+    "value": 1.7214842875474494,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "book_value",
+   "base": 834097338395.0001,
+   "prudent": 607468703771.0787,
+   "market_cap": 1235025536088.0037,
+   "margin_base": -0.48067315316517356,
+   "margin_prudent": -1.0330685818399234,
+   "assumptions": {
+    "equity": 717419000000.0,
+    "roe_base": 0.11219771901723403,
+    "roe_prudent": 0.08850564005529671,
+    "growth": 0.025,
+    "discount_rate": 0.1
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 215114000000.0,
+    "net_income": 24074000000.0,
+    "operating_income": 33667000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 32647000000.0,
+    "capex": 12954000000.0,
+    "depreciation": 8901000000.0,
+    "dividends": null,
+    "buybacks": null,
+    "interest_expense": 3741000000.0,
+    "equity": 282070000000.0,
+    "total_assets": 620854000000.0,
+    "debt": null,
+    "cash": 28048000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 239933000000.0,
+    "net_income": 44940000000.0,
+    "operating_income": 23838000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 45728000000.0,
+    "capex": 11708000000.0,
+    "depreciation": 9188000000.0,
+    "dividends": null,
+    "buybacks": null,
+    "interest_expense": 4386000000.0,
+    "equity": 348296000000.0,
+    "total_assets": 702095000000.0,
+    "debt": null,
+    "cash": 31583000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 175445000000.0,
+    "net_income": 4021000000.0,
+    "operating_income": 4001000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 37400000000.0,
+    "capex": 14537000000.0,
+    "depreciation": 9779000000.0,
+    "dividends": null,
+    "buybacks": 1346000000.0,
+    "interest_expense": 3853000000.0,
+    "equity": 348703000000.0,
+    "total_assets": 707794000000.0,
+    "debt": null,
+    "cash": 30811000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 176512000000.0,
+    "net_income": 81417000000.0,
+    "operating_income": 102696000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 38687000000.0,
+    "capex": 15979000000.0,
+    "depreciation": 10064000000.0,
+    "dividends": null,
+    "buybacks": 4850000000.0,
+    "interest_expense": 3961000000.0,
+    "equity": 424791000000.0,
+    "total_assets": 817729000000.0,
+    "debt": null,
+    "cash": 64632000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 166733000000.0,
+    "net_income": 42521000000.0,
+    "operating_income": 55693000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 39773000000.0,
+    "capex": 13012000000.0,
+    "depreciation": 10596000000.0,
+    "dividends": null,
+    "buybacks": 24706000000.0,
+    "interest_expense": 4083000000.0,
+    "equity": 443164000000.0,
+    "total_assets": 873729000000.0,
+    "debt": null,
+    "cash": 48396000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 191252000000.0,
+    "net_income": 89937000000.0,
+    "operating_income": 111861000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 39427000000.0,
+    "capex": 13276000000.0,
+    "depreciation": 10718000000.0,
+    "dividends": null,
+    "buybacks": 27061000000.0,
+    "interest_expense": 4172000000.0,
+    "equity": 506199000000.0,
+    "total_assets": 959388000000.0,
+    "debt": null,
+    "cash": 88706000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 207771000000.0,
+    "net_income": -22759000000.0,
+    "operating_income": -30500000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 37350000000.0,
+    "capex": 15464000000.0,
+    "depreciation": 10899000000.0,
+    "dividends": null,
+    "buybacks": 7854000000.0,
+    "interest_expense": 4352000000.0,
+    "equity": 473424000000.0,
+    "total_assets": 948465000000.0,
+    "debt": null,
+    "cash": 36399000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 254906000000.0,
+    "net_income": 96223000000.0,
+    "operating_income": 120166000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 49196000000.0,
+    "capex": 19409000000.0,
+    "depreciation": 12486000000.0,
+    "dividends": null,
+    "buybacks": 9171000000.0,
+    "interest_expense": 5003000000.0,
+    "equity": 561273000000.0,
+    "total_assets": 1069978000000.0,
+    "debt": null,
+    "cash": 38643000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 249714000000.0,
+    "net_income": 88995000000.0,
+    "operating_income": 110376000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 30592000000.0,
+    "capex": 18976000000.0,
+    "depreciation": 12855000000.0,
+    "dividends": null,
+    "buybacks": 2918000000.0,
+    "interest_expense": 5200000000.0,
+    "equity": 649368000000.0,
+    "total_assets": 1153881000000.0,
+    "debt": null,
+    "cash": 48376000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 247244000000.0,
+    "net_income": 66968000000.0,
+    "operating_income": 82459000000.0,
+    "eps_diluted": null,
+    "shares_diluted": null,
+    "operating_cash_flow": 45969000000.0,
+    "capex": 20927000000.0,
+    "depreciation": 13476000000.0,
+    "dividends": null,
+    "buybacks": null,
+    "interest_expense": 5069000000.0,
+    "equity": 717419000000.0,
+    "total_assets": 1222176000000.0,
+    "debt": null,
+    "cash": 52569000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Berkshire is a holding company whose primary businesses are insurance, freight rail, and regulated utilities.",
+    "source": "F1",
+    "quote": "Berkshire Hathaway Inc. (“Berkshire,” “Company” or “Registrant”) is a holding company owning subsidiaries engaged in numerous diverse business activities. The most important of these are insurance businesses, conducted on both a primary basis and a reinsurance basis, a freight rail transportation business and a group of utility and energy generation and distribution businesses."
+   },
+   {
+    "text": "GEICO writes auto insurance policies and uses cost‑efficient direct‑response marketing to offer competitive rates.",
+    "source": "F3",
+    "quote": "GEICO’s cost‑efficient direct response marketing methods and emphasis on customer satisfaction enable it to offer competitive rates and value to its customers."
+   },
+   {
+    "text": "BNSF Railway operates one of the largest freight rail transportation systems in North America.",
+    "source": "F6",
+    "quote": "BNSF Railway operates one of the largest freight rail transportation systems in North America."
+   },
+   {
+    "text": "Berkshire Hathaway Energy owns regulated utilities serving millions and sells renewable power under long‑term contracts.",
+    "source": "F24",
+    "quote": "These distribution companies primarily charge supply companies regulated tariffs for the use of their distribution systems and serve about 4.0 million electricity end‑users."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "The insurance float provides low‑cost capital that is a durable source of investment earnings.",
+    "source": "F6",
+    "quote": "Float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025. The cost of float can be measured as the net pre‑tax underwriting earnings (or loss) as a percentage of the average float balance."
+   },
+   {
+    "text": "GEICO’s strong brand and direct‑to‑consumer model create switching costs and pricing power.",
+    "source": "F3",
+    "quote": "GEICO’s name and other trademarks are considered material assets and are protected through appropriate registrations."
+   },
+   {
+    "text": "BNSF’s extensive rail network creates high barriers to entry and network effects for freight customers.",
+    "source": "F6",
+    "quote": "BNSF Railway operates one of the largest freight rail transportation systems in North America."
+   },
+   {
+    "text": "Regulated utility businesses generate stable, rate‑regulated cash flows protected by government tariffs.",
+    "source": "F24",
+    "quote": "These distribution companies primarily charge supply companies regulated tariffs for the use of their distribution systems and serve about 4.0 million electricity end‑users."
+   }
+  ],
+  "management": [
+   {
+    "text": "The CEO has ultimate responsibility for capital allocation and investment decisions across the conglomerate.",
+    "source": "F1",
+    "quote": "Berkshire’s Chief Executive Officer is ultimately responsible for significant capital allocation decisions and investment activities."
+   },
+   {
+    "text": "Berkshire issued senior notes and its rail subsidiary carries over $23 billion of debt, reflecting active debt management.",
+    "source": "F8",
+    "quote": "BNSF’s outstanding debt was $23.6 billion as of March 31, 2026, a decrease of approximately $500 million from December 31, 2025. Berkshire’s outstanding debt at December 31, 2025 was $22.7 billion, an increase of $1.6 billion from December 31, 2024."
+   },
+   {
+    "text": "In early 2026 Berkshire acquired Occidental’s chemicals business for about $9.5 billion, showing continued strategic acquisitions.",
+    "source": "F12",
+    "quote": "On January 2, 2026, Berkshire acquired Occidental’s chemicals business (“OxyChem”) for approximately $9.5 billion."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Regulatory changes in insurance can restrict rates, capital requirements, and dividend payments.",
+    "source": "F13",
+    "quote": "Our insurance businesses are subject to regulation ... changes in regulations ... may adversely impact our results of operations and restrict our ability to allocate capital."
+   },
+   {
+    "text": "Intense competition and rapid technological change could erode franchise value in many operating units.",
+    "source": "F15",
+    "quote": "Competition and technology may erode our business franchises and result in lower earnings."
+   },
+   {
+    "text": "A concentrated portfolio of equity securities exposes Berkshire to large valuation declines that could hurt surplus and earnings.",
+    "source": "F16",
+    "quote": "Investments are unusually concentrated in equity securities and fair values are subject to loss in value."
+   },
+   {
+    "text": "The company relies on a few key individuals for major capital‑allocation decisions, creating key‑person risk.",
+    "source": "F14",
+    "quote": "We are dependent on a few key people for our major investment and capital allocation decisions."
+   }
+  ],
+  "predictability": "high",
+  "summary": "Berkshire Hathaway is a diversified holding company whose core earnings come from a powerful insurance franchise, a dominant freight‑rail network, and regulated utility operations, all of which generate steady cash flow and low‑cost capital. The insurance float, GEICO’s brand strength, BNSF’s rail infrastructure, and regulated utility tariffs constitute a wide moat that Buffett values for its durability. Management, led by the CEO, actively allocates capital through debt management, strategic acquisitions, and disciplined investment of float. However, the business faces regulatory risk, competitive pressure, concentration in equity holdings, and key‑person dependence, which introduce uncertainty over the next decade."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Berkshire completed two major acquisitions in 2026, buying OxyChem for $9.7 billion and homebuilder Taylor Morrison for about $8.5 billion, expanding its petrochemical and housing exposure.",
+    "source": "W1",
+    "quote": "First, in January, Berkshire completed its $9.7 billion acquisition of OxyChem, formerly the petrochemical division of Occidental Petroleum, of which Berkshire is a major shareholder."
+   },
+   {
+    "text": "Under Greg Abel, Berkshire invested $25‑30 billion in Alphabet and nearly $1 billion for a 4% stake in Bending Spoons, signaling a strategic shift toward high‑growth technology holdings.",
+    "source": "W3",
+    "quote": "Since Greg Abel took over in January, Berkshire has made an additional USD 25 billion-USD 30 billion investment in Alphabet and a nearly USD 1 billion investment in Bending Spoons."
+   },
+   {
+    "text": "Berkshire Hathaway Energy was hit with a proposed class‑action antitrust suit in April 2026 alleging it conspired to raise real‑estate commissions, and a Missouri judge rejected its claim of protection from a prior settlement.",
+    "source": "W5",
+    "quote": "Berkshire Hathaway Energy will face a proposed class action suit accusing it of conspiring to increase real estate commissions even though its HomeServices of America brokerage paid $250 million two years ago to settle the same claims, Reuters reports."
+   },
+   {
+    "text": "California sued Berkshire Hathaway subsidiaries in December 2026 for alleged illegal gas‑price manipulation, exposing the energy businesses to significant regulatory risk.",
+    "source": "W6",
+    "quote": "California is suing Berkshire Hathaway’s subsidiaries for their role in illegally ripping off California families, farmers, and businesses who paid more at the pump."
+   },
+   {
+    "text": "BNSF Railway publicly opposed the pending Union Pacific‑Norfolk Southern merger, warning it would concentrate rail market power and raise freight costs for agricultural shippers, highlighting competitive pressures in the rail sector.",
+    "source": "W16",
+    "quote": "As the Surface Transportation Board (STB) reviews the proposed merger between Union Pacific (UP) and Norfolk Southern (NS), a top BNSF Railway executive says the deal would concentrate too much of the nation’s rail market in one company and leave farmers and agricultural shippers with fewer options and likely higher costs."
+   },
+   {
+    "text": "Berkshire’s insurance underwriting profit fell 42.9% in Q3 2026, and investment income dropped 14.1% as lower interest rates squeezed earnings, indicating a weakness in its core insurance segment.",
+    "source": "W12",
+    "quote": "Insurance underwriting profit, what is left after claims and costs, fell 42.9%."
+   },
+   {
+    "text": "At the 2026 annual meeting, Greg Abel took over the Q&A from Warren Buffett, confirming the planned succession and continuity of leadership for Berkshire Hathaway.",
+    "source": "W9",
+    "quote": "The transition from Buffett to Abel has been planned for years, but news of the change sent shares of the stock (BRK.B) down by more than 5% when the transition was announced a year ago."
+   }
+  ],
+  "summary": "In 2026 Berkshire Hathaway accelerated its diversification with two large acquisitions—OxyChem and homebuilder Taylor Morrison—while under Greg Abel it poured billions into technology assets such as Alphabet and Bending Spoons. The conglomerate also faced heightened regulatory scrutiny, including a class‑action suit against Berkshire Hathaway Energy and a California lawsuit over alleged gas‑price manipulation, and its rail subsidiary BNSF warned that the pending UP‑NS merger could erode competition. Meanwhile, the core insurance business saw a sharp drop in underwriting profit, and the leadership transition to Abel was cemented at the annual meeting, setting the strategic tone for the next decade."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Berkshire is a holding company whose primary businesses are insurance, freight rail, and regulated utilities.",
+    "source": "F1",
+    "quote": "Berkshire Hathaway Inc. (“Berkshire,” “Company” or “Registrant”) is a holding company owning subsidiaries engaged in numerous diverse business activities. The most important of these are insurance businesses, conducted on both a primary basis and a reinsurance basis, a freight rail transportation business and a group of utility and energy generation and distribution businesses."
+   },
+   {
+    "text": "GEICO writes auto insurance policies and uses cost‑efficient direct‑response marketing to offer competitive rates.",
+    "source": "F3",
+    "quote": "GEICO’s cost‑efficient direct response marketing methods and emphasis on customer satisfaction enable it to offer competitive rates and value to its customers."
+   },
+   {
+    "text": "BNSF Railway operates one of the largest freight rail transportation systems in North America.",
+    "source": "F6",
+    "quote": "Burlington Northern Santa Fe Burlington Northern Santa Fe, LLC (“BNSF”) is based in Fort Worth, Texas, and through BNSF Railway Company (“BNSF Railway”) operates one of the largest freight rail transportation systems in North America."
+   },
+   {
+    "text": "Berkshire Hathaway Energy owns regulated utilities serving millions and sells renewable power under long‑term contracts.",
+    "source": "F24",
+    "quote": "These distribution companies primarily charge supply companies regulated tariffs for the use of their distribution systems and serve about 4.0 million electricity end‑users."
+   },
+   {
+    "text": "The insurance float provides low‑cost capital that is a durable source of investment earnings.",
+    "source": "F6",
+    "quote": "Float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025. The cost of float can be measured as the net pre‑tax underwriting earnings (or loss) as a percentage of the average float balance."
+   },
+   {
+    "text": "GEICO’s strong brand and direct‑to‑consumer model create switching costs and pricing power.",
+    "source": "F3",
+    "quote": "GEICO’s name and other trademarks are considered material assets and are protected through appropriate registrations."
+   },
+   {
+    "text": "BNSF’s extensive rail network creates high barriers to entry and network effects for freight customers.",
+    "source": "F6",
+    "quote": "Burlington Northern Santa Fe Burlington Northern Santa Fe, LLC (“BNSF”) is based in Fort Worth, Texas, and through BNSF Railway Company (“BNSF Railway”) operates one of the largest freight rail transportation systems in North America."
+   },
+   {
+    "text": "Regulated utility businesses generate stable, rate‑regulated cash flows protected by government tariffs.",
+    "source": "F24",
+    "quote": "These distribution companies primarily charge supply companies regulated tariffs for the use of their distribution systems and serve about 4.0 million electricity end‑users."
+   },
+   {
+    "text": "The CEO has ultimate responsibility for capital allocation and investment decisions across the conglomerate.",
+    "source": "F1",
+    "quote": "Berkshire’s Chief Executive Officer is ultimately responsible for significant capital allocation decisions and investment activities."
+   },
+   {
+    "text": "In early 2026 Berkshire acquired Occidental’s chemicals business for about $9.5 billion, showing continued strategic acquisitions.",
+    "source": "F12",
+    "quote": "On January 2, 2026, Berkshire acquired Occidental’s chemicals business (“OxyChem”) for approximately $9.5 billion."
+   },
+   {
+    "text": "Intense competition and rapid technological change could erode franchise value in many operating units.",
+    "source": "F15",
+    "quote": "Competition and technology may erode our business franchises and result in lower earnings."
+   },
+   {
+    "text": "A concentrated portfolio of equity securities exposes Berkshire to large valuation declines that could hurt surplus and earnings.",
+    "source": "F16",
+    "quote": "Investments are unusually concentrated in equity securities and fair values are subject to loss in value."
+   },
+   {
+    "text": "The company relies on a few key individuals for major capital‑allocation decisions, creating key‑person risk.",
+    "source": "F14",
+    "quote": "We are dependent on a few key people for our major investment and capital allocation decisions."
+   },
+   {
+    "text": "BNSF Railway publicly opposed the pending Union Pacific‑Norfolk Southern merger, warning it would concentrate rail market power and raise freight costs for agricultural shippers, highlighting competitive pressures in the rail sector.",
+    "source": "W16",
+    "quote": "As the Surface Transportation Board (STB) reviews the proposed merger between Union Pacific (UP) and Norfolk Southern (NS), a top BNSF Railway executive says the deal would concentrate too much of the nation’s rail market in one company and leave farmers and agricultural shippers with fewer options and likely higher costs."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Berkshire issued senior notes and its rail subsidiary carries over $23 billion of debt, reflecting active debt management.",
+    "source": "F8",
+    "quote": "BNSF’s outstanding debt was $23.6 billion as of March 31, 2026, a decrease of approximately $500 million from December 31, 2025. Berkshire’s outstanding debt at December 31, 2025 was $22.7 billion, an increase of $1.6 billion from December 31, 2024.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Regulatory changes in insurance can restrict rates, capital requirements, and dividend payments.",
+    "source": "F13",
+    "quote": "Our insurance businesses are subject to regulation ... changes in regulations ... may adversely impact our results of operations and restrict our ability to allocate capital.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Berkshire completed two major acquisitions in 2026, buying OxyChem for $9.7 billion and homebuilder Taylor Morrison for about $8.5 billion, expanding its petrochemical and housing exposure.",
+    "source": "W1",
+    "quote": "First, in January, Berkshire completed its $9.7 billion acquisition of OxyChem, formerly the petrochemical division of Occidental Petroleum, of which Berkshire is a major shareholder.",
+    "problem": "numbers not in the source: 2026, 8.5"
+   },
+   {
+    "text": "Under Greg Abel, Berkshire invested $25‑30 billion in Alphabet and nearly $1 billion for a 4% stake in Bending Spoons, signaling a strategic shift toward high‑growth technology holdings.",
+    "source": "W3",
+    "quote": "Since Greg Abel took over in January, Berkshire has made an additional USD 25 billion-USD 30 billion investment in Alphabet and a nearly USD 1 billion investment in Bending Spoons.",
+    "problem": "numbers not in the source: 4"
+   },
+   {
+    "text": "Berkshire Hathaway Energy was hit with a proposed class‑action antitrust suit in April 2026 alleging it conspired to raise real‑estate commissions, and a Missouri judge rejected its claim of protection from a prior settlement.",
+    "source": "W5",
+    "quote": "Berkshire Hathaway Energy will face a proposed class action suit accusing it of conspiring to increase real estate commissions even though its HomeServices of America brokerage paid $250 million two years ago to settle the same claims, Reuters reports.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "California sued Berkshire Hathaway subsidiaries in December 2026 for alleged illegal gas‑price manipulation, exposing the energy businesses to significant regulatory risk.",
+    "source": "W6",
+    "quote": "California is suing Berkshire Hathaway’s subsidiaries for their role in illegally ripping off California families, farmers, and businesses who paid more at the pump.",
+    "problem": "numbers not in the source: 2026"
+   },
+   {
+    "text": "Berkshire’s insurance underwriting profit fell 42.9% in Q3 2026, and investment income dropped 14.1% as lower interest rates squeezed earnings, indicating a weakness in its core insurance segment.",
+    "source": "W12",
+    "quote": "Insurance underwriting profit, what is left after claims and costs, fell 42.9%.",
+    "problem": "numbers not in the source: 14.1, 2026, 3"
+   },
+   {
+    "text": "At the 2026 annual meeting, Greg Abel took over the Q&A from Warren Buffett, confirming the planned succession and continuity of leadership for Berkshire Hathaway.",
+    "source": "W9",
+    "quote": "The transition from Buffett to Abel has been planned for years, but news of the change sent shares of the stock (BRK.B) down by more than 5% when the transition was announced a year ago.",
+    "problem": "numbers not in the source: 2026"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Berkshire delivers consistently high profitability – average ROE of 11.2% over ten years, net income growth of 19.4% (3‑year average), book‑value growth of 10.9% per year, and a return on retained earnings of 15.7% – all meeting or exceeding Buffett’s profitability thresholds.",
+   "sources": [
+    "M1",
+    "M5",
+    "M9",
+    "M7"
+   ]
+  },
+  {
+   "argument": "A durable, wide moat underpins the business: GEICO’s strong brand and cost‑efficient direct‑response model, BNSF’s massive rail network creating high barriers to entry, and regulated utilities with tariff‑protected cash flows together generate low‑cost capital and stable earnings.",
+   "sources": [
+    "F3",
+    "F6",
+    "F24",
+    "F1"
+   ]
+  },
+  {
+   "argument": "Management’s capital‑allocation track record remains superior – the CEO has ultimate responsibility for allocating capital, and recent strategic purchases such as the $9.5 billion OxyChem acquisition illustrate disciplined deployment of insurance float into value‑creating assets.",
+   "sources": [
+    "F1",
+    "F12"
+   ]
+  },
+  {
+   "argument": "Valuation on a book basis is modest: the market price is only 1.7 × book value and 18.4 × earnings, while equity represents 58.7% of assets, indicating a reasonable price relative to the company’s substantial asset base and cash‑flow generation.",
+   "sources": [
+    "V3",
+    "M12",
+    "M10",
+    "M11"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "Berkshire’s heavy reliance on a few key individuals for capital‑allocation decisions creates key‑person risk (F14), while its unusually concentrated equity portfolio subjects surplus and earnings to large valuation declines (F16), both of which can quickly undermine the perceived wide moat.",
+   "sources": [
+    "F14",
+    "F16"
+   ]
+  },
+  {
+   "argument": "Core franchise threats are mounting: BNSF warns that the pending Union Pacific‑Norfolk Southern merger would concentrate rail market power and raise freight costs (W16), and competition plus rapid technology change could erode franchise value across operating units (F15), adding pressure to already‑tight insurance underwriting profit margins.",
+   "sources": [
+    "W16",
+    "F15"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bull",
+   "argument": "The balance sheet is strong and the insurance float is expanding – equity makes up 58.7% of total assets and float grew from roughly $138 billion (2020) to $176 billion (2025), providing a low‑cost capital source that supports future earnings despite a single‑year net loss.",
+   "sources": [
+    "M10",
+    "F6",
+    "M4"
+   ],
+   "problem": "numbers not in the cited facts: 138, 176, 2020, 2025"
+  },
+  {
+   "side": "bear",
+   "argument": "The current market valuation of $1,235.0 billion (V3) is far above both the base‑case intrinsic value of $834.1 billion (V1) and the prudent‑case intrinsic value of $607.5 billion (V2), yielding a margin of safety of –48.1% and –103.3% respectively, which fails the minimum 25% safety rule.",
+   "sources": [
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 1235.0, 607.5, 834.1"
+  },
+  {
+   "side": "bear",
+   "argument": "Profitability is inconsistent: the ten‑year average ROE of 11.2% masks a low of –4.6% in a single year (M2), only five of the last ten years achieved ROE ≥10% (M3), and the company recorded a net‑loss year (M4), indicating volatility in the insurance float that can erode cash‑flow reliability.",
+   "sources": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "problem": "numbers not in the cited facts: 11.2"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "BRK-B 10-K Business (SEC filing, 2026-03-02)\nItem 1. Business Description Berkshire Hathaway Inc. (“Berkshire,” “Company” or “Registrant”) is a holding company owning subsidiaries engaged in numerous diverse business activities. The most important of these are insurance businesses, conducted on both a primary basis and a reinsurance basis, a freight rail transportation business and a group of utility and energy generation and distribution businesses. Berkshire also owns and operates numerous other businesses engaged in a variety of manufacturing, services and retailing activities. Berkshire is domiciled in the state of Delaware, and its corporate headquarters is in Omaha, Nebraska. Berkshire’s operating subsidiaries are managed on an unusually decentralized basis. There are few centralized or integrated business functions. Berkshire’s Chief Executive Officer is ultimately responsible for significant capital allocation decisions and investment activities. Berkshire’s Chief Executive Officer is also ultimately responsible for evaluating the operating performance of the operating businesses. Berkshire’s senior corporate management is responsible for establishing and monitoring Berkshire’s corporate governance practices and monitoring governance efforts, including those at the operating businesses, and participating in the resolution of governance-related issues as needed. Berkshire’s Board of Directors is responsible for selecting an appropriate successor to the Chief Executive Officer. The Berkshire Code of Business Conduct and Ethics emphasizes, among other things, the commitment to ethics and compliance with government laws and regulations and provides basic standards for ethical and legal behavior of its employees.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F3": {
+    "text": "BRK-B 10-K Business (SEC filing, 2026-03-02)\n[Under: Insurance Businesses > K-1 > K-2] GEICO’s insurance policies are written on an admitted basis. State insurance departments stringently regulate private passenger auto insurance policies and rates. Competition for private passenger automobile insurance tends to focus on price and level of customer service provided. GEICO’s cost-efficient direct response marketing methods and emphasis on customer satisfaction enable it to offer competitive rates and value to its customers. GEICO primarily uses its own claims staff to manage and settle claims. GEICO’s name and other trademarks are considered material assets and are protected through appropriate registrations. K-3 Berkshire Hathaway Primary Group—The Berkshire Hathaway Primary Group (“BH Primary”) is a collection of independently managed insurers that provide a wide variety of insurance coverages to policyholders located principally in the U.S. Nearly 90% of BH Primary net premiums written in 2025 were in the U.S., of which approximately 40% was written on a non-admitted basis. These various operations are discussed below. The NICO Primary Group (“NICO Primary”) underwrites commercial auto and general liability insurance on an admitted basis and on an excess and surplus lines basis through National Indemnity Company, domiciled in Nebraska, and affiliates. Insurance coverage is offered nationwide primarily through insurance agents and brokers. Berkshire Hathaway Homestate Group (“BHHC”) offers workers’ compensation, commercial auto and commercial property coverages to a diverse client base through Berkshire Hathaway Homestate Insurance Company and affiliates. BHHC has a national reach, with the ability to provide first-dollar and small-to-large deductible workers’ compensation coverage to employers nationwide. BHHC is based in Omaha, Nebraska.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F6": {
+    "text": "BRK-B 10-K Business (SEC filing, 2026-03-02)\n[Under: Retroactive reinsurance > K-5 > Periodic payment annuity] Invested assets derive from shareholder capital as well as funds provided from policyholders through insurance and reinsurance businesses (“float”). Float represents the approximate net policyholder funds generated through underwriting activities that are held for investment. The major components of float are unpaid losses and loss adjustment expenses, life, annuity and health benefit insurance liabilities (excluding the effects of discount rate changes that are recorded in accumulated other comprehensive income), unearned insurance premiums and other insurance policyholder liabilities less premium and reinsurance receivables, deferred policy acquisition costs and deferred charges on assumed retroactive reinsurance contracts. On a consolidated basis, float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025. The cost of float can be measured as the net pre-tax underwriting earnings (or loss) as a percentage of the average float balance. Burlington Northern Santa Fe Burlington Northern Santa Fe, LLC (“BNSF”) is based in Fort Worth, Texas, and through BNSF Railway Company (“BNSF Railway”) operates one of the largest freight rail transportation systems in North America. BNSF Railway had approximately 35,000 employees at the end of 2025, of whom approximately 30,000 were members of a labor union.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F8": {
+    "text": "BRK-B 10-Q MD&A (SEC filing, 2026-05-04)\n[Under: Investment Gains (Losses) > Other > Financial Condition] BNSF’s outstanding debt was $23.6 billion as of March 31, 2026, a decrease of approximately $500 million from December 31, 2025. BHE’s aggregate borrowings were $62.5 billion at March 31, 2026, an increase of $3.2 billion from December 31, 2025. In the first quarter of 2026, BHE subsidiaries issued $4.6 billion of term debt, with a weighted average interest rate of 5.8% and maturity dates ranging from 2029 to 2056. BHE and its subsidiaries repaid term debt of $210 million and reduced short-term borrowings by $992 million. Berkshire does not guarantee the repayment of debt issued by BNSF, BHE or any of their subsidiaries or affiliates. In the first quarter of 2026, our diverse group of businesses generated net operating cash flows of $10.4 billion. Our consolidated capital expenditures for property, plant and equipment and equipment held for lease were $5.0 billion in the first quarter of 2026, of which $3.2 billion was from BNSF and BHE. BNSF and BHE maintain very large investments in capital assets (property, plant and equipment) and regularly make significant capital expenditures in the normal course of business. BHE and BNSF forecast capital expenditures of approximately $12.4 billion over the remainder of 2026. Contractual Obligations We are party to other contracts associated with ongoing business activities, which will result in cash payments to counterparties in future periods. Certain obligations are included in our Consolidated Balance Sheets, such as borrowings, operating lease liabilities and shared aircraft repurchase liabilities.",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-05-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526202243/brka-20260331.htm"
+   },
+   "F12": {
+    "text": "BRK-B 10-K MD&A (SEC filing, 2026-03-02)\n[Under: Management’s Discussion and Analysis > Other > Financial Condition] BHE’s aggregate borrowings were approximately $59.3 billion at December 31, 2025, an increase of $2.9 billion from December 31, 2024. In 2025, BHE subsidiaries issued $4.3 billion of term debt with a weighted average interest rate of 6.2% and maturity dates ranging from 2035 to 2056. In 2025, BHE and its subsidiaries repaid term debt of $2.7 billion and increased short-term borrowings by approximately $875 million. In 2026, BHE subsidiaries issued $1.5 billion of term debt with a weighted average interest rate of 6.4% and maturity dates ranging from 2029 to 2056. Berkshire does not guarantee the repayment of any borrowings of BNSF, BHE or their subsidiaries. K-55 Management’s Discussion and Analysis Financial Condition In 2025, our diverse group of businesses generated net operating cash flows of $46.0 billion. Our consolidated capital expenditures for property, plant and equipment and equipment held for lease were $20.9 billion in 2025, which included capital expenditures of $14.4 billion by BNSF and BHE. BNSF and BHE maintain very large investments in capital assets (property, plant and equipment) and regularly make significant capital expenditures in the normal course of business. BHE and BNSF forecast capital expenditures in 2026 of approximately $15 billion. On January 2, 2026, Berkshire acquired Occidental’s chemicals business (“OxyChem”) for approximately $9.5 billion. Contractual Obligations",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F13": {
+    "text": "BRK-B 10-K Risk factors (SEC filing, 2026-03-02)\n[Under: Item 1A. Risk Factors > General Business Risks > Risks unique to our regulated businesses] Our insurance businesses are subject to regulation in the jurisdictions in which we operate. Such regulations may relate to, among other things, the types of business that can be written, the rates that can be charged for coverage, the level of capital that must be maintained and restrictions on the types and size of investments that can be made. Regulations may also restrict the timing and amount of dividend payments to Berkshire by these businesses. U.S. state insurance regulators and international insurance regulators are also actively developing various regulatory mechanisms to address the regulation of large internationally active insurance groups, including regulations concerning group capital, liquidity, governance and risk management. Accordingly, changes in regulations related to these or other matters or regulatory actions imposing restrictions on our insurance businesses may adversely impact our results of operations and restrict our ability to allocate capital.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F14": {
+    "text": "BRK-B 10-K Risk factors (SEC filing, 2026-03-02)\n[Under: Item 1A. Risk Factors > General Business Risks] We believe risks of adverse effects from geopolitical events are rising, through armed and diplomatic conflicts involving governments in various parts of the world. Government policies and actions taken in the U.S. and elsewhere, including responses of other governments to such actions may adversely affect our operating businesses through reduced sales, increased operating costs or sanctions, restricted supply chains, physical damage to our properties and loss of life of our employees and losses in the values of the securities we own. In addition, international trade policies in the U.S. and elsewhere, including tariffs and other barriers, could negatively impact our operating results. We share these risks with all businesses. We are dependent on a few key people for our major investment and capital allocation decisions. In May 2025, Berkshire’s Board of Directors appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026. Major capital allocation and investment decisions are the responsibility of Mr. Abel. Mr. Ajit Jain is Vice Chairman of Berkshire’s insurance operations. Mr. Adam Johnson is President of Berkshire’s Consumer Products, Service and Retailing operations. Mr. Jain and Mr. Johnson each report directly to Mr. Abel.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F15": {
+    "text": "BRK-B 10-K Risk factors (SEC filing, 2026-03-02)\n[Under: Item 1A. Risk Factors > General Business Risks] Since a large percentage of our equity securities are held by our insurance subsidiaries, significant decreases in the fair values of these investments will produce significant declines in the statutory surplus of our insurance subsidiaries. Our large statutory surplus is a competitive advantage, and a long-term material decline could have an adverse effect on our claims-paying ability ratings and our ability to write new insurance business, thus potentially reducing our future underwriting profits. K-25 Competition and technology may erode our business franchises and result in lower earnings. Each of our operating businesses faces intense competition within markets in which they operate. While we manage our businesses with the objective of achieving long-term sustainable growth by developing and strengthening competitive advantages, many factors, including technological changes, disruptive innovations and difficulties in enforcing, protecting and defending our intellectual properties, may erode or prevent the strengthening of competitive advantages. Accordingly, our future operating results will depend to some degree on our operating units successfully protecting and enhancing their competitive advantages. If our operating businesses are unsuccessful in these efforts, our periodic operating results in the future may decline. Unfavorable general economic conditions may significantly reduce our operating earnings and impair our ability to access capital markets at a reasonable cost.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F16": {
+    "text": "BRK-B 10-K Risk factors (SEC filing, 2026-03-02)\n[Under: Item 1A. Risk Factors > General Business Risks] If for any reason the services of our key personnel were to become unavailable, there could be a material adverse effect on our operations. The Board continually monitors this risk. We believe that the Board’s succession plans, together with the outstanding managers running our numerous highly diversified operating units, helps to mitigate this risk. We need qualified personnel to manage and operate our various businesses. In our decentralized business model, we need qualified and competent management to direct day-to-day business activities of our operating subsidiaries and to manage changes in future business operations due to changing business or regulatory environments. Our operating subsidiaries also need qualified and competent personnel to execute business plans and serve their customers, suppliers and other stakeholders. Our inability to recruit, train and retain qualified and competent managers and personnel could negatively affect the operating results, financial condition and liquidity of our subsidiaries and Berkshire as a whole. Further, labor disruptions or strikes at our subsidiaries, our customers or within our supply chains could reduce our sales, increase our costs and negatively impact our periodic operating results. Investments are unusually concentrated in equity securities and fair values are subject to loss in value. We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers. A significant decline in the fair values of our larger investments in equity securities may produce a material decline in our consolidated shareholders’ equity and our consolidated earnings.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   },
+   "F24": {
+    "text": "BRK-B 10-K Business (SEC filing, 2026-03-02)\n[Under: Berkshire Hathaway Energy > Energy businesses > K-7] Other energy businesses include Northern Powergrid (Northeast) plc and Northern Powergrid (Yorkshire) plc, which own a substantial electricity distribution network that delivers electricity to end-users in northeast England in an area covering approximately 10,000 square miles. These distribution companies primarily charge supply companies regulated tariffs for the use of their distribution systems and serve about 4.0 million electricity end-users. AltaLink L.P. (“AltaLink”) is a regulated electric transmission-only utility company headquartered in Calgary, Alberta. AltaLink’s high voltage transmission lines and related facilities transmit electricity from generating facilities to major load centers, cities and large industrial plants throughout its 87,000 square mile service territory. AltaLink serves approximately 85% of Alberta’s population. BHE and its subsidiaries, also own interests in independent power projects having approximately 6,400 net megawatts of generation capacity that are in service and under construction in California, Texas, Illinois, Nebraska, Montana, New York, Arizona, West Virginia, Minnesota, Kansas, Iowa, Hawaii, Australia and Canada. These independent power projects sell power generated primarily from wind, solar, geothermal and hydro sources under long-term contracts. Additionally, BHE subsidiaries have invested approximately $7.1 billion in wind projects sponsored by third parties, commonly referred to as tax equity investments. K-8 Regulatory matters",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Greg Abel's 2 Big Acquisitions This Year Cost Berkshire Hathaway About $16 Billion, Less Than 5% of Its Cash Pile | The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/11/05/abels-2-big-acquisitions-this-year-cost-berkshire",
+    "published": "Thu, 05 Nov 2026 16:00:00 GMT"
+   },
+   "W3": {
+    "title": "Berkshire Hathaway: Abel Pushes Into New Territory Bending Spoons Investment | Morningstar Nordics",
+    "url": "https://global.morningstar.com/en-nd/stocks/berkshire-hathaway-abel-pushes-into-new-territory-bending-spoons-investment",
+    "published": "Fri, 16 Oct 2026 08:59:28 GMT"
+   },
+   "W5": {
+    "title": "Berkshire electric utility's court win could save it billions",
+    "url": "https://www.cnbc.com/2026/04/11/berkshire-electric-utilitys-court-win-could-save-it-billions.html",
+    "published": "Sat, 11 Apr 2026 11:43:24 GMT"
+   },
+   "W6": {
+    "title": "California sues Berkshire Hathaway subsidiaries, alleging widespread gas price manipulation | Governor of California",
+    "url": "https://www.gov.ca.gov/2026/12/01/california-sues-berkshire-hathaway-subsidiaries-alleging-widespread-gas-price-manipulation",
+    "published": "Tue, 01 Dec 2026 14:01:38 GMT"
+   },
+   "W9": {
+    "title": "Buffett Succession: A New Era for Berkshire Hathaway | Global Finance Magazine",
+    "url": "https://gfmag.com/news/berkshire-hathaway-2026-succession-strategy",
+    "published": "Wed, 06 May 2026 18:32:21 GMT"
+   },
+   "W12": {
+    "title": "Berkshire Hathaway in 2027: A Strong Economy Meets a Machine Built for It | The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/12/03/berkshire-hathaway-in-2027-a-strong-economy-meets-a-machine-built-for-it",
+    "published": "Thu, 03 Dec 2026 16:27:01 GMT"
+   },
+   "W16": {
+    "title": "BNSF: UP-NS Merger Would Cut Rail Competition for Ag Shippers | American Ag Network",
+    "url": "https://www.americanagnetwork.com/2026/10/16/bnsf-up-ns-merger-would-cut-rail-competition-for-ag-shippers",
+    "published": "Fri, 16 Oct 2026 00:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.27,
+   "metrics": 12,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 21.06,
+   "tool_calls": 6,
+   "input_tokens": 41288,
+   "output_tokens": 4607
+  },
+  {
+   "step": "researcher",
+   "seconds": 33.24,
+   "tool_calls": 5,
+   "input_tokens": 19828,
+   "output_tokens": 1040
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 14,
+   "claims_rejected": 8
+  },
+  {
+   "step": "bear",
+   "seconds": 1.84,
+   "input_tokens": 2089,
+   "output_tokens": 954
+  },
+  {
+   "step": "bull",
+   "seconds": 2.2,
+   "input_tokens": 2089,
+   "output_tokens": 1416
+  },
+  {
+   "step": "judge",
+   "seconds": 1.48,
+   "points_kept": 6,
+   "points_rejected": 3,
+   "verdict_problems": 0,
+   "input_tokens": 2736,
+   "output_tokens": 752
+  }
+ ]
+}

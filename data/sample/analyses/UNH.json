@@ -1,0 +1,869 @@
+{
+ "ticker": "UNH",
+ "company": "UnitedHealth",
+ "finished_at": "2026-12-22T16:31:13+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "buy",
+ "conflict": null,
+ "verdict_problems": [],
+ "allowed": [
+  "buy",
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety 34%; 12 of 14 tests passed",
+ "verdict": {
+  "rating": "buy",
+  "quality": "excellent",
+  "summary": "UnitedHealth has a wide, durable moat, consistently high ROE, low leverage, and a 34.1% margin of safety, making it an excellent long‑term holding despite modest earnings yield and interest‑coverage concerns.",
+  "reasons": [
+   {
+    "argument": "A wide, durable moat stems from the complementary Optum and UnitedHealthcare businesses, proprietary data analytics, strong brand trademarks, and large Medicare contracts.",
+    "sources": [
+     "F1",
+     "F5",
+     "F6",
+     "F7"
+    ]
+   },
+   {
+    "argument": "Consistently high profitability with a 10‑year average ROE of 21.6%, never below 12.2%, 8 of 10 years ≥15%, and zero net‑loss years.",
+    "sources": [
+     "M1",
+     "M2",
+     "M3",
+     "M4"
+    ]
+   },
+   {
+    "argument": "Strong balance sheet evidenced by debt‑to‑equity of 0.7× and the ability to repay debt in 3.5 years, indicating low leverage.",
+    "sources": [
+     "M15",
+     "M16"
+    ]
+   },
+   {
+    "argument": "The market price is well below intrinsic value, providing a 34.1% margin of safety that exceeds the 25% threshold for a buy.",
+    "sources": [
+     "V4"
+    ]
+   }
+  ],
+  "would_change_mind": "If interest coverage fell further below 8× or the owner‑earnings yield stayed well under Buffett’s 10% benchmark, the rating would shift to wait or avoid."
+ },
+ "fundamentals": {
+  "kind": "standard",
+  "industry": "Hospital & Medical Service Plans",
+  "warnings": [],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.21581704062128465,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": true
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": 0.12155799110698838,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": true
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 8.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": true
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 0.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": true
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.07436901319292355,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.006720558687846712,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.08237842549155323,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": false
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.07718103001930884,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.03829013052861146,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": true
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.10324906084885144,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 16075000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 0.8305434533363908,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 10.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": true
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.09395713676986062,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 3.4734718708975056,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.7225497052652613,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 4.738630684657672,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": false
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.06703815453995819,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 25.761392920513405,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 3.1030008297503207,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 471316584120.99817,
+   "prudent": 333894766879.8319,
+   "market_cap": 310579353049.7096,
+   "margin_base": 0.34103877624222,
+   "margin_prudent": 0.06982862908574272,
+   "assumptions": {
+    "start_owner_earnings_base": 20820666666.666668,
+    "start_owner_earnings_prudent": 20820666666.666668,
+    "past_growth": 0.09395713676986062,
+    "growth_source": "owner earnings",
+    "growth_base": 0.09395713676986062,
+    "growth_prudent": 0.04697856838493031,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": ""
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 184840000000.0,
+    "net_income": 7017000000.0,
+    "operating_income": 12930000000.0,
+    "eps_diluted": 7.25,
+    "shares_diluted": 968000000.0,
+    "operating_cash_flow": 9795000000.0,
+    "capex": 1705000000.0,
+    "depreciation": 2055000000.0,
+    "dividends": 2261000000.0,
+    "buybacks": 1280000000.0,
+    "interest_expense": 1067000000.0,
+    "equity": 38177000000.0,
+    "total_assets": 122810000000.0,
+    "debt": 25777000000.0,
+    "cash": 10430000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 201159000000.0,
+    "net_income": 10558000000.0,
+    "operating_income": 15209000000.0,
+    "eps_diluted": 10.72,
+    "shares_diluted": 985000000.0,
+    "operating_cash_flow": 13596000000.0,
+    "capex": 2023000000.0,
+    "depreciation": 2245000000.0,
+    "dividends": 2773000000.0,
+    "buybacks": 1500000000.0,
+    "interest_expense": 1186000000.0,
+    "equity": 49833000000.0,
+    "total_assets": 139058000000.0,
+    "debt": 28835000000.0,
+    "cash": 11981000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 226247000000.0,
+    "net_income": 11986000000.0,
+    "operating_income": 17344000000.0,
+    "eps_diluted": 12.19,
+    "shares_diluted": 983000000.0,
+    "operating_cash_flow": 15713000000.0,
+    "capex": 2063000000.0,
+    "depreciation": 2428000000.0,
+    "dividends": 3320000000.0,
+    "buybacks": 4500000000.0,
+    "interest_expense": 1400000000.0,
+    "equity": 54319000000.0,
+    "total_assets": 152221000000.0,
+    "debt": 34581000000.0,
+    "cash": 10866000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 242155000000.0,
+    "net_income": 13839000000.0,
+    "operating_income": 19685000000.0,
+    "eps_diluted": 14.33,
+    "shares_diluted": 966000000.0,
+    "operating_cash_flow": 18463000000.0,
+    "capex": 2071000000.0,
+    "depreciation": 2720000000.0,
+    "dividends": 3932000000.0,
+    "buybacks": 5500000000.0,
+    "interest_expense": 1704000000.0,
+    "equity": 60436000000.0,
+    "total_assets": 173889000000.0,
+    "debt": 36808000000.0,
+    "cash": 10985000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 257141000000.0,
+    "net_income": 15403000000.0,
+    "operating_income": 22405000000.0,
+    "eps_diluted": 16.03,
+    "shares_diluted": 961000000.0,
+    "operating_cash_flow": 22174000000.0,
+    "capex": 2051000000.0,
+    "depreciation": 2891000000.0,
+    "dividends": 4584000000.0,
+    "buybacks": 4250000000.0,
+    "interest_expense": 1663000000.0,
+    "equity": 68328000000.0,
+    "total_assets": 197289000000.0,
+    "debt": 38648000000.0,
+    "cash": 16921000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 287597000000.0,
+    "net_income": 17285000000.0,
+    "operating_income": 23970000000.0,
+    "eps_diluted": 18.08,
+    "shares_diluted": 956000000.0,
+    "operating_cash_flow": 22343000000.0,
+    "capex": 2454000000.0,
+    "depreciation": 3103000000.0,
+    "dividends": 5280000000.0,
+    "buybacks": 5000000000.0,
+    "interest_expense": 1660000000.0,
+    "equity": 75045000000.0,
+    "total_assets": 212206000000.0,
+    "debt": 42383000000.0,
+    "cash": 21375000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 324162000000.0,
+    "net_income": 20120000000.0,
+    "operating_income": 28435000000.0,
+    "eps_diluted": 21.18,
+    "shares_diluted": 950000000.0,
+    "operating_cash_flow": 26206000000.0,
+    "capex": 2802000000.0,
+    "depreciation": 3400000000.0,
+    "dividends": 5991000000.0,
+    "buybacks": 7000000000.0,
+    "interest_expense": 2092000000.0,
+    "equity": 81450000000.0,
+    "total_assets": 245705000000.0,
+    "debt": 54513000000.0,
+    "cash": 23365000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 371622000000.0,
+    "net_income": 22381000000.0,
+    "operating_income": 32358000000.0,
+    "eps_diluted": 23.86,
+    "shares_diluted": 938000000.0,
+    "operating_cash_flow": 29068000000.0,
+    "capex": 3386000000.0,
+    "depreciation": 3972000000.0,
+    "dividends": 6761000000.0,
+    "buybacks": 8000000000.0,
+    "interest_expense": 3246000000.0,
+    "equity": 94421000000.0,
+    "total_assets": 273720000000.0,
+    "debt": 58263000000.0,
+    "cash": 25427000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 400278000000.0,
+    "net_income": 14405000000.0,
+    "operating_income": 32287000000.0,
+    "eps_diluted": 15.51,
+    "shares_diluted": 929000000.0,
+    "operating_cash_flow": 24204000000.0,
+    "capex": 3499000000.0,
+    "depreciation": 4099000000.0,
+    "dividends": 7533000000.0,
+    "buybacks": 9000000000.0,
+    "interest_expense": 3906000000.0,
+    "equity": 98268000000.0,
+    "total_assets": 298278000000.0,
+    "debt": 72359000000.0,
+    "cash": 25312000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 447567000000.0,
+    "net_income": 12056000000.0,
+    "operating_income": 18964000000.0,
+    "eps_diluted": 13.23,
+    "shares_diluted": 911000000.0,
+    "operating_cash_flow": 19697000000.0,
+    "capex": 3622000000.0,
+    "depreciation": 4361000000.0,
+    "dividends": 7916000000.0,
+    "buybacks": 5545000000.0,
+    "interest_expense": 4002000000.0,
+    "equity": 100090000000.0,
+    "total_assets": 309581000000.0,
+    "debt": 72320000000.0,
+    "cash": 24365000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "UnitedHealth operates two complementary businesses, Optum and UnitedHealthcare, delivering health‑care and well‑being services.",
+    "source": "F1",
+    "quote": "Our two distinct, yet complementary businesses — Optum and UnitedHealthcare — are working to help build a modern, high‑performing health system through improved access, affordability, outcomes and experiences for the individuals and organizations we are privileged to serve."
+   },
+   {
+    "text": "UnitedHealthcare Employer & Individual sells risk‑based health benefit products, assuming medical and administrative costs for a fixed monthly premium per individual.",
+    "source": "F2",
+    "quote": "UnitedHealthcare Employer & Individual offers risk‑based products under which it assumes responsibility for medical and administrative costs in exchange for a monthly premium, typically a fixed rate per individual served for a one‑year period."
+   },
+   {
+    "text": "CMS premium revenues account for 44% of UnitedHealth’s total consolidated revenues, reflecting the importance of government Medicare contracts.",
+    "source": "F7",
+    "quote": "Premium revenues from CMS represented 44% of UnitedHealth Group’s total consolidated revenues for the year ended December 31, 2025, most of which were generated by UnitedHealthcare Medicare & Retirement."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "UnitedHealth holds registered trademarks for the UnitedHealth Group, Optum and UnitedHealthcare names and logos, reinforcing its brand.",
+    "source": "F6",
+    "quote": "We have obtained trademark registration for the UnitedHealth Group, Optum and UnitedHealthcare names and logos."
+   },
+   {
+    "text": "UnitedHealthcare provides access to medical services for 29.7 million people, creating large scale and high switching costs.",
+    "source": "F7",
+    "quote": "UnitedHealthcare Employer & Individual provides access to medical services for 29.7 million people."
+   },
+   {
+    "text": "UnitedHealth leverages Optum’s data analytics and technology to coordinate care, manage pharmacy services and improve affordability, giving it a cost advantage.",
+    "source": "F5",
+    "quote": "UnitedHealthcare arranges for discounted access to care through its extensive networks and uses Optum’s capabilities to help coordinate and provide patient care, improve affordability of medical care, analyze cost trends, manage pharmacy care services, work with care providers more effectively and create a simpler and more satisfying consumer and physician experience."
+   }
+  ],
+  "management": [
+   {
+    "text": "The Board raised the quarterly cash dividend to an annual $9.28 per share in June 2026.",
+    "source": "F18",
+    "quote": "In June 2026, our Board of Directors increased our quarterly cash dividend to an annual rate of $9.28 compared to $8.84 per share, which we had paid since June 2025."
+   },
+   {
+    "text": "UnitedHealth repurchased approximately 10.5 million shares at an average price of $344.08 during the first half of 2026, with authorization for up to 10.6 million shares.",
+    "source": "F19",
+    "quote": "During the six months ended June 30, 2026, we repurchased approximately 10.5 million shares at an average price of $344.08 per share, including 6.4 million shares purchased and held by a counterparty at an average price of $312.73 per share pursuant to forward share repurchase contracts that were settled on July 1, 2026."
+   },
+   {
+    "text": "In 2026 UnitedHealth completed a $1.5 billion cash acquisition of a health‑care company, with the remaining $1.5 billion payable within a year.",
+    "source": "F18",
+    "quote": "In the first quarter of 2026, we entered into an agreement to acquire a company in the health care sector for $3.0 billion. On July 2, 2026, we completed the acquisition for $1.5 billion in cash, with the remaining $1.5 billion payable within one year."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Disputes over network design, provider participation and payments could be costly and attract negative publicity.",
+    "source": "F10",
+    "quote": "some of our activities related to network design, provider participation in networks and provider payments could result in disputes, which may be costly and attract negative publicity."
+   },
+   {
+    "text": "Recently acquired or non‑integrated businesses may create heightened vulnerabilities for UnitedHealth.",
+    "source": "F13",
+    "quote": "There have previously been and may be in the future heightened vulnerabilities due to recently‑acquired or non‑integrated businesses."
+   },
+   {
+    "text": "Reliance on third‑party vendors for data processing, storage and transmission exposes UnitedHealth to operational and security risks.",
+    "source": "F13",
+    "quote": "We rely in some circumstances on third‑party vendors to process, store and transmit large amounts of data for our business."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "UnitedHealth Group operates the Optum and UnitedHealthcare businesses, offering health‑care benefits, data‑driven services and Medicare products to employers, individuals and government programs. Its massive provider networks, strong brand trademarks and proprietary analytics create a wide moat that is reinforced by scale and switching costs. Management returns capital through a growing dividend, active share repurchases and strategic acquisitions while maintaining a solid balance sheet. However, the company faces regulatory uncertainty, integration risks from recent acquisitions and dependence on third‑party data providers, which could affect earnings predictability."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "UnitedHealth's share of Medicare Advantage enrollment fell to 26% in 2026, down from 29% a year earlier, indicating a slowdown in its dominant position.",
+    "source": "W1",
+    "quote": "UnitedHealth Group accounts for 26% of all Medicare Advantage enrollment in 2026 (a decline from 29% in 2025), or 9.3 million enrollees."
+   },
+   {
+    "text": "A federal judge allowed an investor lawsuit to proceed alleging UnitedHealth inflated 2024 earnings by $3.3 billion to hide weakness in its Medicare Advantage business.",
+    "source": "W5",
+    "quote": "An investor lawsuit against UnitedHealth Group will move forward after a federal judge on Wednesday declined the company’s motion to dismiss allegations that it juiced its earnings to the tune of $3.3 billion in 2024 to conceal weakness in its Medicare Advantage business."
+   },
+   {
+    "text": "Large employers, including Kraft Heinz and Ralph Lauren, sued UnitedHealth over alleged improper claim approvals and self‑dealing through automated systems.",
+    "source": "W6",
+    "quote": "The complaint, filed Oct 20 in a Texas federal court, accuses United of using automated systems to approve and pay claims with little to no human review, including claims with missing billing codes, duplicate charges, uncovered services and pricing far above market rates."
+   },
+   {
+    "text": "UnitedHealth announced a leadership reshuffle, creating a new chief administrative officer role for Jodee Kozlak and naming Robert \"Bobby\" Hunter as president of UnitedHealthcare.",
+    "source": "W8",
+    "quote": "UnitedHealth Group has appointed Jodee Kozlak CEO, while Robert \"Bobby\" Hunter has become president of its UnitedHealthcare insurance business."
+   },
+   {
+    "text": "The company agreed to acquire Alegeus Technologies, a benefits‑administration platform serving over 26 million members, to expand its consumer‑direct health solutions.",
+    "source": "W10",
+    "quote": "UnitedHealth Group plans to acquire Alegeus Technologies, a health benefits administration platform, the company disclosed in its first-quarter earnings."
+   },
+   {
+    "text": "A 2026 academic study found that UnitedHealth’s purchase of physician practices raised Medicare Advantage spending without improving care quality, highlighting limits of vertical integration.",
+    "source": "W11",
+    "quote": "When UnitedHealth bought doctor practices, Medicare Advantage spending rose but care stayed the same, study finds."
+   }
+  ],
+  "summary": "In the past year UnitedHealth saw its Medicare Advantage market share dip, faced multiple lawsuits targeting earnings reporting, claim‑approval practices, and fiduciary duties, and underwent a notable leadership overhaul while pursuing a strategic acquisition of Alegeus. A new study suggests its vertical‑integration strategy may boost costs without enhancing care, underscoring regulatory and competitive risks that could shape the company's long‑term profitability."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "UnitedHealth operates two complementary businesses, Optum and UnitedHealthcare, delivering health‑care and well‑being services.",
+    "source": "F1",
+    "quote": "Our two distinct, yet complementary businesses — Optum and UnitedHealthcare — are working to help build a modern, high‑performing health system through improved access, affordability, outcomes and experiences for the individuals and organizations we are privileged to serve."
+   },
+   {
+    "text": "UnitedHealthcare Employer & Individual sells risk‑based health benefit products, assuming medical and administrative costs for a fixed monthly premium per individual.",
+    "source": "F2",
+    "quote": "UnitedHealthcare Employer & Individual offers risk‑based products under which it assumes responsibility for medical and administrative costs in exchange for a monthly premium, typically a fixed rate per individual served for a one‑year period."
+   },
+   {
+    "text": "CMS premium revenues account for 44% of UnitedHealth’s total consolidated revenues, reflecting the importance of government Medicare contracts.",
+    "source": "F7",
+    "quote": "Premium revenues from CMS represented 44% of UnitedHealth Group’s total consolidated revenues for the year ended December 31, 2025, most of which were generated by UnitedHealthcare Medicare & Retirement."
+   },
+   {
+    "text": "UnitedHealth holds registered trademarks for the UnitedHealth Group, Optum and UnitedHealthcare names and logos, reinforcing its brand.",
+    "source": "F6",
+    "quote": "We have obtained trademark registration for the UnitedHealth Group, Optum and UnitedHealthcare names and logos."
+   },
+   {
+    "text": "UnitedHealth leverages Optum’s data analytics and technology to coordinate care, manage pharmacy services and improve affordability, giving it a cost advantage.",
+    "source": "F5",
+    "quote": "UnitedHealthcare arranges for discounted access to care through its extensive networks and uses Optum’s capabilities to help coordinate and provide patient care, improve affordability of medical care, analyze cost trends, manage pharmacy care services, work with care providers more effectively and create a simpler and more satisfying consumer and physician experience."
+   },
+   {
+    "text": "The Board raised the quarterly cash dividend to an annual $9.28 per share in June 2026.",
+    "source": "F18",
+    "quote": "In June 2026, our Board of Directors increased our quarterly cash dividend to an annual rate of $9.28 compared to $8.84 per share, which we had paid since June 2025."
+   },
+   {
+    "text": "In 2026 UnitedHealth completed a $1.5 billion cash acquisition of a health‑care company, with the remaining $1.5 billion payable within a year.",
+    "source": "F18",
+    "quote": "In the first quarter of 2026, we entered into an agreement to acquire a company in the health care sector for $3.0 billion. On July 2, 2026, we completed the acquisition for $1.5 billion in cash, with the remaining $1.5 billion payable within one year."
+   },
+   {
+    "text": "Disputes over network design, provider participation and payments could be costly and attract negative publicity.",
+    "source": "F10",
+    "quote": "some of our activities related to network design, provider participation in networks and provider payments could result in disputes, which may be costly and attract negative publicity."
+   },
+   {
+    "text": "Recently acquired or non‑integrated businesses may create heightened vulnerabilities for UnitedHealth.",
+    "source": "F13",
+    "quote": "There have previously been and may be in the future heightened vulnerabilities due to recently‑acquired or non‑integrated businesses."
+   },
+   {
+    "text": "Reliance on third‑party vendors for data processing, storage and transmission exposes UnitedHealth to operational and security risks.",
+    "source": "F13",
+    "quote": "We rely in some circumstances on third‑party vendors to process, store and transmit large amounts of data for our business."
+   },
+   {
+    "text": "UnitedHealth's share of Medicare Advantage enrollment fell to 26% in 2026, down from 29% a year earlier, indicating a slowdown in its dominant position.",
+    "source": "W1",
+    "quote": "UnitedHealth Group Inc. accounts for 26% of all Medicare Advantage enrollment in 2026 (a decline from 29% in 2025), or 9.3 million enrollees."
+   },
+   {
+    "text": "A federal judge allowed an investor lawsuit to proceed alleging UnitedHealth inflated 2024 earnings by $3.3 billion to hide weakness in its Medicare Advantage business.",
+    "source": "W5",
+    "quote": "An investor lawsuit against UnitedHealth Group will move forward after a federal judge on Wednesday declined the company’s motion to dismiss allegations that it juiced its earnings to the tune of $3.3 billion in 2024 to conceal weakness in its Medicare Advantage business."
+   },
+   {
+    "text": "Large employers, including Kraft Heinz and Ralph Lauren, sued UnitedHealth over alleged improper claim approvals and self‑dealing through automated systems.",
+    "source": "W6",
+    "quote": "The complaint, filed Oct 20 in a Texas federal court, accuses United of using automated systems to approve and pay claims with little to no human review, including claims with missing billing codes, duplicate charges, uncovered services and pricing far above market rates."
+   },
+   {
+    "text": "UnitedHealth announced a leadership reshuffle, creating a new chief administrative officer role for Jodee Kozlak and naming Robert \"Bobby\" Hunter as president of UnitedHealthcare.",
+    "source": "W8",
+    "quote": "UnitedHealth Group has appointed Jodee Kozlak CEO, while Robert \"Bobby\" Hunter has become president of its UnitedHealthcare insurance business."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "UnitedHealthcare provides access to medical services for 29.7 million people, creating large scale and high switching costs.",
+    "source": "F7",
+    "quote": "UnitedHealthcare Employer & Individual provides access to medical services for 29.7 million people.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "UnitedHealth repurchased approximately 10.5 million shares at an average price of $344.08 during the first half of 2026, with authorization for up to 10.6 million shares.",
+    "source": "F19",
+    "quote": "During the six months ended June 30, 2026, we repurchased approximately 10.5 million shares at an average price of $344.08 per share, including 6.4 million shares purchased and held by a counterparty at an average price of $312.73 per share pursuant to forward share repurchase contracts that were settled on July 1, 2026.",
+    "problem": "numbers not in the source: 10.6"
+   },
+   {
+    "text": "The company agreed to acquire Alegeus Technologies, a benefits‑administration platform serving over 26 million members, to expand its consumer‑direct health solutions.",
+    "source": "W10",
+    "quote": "UnitedHealth Group plans to acquire Alegeus Technologies, a health benefits administration platform, the company disclosed in its first-quarter earnings.",
+    "problem": "numbers not in the source: 26"
+   },
+   {
+    "text": "A 2026 academic study found that UnitedHealth’s purchase of physician practices raised Medicare Advantage spending without improving care quality, highlighting limits of vertical integration.",
+    "source": "W11",
+    "quote": "When UnitedHealth bought doctor practices, Medicare Advantage spending rose but care stayed the same, study finds.",
+    "problem": "numbers not in the source: 2026"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "The market price is well below intrinsic value, giving a 34.1% margin of safety that exceeds the 25% threshold for a buy.",
+   "sources": [
+    "V4"
+   ]
+  },
+  {
+   "argument": "UnitedHealth delivers consistently high profitability: 10‑year average ROE of 21.6%, never below 12.2%, 8 of 10 years with ROE ≥15%, and zero years with a net loss.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ]
+  },
+  {
+   "argument": "Strong cash generation is evident from 9.4% annual owner‑earnings growth, a 6.7% owner‑earnings yield, and a low leverage profile (3.5 years to repay debt and 0.7× debt‑to‑equity).",
+   "sources": [
+    "M14",
+    "M18",
+    "M15",
+    "M16"
+   ]
+  },
+  {
+   "argument": "A wide, durable moat stems from the complementary Optum and UnitedHealthcare businesses, proprietary data analytics, extensive brand trademarks, and large government Medicare contracts (44% of revenue).",
+   "sources": [
+    "F1",
+    "F5",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "argument": "Management returns capital efficiently via a rising dividend ($9.28 per share), ongoing share buybacks that shrink share count by 0.7% annually, and strategic acquisitions to fuel growth.",
+   "sources": [
+    "F18",
+    "M6"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "Owner earnings yield of 6.7% falls short of Buffett's 10% benchmark, indicating the stock may not generate sufficient returns relative to its price.",
+   "sources": [
+    "M18"
+   ]
+  },
+  {
+   "argument": "Interest coverage ratio of 4.7x is well under the preferred minimum of 8x, raising concerns about the company's ability to meet interest obligations, especially with debt at 0.7x equity.",
+   "sources": [
+    "M17",
+    "M16"
+   ]
+  },
+  {
+   "argument": "The company faces mounting regulatory and legal headwinds: a decline in Medicare Advantage market share, a $3.3 billion earnings inflation lawsuit, employer lawsuits over claim approvals, and integration risks from recent acquisitions, all of which could erode earnings predictability and the moat.",
+   "sources": [
+    "W1",
+    "W5",
+    "W6",
+    "F13",
+    "F10"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "The prudent margin of safety is only 7%, far below the 25% rule, suggesting the market price may be too high under conservative assumptions.",
+   "sources": [
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 25"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "UNH 10-K Business (SEC filing, 2026-03-02)\nITEM 1. BUSINESS OUR BUSINESSES Overview The terms “we,” “our,” “us,” “its,” “UnitedHealth Group,” or the “Company” used in this report refer to UnitedHealth Group Incorporated and its subsidiaries. UnitedHealth Group Incorporated is a health care and well-being company with a mission to help people live healthier lives and help make the health system work better for everyone. Our two distinct, yet complementary businesses — Optum and UnitedHealthcare — are working to help build a modern, high-performing health system through improved access, affordability, outcomes and experiences for the individuals and organizations we are privileged to serve. The ability to analyze complex data and apply deep health care expertise and insights allows us to serve patients, consumers, care providers, businesses, communities and governments with more innovative products and complete, end-to-end offerings for many of the biggest challenges facing health care today.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F2": {
+    "text": "UNH 10-K Business (SEC filing, 2026-03-02)\n[Under: Optum Rx > UnitedHealthcare > UnitedHealthcare Employer & Individual] UnitedHealthcare Employer & Individual offers risk-based products under which it assumes responsibility for medical and administrative costs in exchange for a monthly premium, typically a fixed rate per individual served for a one-year period. For customers that elect to self-fund the health care costs and retain the financial risk of medical benefits for their employees and dependents, UnitedHealthcare Employer & Individual provides administrative and management services. These services include coordination of medical and related services, transaction processing and access to a contracted network of physicians, hospitals and other health care providers, including providers of dental and vision services. The business focuses on delivering customized benefit solutions and clinical programs designed to help employers and individuals manage costs while maintaining quality coverage and supporting health and well-being, with the shared goal of improving outcomes for patients and the health system. UnitedHealthcare Employer & Individual distributes its products through a variety of channels, depending on the specific product. These channels include consultants or direct sales, brokers and agents, wholesale agents or agencies that contract with health insurance carriers to distribute individual or group benefits, professional employer organizations and associations, and both multi-carrier and proprietary private exchange marketplaces.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F5": {
+    "text": "UNH 10-K Business (SEC filing, 2026-03-02)\n[Under: Optum Insight > Optum Rx > UnitedHealthcare] •service and advanced technology, including digital consumer engagement; •competitive medical and operating cost positions; •effective clinical engagement; and •innovation for customers and consumers. UnitedHealthcare arranges for discounted access to care through its extensive networks and uses Optum’s capabilities to help coordinate and provide patient care, improve affordability of medical care, analyze cost trends, manage pharmacy care services, work with care providers more effectively and create a simpler and more satisfying consumer and physician experience. UnitedHealthcare is subject to extensive government regulation. See further discussion of our regulatory environment below under “Government Regulation” and in Part II, Item 7, “Management’s Discussion and Analysis of Financial Condition and Results of Operations.” UnitedHealthcare Employer & Individual Domestically, UnitedHealthcare Employer & Individual offers a comprehensive array of consumer-oriented health benefit plans and services for large national employers, public sector employers, mid-sized employers, small businesses, and individuals. As of December 31, 2025, UnitedHealthcare Employer & Individual provides access to medical services for 29.7 million people.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F6": {
+    "text": "UNH 10-K Business (SEC filing, 2026-03-02)\n[Under: Banking Regulation > Non-U.S. Regulation > COMPETITION] As a diversified health care company, we operate in highly competitive markets across the full expanse of health care benefits and services. Our competitors include organizations ranging from startups to highly sophisticated Fortune 50 global enterprises, for-profit and non-profit companies, and private and government-sponsored entities. New entrants to our markets and business combinations among our competitors and suppliers also contribute to a dynamic and competitive environment. We compete fundamentally on the quality and value we provide to those we serve, which can include elements such as product and service innovation; use of technology; consumer and provider engagement and satisfaction; and sales, marketing and pricing. See Part I, Item 1A, “Risk Factors” for additional discussion of our risks related to competition. INTELLECTUAL PROPERTY RIGHTS We have obtained trademark registration for the UnitedHealth Group, Optum and UnitedHealthcare names and logos. We own registrations for certain of our other trademarks in the United States and abroad. We hold a portfolio of patents and have patent applications pending from time to time. We are not substantially dependent on any single patent or group of related patents. Unless otherwise noted, trademarks appearing in this report are trademarks owned by us. We disclaim any proprietary interest in the marks and names of others. 8 HUMAN CAPITAL RESOURCES As of December 31, 2025, we had more than 390,000 employees, of whom nearly 165,000 were clinical professionals.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F7": {
+    "text": "UNH 10-K Business (SEC filing, 2026-03-02)\n[Under: UnitedHealthcare > UnitedHealthcare Employer & Individual > UnitedHealthcare Medicare & Retirement] Medicare Part D. Provides Medicare Part D benefits to beneficiaries through its Medicare Advantage and stand-alone Medicare Part D plans. The stand-alone Medicare Part D plans address a large spectrum of people’s needs and preferences for their prescription drug coverage, including low-cost prescription options. As of December 31, 2025, UnitedHealthcare enrolled 10.4 million people in the Medicare Part D programs, including 2.8 million individuals in stand-alone Medicare Part D plans, with the remainder in Medicare Advantage plans incorporating Medicare Part D coverage. Medicare Supplement. Provides a full range of supplemental products at diverse price points. These products cover various levels of coinsurance and deductible gaps to which seniors are exposed in the traditional Medicare program. UnitedHealthcare Medicare & Retirement served 4.3 million seniors nationwide through various Medicare Supplement products as of December 31, 2025. Premium revenues from CMS represented 44% of UnitedHealth Group’s total consolidated revenues for the year ended December 31, 2025, most of which were generated by UnitedHealthcare Medicare & Retirement. UnitedHealthcare Community & State",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F10": {
+    "text": "UNH 10-K Risk factors (SEC filing, 2026-03-02)\n[Under: ITEM 1A. RISK FACTORS > CAUTIONARY STATEMENTS > Risks Related to Our Business and Our Industry] financial position and cash flows. In addition, some of our activities related to network design, provider participation in networks and provider payments could result in disputes, which may be costly and attract negative publicity.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F13": {
+    "text": "UNH 10-K Risk factors (SEC filing, 2026-03-02)\n[Under: ITEM 1A. RISK FACTORS > CAUTIONARY STATEMENTS > Risks Related to Our Business and Our Industry] events which could negatively affect the data or financial accounts, proprietary or confidential information relating to our business or third parties, or our operations. There have previously been and may be in the future heightened vulnerabilities due to recently-acquired or non-integrated businesses. We rely in some circumstances on third-party vendors to process, store and transmit large amounts of data for our business. The operations of these vendors are subject to similar risks, but are outside our direct oversight and control.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-03-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   },
+   "F18": {
+    "text": "UNH 10-Q MD&A (SEC filing, 2026-08-10)\n[Under: Summary of our Major Sources and Uses of Cash and Cash Equivalents > Financial Condition > Capital Resources and Uses of Liquidity] Dividends. In June 2026, our Board of Directors increased our quarterly cash dividend to an annual rate of $9.28 compared to $8.84 per share, which we had paid since June 2025. For more information on our dividend, see Note 6 of Notes to the Condensed Consolidated Financial Statements included in Part I, Item 1 of this report. Pending Acquisitions. In the first quarter of 2026, we entered into an agreement to acquire a company in the health care sector for $3.0 billion. On July 2, 2026, we completed the acquisition for $1.5 billion in cash, with the remaining $1.5 billion payable within one year. For additional liquidity discussion, see Note 10 of Notes to the Consolidated Financial Statements included in Part II, Item 8, “Financial Statements and Supplementary Data” and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” included in Part II, Item 7 in our 2025 10-K. 23 RECENTLY ISSUED ACCOUNTING STANDARDS There are no recently issued accounting standards that are expected to have a material impact on our Condensed Consolidated Financial Statements. CRITICAL ACCOUNTING ESTIMATES",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-08-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000197/unh-20260630.htm"
+   },
+   "F19": {
+    "text": "UNH 10-Q MD&A (SEC filing, 2026-08-10)\n[Under: Summary of our Major Sources and Uses of Cash and Cash Equivalents > Financial Condition > Capital Resources and Uses of Liquidity] Regulatory Capital. Our regulated insurance and HMO subsidiaries have specified levels of statutory capital required to be maintained, which fluctuates based upon premiums received and the MCR of the regulated subsidiary. We have various agreements with reinsurers that could limit our risk of loss under certain circumstances, thus reducing our capital and surplus requirements. These agreements do not qualify for reinsurance accounting and are therefore accounted for under deposit accounting. Share Repurchase Program. During the six months ended June 30, 2026, we repurchased approximately 10.5 million shares at an average price of $344.08 per share, including 6.4 million shares purchased and held by a counterparty at an average price of $312.73 per share pursuant to forward share repurchase contracts that were settled on July 1, 2026. See Note 6 of Notes to the Condensed Consolidated Financial Statements included in Part I, Item 1 of this report for more information on the Company’s forward share repurchase contracts. As of June 30, 2026, we had Board of Directors’ authorization to purchase up to 10.6 million shares of our common stock. The Board of Directors from time to time may further amend the share repurchase program in order to increase the authorized number of shares which may be repurchased under the program.",
+    "form": "10-Q",
+    "section": "MD&A",
+    "filed": "2026-08-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000197/unh-20260630.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Medicare Advantage in 2026: Enrollment Update and Key Trends | KFF",
+    "url": "https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends",
+    "published": "Fri, 05 Jun 2026 13:00:00 GMT"
+   },
+   "W5": {
+    "title": "Investor lawsuit against UnitedHealth moves forward| STAT",
+    "url": "https://www.statnews.com/2026/09/30/unitedhealth-investor-lawsuit-moves-forward-allegations-of-manufactured-earnings-to-hide-declining-profits",
+    "published": "Wed, 30 Sep 2026 22:40:54 GMT"
+   },
+   "W6": {
+    "title": "Kraft Heinz, Ralph Lauren among large employers suing UnitedHealth over alleged improper claim approvals - Becker's Payer Issues | Payer News",
+    "url": "https://www.beckerspayer.com/legal/kraft-heinz-ralph-lauren-among-large-employers-suing-unitedhealth-over-alleged-improper-claim-approvals",
+    "published": "Mon, 26 Oct 2026 14:15:16 GMT"
+   },
+   "W8": {
+    "title": "UnitedHealth adds two executives in leadership changes | Healthcare Finance News",
+    "url": "https://www.healthcarefinancenews.com/news/unitedhealth-adds-two-executives-leadership-changes",
+    "published": "Wed, 30 Sep 2026 00:00:00 GMT"
+   },
+   "W10": {
+    "title": "UnitedHealth to buy benefits administration platform Alegeus - Becker's Payer Issues | Payer News",
+    "url": "https://www.beckerspayer.com/m-and-a/unitedhealth-to-buy-benefits-administration-platform-alegeus",
+    "published": "Fri, 01 May 2026 14:58:39 GMT"
+   },
+   "W11": {
+    "title": "When UnitedHealth bought doctor practices, Medicare Advantage spending rose but care stayed the same, study finds | School of Public Health | Brown University",
+    "url": "https://sph.brown.edu/news/2026-04-16/health-insurers-doctor-offices",
+    "published": "Thu, 16 Apr 2026 00:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.3,
+   "metrics": 20,
+   "allowed": [
+    "buy",
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 15.75,
+   "tool_calls": 5,
+   "input_tokens": 26692,
+   "output_tokens": 3917
+  },
+  {
+   "step": "researcher",
+   "seconds": 25.58,
+   "tool_calls": 5,
+   "input_tokens": 15600,
+   "output_tokens": 1461
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 14,
+   "claims_rejected": 4
+  },
+  {
+   "step": "bear",
+   "seconds": 1.74,
+   "input_tokens": 2438,
+   "output_tokens": 789
+  },
+  {
+   "step": "bull",
+   "seconds": 2.86,
+   "input_tokens": 2438,
+   "output_tokens": 1036
+  },
+  {
+   "step": "judge",
+   "seconds": 2.76,
+   "points_kept": 8,
+   "points_rejected": 1,
+   "verdict_problems": 0,
+   "input_tokens": 3104,
+   "output_tokens": 1539
+  }
+ ]
+}

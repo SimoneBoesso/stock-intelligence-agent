@@ -12,9 +12,10 @@ the limits of orchestrator.rules. Every node appends a step to the trace (time, 
 
 from __future__ import annotations
 
+import logging
 import operator
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import datetime, timezone
 from typing import Annotated, Any, TypedDict
 
@@ -35,6 +36,8 @@ from stock_intelligence.orchestrator.dossier import build_dossier
 from stock_intelligence.orchestrator.rules import allowed_ratings, apply_limits
 from stock_intelligence.rag.filings_tool import FilingSearch
 from stock_intelligence.rag.quotes import numbers
+
+logger = logging.getLogger(__name__)
 
 
 class AnalysisState(TypedDict, total=False):
@@ -101,16 +104,24 @@ def make_graph(llm=None, web_client=None, embedder=None):
 
     @traced("analyst")
     def analyst(state: AnalysisState) -> dict:
-        filings = FilingSearch.for_company(state["ticker"], model=embedder)
-        metrics_text = "\n".join(m.text() for m in state["fundamentals"].metrics)
-        out = run_analyst(large, filings, state["company"], state["ticker"], metrics_text)
+        try:
+            filings = FilingSearch.for_company(state["ticker"], model=embedder)
+            metrics_text = "\n".join(m.text() for m in state["fundamentals"].metrics)
+            out = run_analyst(large, filings, state["company"], state["ticker"], metrics_text)
+        except Exception as e:  # the analysis goes on without the filings; the failure is shown
+            logger.exception("analyst failed for %s", state["ticker"])
+            return {"quality": None, "filings": None, "_trace": {"error": f"{type(e).__name__}: {e}"[:300]}}
         return {"quality": out["report"], "filings": filings,
                 "_trace": {"tool_calls": out["tool_calls"], **usage(out["messages"])}}
 
     @traced("researcher")
     def researcher(state: AnalysisState) -> dict:
-        web = WebSearch(client=web_client)
-        out = run_researcher(large, web, state["company"], state["ticker"])
+        try:
+            web = WebSearch(client=web_client)
+            out = run_researcher(large, web, state["company"], state["ticker"])
+        except Exception as e:  # the analysis goes on without the news; the failure is shown
+            logger.exception("researcher failed for %s", state["ticker"])
+            return {"news": None, "web": None, "_trace": {"error": f"{type(e).__name__}: {e}"[:300]}}
         return {"news": out["report"], "web": web,
                 "_trace": {"tool_calls": out["tool_calls"], **usage(out["messages"])}}
 
@@ -118,11 +129,12 @@ def make_graph(llm=None, web_client=None, embedder=None):
     def check(state: AnalysisState) -> dict:
         f = state["fundamentals"]
         book = SourceBook(f.metrics + valuation_facts(f.valuation), state["filings"], state["web"])
-        quality_checked = book.check_claims(state["quality"].claims(), "F")
-        news_checked = book.check_claims(state["news"].findings, "W")
-        dossier = build_dossier(state["company"], state["ticker"], state["fundamentals"], state["quality"],
-                                state["filings"].cited, quality_checked.kept, state["news"],
-                                state["web"].cited, news_checked.kept)
+        quality, news = state.get("quality"), state.get("news")
+        quality_checked = book.check_claims(quality.claims() if quality else [], "F")
+        news_checked = book.check_claims(news.findings if news else [], "W")
+        dossier = build_dossier(state["company"], state["ticker"], f, quality,
+                                state["filings"].cited if state.get("filings") else {}, quality_checked.kept,
+                                news, state["web"].cited if state.get("web") else {}, news_checked.kept)
         kept = len(quality_checked.kept) + len(news_checked.kept)
         rejected = len(quality_checked.rejected) + len(news_checked.rejected)
         return {"book": book, "quality_checked": quality_checked, "news_checked": news_checked,
@@ -175,9 +187,25 @@ def make_graph(llm=None, web_client=None, embedder=None):
     return graph.compile()
 
 
-def run_analysis(ticker: str, update_data: bool = True, graph=None) -> AnalysisState:
+def stream_analysis(ticker: str, update_data: bool = True, graph=None) -> Iterator[tuple[str, dict]]:
+    """Yield ("step", trace entry) as each node finishes, then ("done", final state)."""
     graph = graph or make_graph()
-    state = graph.invoke({"ticker": ticker, "update_data": update_data, "trace": []})
+    state: dict = {}
+    for mode, chunk in graph.stream({"ticker": ticker, "update_data": update_data, "trace": []},
+                                    stream_mode=["updates", "values"]):
+        if mode == "values":
+            state = chunk
+            continue
+        for update in chunk.values():
+            for step in (update or {}).get("trace", []):
+                yield "step", step
     state["models"] = {"large": model_name("large")}
     state["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    return state
+    yield "done", state
+
+
+def run_analysis(ticker: str, update_data: bool = True, graph=None) -> AnalysisState:
+    for kind, payload in stream_analysis(ticker, update_data, graph):
+        if kind == "done":
+            return payload
+    raise RuntimeError("the graph ended without a result")

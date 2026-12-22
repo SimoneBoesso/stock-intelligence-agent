@@ -30,6 +30,9 @@ class ReactState(TypedDict):
 
 
 MAX_ANSWER_ATTEMPTS = 2
+MAX_THINK_ATTEMPTS = 3  # the model sometimes writes a tool call that is not valid JSON
+MALFORMED_CALL = ("Your last tool call was rejected: its arguments were not valid JSON. Call the tool again with "
+                  "plain JSON arguments, e.g. {\"query\": \"...\"}, or answer without a tool.")
 
 
 def transcript(messages: list[AnyMessage]) -> str:
@@ -51,11 +54,22 @@ def transcript(messages: list[AnyMessage]) -> str:
 def build_react_agent(llm, tools: list, system: str, output: type[BaseModel], max_tool_calls: int):
     """Compiled sub-graph. Invoke with {"messages": [HumanMessage(task)], "tool_calls": 0}; read "result"."""
     thinker = llm.bind_tools(tools)
+    retry_thinker = thinker.bind(temperature=0.6) if hasattr(thinker, "bind") else thinker
     answerer = llm.with_structured_output(output, method="json_schema", strict=True)
     tool_node = ToolNode(tools)
 
     def think(state: ReactState) -> dict:
-        return {"messages": [thinker.invoke([SystemMessage(system), *state["messages"]])]}
+        messages = [SystemMessage(system), *state["messages"]]
+        for attempt in range(MAX_THINK_ATTEMPTS):
+            try:
+                model = thinker if attempt == 0 else retry_thinker
+                return {"messages": [model.invoke(messages)]}
+            except Exception as e:  # Groq refuses a tool call whose arguments are not valid JSON
+                if "tool_use_failed" not in str(e) or attempt == MAX_THINK_ATTEMPTS - 1:
+                    raise
+                # at temperature 0 the same request gives the same broken call: say what went wrong
+                messages = [*messages[:1], *state["messages"], HumanMessage(MALFORMED_CALL)]
+        raise AssertionError("unreachable")
 
     def act(state: ReactState) -> dict:
         update = tool_node.invoke(state)

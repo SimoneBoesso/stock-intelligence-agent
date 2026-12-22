@@ -1,0 +1,872 @@
+{
+ "ticker": "CVX",
+ "company": "Chevron",
+ "finished_at": "2026-12-22T16:34:41+00:00",
+ "models": {
+  "large": "openai/gpt-oss-120b"
+ },
+ "rating": "wait",
+ "conflict": null,
+ "verdict_problems": [
+  "reason 3: numbers not in the cited facts: 163.6, 406.8"
+ ],
+ "allowed": [
+  "wait",
+  "avoid",
+  "outside_circle"
+ ],
+ "limits": "margin of safety -149%, below the 25% required; 8 of 14 tests passed",
+ "verdict": {
+  "rating": "wait",
+  "quality": "good",
+  "summary": "Chevron has a wide moat and a strong balance sheet, but its low return on equity, volatile earnings and a –148.6% margin of safety make the current price unattractive. The business quality is good, yet the stock should be waited on until priced below intrinsic value.",
+  "reasons": [
+   {
+    "argument": "Chevron has a wide moat thanks to its integrated upstream‑downstream operations, over 4,000 patents and strong brand network.",
+    "sources": [
+     "F1",
+     "F2",
+     "F16",
+     "M8"
+    ]
+   },
+   {
+    "argument": "The balance sheet is very strong: debt‑to‑equity 0.2x, debt can be repaid in 2.3 years, and interest coverage is 16.2x.",
+    "sources": [
+     "M15",
+     "M16",
+     "M17"
+    ]
+   },
+   {
+    "argument": "Owner earnings have grown at 15.9% annually and generate a 4.2% yield, but the market values the company at $406.8 billion versus an intrinsic $163.6 billion, giving a –148.6% margin of safety, far below the 25% threshold.",
+    "sources": [
+     "M11",
+     "M14",
+     "M18",
+     "V4"
+    ]
+   },
+   {
+    "argument": "Return on equity is weak (10‑year average 8.1%, lowest –4.0%) and operating margins swing by 11.8%, making earnings less predictable and failing Buffett’s ROE and stability criteria.",
+    "sources": [
+     "M1",
+     "M2",
+     "M3",
+     "M4",
+     "M9",
+     "F12"
+    ]
+   }
+  ],
+  "would_change_mind": "If the intrinsic value calculation rose enough to give a positive margin of safety (e.g., market price fell below $163.6 billion) the rating would move to buy."
+ },
+ "fundamentals": {
+  "kind": "cyclical",
+  "industry": "Petroleum Refining",
+  "warnings": [
+   "Cyclical: earnings follow commodity prices; averages over ten years, less reliable valuation.",
+   "cyclical: ten-year average, no growth"
+  ],
+  "metrics": [
+   {
+    "id": "M1",
+    "name": "Average return on equity, 10 years",
+    "value": 0.08090253324032637,
+    "unit": "%",
+    "rule": "at least 15%",
+    "passed": false
+   },
+   {
+    "id": "M2",
+    "name": "Lowest return on equity in a year",
+    "value": -0.040181079445163304,
+    "unit": "%",
+    "rule": "at least 10%: good in bad years too",
+    "passed": false
+   },
+   {
+    "id": "M3",
+    "name": "Years with return on equity of 15% or more",
+    "value": 1.0,
+    "unit": "count",
+    "rule": "most of the 10 years",
+    "passed": false
+   },
+   {
+    "id": "M4",
+    "name": "Years with a net loss",
+    "value": 2.0,
+    "unit": "count",
+    "rule": "none",
+    "passed": false
+   },
+   {
+    "id": "M5",
+    "name": "Net income growth per year (10 years, 3-year averages)",
+    "value": 0.11814573215708801,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M6",
+    "name": "Change in share count per year",
+    "value": -0.0010125746774806155,
+    "unit": "%",
+    "rule": "zero or negative: buybacks, no dilution",
+    "passed": true
+   },
+   {
+    "id": "M7",
+    "name": "Return on retained earnings (extra earnings per dollar kept)",
+    "value": 0.2996764380233696,
+    "unit": "%",
+    "rule": "at least 15%: each dollar kept earns well",
+    "passed": true
+   },
+   {
+    "id": "M8",
+    "name": "Average operating margin (pretax where not reported), 10 years",
+    "value": 0.0885664282099053,
+    "unit": "%",
+    "rule": "high: pricing power",
+    "passed": null
+   },
+   {
+    "id": "M9",
+    "name": "Largest fall of the operating margin in one year",
+    "value": 0.11847295965058857,
+    "unit": "%",
+    "rule": "at most 5 points: predictable",
+    "passed": false
+   },
+   {
+    "id": "M10",
+    "name": "Revenue growth per year (10 years)",
+    "value": 0.05442385517469672,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M11",
+    "name": "Owner earnings, latest year (cash flow minus all capex)",
+    "value": 16592000000.0,
+    "unit": "USD",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M12",
+    "name": "Capex over depreciation, latest year (above 1: investing for growth)",
+    "value": 0.8616630240413272,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M13",
+    "name": "Years with positive owner earnings",
+    "value": 9.0,
+    "unit": "count",
+    "rule": "all 10",
+    "passed": false
+   },
+   {
+    "id": "M14",
+    "name": "Owner earnings growth per year (10 years, 3-year averages)",
+    "value": 0.15865358803471974,
+    "unit": "%",
+    "rule": "positive",
+    "passed": true
+   },
+   {
+    "id": "M15",
+    "name": "Debt over owner earnings (years to repay)",
+    "value": 2.3211257196203516,
+    "unit": "years",
+    "rule": "at most 4",
+    "passed": true
+   },
+   {
+    "id": "M16",
+    "name": "Debt over equity",
+    "value": 0.21336015017430945,
+    "unit": "x",
+    "rule": "at most 0.8",
+    "passed": true
+   },
+   {
+    "id": "M17",
+    "name": "Interest coverage (operating income over interest)",
+    "value": 16.222678718159408,
+    "unit": "x",
+    "rule": "at least 8",
+    "passed": true
+   },
+   {
+    "id": "M18",
+    "name": "Owner earnings yield (3-year average over market value)",
+    "value": 0.042132742274111276,
+    "unit": "%",
+    "rule": "compare with the 10% Buffett asks",
+    "passed": null
+   },
+   {
+    "id": "M19",
+    "name": "Price over earnings (latest year)",
+    "value": 33.07137059368467,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   },
+   {
+    "id": "M20",
+    "name": "Price over book value",
+    "value": 2.1816994277410644,
+    "unit": "x",
+    "rule": "",
+    "passed": null
+   }
+  ],
+  "valuation": {
+   "method": "owner_earnings_dcf",
+   "base": 163636483816.14813,
+   "prudent": 163636483816.14813,
+   "market_cap": 406777858302.3215,
+   "margin_base": -1.4858628639280225,
+   "margin_prudent": -1.4858628639280225,
+   "assumptions": {
+    "start_owner_earnings_base": 14336900000.0,
+    "start_owner_earnings_prudent": 14336900000.0,
+    "past_growth": 0.15865358803471974,
+    "growth_source": "owner earnings",
+    "growth_base": 0.0,
+    "growth_prudent": 0.0,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "years": 10
+   },
+   "note": "cyclical: ten-year average, no growth"
+  },
+  "table": [
+   {
+    "year_end": "2016-12-31",
+    "revenue": 114472000000.0,
+    "net_income": -497000000.0,
+    "operating_income": -2160000000.0,
+    "eps_diluted": -0.27,
+    "shares_diluted": 1873000000.0,
+    "operating_cash_flow": 12690000000.0,
+    "capex": 18109000000.0,
+    "depreciation": 19457000000.0,
+    "dividends": 8032000000.0,
+    "buybacks": 2000000.0,
+    "interest_expense": 201000000.0,
+    "equity": 145556000000.0,
+    "total_assets": 260078000000.0,
+    "debt": 32490000000.0,
+    "cash": 6988000000.0
+   },
+   {
+    "year_end": "2017-12-31",
+    "revenue": 141722000000.0,
+    "net_income": 9195000000.0,
+    "operating_income": 9221000000.0,
+    "eps_diluted": 4.85,
+    "shares_diluted": 1898000000.0,
+    "operating_cash_flow": 20338000000.0,
+    "capex": 13404000000.0,
+    "depreciation": 19349000000.0,
+    "dividends": 8132000000.0,
+    "buybacks": 1000000.0,
+    "interest_expense": 307000000.0,
+    "equity": 148124000000.0,
+    "total_assets": 253806000000.0,
+    "debt": 30234000000.0,
+    "cash": 4813000000.0
+   },
+   {
+    "year_end": "2018-12-31",
+    "revenue": 158902000000.0,
+    "net_income": 14824000000.0,
+    "operating_income": 20575000000.0,
+    "eps_diluted": 7.74,
+    "shares_diluted": 1914000000.0,
+    "operating_cash_flow": 30618000000.0,
+    "capex": 13792000000.0,
+    "depreciation": 19419000000.0,
+    "dividends": 8502000000.0,
+    "buybacks": 1751000000.0,
+    "interest_expense": 748000000.0,
+    "equity": 154554000000.0,
+    "total_assets": 253863000000.0,
+    "debt": 23730000000.0,
+    "cash": 9342000000.0
+   },
+   {
+    "year_end": "2019-12-31",
+    "revenue": 139865000000.0,
+    "net_income": 2924000000.0,
+    "operating_income": 5536000000.0,
+    "eps_diluted": 1.54,
+    "shares_diluted": 1895000000.0,
+    "operating_cash_flow": 27314000000.0,
+    "capex": 14116000000.0,
+    "depreciation": 29218000000.0,
+    "dividends": 8959000000.0,
+    "buybacks": 4039000000.0,
+    "interest_expense": 798000000.0,
+    "equity": 144213000000.0,
+    "total_assets": 237428000000.0,
+    "debt": 18730000000.0,
+    "cash": 6911000000.0
+   },
+   {
+    "year_end": "2020-12-31",
+    "revenue": 94471000000.0,
+    "net_income": -5543000000.0,
+    "operating_income": -7453000000.0,
+    "eps_diluted": -2.96,
+    "shares_diluted": 1870000000.0,
+    "operating_cash_flow": 10577000000.0,
+    "capex": 8922000000.0,
+    "depreciation": 19508000000.0,
+    "dividends": 9651000000.0,
+    "buybacks": 1757000000.0,
+    "interest_expense": 697000000.0,
+    "equity": 131688000000.0,
+    "total_assets": 239790000000.0,
+    "debt": 25676000000.0,
+    "cash": 5596000000.0
+   },
+   {
+    "year_end": "2021-12-31",
+    "revenue": 155606000000.0,
+    "net_income": 15600000000.0,
+    "operating_income": 21639000000.0,
+    "eps_diluted": 8.14,
+    "shares_diluted": 1920000000.0,
+    "operating_cash_flow": 29187000000.0,
+    "capex": 8056000000.0,
+    "depreciation": 17925000000.0,
+    "dividends": 10179000000.0,
+    "buybacks": 1383000000.0,
+    "interest_expense": 712000000.0,
+    "equity": 139067000000.0,
+    "total_assets": 239535000000.0,
+    "debt": 25676000000.0,
+    "cash": 5640000000.0
+   },
+   {
+    "year_end": "2022-12-31",
+    "revenue": 235717000000.0,
+    "net_income": 35500000000.0,
+    "operating_income": 49674000000.0,
+    "eps_diluted": 18.28,
+    "shares_diluted": 1940000000.0,
+    "operating_cash_flow": 49602000000.0,
+    "capex": 11974000000.0,
+    "depreciation": 16319000000.0,
+    "dividends": 10968000000.0,
+    "buybacks": 11255000000.0,
+    "interest_expense": 516000000.0,
+    "equity": 159282000000.0,
+    "total_assets": 257709000000.0,
+    "debt": 21375000000.0,
+    "cash": 17678000000.0
+   },
+   {
+    "year_end": "2023-12-31",
+    "revenue": 196913000000.0,
+    "net_income": 21400000000.0,
+    "operating_income": 29584000000.0,
+    "eps_diluted": 11.36,
+    "shares_diluted": 1880000000.0,
+    "operating_cash_flow": 35609000000.0,
+    "capex": 15829000000.0,
+    "depreciation": 17326000000.0,
+    "dividends": 11336000000.0,
+    "buybacks": 14939000000.0,
+    "interest_expense": 469000000.0,
+    "equity": 160957000000.0,
+    "total_assets": 261632000000.0,
+    "debt": 20307000000.0,
+    "cash": 8178000000.0
+   },
+   {
+    "year_end": "2024-12-31",
+    "revenue": 193414000000.0,
+    "net_income": 17700000000.0,
+    "operating_income": 27506000000.0,
+    "eps_diluted": 9.72,
+    "shares_diluted": 1817000000.0,
+    "operating_cash_flow": 31492000000.0,
+    "capex": 16448000000.0,
+    "depreciation": 17282000000.0,
+    "dividends": 11801000000.0,
+    "buybacks": 15229000000.0,
+    "interest_expense": 594000000.0,
+    "equity": 152318000000.0,
+    "total_assets": 256938000000.0,
+    "debt": 20135000000.0,
+    "cash": 8262000000.0
+   },
+   {
+    "year_end": "2025-12-31",
+    "revenue": 184432000000.0,
+    "net_income": 12300000000.0,
+    "operating_income": 19743000000.0,
+    "eps_diluted": 6.63,
+    "shares_diluted": 1856000000.0,
+    "operating_cash_flow": 33939000000.0,
+    "capex": 17347000000.0,
+    "depreciation": 20132000000.0,
+    "dividends": 12751000000.0,
+    "buybacks": 12079000000.0,
+    "interest_expense": 1217000000.0,
+    "equity": 186450000000.0,
+    "total_assets": 324012000000.0,
+    "debt": 39781000000.0,
+    "cash": 7285000000.0
+   }
+  ]
+ },
+ "quality": {
+  "business": [
+   {
+    "text": "Chevron operates an integrated energy business that explores, develops, produces and transports crude oil and natural gas upstream, and refines, markets petroleum products and chemicals downstream.",
+    "source": "F1",
+    "quote": "manages its investments in subsidiaries and affiliates and provides administrative, financial, management and technology support to U.S. and international subsidiaries that engage in integrated energy and chemicals operations."
+   },
+   {
+    "text": "It markets petroleum products under the Chevron, Texaco and Caltex brands, supplying about 8,600 Chevron‑ and Texaco‑branded service stations in the United States and additional stations internationally.",
+    "source": "F2",
+    "quote": "In the United States, the company markets primarily under the principal brands of “Chevron” and “Texaco.” At year-end 2025, the company supplied directly or through retailers and marketers approximately 8,600 Chevron- and Texaco-branded service stations, primarily in the southern and western states."
+   },
+   {
+    "text": "Chevron holds more than 4,000 patents with nearly 3,400 pending, supporting its technology leadership.",
+    "source": "F16",
+    "quote": "The company holds more than 4,000 patents for new technologies, with nearly 3,400 additional patents pending, making Chevron one of the leading U.S. patent holders in the industry."
+   }
+  ],
+  "moat": "wide",
+  "moat_claims": [
+   {
+    "text": "The Chevron, Texaco and Caltex brands give the company strong brand recognition and customer loyalty.",
+    "source": "F2",
+    "quote": "The company markets petroleum products under the principal brands of “Chevron,” “Texaco” and “Caltex” throughout many parts of the world."
+   },
+   {
+    "text": "Chevron owns over 4,000 patents with thousands pending, providing a technology moat.",
+    "source": "F16",
+    "quote": "The company holds more than 4,000 patents for new technologies, with nearly 3,400 additional patents pending, making Chevron one of the leading U.S. patent holders in the industry."
+   },
+   {
+    "text": "Its integrated upstream and downstream operations let Chevron capture value across the energy chain, creating cost advantages over less integrated rivals.",
+    "source": "F1",
+    "quote": "manages its investments in subsidiaries and affiliates and provides ... support to ... subsidiaries that engage in integrated energy and chemicals operations."
+   },
+   {
+    "text": "A network of roughly 8,600 U.S. service stations and extensive international outlets creates switching costs for customers.",
+    "source": "F2",
+    "quote": "At year-end 2025, the company supplied directly or through retailers and marketers approximately 8,600 Chevron- and Texaco-branded service stations, primarily in the southern and western states."
+   }
+  ],
+  "management": [
+   {
+    "text": "Chevron completed the acquisition of Hess Corporation in July 2025, targeting run‑rate cost synergies and higher free cash flow.",
+    "source": "F8",
+    "quote": "The acquisition of Hess may cause Chevron’s financial results to differ from the company’s expectations... The success of the acquisition of Hess, which closed in July 2025, will depend, in part, on Chevron’s ability to realize the anticipated benefits, including the anticipated run-rate cost synergies, estimated five-year production and free cash flow growth rates."
+   },
+   {
+    "text": "The company plans $3‑4 billion of structural cost reductions by end‑2026, having already delivered $1.5 billion in 2025.",
+    "source": "F13",
+    "quote": "The company has announced plans to achieve $3-4 billion in structural cost reductions by the end of 2026. In 2025, the company delivered $1.5 billion in structural cost savings, with $2 billion achieved in the annual run rate."
+   }
+  ],
+  "risks": [
+   {
+    "text": "Climate‑change legislation and ESG pressures could raise costs, limit production and reduce demand for Chevron’s hydrocarbon products.",
+    "source": "F6",
+    "quote": "Similar to any significant changes in the regulatory environment, climate change-related legislation, regulation, or other government actions may curtail profitability, ... could result in increased and substantial capital, compliance, operating, and maintenance costs and could, among other things, reduce demand for hydrocarbons."
+   },
+   {
+    "text": "The Hess acquisition may not deliver anticipated synergies, potentially harming financial results.",
+    "source": "F8",
+    "quote": "The acquisition of Hess may cause Chevron’s financial results to differ from the company’s expectations... Failure to realize anticipated synergies in the expected timeframe... may have an adverse impact on our financial results."
+   },
+   {
+    "text": "Upstream earnings are highly sensitive to global crude oil prices, which are outside Chevron’s control.",
+    "source": "F12",
+    "quote": "Earnings of the company depend mostly on the profitability of its upstream business segment. The most significant factor affecting the results of operations for the upstream segment is the price of crude oil, which is determined in global markets outside of the company’s control."
+   }
+  ],
+  "predictability": "medium",
+  "summary": "Chevron is a fully integrated global energy company that explores, produces and transports oil and gas upstream and refines, markets fuels, lubricants and chemicals downstream under well‑known brands. Its wide moat stems from strong brand equity, a large patent portfolio and the cost advantages of operating the entire value chain and an extensive retail network. Management is focused on capital allocation through the recent Hess acquisition and a $3‑4 billion cost‑reduction program, while returning cash to shareholders, though specific dividend or buyback details are not disclosed in the filings. Key long‑term risks include climate‑related regulation, integration challenges from the Hess deal, and the inherent volatility of crude‑oil prices, which make earnings predictability only medium."
+ },
+ "news": {
+  "findings": [
+   {
+    "text": "Chevron completed its long‑delayed acquisition of Hess in July 2025, which added significant upstream assets but also raised its debt load.",
+    "source": "W1",
+    "quote": "Chevron won out and closed its purchase of Hess on July 18, 2025."
+   },
+   {
+    "text": "Chevron secured additional acreage in Venezuela’s Orinoco Belt and committed more than $7 billion over five years, aiming to double output to about 600,000 bpd.",
+    "source": "W2",
+    "quote": "the enhancements underpin joint venture plans to invest over $7 billion over the next five years, more than doubling production to approximately 600,000 barrels a day compared to 2026."
+   },
+   {
+    "text": "The company announced a senior leadership shuffle, promoting New Energies president Jeff Gustavson to CFO effective Jan 1 2027, while Eimear Bonner moves to run oil, products and gas.",
+    "source": "W6",
+    "quote": "Chevron Corp.named New Energies president Jeff Gustavsonas chief financial officer, part of a major leadership reshuffle aimed at bolstering the executive ranks ahead of a potential CEO succession."
+   },
+   {
+    "text": "A climate‑change wrongful‑death lawsuit involving Chevron was dismissed in September 2026, removing a major litigation exposure.",
+    "source": "W8",
+    "quote": "On September 16, 2026, BP, Chevron, Phillips 66, and Shell defendants and the plaintiff in a climate change wrongful death lawsuit stipulated and jointly moved for dismissal of all claims against these defendants."
+   },
+   {
+    "text": "Chevron set its 2027 organic capital‑expenditure target at $18.5‑$19.5 billion, slightly below the midpoint of its long‑term range, with $5 billion earmarked for U.S. shale and $9 billion for offshore projects, including Venezuela.",
+    "source": "W12",
+    "quote": "Chevron Corporation today announced an organic capital expenditure range of $18.5 to $19.5 billion for consolidated subsidiaries (capex) for 2027, below the mid-point of the long-term guidance range of $18 to $21 billion."
+   },
+   {
+    "text": "The planned Project Kilby data‑center power venture in West Texas may have its final investment decision pushed to 2027 because of a Texas moratorium on new data‑center permits.",
+    "source": "W5",
+    "quote": "The final investment decision, originally expected by the end of this year, could be pushed to 2027 following a moratorium on new data center permits imposed last month by Gov. Greg Abbott."
+   }
+  ],
+  "summary": "In the past year Chevron closed its long‑delayed Hess acquisition, boosting scale but adding debt, and expanded its Venezuelan footprint with a $7 billion five‑year plan that could double output. The firm also reshuffled senior leadership, naming Jeff Gustavson as CFO, while a major climate‑change lawsuit was dismissed, reducing regulatory risk. Capital‑expenditure guidance for 2027 is modestly below the long‑term midpoint, emphasizing U.S. shale, offshore growth and new affiliate projects, though a Texas data‑center power venture may be delayed to 2027."
+ },
+ "claims": {
+  "kept": [
+   {
+    "text": "Chevron operates an integrated energy business that explores, develops, produces and transports crude oil and natural gas upstream, and refines, markets petroleum products and chemicals downstream.",
+    "source": "F1",
+    "quote": "manages its investments in subsidiaries and affiliates and provides administrative, financial, management and technology support to U.S. and international subsidiaries that engage in integrated energy and chemicals operations."
+   },
+   {
+    "text": "It markets petroleum products under the Chevron, Texaco and Caltex brands, supplying about 8,600 Chevron‑ and Texaco‑branded service stations in the United States and additional stations internationally.",
+    "source": "F2",
+    "quote": "In the United States, the company markets primarily under the principal brands of “Chevron” and “Texaco.” At year-end 2025, the company supplied directly or through retailers and marketers approximately 8,600 Chevron- and Texaco-branded service stations, primarily in the southern and western states."
+   },
+   {
+    "text": "Chevron holds more than 4,000 patents with nearly 3,400 pending, supporting its technology leadership.",
+    "source": "F16",
+    "quote": "The company holds more than 4,000 patents for new technologies, with nearly 3,400 additional patents pending, making Chevron one of the leading U.S. patent holders in the industry."
+   },
+   {
+    "text": "The Chevron, Texaco and Caltex brands give the company strong brand recognition and customer loyalty.",
+    "source": "F2",
+    "quote": "The company markets petroleum products under the principal brands of “Chevron,” “Texaco” and “Caltex” throughout many parts of the world."
+   },
+   {
+    "text": "Chevron owns over 4,000 patents with thousands pending, providing a technology moat.",
+    "source": "F16",
+    "quote": "The company holds more than 4,000 patents for new technologies, with nearly 3,400 additional patents pending, making Chevron one of the leading U.S. patent holders in the industry."
+   },
+   {
+    "text": "Its integrated upstream and downstream operations let Chevron capture value across the energy chain, creating cost advantages over less integrated rivals.",
+    "source": "F1",
+    "quote": "Business General Development of Business Summary Description of Chevron Chevron Corporation1, a Delaware corporation, manages its investments in subsidiaries and affiliates and provides administrative, financial, management and technology support to U.S. and international subsidiaries that engage in integrated energy and chemicals operations."
+   },
+   {
+    "text": "A network of roughly 8,600 U.S. service stations and extensive international outlets creates switching costs for customers.",
+    "source": "F2",
+    "quote": "At year-end 2025, the company supplied directly or through retailers and marketers approximately 8,600 Chevron- and Texaco-branded service stations, primarily in the southern and western states."
+   },
+   {
+    "text": "Upstream earnings are highly sensitive to global crude oil prices, which are outside Chevron’s control.",
+    "source": "F12",
+    "quote": "Earnings of the company depend mostly on the profitability of its upstream business segment. The most significant factor affecting the results of operations for the upstream segment is the price of crude oil, which is determined in global markets outside of the company’s control."
+   },
+   {
+    "text": "Chevron completed its long‑delayed acquisition of Hess in July 2025, which added significant upstream assets but also raised its debt load.",
+    "source": "W1",
+    "quote": "In the end, Chevron won and closed its purchase of Hess on July 18, 2025."
+   },
+   {
+    "text": "Chevron secured additional acreage in Venezuela’s Orinoco Belt and committed more than $7 billion over five years, aiming to double output to about 600,000 bpd.",
+    "source": "W2",
+    "quote": "the enhancements underpin joint venture plans to invest over $7 billion over the next five years, more than doubling production to approximately 600,000 barrels a day compared to 2026."
+   },
+   {
+    "text": "A climate‑change wrongful‑death lawsuit involving Chevron was dismissed in September 2026, removing a major litigation exposure.",
+    "source": "W8",
+    "quote": "On September 16, 2026, BP, Chevron, Phillips 66, and Shell defendants and the plaintiff in a climate change wrongful death lawsuit stipulated and jointly moved for dismissal of all claims against these defendants."
+   },
+   {
+    "text": "The planned Project Kilby data‑center power venture in West Texas may have its final investment decision pushed to 2027 because of a Texas moratorium on new data‑center permits.",
+    "source": "W5",
+    "quote": "The final investment decision, originally expected by the end of this year, could be pushed to 2027 following a moratorium on new data center permits imposed last month by Gov. Greg Abbott."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Chevron completed the acquisition of Hess Corporation in July 2025, targeting run‑rate cost synergies and higher free cash flow.",
+    "source": "F8",
+    "quote": "The acquisition of Hess may cause Chevron’s financial results to differ from the company’s expectations... The success of the acquisition of Hess, which closed in July 2025, will depend, in part, on Chevron’s ability to realize the anticipated benefits, including the anticipated run-rate cost synergies, estimated five-year production and free cash flow growth rates.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "The company plans $3‑4 billion of structural cost reductions by end‑2026, having already delivered $1.5 billion in 2025.",
+    "source": "F13",
+    "quote": "The company has announced plans to achieve $3-4 billion in structural cost reductions by the end of 2026. In 2025, the company delivered $1.5 billion in structural cost savings, with $2 billion achieved in the annual run rate.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "Climate‑change legislation and ESG pressures could raise costs, limit production and reduce demand for Chevron’s hydrocarbon products.",
+    "source": "F6",
+    "quote": "Similar to any significant changes in the regulatory environment, climate change-related legislation, regulation, or other government actions may curtail profitability, ... could result in increased and substantial capital, compliance, operating, and maintenance costs and could, among other things, reduce demand for hydrocarbons.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "The Hess acquisition may not deliver anticipated synergies, potentially harming financial results.",
+    "source": "F8",
+    "quote": "The acquisition of Hess may cause Chevron’s financial results to differ from the company’s expectations... Failure to realize anticipated synergies in the expected timeframe... may have an adverse impact on our financial results.",
+    "problem": "the quote is not in the passage"
+   },
+   {
+    "text": "The company announced a senior leadership shuffle, promoting New Energies president Jeff Gustavson to CFO effective Jan 1 2027, while Eimear Bonner moves to run oil, products and gas.",
+    "source": "W6",
+    "quote": "Chevron Corp.named New Energies president Jeff Gustavsonas chief financial officer, part of a major leadership reshuffle aimed at bolstering the executive ranks ahead of a potential CEO succession.",
+    "problem": "numbers not in the source: 1, 2027"
+   },
+   {
+    "text": "Chevron set its 2027 organic capital‑expenditure target at $18.5‑$19.5 billion, slightly below the midpoint of its long‑term range, with $5 billion earmarked for U.S. shale and $9 billion for offshore projects, including Venezuela.",
+    "source": "W12",
+    "quote": "Chevron Corporation today announced an organic capital expenditure range of $18.5 to $19.5 billion for consolidated subsidiaries (capex) for 2027, below the mid-point of the long-term guidance range of $18 to $21 billion.",
+    "problem": "numbers not in the source: 5, 9"
+   }
+  ]
+ },
+ "bull": [
+  {
+   "argument": "Chevron’s owner earnings have risen at a 15.9% annual rate and now generate a 4.2% yield, while its debt can be repaid in just 2.3 years and debt‑to‑equity is only 0.2x, giving ample cash to sustain dividends and buybacks despite a high market cap.",
+   "sources": [
+    "M11",
+    "M14",
+    "M15",
+    "M16",
+    "M18"
+   ]
+  },
+  {
+   "argument": "The company’s fully integrated upstream‑downstream model, backed by over 4,000 patents and the globally recognized Chevron, Texaco and Caltex brands plus roughly 8,600 service stations, creates a wide moat and cost advantage that supports an 8.9% operating margin.",
+   "sources": [
+    "F1",
+    "F2",
+    "F16",
+    "M8"
+   ]
+  },
+  {
+   "argument": "Recent strategic actions – the closure of the Hess acquisition, a $7 billion five‑year plan to double Venezuelan output, and the dismissal of a major climate‑change lawsuit – expand scale, boost future cash flow and lower regulatory risk.",
+   "sources": [
+    "W1",
+    "W2",
+    "W8"
+   ]
+  },
+  {
+   "argument": "Management’s disciplined capital allocation is evident in a shrinking share count (-0.1% per year), a strong interest coverage of 16.2x, and capex just below depreciation (0.9x), reinforcing financial resilience and shareholder returns.",
+   "sources": [
+    "M6",
+    "M17",
+    "M12",
+    "M20"
+   ]
+  }
+ ],
+ "bear": [
+  {
+   "argument": "The company’s return on equity is weak – a 10‑year average of 8.1%, a lowest ROE of –4.0%, only one year above 15%, and two years with net losses – all falling short of the 15% ROE benchmark.",
+   "sources": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ]
+  },
+  {
+   "argument": "Operating margins are highly volatile, with the largest one‑year drop of 11.8% (exceeding the acceptable 5‑point swing) and earnings heavily dependent on crude‑oil prices, making cash flows unpredictable.",
+   "sources": [
+    "M9",
+    "F12"
+   ]
+  },
+  {
+   "argument": "Owner‑earnings yield is only 4.2%, well under Warren Buffett’s 10% target, while the stock trades at a high 33.1× price‑earnings and 2.2× price‑book, indicating overvaluation.",
+   "sources": [
+    "M18",
+    "M19",
+    "M20"
+   ]
+  },
+  {
+   "argument": "The recent Hess acquisition added significant debt and integration risk, while climate‑related regulatory exposure remains a long‑term threat to Chevron’s moat.",
+   "sources": [
+    "W1",
+    "F1"
+   ]
+  }
+ ],
+ "rejected_points": [
+  {
+   "side": "bear",
+   "argument": "Chevron’s market value of $406.8 billion far exceeds its intrinsic value of $163.6 billion, yielding a margin of safety of –148.6%, well below the 25% minimum required for a buy.",
+   "sources": [
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "problem": "numbers not in the cited facts: 163.6"
+  }
+ ],
+ "sources": {
+  "filings": {
+   "F1": {
+    "text": "CVX 10-K Business (SEC filing, 2026-02-24)\nItem 1. Business General Development of Business Summary Description of Chevron Chevron Corporation1, a Delaware corporation, manages its investments in subsidiaries and affiliates and provides administrative, financial, management and technology support to U.S. and international subsidiaries that engage in integrated energy and chemicals operations. Upstream operations consist primarily of exploring for, developing, producing and transporting crude oil and natural gas; processing, liquefaction, transportation and regasification associated with liquefied natural gas; transporting crude oil by major international oil export pipelines; transporting, storage and marketing of natural gas; carbon capture and storage; and a gas-to-liquids plant. Downstream operations consist primarily of refining crude oil into petroleum products; marketing of crude oil, refined products and lubricants; manufacturing and marketing of renewable fuels; transporting crude oil and refined products by pipeline, marine vessel, motor equipment and rail car; and manufacturing and marketing of commodity petrochemicals, plastics for industrial uses and fuel and lubricant additives. A list of the company’s significant subsidiaries is presented in Exhibit 21.1. Overview of Petroleum Industry",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   },
+   "F2": {
+    "text": "CVX 10-K Business (SEC filing, 2026-02-24)\n[Under: Refining Operations > Renewable Fuels > Marketing Operations] The company markets petroleum products under the principal brands of “Chevron,” “Texaco” and “Caltex” throughout many parts of the world. The following table identifies the company’s and its affiliates’ refined products sales volumes, excluding intercompany sales, for the three years ended December 31, 2025. Refined Products Sales Volumes Thousands of barrels per day 2025 2024 2023 United States Gasoline1 685 667 642 Jet Fuel 278 255 260 Diesel/Gas Oil1 216 213 227 Fuel Oil 41 54 44 Other Petroleum Products2 97 97 114 Total United States 1,317 1,286 1,287 International3 Gasoline 388 382 353 Jet Fuel 223 229 234 Diesel/Gas Oil1 483 479 472 Fuel Oil 174 182 161 Other Petroleum Products2 216 223 225 Total International 1,484 1,495 1,445 Total Worldwide3 2,801 2,781 2,732 1 Includes renewable fuel sales: 23 40 44 2 Principally naphtha, lubricants, asphalt and coke. 3 Includes share of affiliates’ sales: 384 386 389 In the United States, the company markets primarily under the principal brands of “Chevron” and “Texaco.” At year-end 2025, the company supplied directly or through retailers and marketers approximately 8,600 Chevron- and Texaco-branded service stations, primarily in the southern and western states. Approximately 380 of these outlets are company-owned or company-leased stations.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   },
+   "F6": {
+    "text": "CVX 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Item 1A. Risk Factors > BUSINESS AND OPERATIONAL RISK FACTORS > LEGAL, REGULATORY AND ESG-RELATED RISK FACTORS] Similar to any significant changes in the regulatory environment, climate change-related legislation, regulation, or other government actions may curtail profitability, as well as render the extraction of the company’s hydrocarbon resources economically infeasible. In particular, GHG emissions-related legislation, regulations, and other government actions, and shifting customer and consumer preferences and other private efforts aimed at reducing GHG emissions may result in increased and substantial capital, compliance, operating, and maintenance costs and could, among other things, reduce demand for hydrocarbons and the company’s hydrocarbon-based products; increase demand for lower carbon products and alternative energy sources; make the company’s products more expensive; adversely affect the economic feasibility of the company’s resources; impact or limit our business plans; and adversely affect the company’s sales volumes, revenues, margins and reputation. For example, some jurisdictions are in various stages of design, adoption, and implementation of policies and programs that cap emissions and/or require short-, medium-, and long-term GHG reductions by operators at the asset or facility level, which may not be technologically feasible, or which could require significant capital expenditure, increase costs of or limit production, result in impairment of assets and limit Chevron’s ability to cost-effectively reduce GHG emissions across its global portfolio. Additionally, some jurisdictions are in various stages of enacting or implementing legislation that imposes retroactive liability on estimated past GHG emissions by certain energy producers and refiners.",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   },
+   "F8": {
+    "text": "CVX 10-K Risk factors (SEC filing, 2026-02-24)\n[Under: Item 1A. Risk Factors > BUSINESS AND OPERATIONAL RISK FACTORS] The acquisition of Hess may cause Chevron’s financial results to differ from the company’s expectations or the expectations of the investment community, the company may not achieve the anticipated benefits of the acquisition, and the acquisition may disrupt the company’s current plans or operations The success of the acquisition of Hess, which closed in July 2025, will depend, in part, on Chevron’s ability to realize the anticipated benefits, including the anticipated run-rate cost synergies, estimated five-year production and free cash flow growth rates, and anticipated higher returns to shareholders over the long-term. Failure to realize anticipated synergies in the expected timeframe, operational challenges, the diversion of management’s attention from ongoing business concerns, and unforeseen expenses associated with the acquisition may have an adverse impact on our financial results. 23 One of our subsidiaries acts as the general partner of a publicly traded limited partnership, Hess Midstream LP, which may involve a potential legal liability One of our subsidiaries acts as the general partner of Hess Midstream, a publicly traded limited partnership. Our control of the general partner of Hess Midstream may increase the possibility that we could be subject to claims of breach of duties owed to Hess Midstream, including claims of conflict of interest. Any liability resulting from such claims could have an adverse impact on our future business, financial condition, results of operations and cash flows. LEGAL, REGULATORY AND ESG-RELATED RISK FACTORS",
+    "form": "10-K",
+    "section": "Risk factors",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   },
+   "F12": {
+    "text": "CVX 10-K MD&A (SEC filing, 2026-02-24)\n[Under: Key Financial Results > Business Environment and Outlook] Chevron Corporation is a global energy company with direct and indirect subsidiaries and affiliates that conduct substantial business activities in the following countries: Angola, Argentina, Australia, Bangladesh, Brazil, Canada, China, Egypt, Equatorial Guinea, Guyana, Israel, Kazakhstan, Malaysia, Nigeria, the Partitioned Zone between Saudi Arabia and Kuwait, the Philippines, Singapore, South Korea, Thailand, the United Kingdom, the United States and Venezuela. The company’s objective is to safely deliver higher returns, lower carbon and superior shareholder value in any business environment. Earnings of the company depend mostly on the profitability of its upstream business segment. The most significant factor affecting the results of operations for the upstream segment is the price of crude oil, which is determined in global markets outside of the company’s control. In the company’s downstream business, crude oil is the largest cost component of refined products. Periods of sustained lower commodity prices could result in the impairment or write-off of specific assets in future periods and cause the company to adjust operating expenses, including employee reductions, and capital expenditures, along with other measures intended to improve financial performance.",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   },
+   "F13": {
+    "text": "CVX 10-K MD&A (SEC filing, 2026-02-24)\n[Under: Key Financial Results > Business Environment and Outlook] may require that Chevron assume such obligations. The company could have additional significant obligations revert, primarily in the United States. The company is not currently aware of any such obligations that are reasonably possible to be material. Refer to Note 24. Other Contingencies and Commitments for additional information. In July 2025, the company completed its acquisition of Hess Corporation (Hess). Refer to Note 29. Acquisition of Hess Corporation for additional information. Other Impacts The company closely monitors developments in the financial and credit markets, the level of worldwide economic activity, and the implications for the company of movements in prices for crude oil, natural gas and natural gas liquids (NGLs). Management takes these developments into account in the conduct of daily operations and for business planning. The company has announced plans to achieve $3-4 billion in structural cost reductions by the end of 2026. These cost savings will largely come from optimizing the portfolio, leveraging technology to enhance productivity, and changing how and where work is performed, including expanded use of global capability centers. In 2025, the company delivered $1.5 billion in structural cost savings, with $2 billion achieved in the annual run rate. Comments related to earnings trends for the company’s major business areas are as follows:",
+    "form": "10-K",
+    "section": "MD&A",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   },
+   "F16": {
+    "text": "CVX 10-K Business (SEC filing, 2026-02-24)\n[Under: Chemicals Operations > Transportation > Other Businesses] Chevron leverages its expertise to undertake research and development to advance energy solutions. The company holds more than 4,000 patents for new technologies, with nearly 3,400 additional patents pending, making Chevron one of the leading U.S. patent holders in the industry. Collaboration is increasingly important to close innovation gaps and integrate emerging technologies into existing energy value chains. Chevron works with startups, universities, national laboratories, joint ventures and service companies to explore, evaluate and scale solutions. The Chevron Technology Ventures (CTV) unit identifies and invests in externally developed technologies and new business solutions with the potential to enhance the way Chevron produces and delivers affordable, reliable and lower carbon energy. CTV has more than 26 years of being the primary on-ramp for early-stage, external innovation into Chevron, including venture investing, with 10 funds that have supported more than 140 startups. Chevron also makes investments indirectly through a few select limited partnership funds. 20 Chevron is applying artificial intelligence (AI) to drive productivity, efficiency and value to its global operations. The company is building high-impact use cases leveraging its extensive data and insights and collaborating with others to access AI solutions to help unlock value. In an effort to ensure its AI systems are reliable and effective, the company is employing processes to assess its capabilities, limitations and readiness. Chevron is a member of the Responsible AI institute, a consortium focused on integrating AI responsibly while safeguarding human values.",
+    "form": "10-K",
+    "section": "Business",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm"
+   }
+  },
+  "web": {
+   "W1": {
+    "title": "Did Chevron's Big Acquisition Happen at the Perfect Time? | The Motley Fool",
+    "url": "https://www.fool.com/investing/2026/04/16/did-chevrons-big-acquisition-happen-at-the-perfect",
+    "published": "Thu, 16 Apr 2026 20:15:00 GMT"
+   },
+   "W2": {
+    "title": "Chevron expands position in Venezuela — Chevron",
+    "url": "https://www.chevron.com/newsroom/2026/q3/chevron-expands-position-in-venezuela",
+    "published": "Wed, 02 Sep 2026 10:15:47 GMT"
+   },
+   "W5": {
+    "title": "Texas politics could delay investment decision for huge Chevron data center | Semafor",
+    "url": "https://www.semafor.com/article/10/01/2026/texas-politics-could-delay-investment-decision-for-huge-chevron-data-center",
+    "published": "Thu, 01 Oct 2026 12:22:15 GMT"
+   },
+   "W6": {
+    "title": "Chevron Names Gustavson CFO as Oil Giant Eyes CEO Succession - Bloomberg",
+    "url": "https://www.bloomberg.com/news/articles/2026-10-05/chevron-names-new-energies-head-as-cfo-in-leadership-reshuffle",
+    "published": "Mon, 05 Oct 2026 13:36:44 GMT"
+   },
+   "W8": {
+    "title": "Climate Litigation Updates (October 9, 2026) | Sabin Center for Climate Change Law",
+    "url": "https://climate.law.columbia.edu/news/climate-litigation-updates-october-9-2026",
+    "published": "Thu, 17 Dec 2026 22:14:28 GMT"
+   },
+   "W12": {
+    "title": "Chevron announces 2027 capex budget of $18.5 to $19.5 billion — Chevron",
+    "url": "https://www.chevron.com/newsroom/2026/q4/chevron-announces-2027-capex-budget",
+    "published": "Thu, 03 Dec 2026 00:00:00 GMT"
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": "data",
+   "seconds": 0.0,
+   "downloaded": []
+  },
+  {
+   "step": "fundamentals",
+   "seconds": 0.29,
+   "metrics": 20,
+   "allowed": [
+    "wait",
+    "avoid",
+    "outside_circle"
+   ]
+  },
+  {
+   "step": "analyst",
+   "seconds": 13.62,
+   "tool_calls": 4,
+   "input_tokens": 20671,
+   "output_tokens": 3785
+  },
+  {
+   "step": "researcher",
+   "seconds": 32.73,
+   "tool_calls": 5,
+   "input_tokens": 17919,
+   "output_tokens": 1572
+  },
+  {
+   "step": "check",
+   "seconds": 0.0,
+   "claims_kept": 12,
+   "claims_rejected": 6
+  },
+  {
+   "step": "bear",
+   "seconds": 1.79,
+   "input_tokens": 2387,
+   "output_tokens": 1003
+  },
+  {
+   "step": "bull",
+   "seconds": 1.74,
+   "input_tokens": 2387,
+   "output_tokens": 835
+  },
+  {
+   "step": "judge",
+   "seconds": 2.2,
+   "points_kept": 8,
+   "points_rejected": 1,
+   "verdict_problems": 1,
+   "input_tokens": 3128,
+   "output_tokens": 1274
+  }
+ ]
+}

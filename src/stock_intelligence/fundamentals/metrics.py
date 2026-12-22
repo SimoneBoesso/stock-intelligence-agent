@@ -81,10 +81,15 @@ def smoothed_growth(series: pd.Series) -> float | None:
 
 
 def returns_on_equity(table: pd.DataFrame) -> pd.Series:
-    """Net income over the average equity of the year (start and end); the first year uses its end."""
+    """Net income over the average equity of the year (start and end); the first year uses its end.
+
+    Undefined where equity was negative at the start or the end: buybacks larger than retained
+    earnings (HD in 2019-2022) make it meaningless, -255% or +1,000%, not a sign of a bad business.
+    """
     equity = table["equity"]
-    average = (equity + equity.shift(1)) / 2
-    return table["net_income"] / average.fillna(equity)
+    average = ((equity + equity.shift(1)) / 2).fillna(equity)
+    negative = (equity <= 0) | (equity.shift(1) <= 0)
+    return (table["net_income"] / average).mask(negative)
 
 
 def owner_earnings(table: pd.DataFrame, growth_capex: bool = True) -> pd.Series:
@@ -106,9 +111,23 @@ def latest(series: pd.Series) -> float | None:
     return _num(series.iloc[-1]) if not series.empty else None
 
 
+SPLIT_JUMP = 1.6  # a share count that grows this much in a year is a stock split, not an issue of shares
+
+
 def share_counts(table: pd.DataFrame) -> pd.Series:
-    """Diluted shares; where not tagged, net income / diluted EPS."""
-    return table["shares_diluted"].fillna(table["net_income"] / table["eps_diluted"])
+    """Diluted shares, adjusted for stock splits; where not tagged, net income / diluted EPS.
+
+    XBRL values of the years before a split are not restated (AAPL 4:1 in 2020, NVDA 4:1 and 10:1,
+    GOOGL and AMZN 20:1 in 2022): without the adjustment a split reads as a 4-20x dilution.
+    """
+    shares = table["shares_diluted"].fillna(table["net_income"] / table["eps_diluted"]).copy()
+    values = shares.dropna()
+    for i in range(len(values) - 1, 0, -1):
+        ratio = values.iloc[i] / values.iloc[i - 1]
+        if ratio >= SPLIT_JUMP and abs(ratio - round(ratio)) / ratio < 0.1:
+            values.iloc[:i] *= round(ratio)
+    shares.loc[values.index] = values
+    return shares
 
 
 # --- the tests ---

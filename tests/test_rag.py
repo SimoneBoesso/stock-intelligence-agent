@@ -128,7 +128,6 @@ def test_filing_search_gives_stable_ids_and_verifies_quotes():
     assert tool("cloud revenue growth").startswith("[F2]")
     assert tool("our brand moat").startswith("[F1]")  # same passage, same id
     assert "Unknown section" in tool("x", section="Moat")
-    assert tool.schema["function"]["parameters"]["required"] == ["query", "section"]
 
     assert tool.verify("F2", "Cloud revenue grew 20% to $4.5 billion", "Cloud grew 20%.") == (
         None, "Cloud revenue grew 20% to $4.5 billion")

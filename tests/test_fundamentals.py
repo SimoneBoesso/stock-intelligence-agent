@@ -53,6 +53,21 @@ def test_return_on_equity_uses_average_equity():
     assert roe.iloc[1] == pytest.approx(21 / 105)
 
 
+def test_return_on_equity_is_undefined_when_equity_is_negative():
+    equity = np.full(YEARS, 50.0)
+    equity[3] = -10.0
+    roe = mt.returns_on_equity(company(equity=equity))
+    assert roe.iloc[3:5].isna().all() and roe.iloc[[2, 5]].notna().all()
+
+
+def test_stock_splits_are_not_dilution():
+    shares = np.array([5.25, 5.1, 20.0, 18.6, 17.5, 0.0, 0.0, 0.0, 0.0, 0.0])  # 4:1 split in year 3
+    shares[5:] = [17.0, 16.5, 16.0, 15.5, 15.0]
+    counts = mt.share_counts(company(shares_diluted=shares))
+    assert counts.iloc[0] == pytest.approx(21.0) and counts.iloc[2] == 20.0
+    assert mt.share_counts(company(shares_diluted=np.linspace(10, 11, YEARS))).iloc[0] == 10  # no split
+
+
 def test_owner_earnings_with_and_without_growth_capex():
     table = company(capex=np.full(YEARS, 12.0), depreciation=np.full(YEARS, 4.0))
     assert mt.owner_earnings(table).iloc[0] == pytest.approx(25 - 12)
