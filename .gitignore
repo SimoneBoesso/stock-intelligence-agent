@@ -34,7 +34,6 @@ data/cache/
 *.duckdb
 *.duckdb.wal
 *.csv
-!data/sample/*.csv
 !data/sample/*.parquet
 
 # --- Vector store, indici e database locali ---
@@ -71,6 +70,7 @@ rabbitmq-data/
 mongo-data/
 
 # --- Report generati ---
+docs/figures/results.png
 reports/_build/
 _site/
 .quarto/

@@ -1,7 +1,7 @@
 """Build the README results figure from the forecast registry.
 
 Reads data/processed/forward_forecasts.parquet and writes
-docs/figures/results.png: hit rate of the LLM vs naive baselines,
+docs/figures/results.png (not committed): hit rate of the LLM vs naive baselines,
 per mode (forward / backfill) and variant (news / news_metrics),
 on resolved rows only. Re-run after forward_resolve.
 """

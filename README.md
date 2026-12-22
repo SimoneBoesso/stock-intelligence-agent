@@ -60,7 +60,7 @@ Python · pandas · sentence-transformers · LanceDB · BM25 · Groq / Ollama ·
 | [How it works and how to run it](docs/development.md) | architecture, look-ahead tests, full pipeline, repository layout |
 | [Forecast pipeline](docs/prediction_pipeline.md) (Italian) | every step of a forecast and how it is measured |
 | [Extraction protocol](docs/extraction.md) (Italian) | written before the first run, with every later change |
-| [Roadmap](roadmap_stock_intelligence.md) | next: an agent that checks its own claims against the sources |
+| [Earnings brief](docs/earnings_agent_plan.md) (Italian, in progress) | a quarterly brief whose claims are checked against the sources by code and by an LLM judge |
 
 ## License
 

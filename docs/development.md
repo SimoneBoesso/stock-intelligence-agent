@@ -87,6 +87,7 @@ src/stock_intelligence/   the logic
   data/                   download and normalization, one module per source
   features.py labels.py   price metrics and 30-day outcomes
   baseline.py             logistic regression on the same metrics
+  extraction/ brief/      figures from earnings releases, and the brief that explains them (in progress)
   rag/ agent/ llm/        news index and retrieval, prompt and forecast, LLM client
   schemas/                the Pydantic Forecast
   forward/                forecast registry, resolution, report

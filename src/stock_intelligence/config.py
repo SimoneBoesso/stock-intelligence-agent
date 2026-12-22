@@ -34,15 +34,13 @@ XBRL_RAW_DIR = RAW_DIR / "xbrl"  # SEC companyfacts: reported figures, ground tr
 # --- Processed tables ---
 PRICES_FILE = PROCESSED_DIR / "prices.parquet"
 NEWS_FILE = PROCESSED_DIR / "news.parquet"
-FILINGS_FILE = PROCESSED_DIR / "filings.parquet"
+EXPERIMENTS_FILE = EXPERIMENTS_DIR / "experiments.csv"
 LABELS_FILE = PROCESSED_DIR / "labels.parquet"
 FORECASTS_FILE = PROCESSED_DIR / "forward_forecasts.parquet"
-EVAL_SAMPLE_FILE = PROCESSED_DIR / "eval_sample.parquet"
 
 # --- Versioned files ---
 UNIVERSE_FILE = CONFIG_DIR / "universe.yaml"
 TICKER_CIK_FILE = CONFIG_DIR / "ticker_cik.yaml"
-EXPERIMENTS_FILE = SAMPLE_DIR / "experiments.csv"
 
 # --- Constants ---
 BENCHMARK = "SPY"

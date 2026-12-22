@@ -17,8 +17,8 @@ from stock_intelligence import config
 @pytest.fixture
 def pipeline(tmp_path, monkeypatch):
     """``pipeline.run("script", *args)`` with every data path under ``tmp_path``."""
-    folders = {name: tmp_path / name for name in ("PRICES_RAW_DIR", "NEWS_RAW_DIR", "GDELT_RAW_DIR", "EDGAR_RAW_DIR")}
-    files = {name: tmp_path / "out" / name for name in ("PRICES_FILE", "NEWS_FILE", "FILINGS_FILE")}
+    folders = {name: tmp_path / name for name in ("PRICES_RAW_DIR", "NEWS_RAW_DIR", "GDELT_RAW_DIR")}
+    files = {name: tmp_path / "out" / name for name in ("PRICES_FILE", "NEWS_FILE")}
     for folder in (*folders.values(), tmp_path / "out"):
         folder.mkdir()
     for name, path in {**folders, **files, "PROCESSED_DIR": tmp_path / "out"}.items():
@@ -88,16 +88,6 @@ def test_finnhub_then_gdelt_make_one_news_table(pipeline):
         assert out["url"].tolist() == ["https://y/9", "https://x/1", "https://x/2"]
         assert out["source"].tolist() == ["d.com", "Reuters", "Reuters"]  # same url: Finnhub wins
     assert out.loc[0, "published_at"] == pd.Timestamp("2026-12-09T10:45:00Z")
-
-
-def test_filings_keep_only_the_main_forms(pipeline):
-    recent = {"form": ["10-K", "4", "8-K"], "filingDate": ["2026-01-01", "2026-01-02", "2026-01-03"],
-              "accessionNumber": ["a", "b", "c"], "primaryDocument": ["a.htm", "b.htm", "c.htm"]}
-    (pipeline.EDGAR_RAW_DIR / "AAPL.json").write_text(json.dumps({"cik": "320193", "filings": {"recent": recent}}))
-    pipeline.run("transform_filings")
-    out = pd.read_parquet(pipeline.FILINGS_FILE)
-    assert out["form"].tolist() == ["10-K", "8-K"]
-    assert set(out["cik"]) == {"0000320193"} and out["accession_number"].tolist() == ["a", "c"]
 
 
 # --- downloads ---
