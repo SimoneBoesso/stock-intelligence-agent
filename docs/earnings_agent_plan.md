@@ -1,7 +1,7 @@
 # Piano: scheda verificata dei risultati trimestrali
 
 Scritto il 2026-12-21, **prima** di scrivere codice. Le modifiche successive si
-annotano in fondo, con data e motivo. Stato: fatto il punto 1 della sezione 5 (scheda con i soli numeri).
+annotano in fondo, con data e motivo. Stato: scheda, spiegazioni (A5) e giudice (j2) congelati; in corso la prova sulle 15 società mai viste (sezione 9).
 
 ## 1. Cosa fa
 
@@ -70,7 +70,8 @@ leggi una sezione · "ho finito" / "causa non trovata".
 - Controllo a parte: **documento intero al posto del RAG**, dove entra nel prompt.
 
 **Regole decise prima:**
-- prompt e regole si mettono a punto su 5 società; il risultato si riporta sulle altre 15;
+- prompt e regole si mettono a punto su 5 società (**MSFT, COST, CVX, PG, XOM**); il
+  risultato si riporta sulle altre 15;
 - l'agente si tiene solo se B batte A sulle frasi sostenute **senza** trovare meno cause;
   il giudice solo se C batte B. Altrimenti si tiene la versione più semplice, e lo si scrive;
 - si riportano anche i risultati negativi e quante frasi sono state tolte.
@@ -92,7 +93,6 @@ discutono tra loro, nuove società oltre alle 20.
 ## 7. Da decidere
 
 - Il giudice: stesso modello dell'agente o uno diverso (preferibile)?
-- Quali 5 società usare per la messa a punto?
 - Nome del progetto: "Stock Intelligence Agent" va ancora bene?
 
 ## 8. Modifiche al piano
@@ -105,3 +105,107 @@ discutono tra loro, nuove società oltre alle 20.
   2025: +23% invece di +24%) nasce dal fatto che l'LLM ha estratto la cifra arrotondata
   del titolo invece di quella esatta in tabella: errore già noto, da correggere nel
   prompt v3 (docs/extraction.md, sezione 8).
+- **2026-12-22, versione A scritta** (`brief/passages.py`, `brief/explain.py`,
+  `scripts/tools/earnings_brief.py`), prima di vedere risposte dell'LLM:
+  - società di messa a punto: MSFT, più COST, CVX, PG e XOM, di cui avevamo già letto
+    gli errori di estrazione e che quindi non possono stare nel test finale;
+  - i documenti di un trimestre sono il comunicato e il primo 10-Q/10-K accettato entro
+    45 giorni: la scheda completa esiste solo da quando c'è anche quest'ultimo;
+  - ogni frase deve copiare una citazione; il codice controlla che citazione e numeri
+    siano nel passaggio. Vale per A, B e C allo stesso modo. Non dice se la frase
+    interpreta bene la fonte: quello è il compito del giudice.
+- **2026-12-22, primo giro della versione A (A1)** sulle 5 società di messa a punto, un
+  comunicato ciascuna, 36 frasi. Giudizi di un'AI (Claude), non ancora ricontrollati a mano:
+  - 17 frasi buone, 19 no; il controllo del codice ne ha segnalate 5 delle 19, le altre 14
+    avevano citazione e numeri veri;
+  - tipi di errore: una parte presentata come tutta la società (7), non spiega ma ripete il
+    risultato (4), effetto piccolo dato come causa (4), periodo di nove mesi invece del
+    trimestre (4).
+- **2026-12-22, correzioni prima del secondo giro (A2)**, uguali per tutte le società:
+  - scheda: se una riga della tabella contiene il valore XBRL di un anno prima, il valore di
+    quest'anno si prende da quella riga (esatto e con la stessa definizione). Prima 54
+    variazioni su 61 erano giuste sui comunicati delle 5 società, ora 61 su 61; P&G ottobre
+    2026 passava da circa 0% a +1%. La regola è nata su questi stessi dati: va verificata
+    sulle altre 15 società;
+  - passaggi: ogni pezzo porta i titoli sotto cui si trova. Senza, "utile -1% a 868 milioni"
+    sembrava di P&G ed era del solo settore Beauty;
+  - prompt: niente frasi che ripetono il risultato, confrontare la dimensione della causa con
+    la variazione, guardare anche l'anno prima, nominare il settore;
+  - l'EPS non si spiega più a parte: ripeteva le frasi sull'utile;
+  - controllo dei numeri: 7,66 miliardi e 7.660 milioni sono lo stesso numero.
+- **2026-12-22, secondo giro (A2):** 25 frasi, 13 buone (52%) contro 17 su 36 (47%) di A1:
+  nessun miglioramento reale. Restano una parte presentata come tutta la società e cause
+  piccole date come principali, anche quando il prompt lo vieta. In più i titoli aggiunti ai
+  passaggi avevano peggiorato la ricerca (P&G: perso il passaggio sulle vendite totali).
+- **2026-12-22, correzioni prima del terzo giro (A3):**
+  - i titoli si mostrano all'LLM ma non contano per la ricerca;
+  - le ricerche contengono i numeri già verificati della scheda ("$23.3 billion"), che
+    distinguono il passaggio sulla società da quelli sui settori. Su 9 passaggi scelti a mano
+    nelle 5 società: A1 ne trovava 7, A2 6; le nuove ricerche, solo per parole chiave, 9;
+  - una citazione vera con il numero di passaggio sbagliato viene ricollegata al passaggio giusto;
+  - il prompt **non** cambia più: due giri mostrano che non è lì il problema.
+- **Confronto deciso prima di vedere A3:** stesse ricerche e stesso prompt con `gpt-oss-20b` e
+  `gpt-oss-120b`, per capire se il limite è il modello.
+- **2026-12-22, terzo giro (A3), 5 comunicati, giudizi di un'AI:**
+
+  | | Frasi | Buone | Passaggi giusti trovati |
+  |---|---|---|---|
+  | A1, `gpt-oss-20b` | 36 | 17 (47%) | 7 su 9 |
+  | A2, `gpt-oss-20b` | 25 | 13 (52%) | 6 su 9 |
+  | A3, `gpt-oss-20b` | 26 | 17 (65%) | 9 su 9 |
+  | A3, `gpt-oss-120b` | 23 | 15 (65%) | 9 su 9 |
+
+  Un solo giro per versione e poche frasi: la differenza tra 47% e 65% non è una prova. Il
+  modello grande non ha una quota di frasi buone più alta, anche se coglie due cause difficili
+  che il piccolo manca (Microsoft: la perdita su OpenAI dell'anno prima; P&G: il margine lordo).
+- **2026-12-22, cambio di ordine: il giudice prima dell'agente.** Con i passaggi giusti tutti
+  trovati, circa una frase su tre resta sbagliata: il limite ora è leggere, non cercare. Si
+  misura quindi A contro A + giudice; l'agente viene dopo, e solo se restano cause non trovate.
+- **2026-12-22, giudice j1** (`brief/judge.py`), scritto prima di vederne le risposte: modello
+  `gpt-oss-120b`, diverso da chi scrive (`gpt-oss-20b`). Si prova sulle 110 frasi dei tre giri.
+  Il prompt è nato dagli errori visti su queste stesse frasi, quindi il risultato qui è
+  ottimistico: quello che conta sarà sulle 15 società tenute da parte. 40 frasi scelte a caso
+  vengono etichettate anche a mano, senza vedere i giudizi dell'AI.
+- **2026-12-22, esito di j1 (110 frasi, etichette di un'AI):** trova 35 errori su 48 ma boccia
+  35 frasi buone su 62. Tra le frasi accettate restano sbagliate il 32%, contro il 39% del solo
+  controllo del codice: troppo poco per tenerlo così. Leggendo le motivazioni:
+  - "è vero?" e "è abbastanza grande?" erano nella stessa domanda: 17 bocciature su 35 erano
+    cause vere ma parziali;
+  - 9 erano passaggi contabili ovvi ("più utile operativo alza l'utile netto") respinti
+    perché non scritti nella fonte;
+  - in alcuni casi aveva ragione lui e torto le etichette (Chevron: "international" non nominato).
+- **2026-12-22, giudice j2 e versione A4, scritti prima di vederne le risposte:**
+  - il giudice risponde a domande separate (periodo, parte dell'azienda, direzione, importi,
+    presente anche l'anno prima) e il verdetto lo decide il codice;
+  - il peso di una causa lo calcola il codice: importo nella citazione diviso variazione totale,
+    mostrato nella scheda ("circa 2% della variazione"). Una causa piccola non è più un errore,
+    purché si veda che è piccola;
+  - le etichette ora dicono solo se la frase è fedele alla fonte, e riguardano A3 (49 frasi, 16
+    sbagliate). Sono state riviste **dopo** aver letto j1: ragione in più per l'etichettatura a mano.
+  - **Regola decisa ora:** il giudice si tiene se, sulle etichette a mano, trova almeno 6 errori
+    su 10 e boccia al massimo 2 frasi buone su 10. Altrimenti si lascia spento e lo si scrive.
+- **2026-12-22, esito di A4 e j2 sulle 5 società di messa a punto** (etichette di un'AI):
+
+  | | Frasi | Sbagliate | Trovate dal giudice | Buone bocciate |
+  |---|---|---|---|---|
+  | A3 | 49 | 16 | 10 | 6 su 33 |
+  | A4 | 26 | 7 | 6 | 2 su 19 |
+
+  In A4 le frasi buone sono 19 su 26 (73%); togliendo quelle respinte dal giudice, 17 su 18.
+  Per Microsoft il modello ora cita la perdita su OpenAI dell'anno prima, con il suo peso.
+- **2026-12-22, A5:** uguale ad A4 per ricerche e prompt; cambia solo il controllo del codice,
+  che cerca i numeri della frase nella citazione e non in tutto il passaggio (per Costco un
+  importo inventato, 4.293 milioni, compariva altrove nel testo).
+
+## 9. La prova sulle società mai viste (decisa il 2026-12-22, prima di eseguirla)
+
+- **Cosa:** A5 con `gpt-oss-20b` e giudice j2 con `gpt-oss-120b`, sull'ultimo comunicato di AAPL,
+  GOOGL, AMZN, META, NVDA, BRK-B, JPM, V, UNH, JNJ, MA, HD, ABBV, MRK, PEP.
+- **Congelato:** da qui prompt, ricerche, regole e controlli non cambiano fino al risultato.
+  Se uno script si rompe si corregge il guasto, e lo si scrive.
+- **Etichette:** un campione casuale di 50 frasi, etichettato a mano da Simone senza vedere i
+  giudizi dell'AI né del giudice. Una frase è `good` se la fonte la dice o la implica in modo
+  ovvio, nomina il settore se riguarda un settore, e parla del trimestre giusto nella direzione giusta.
+- **Il giudice si tiene** se trova almeno 6 errori su 10 e boccia al massimo 2 frasi buone su 10.
+- **Si riporta comunque:** frasi buone prima e dopo il giudice, con intervalli di confidenza;
+  quante frasi sono state tolte; le schede rimaste senza spiegazione.

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Callable
 
 import pandas as pd
 
@@ -67,7 +68,7 @@ def chunk_id(accession_number: str, section: str, i: int) -> int:
     return int.from_bytes(digest[:8], "big") & (2**62 - 1)
 
 
-def filing_documents(records: list[dict]) -> pd.DataFrame:
+def filing_documents(records: list[dict], chunker: Callable[[str], list[str]] = chunk_text) -> pd.DataFrame:
     """Index rows (text, ticker, published_at, article_id, source, url) for downloaded filings.
 
     Each chunk starts with a one-line header (company, form, section, date): a chunk
@@ -80,7 +81,7 @@ def filing_documents(records: list[dict]) -> pd.DataFrame:
         url = filing_url(rec["cik"], rec["accession_number"], rec["primary_document"])
         for section in rec.get("sections", []):
             header = f"{rec['ticker']} {rec['form']} {section['name']} (SEC filing, {accepted.date()})"
-            for i, chunk in enumerate(chunk_text(section["text"])):
+            for i, chunk in enumerate(chunker(section["text"])):
                 rows.append({
                     "text": f"{header}\n{chunk}",
                     "ticker": rec["ticker"],

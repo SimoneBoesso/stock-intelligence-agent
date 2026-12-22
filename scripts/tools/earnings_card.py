@@ -12,31 +12,11 @@ from __future__ import annotations
 import argparse
 import json
 
-import pandas as pd
-
 from stock_intelligence.brief.card import build_card, render
-from stock_intelligence.config import EXPERIMENTS_DIR, PRESS_RELEASES_RAW_DIR, XBRL_RAW_DIR, load_universe
+from stock_intelligence.brief.sources import load_release, saved_figures
+from stock_intelligence.config import XBRL_RAW_DIR, load_universe
 from stock_intelligence.data.xbrl import facts_table
-from stock_intelligence.extraction.earnings import EarningsFigures, extract_figures
-
-
-def load_release(ticker: str, released: str | None) -> dict:
-    """The latest release with text, or the one published on ``released`` (YYYY-MM-DD, UTC)."""
-    records = [json.loads(p.read_text()) for p in (PRESS_RELEASES_RAW_DIR / ticker).glob("*.json")]
-    records = [r for r in records if r.get("text") and (released is None or r["accepted_at"][:10] == released)]
-    if not records:
-        raise SystemExit(f"No press release for {ticker}" + (f" on {released}" if released else ""))
-    return max(records, key=lambda r: r["accepted_at"])
-
-
-def saved_figures(run: str, accession_number: str) -> EarningsFigures:
-    """Figures already extracted by scripts/evaluation/eval_extraction.py."""
-    rows = pd.read_parquet(EXPERIMENTS_DIR / f"extraction_{run}.parquet")
-    rows = rows[rows["accession_number"] == accession_number]
-    if rows.empty:
-        raise SystemExit(f"{accession_number} is not in extraction_{run}.parquet")
-    values = {r.field: None if pd.isna(r.predicted) else r.predicted for r in rows.itertuples()}
-    return EarningsFigures(period_end=rows["period_end_pred"].iloc[0], **values)
+from stock_intelligence.extraction.earnings import extract_figures
 
 
 def main() -> None:

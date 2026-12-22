@@ -59,3 +59,24 @@ def test_a_number_that_is_not_in_the_release_is_flagged(facts):
 
 def test_the_number_must_be_next_to_the_name_of_its_field():
     assert card.source_line("net_income", 63.9e9, TEXT) is None  # written, but it is cloud revenue
+
+
+def test_table_row_replaces_a_rounded_figure_and_its_definition():
+    # P&G, October 2026: "$4.8 billion" against 4,750 looked like +1%; the attributable figure fell
+    text = "Net earnings were $4.8 billion\nNET EARNINGS 4,757 4,781 (1)%\n"
+    text += "NET EARNINGS ATTRIBUTABLE TO P&G $ 4,731 $ 4,750 —%"
+    assert card.table_row("net_income", 4.8e9, 4_750e6, text)[0] == 4_731e6
+
+
+def test_table_row_ignores_other_columns_and_fields():
+    row = "Net income $36,629 $(207) $36,422 $27,747 $3,086 $30,833"
+    assert card.table_row("net_income", 36.6e9, 27_747e6, row)[0] == 36_629e6
+    assert card.table_row("revenue", 36.6e9, 27_747e6, row) is None  # the row is not about revenue
+    assert card.table_row("net_income", 60e9, 27_747e6, row) is None  # nothing close to the LLM's figure
+
+
+def test_another_row_is_reported_in_the_card(facts):
+    text = TEXT + "\nTotal revenue 92,279 77,673\nProduct revenue 88,000"
+    lines = card.build_card(figures(revenue=88_000e6), text, facts, RELEASED)
+    assert lines[0].value == 92_279e6 and "$88.0 billion" in lines[0].note
+    assert "from another row" in card.render("Microsoft", figures(), RELEASED, lines)

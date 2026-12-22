@@ -5,6 +5,9 @@ Who does what (docs/earnings_agent_plan.md, steps 1 and 2):
     source line    found by code: the line of the release where that number is written
     year before    from SEC XBRL, using only filings made before the release
     change         computed by code, never by the LLM
+    cross-check    the table row that shows last year's XBRL value also shows this year's figure,
+                   exact and with the same definition. If the LLM picked a rounded figure or
+                   another row (net sales instead of total revenue), the row wins, with a note
 
 A figure that is missing, or that is not written in the release, is reported as such.
 """
@@ -26,6 +29,9 @@ FIELD_WORDS = {
     "eps_diluted": re.compile(r"\bper (diluted |common )*share\b|\bEPS\b|\bdiluted\b", re.IGNORECASE),
 }
 YEAR_GAP_DAYS = (350, 380)  # 52- and 53-week fiscal years included
+MAX_ROW_GAP = 0.10  # the row figure must be this close to the LLM's: other columns are not candidates
+ROUNDING = 0.051e9  # "$4.8 billion" stands for anything between 4.75 and 4.85
+_MILLIONS = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d]|[.,]\d)")
 
 
 @dataclass(frozen=True)
@@ -35,6 +41,7 @@ class CardLine:
     source: str | None  # line of the release with that number; None = not verified
     year_before: float | None
     change: float | None  # 0.19 = +19%
+    note: str = ""
 
 
 def source_line(field: str, value: float | None, text: str) -> str | None:
@@ -57,6 +64,23 @@ def year_before_value(facts: pd.DataFrame, field: str, period_end: pd.Timestamp,
     return quarter_value(known, field, ends.max())[0] if not ends.empty else None
 
 
+def table_row(field: str, value: float | None, before: float | None, text: str) -> tuple[float, str] | None:
+    """(this quarter's figure, row) from the row of the release that contains last year's figure."""
+    if value is None or not before or field == "eps_diluted":  # EPS is written in full: nothing to refine
+        return None
+    anchor = f"{abs(before) / 1e6:,.0f}"
+    for line in text.splitlines():
+        numbers = _MILLIONS.findall(line)
+        if anchor not in numbers or not FIELD_WORDS[field].search(line):
+            continue
+        figures = [int(n.replace(",", "")) * 1e6 for n in numbers if n != anchor]
+        close = [f for f in figures if abs(f - abs(value)) <= MAX_ROW_GAP * abs(value)]
+        if close:
+            best = min(close, key=lambda f: abs(f - abs(value)))
+            return (best if value >= 0 else -best), re.sub(r"\s+", " ", line).strip(" •-")
+    return None
+
+
 def relative_change(value: float | None, before: float | None) -> float | None:
     """None when it has no meaning: a missing value, or a loss or zero the year before."""
     if value is None or before is None or before <= 0:
@@ -72,9 +96,16 @@ def build_card(figures: EarningsFigures, text: str, facts: pd.DataFrame, release
         before = None
         if figures.period_end is not None:
             before = year_before_value(facts, field, pd.Timestamp(figures.period_end), released)
+        note = ""
+        row = table_row(field, value, before, text)
+        if row is not None:
+            exact, source = row
+            if abs(exact - value) > ROUNDING:
+                note = f"the LLM had extracted {_amount(field, value)}, from another row"
+            value = exact
         # no change on a number that could not be traced back to the release
         change = relative_change(value, before) if source else None
-        lines.append(CardLine(field, value, source, before, change))
+        lines.append(CardLine(field, value, source, before, change, note))
     return lines
 
 
@@ -92,6 +123,8 @@ def render(company: str, figures: EarningsFigures, released: str, lines: list[Ca
            "| | This quarter | A year before | Change |", "|---|---|---|---|"]
     for line in lines:
         change = "n/a" if line.change is None else f"{line.change:+.0%}"
+        if change in ("+0%", "-0%"):
+            change = "about 0%"
         mark = " ⚠ not verified" if line.value is not None and line.source is None else ""
         out.append(f"| {LABELS[line.field]} | {_amount(line.field, line.value)}{mark} "
                    f"| {_amount(line.field, line.year_before)} | {change} |")
@@ -102,7 +135,7 @@ def render(company: str, figures: EarningsFigures, released: str, lines: list[Ca
         elif line.source is None:
             where = "extracted by the LLM, but this number is not written next to its name in the release"
         else:
-            where = f'"{line.source[:200]}"'
+            where = f'"{line.source[:200]}"' + (f" ({line.note})" if line.note else "")
         out.append(f"- {LABELS[line.field]}: {where}")
     out += ["", "Year-before figures: SEC XBRL, filings made before the release. Changes are computed by code."]
     return "\n".join(out)

@@ -16,6 +16,7 @@ import time
 
 from dotenv import load_dotenv
 from openai import OpenAI, RateLimitError
+from pydantic import BaseModel
 
 load_dotenv()
 logger = logging.getLogger(__name__)
@@ -43,6 +44,7 @@ MODEL_NAME = os.getenv("LLM_MODEL", _CFG["model"])
 # so a batch job fails fast instead of hanging for hours.
 MAX_WAIT_SECONDS = int(os.getenv("LLM_MAX_WAIT_SECONDS", "90"))
 MAX_RETRIES = 3
+MAX_COMPLETION_TOKENS = 16_384  # structured replies: room for the reasoning and the JSON
 
 requests_sent = 0  # by this process; lets batch jobs stay under a request budget
 
@@ -63,8 +65,35 @@ def _retry_after(err: RateLimitError) -> float:
         return 60.0
 
 
-def call_llm(prompt: str) -> str:
+def strict_schema(model: type[BaseModel]) -> dict:
+    """``response_format`` that forces the reply to follow a pydantic model.
+
+    Strict mode wants every property required and no extra ones, at every level.
+    """
+    schema = model.model_json_schema()
+
+    def tighten(node) -> None:
+        if isinstance(node, dict):
+            node.pop("default", None)
+            if "properties" in node:
+                node["required"] = list(node["properties"])
+                node["additionalProperties"] = False
+            for value in node.values():
+                tighten(value)
+        elif isinstance(node, list):
+            for value in node:
+                tighten(value)
+
+    tighten(schema)
+    return {"type": "json_schema", "json_schema": {"name": model.__name__, "strict": True, "schema": schema}}
+
+
+def call_llm(prompt: str, response_format: dict | None = None) -> str:
+    """The text of the reply ("" if the model returned none: the reason is in the log)."""
     global requests_sent
+    options = {}
+    if response_format is not None:
+        options = {"response_format": response_format, "max_completion_tokens": MAX_COMPLETION_TOKENS}
     client = _client()
     for attempt in range(1, MAX_RETRIES + 1):
         requests_sent += 1
@@ -73,8 +102,13 @@ def call_llm(prompt: str) -> str:
                 model=MODEL_NAME,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.2,
+                **options,
             )
-            return resp.choices[0].message.content
+            choice = resp.choices[0]
+            if not choice.message.content:
+                logger.warning("empty reply from %s: finish_reason=%s usage=%s", MODEL_NAME,
+                               choice.finish_reason, resp.usage)
+            return choice.message.content or ""
         except RateLimitError as err:
             wait = _retry_after(err)
             if wait > MAX_WAIT_SECONDS or attempt == MAX_RETRIES:
