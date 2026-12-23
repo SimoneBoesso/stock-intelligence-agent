@@ -46,3 +46,32 @@ names:
 # Earlier SEC company ids of a ticker: their filings and figures are history of the same business
 predecessors:
   XOM: ["0000034088"]  # Exxon Mobil Corp; ExxonMobil Holdings Corporation files since 2026
+
+# Cheaper companies, to test whether the agents' judgment changes the rating when "buy" is allowed
+# (with the 20 above, at end-2026 prices, it almost never is). Not in the demo.
+candidates:
+  BAC: Bank of America
+  WFC: Wells Fargo
+  C: Citigroup
+  PFE: Pfizer
+  BMY: Bristol-Myers Squibb
+  GILD: Gilead Sciences
+  AMGN: Amgen
+  ELV: Elevance Health
+  CI: Cigna
+  CVS: CVS Health
+  HUM: Humana
+  VZ: Verizon
+  T: AT&T
+  CMCSA: Comcast
+  MO: Altria
+  KHC: Kraft Heinz
+  TGT: Target
+  NKE: Nike
+  GM: General Motors
+  F: Ford Motor
+  CSCO: Cisco Systems
+  QCOM: Qualcomm
+  ADM: Archer-Daniels-Midland
+  COP: ConocoPhillips
+  OXY: Occidental Petroleum

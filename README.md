@@ -56,6 +56,8 @@ limits: [docs/results.md](docs/results.md).
 - **Those are the close calls,** and they are also the ratings that change between runs: for UNH, the only
   company above the 25% margin, the judge gave wait, buy, buy.
 - **What the agents add:** the reasons, checked against their sources, not the decision.
+- **With cheaper companies the agents do decide** (6 companies, 18 runs, added afterwards): they never
+  matched the rule, and never chose "buy", even in the 12 runs where code allowed it.
 
 ## Dashboard
 

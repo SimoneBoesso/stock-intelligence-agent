@@ -2,6 +2,7 @@
 
     python scripts/evaluation/measure.py run --runs 3 [--tickers MSFT,JPM]   # analyses, data frozen
     python scripts/evaluation/measure.py report                               # the numbers
+    ... --folder candidates   # the cheaper companies of measurement 7, in their own folder and summary
 
 ``run`` saves every analysis in data/processed/runs/<ticker>/run<n>.json (not committed: it holds the
 text of web pages). ``report`` writes data/sample/evaluation/summary.json (committed) and prints it.
@@ -168,8 +169,13 @@ def main() -> None:
     parser.add_argument("command", choices=["run", "report"])
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--tickers", default="")
+    parser.add_argument("--folder", default="runs", help="Under data/processed: runs (the 20), candidates")
     args = parser.parse_args()
     setup_logging("measure")
+    global RUNS_DIR, SUMMARY
+    RUNS_DIR = PROCESSED_DIR / args.folder
+    if args.folder != "runs":  # never overwrite the summary of the 20
+        SUMMARY = SUMMARY.with_name(f"summary_{args.folder}.json")
     load_dotenv(Path(BASE_DIR) / ".env")
     if args.command == "run":
         run([t for t in args.tickers.split(",") if t] or load_universe()["tickers"], args.runs)

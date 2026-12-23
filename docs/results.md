@@ -21,6 +21,7 @@ The five measurements fixed before building it ([plan](buffett_plan.md), section
 | 4. Judge proposing a rating the numbers forbid | 0 of 60 runs |
 | 5. Companies Berkshire owns or owned | no "buy" (10 wait, 2 avoid); others: 46 wait, 2 buy |
 | 6. Same rating as a two-line rule (added afterwards) | 57 of 60 runs |
+| 7. Cheaper companies where "buy" is allowed (added afterwards) | "buy" chosen in 0 of 12 runs; same as the rule in 0 of 18 |
 
 ## 1. Figures
 
@@ -137,11 +138,49 @@ What the agents add is:
 
 This is by design: the plan wanted numbers decided by code and judgment by the LLM. The result says
 the judgment changes the rating very little. A universe with cheaper companies would give the judge real
-choices; with 20 mega-caps at the end of 2026 it has almost none.
+choices; with 20 mega-caps at the end of 2026 it has almost none. Measurement 7 tests this.
+
+## 7. Cheaper companies: does the judge choose when "buy" is allowed? (added after measurement 6)
+
+Measurement 6 left a question: with the 20 companies, "buy" was almost never allowed, so the judge had
+almost no choice. This tests the agents where the choice is real.
+
+- **How the companies were picked:** 25 cheaper US companies (`candidates` in
+  [`config/universe.yaml`](../config/universe.yaml)). Code alone, with no LLM, allows "buy" for only 4 of
+  them: **CI, CMCSA, MO, QCOM**. BMY and KHC are controls: a high margin of safety but too few tests
+  passed, so "buy" is not allowed. The other 19 add nothing to the question and were not analysed.
+- **Runs:** 6 companies, 3 runs each, 18 analyses, same setup as above, 22–23 December 2026. Not in
+  the demo.
+- **Reproduce:** `python scripts/evaluation/measure.py run --runs 3 --folder candidates --tickers
+  BMY,CI,CMCSA,KHC,MO,QCOM`, then `report --folder candidates`. The numbers are in
+  [`data/sample/evaluation/summary_candidates.json`](../data/sample/evaluation/summary_candidates.json).
+
+| Company | Margin of safety | "buy" allowed | Ratings | Quality |
+|---|---|---|---|---|
+| CMCSA | 69% | yes | avoid, avoid, avoid | good |
+| CI | 49% | yes | wait, avoid, wait | good, weak, good |
+| QCOM | 44% | yes | wait, wait, wait | good |
+| MO | 26% | yes | wait, wait, wait | good |
+| BMY | 68% | no | avoid, avoid, avoid | weak |
+| KHC | 69% | no | avoid, avoid, avoid | weak |
+
+- **Against the two-line rule:** the same rating in **0 of 18 runs** (with the 20: 57 of 60). Here the
+  agents, not code, decide the rating.
+- **"buy" was allowed in 12 runs and chosen in none.** The judge gave "wait" or "avoid".
+- **The limits of code:** the judge never proposed a forbidden rating (0 of 18). No node failed.
+- **Stability:** the same rating in all 3 runs for 5 of 6 companies; CI changes, together with its
+  quality.
+- **Citations:** 76% of the claims had a valid source before the check in code, as with the 20.
+
+**What this means.** When the choice is real, the agents make it, and consistently. But across all
+78 analyses "buy" appears only twice (UNH, measurement 5). That may be prudence: these companies are
+cheap for known reasons, and the judge names them. It may also be a judge that leans against "buy".
+With 4 companies this cannot be told apart.
 
 ## Limits
 
-- **20 companies, one moment, one model.** These are rates on 60 analyses, not a benchmark.
+- **20 companies (and 6 cheaper ones), one moment, one model.** These are rates on 60 (and 18) analyses,
+  not a benchmark.
 - **The checks are mechanical.** They catch invented quotes and numbers, not a quote used out of context.
 - **The analyst's and the researcher's summaries are not checked.** The page labels them as such.
 - **The valuation is deliberately simple:** a 10% discount rate, growth capped at 12%, and owner earnings
