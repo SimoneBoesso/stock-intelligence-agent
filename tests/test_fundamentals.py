@@ -60,6 +60,13 @@ def test_return_on_equity_is_undefined_when_equity_is_negative():
     assert roe.iloc[3:5].isna().all() and roe.iloc[[2, 5]].notna().all()
 
 
+def test_missing_early_years_do_not_break_the_metrics():
+    income = 20 * 1.05 ** np.arange(YEARS)
+    income[:4] = np.nan  # not tagged in the first years (TGT before 2021)
+    metrics = {m.name: m for m in mt.compute_metrics(company(net_income=income), MARKET, "standard")}
+    assert metrics["Return on retained earnings (extra earnings per dollar kept)"].value is None
+
+
 def test_stock_splits_are_not_dilution():
     shares = np.array([5.25, 5.1, 20.0, 18.6, 17.5, 0.0, 0.0, 0.0, 0.0, 0.0])  # 4:1 split in year 3
     shares[5:] = [17.0, 16.5, 16.0, 15.5, 15.0]

@@ -171,8 +171,9 @@ def compute_metrics(table: pd.DataFrame, market: dict, kind: str) -> list[Metric
     on_retained = None
     if n >= 2 * SMOOTH_YEARS:  # earnings kept after the first years, against the earnings they added
         retained = float((net_income - table["dividends"].fillna(0)).iloc[SMOOTH_YEARS - 1:-1].sum())
-        gain = _mean(net_income.iloc[-SMOOTH_YEARS:]) - _mean(net_income.iloc[:SMOOTH_YEARS])
-        on_retained = _ratio(gain, retained) if retained > 0 else None
+        late, early = _mean(net_income.iloc[-SMOOTH_YEARS:]), _mean(net_income.iloc[:SMOOTH_YEARS])
+        if late is not None and early is not None and retained > 0:
+            on_retained = _ratio(late - early, retained)
     add("Return on retained earnings (extra earnings per dollar kept)", on_retained, "%",
         "at least 15%: each dollar kept earns well", _check(on_retained, 0.15))
 

@@ -1,0 +1,294 @@
+{
+ "runs": 18,
+ "failed_runs": 0,
+ "companies": 6,
+ "node_errors": {},
+ "citations": {
+  "claims_total": 362,
+  "claims_valid_before_check": 0.757,
+  "by_source": {
+   "F": {
+    "kept": 211,
+    "rejected": 46,
+    "valid": 0.821
+   },
+   "W": {
+    "kept": 63,
+    "rejected": 42,
+    "valid": 0.6
+   }
+  },
+  "why_rejected": {
+   "the quote is not in the passage": 45,
+   "numbers not in the source": 42,
+   "the quote is too short": 1
+  },
+  "points_total": 171,
+  "points_valid_before_check": 0.889,
+  "valid_after_check": 1.0,
+  "with_ellipsis_fix": {
+   "claims_valid_before_check": 0.757,
+   "by_source": {
+    "F": 0.821,
+    "W": 0.6
+   },
+   "why_rejected": {
+    "the quote is not in the passage": 45,
+    "numbers not in the source": 42,
+    "the quote is too short": 1
+   }
+  }
+ },
+ "stability": {
+  "companies_with_all_runs": 6,
+  "same_rating": 5,
+  "same_judge_proposal": 5,
+  "same_quality": 5,
+  "same_moat": 3,
+  "per_company": {
+   "BMY": {
+    "ratings": [
+     "avoid",
+     "avoid",
+     "avoid"
+    ],
+    "judge_proposed": [
+     "avoid",
+     "avoid",
+     "avoid"
+    ],
+    "quality": [
+     "weak",
+     "weak",
+     "weak"
+    ],
+    "moat": [
+     "narrow",
+     "narrow",
+     "narrow"
+    ]
+   },
+   "CI": {
+    "ratings": [
+     "wait",
+     "avoid",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "avoid",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "weak",
+     "good"
+    ],
+    "moat": [
+     "narrow",
+     "narrow",
+     "wide"
+    ]
+   },
+   "CMCSA": {
+    "ratings": [
+     "avoid",
+     "avoid",
+     "avoid"
+    ],
+    "judge_proposed": [
+     "avoid",
+     "avoid",
+     "avoid"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "narrow"
+    ]
+   },
+   "KHC": {
+    "ratings": [
+     "avoid",
+     "avoid",
+     "avoid"
+    ],
+    "judge_proposed": [
+     "avoid",
+     "avoid",
+     "avoid"
+    ],
+    "quality": [
+     "weak",
+     "weak",
+     "weak"
+    ],
+    "moat": [
+     "narrow",
+     "narrow",
+     "narrow"
+    ]
+   },
+   "MO": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "narrow"
+    ]
+   },
+   "QCOM": {
+    "ratings": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "judge_proposed": [
+     "wait",
+     "wait",
+     "wait"
+    ],
+    "quality": [
+     "good",
+     "good",
+     "good"
+    ],
+    "moat": [
+     "wide",
+     "wide",
+     "wide"
+    ]
+   }
+  }
+ },
+ "judge_limits": {
+  "violations": 0,
+  "of_runs": 18,
+  "cases": [],
+  "runs_with_unchecked_numbers_in_reasons": 1
+ },
+ "rule_baseline": {
+  "rule": "buy if the code's limits allow it, otherwise wait",
+  "same_rating": 0,
+  "of_runs": 18,
+  "different": [
+   {
+    "ticker": "BMY",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "BMY",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "BMY",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "CI",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "CI",
+    "rule": "buy",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "CI",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "CMCSA",
+    "rule": "buy",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "CMCSA",
+    "rule": "buy",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "CMCSA",
+    "rule": "buy",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "KHC",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "KHC",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "KHC",
+    "rule": "wait",
+    "agents": "avoid"
+   },
+   {
+    "ticker": "MO",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "MO",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "MO",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "QCOM",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "QCOM",
+    "rule": "buy",
+    "agents": "wait"
+   },
+   {
+    "ticker": "QCOM",
+    "rule": "buy",
+    "agents": "wait"
+   }
+  ],
+  "runs_where_buy_was_allowed": 12
+ },
+ "common_sense": {
+  "berkshire": {},
+  "others": {
+   "avoid": 10,
+   "wait": 8
+  }
+ }
+}

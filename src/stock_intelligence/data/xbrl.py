@@ -24,7 +24,8 @@ FIELDS = {  # field -> (kind, unit, concepts in order of preference)
         "SalesRevenueNet",
         "RevenueFromContractWithCustomerIncludingAssessedTax",
     ]),
-    "net_income": (FLOW, "USD", ["NetIncomeLoss", "ProfitLoss"]),
+    "net_income": (FLOW, "USD", ["NetIncomeLoss", "ProfitLoss",
+                                 "NetIncomeLossAvailableToCommonStockholdersBasic"]),  # TGT before 2021
     "operating_income": (FLOW, "USD", [  # pretax income where there is no operating income (JNJ, MRK, XOM)
         "OperatingIncomeLoss",
         "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",

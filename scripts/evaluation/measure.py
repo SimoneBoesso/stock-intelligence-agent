@@ -2,6 +2,7 @@
 
     python scripts/evaluation/measure.py run --runs 3 [--tickers MSFT,JPM]   # analyses, data frozen
     python scripts/evaluation/measure.py report                               # the numbers
+    ... --folder candidates   # the cheaper companies of measurement 7, in their own folder and summary
 
 ``run`` saves every analysis in data/processed/runs/<ticker>/run<n>.json (not committed: it holds the
 text of web pages). ``report`` writes data/sample/evaluation/summary.json (committed) and prints it.
@@ -9,6 +10,7 @@ text of web pages). ``report`` writes data/sample/evaluation/summary.json (commi
 - Citations: share of claims and debate points with a valid source, before the check in code.
 - Stability: across the runs of a company, does the rating change? the quality? the moat?
 - Judge's limits: how often the judge proposed a rating the numbers forbid (code then lowered it).
+- Rule baseline (added after the first results): the rating against "buy if allowed, otherwise wait".
 - Common sense: ratings of the companies Berkshire owns or owned (AAPL, V, MA, CVX) against the others.
   Not a proof of anything; the plan says so.
 """
@@ -127,6 +129,13 @@ def report() -> dict:
     def tally(group: set[str], inside: bool) -> dict:
         return dict(Counter(r["rating"] for r in every if (r["ticker"] in group) == inside))
 
+    # Added after the first results (not fixed in advance): do the agents change the rating at all?
+    rule = [("buy" if "buy" in r["allowed"] else "wait", r["rating"], r["ticker"]) for r in every]
+    baseline = {"rule": "buy if the code's limits allow it, otherwise wait",
+                "same_rating": sum(a == b for a, b, _ in rule), "of_runs": len(rule),
+                "different": [{"ticker": t, "rule": a, "agents": b} for a, b, t in rule if a != b],
+                "runs_where_buy_was_allowed": sum("buy" in r["allowed"] for r in every)}
+
     summary = {
         "runs": len(every), "failed_runs": failed, "companies": len(done),
         "node_errors": dict(node_errors),
@@ -147,6 +156,7 @@ def report() -> dict:
         },
         "judge_limits": {"violations": len(conflicts), "of_runs": len(every), "cases": conflicts,
                          "runs_with_unchecked_numbers_in_reasons": with_problems},
+        "rule_baseline": baseline,
         "common_sense": {"berkshire": tally(BERKSHIRE, True), "others": tally(BERKSHIRE, False)},
     }
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
@@ -159,8 +169,13 @@ def main() -> None:
     parser.add_argument("command", choices=["run", "report"])
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--tickers", default="")
+    parser.add_argument("--folder", default="runs", help="Under data/processed: runs (the 20), candidates")
     args = parser.parse_args()
     setup_logging("measure")
+    global RUNS_DIR, SUMMARY
+    RUNS_DIR = PROCESSED_DIR / args.folder
+    if args.folder != "runs":  # never overwrite the summary of the 20
+        SUMMARY = SUMMARY.with_name(f"summary_{args.folder}.json")
     load_dotenv(Path(BASE_DIR) / ".env")
     if args.command == "run":
         run([t for t in args.tickers.split(",") if t] or load_universe()["tickers"], args.runs)

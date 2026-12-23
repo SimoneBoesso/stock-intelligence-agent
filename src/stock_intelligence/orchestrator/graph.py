@@ -40,6 +40,11 @@ from stock_intelligence.rag.quotes import numbers
 logger = logging.getLogger(__name__)
 
 
+def company_name(ticker: str) -> str:
+    universe = load_universe()
+    return {**universe.get("candidates", {}), **universe["names"]}.get(ticker, ticker)
+
+
 class AnalysisState(TypedDict, total=False):
     ticker: str
     company: str
@@ -92,7 +97,7 @@ def make_graph(llm=None, web_client=None, embedder=None):
     def data(state: AnalysisState) -> dict:
         status = ensure_data(state["ticker"]) if state.get("update_data", True) else None
         return {"data_status": status,
-                "company": load_universe()["names"].get(state["ticker"], state["ticker"]),
+                "company": company_name(state["ticker"]),
                 "_trace": {"downloaded": status.downloaded if status else []}}
 
     @traced("fundamentals")
