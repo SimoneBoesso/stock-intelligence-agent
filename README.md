@@ -12,8 +12,7 @@ every number, checks every quote and decides which ratings the judge may give.
 <!-- Live demo: add the Streamlit Community Cloud link here, for example
 **[Live demo](https://example.streamlit.app)**: the 20 saved analyses, no keys needed. -->
 
-<!-- Screenshot or GIF of an analysis running, for example
-![An analysis running in the dashboard](docs/img/demo.gif) -->
+![The dashboard: UnitedHealth rated "buy", with the reasons, price against value and the margin of safety](docs/img/dashboard-rating.png)
 
 > Demonstration project, not financial advice. Design and phases: [docs/buffett_plan.md](docs/buffett_plan.md)
 > (Italian).
@@ -50,6 +49,14 @@ Tavily ────────────────────────�
   Buffett's tests allow. A forbidden rating is lowered, and the page says so.
 - **Orchestration with LangGraph:** analyst and researcher run in parallel, then bull and bear; the trace of
   every step is shown.
+
+Every source opens on the page, with the quote highlighted in the filing:
+
+![A source of a reason: the passage of the 10-K, with the quoted sentence highlighted](docs/img/dashboard-source.png)
+
+And every analysis shows how it was made: the graph, with time, searches and tokens for each step:
+
+![The agent graph of an analysis: data, fundamentals, analyst and researcher in parallel, check, bull and bear, judge](docs/img/dashboard-agents.png)
 
 ## The 20 companies, 22 December 2026
 
