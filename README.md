@@ -2,13 +2,34 @@
 
 [![CI](https://github.com/SimoneBoesso/stock-intelligence-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/SimoneBoesso/stock-intelligence-agent/actions/workflows/ci.yml)
 
-**Would Warren Buffett buy this stock, at this price?** Pick one of 20 large US companies: agents read its
-latest SEC filings (RAG), research the web, argue for and against, and a judge gives a rating.
+**A multi-agent system where code keeps the LLM in check, with measurements of how much the agents
+really add.**
+
+Pick one of 20 large US companies and ask: would Warren Buffett buy it, at this price? Agents read its
+latest SEC filings (RAG) and the web, argue for and against, and a judge gives a rating. Code computes
+every number, checks every quote and decides which ratings the judge may give.
+
+<!-- Live demo: add the Streamlit Community Cloud link here, for example
+**[Live demo](https://example.streamlit.app)**: the 20 saved analyses, no keys needed. -->
+
+<!-- Screenshot or GIF of an analysis running, for example
+![An analysis running in the dashboard](docs/img/demo.gif) -->
 
 > Demonstration project, not financial advice. Design and phases: [docs/buffett_plan.md](docs/buffett_plan.md)
 > (Italian).
 
-## What it does
+## In short
+
+- **The LLM cannot override the numbers.** In 78 analyses the judge never proposed a rating the numbers
+  forbid. About a quarter of the agents' claims had no valid source: code dropped them, without asking
+  the model.
+- **Measured, including the uncomfortable part.** With the 20 large companies, the rating is decided by
+  code: the agents give the same rating as a two-line rule in 57 of 60 runs. With cheaper companies the
+  agents do decide (0 of 18 the same), but they never choose "buy".
+- **What the agents add:** the reasons, each with a checked source; the case for and against; the
+  judgment of quality that numbers cannot give.
+
+## How it works
 
 ```
 SEC filings ─► download if missing ─► XBRL: 10 years of figures ─► code: metrics, intrinsic value
@@ -23,7 +44,10 @@ Tavily ────────────────────────�
 
 - **A valuation, not a forecast:** does the company pass Buffett's tests at today's price? Code computes the
   numbers and the intrinsic value; the LLM judges what numbers cannot (moat, management).
-- **Every claim has a source:** a metric, a passage of a filing, or a web page. Code drops claims without one.
+- **Every claim has a source:** a metric, a passage of a filing, or a web page. Code drops a claim whose
+  quote is not in its source, or whose numbers are not in the quote.
+- **Code sets the limits of the rating:** the judge may give only the ratings the margin of safety and
+  Buffett's tests allow. A forbidden rating is lowered, and the page says so.
 - **Orchestration with LangGraph:** analyst and researcher run in parallel, then bull and bear; the trace of
   every step is shown.
 
@@ -39,8 +63,8 @@ Most are good businesses at prices above the value code estimates (a 10% discoun
 
 ## Measured
 
-Five measurements fixed before building it, on 60 analyses (20 companies, 3 runs each). Details and
-limits: [docs/results.md](docs/results.md).
+Five measurements fixed before building it, on 60 analyses (20 companies, 3 runs each), and two added
+after the first results. Details and limits: [docs/results.md](docs/results.md).
 
 | Measurement | Result |
 |---|---|
@@ -50,6 +74,7 @@ limits: [docs/results.md](docs/results.md).
 | Judge proposing a rating the numbers forbid | 0 of 60 runs |
 | Companies Berkshire owns or owned (AAPL, V, MA, CVX) | no "buy" (10 wait, 2 avoid) |
 | Same rating as "buy if code allows it, otherwise wait" | 57 of 60 runs |
+| Cheaper companies where code allows "buy" (6 companies, 18 runs) | "buy" chosen in 0 of 12 runs; same as the rule in 0 of 18 |
 
 - **The rating is decided by code.** At these prices, the margin of safety decides it: the agents changed
   the rating in only 3 of 60 runs.
